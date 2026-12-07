@@ -3,7 +3,6 @@ import { useEffect, useId, useMemo, useState } from 'react'
 
 import { $apiRequestScope } from '@/api/client'
 import { UsageStatsDialog } from '@/app/discovery/usage-stats-dialog'
-import { DocsLink } from '@/components/onboarding/flow'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -28,7 +27,6 @@ import {
   answerSharedMetricsOffer,
   closeSharedMetricsDetails,
   readSharedMetricsConsent,
-  SHARED_METRICS_DOCS_URL,
   type SharedMetricsChoice,
   sharedMetricsOfferPending,
   sharedMetricsProfileRequester
@@ -183,9 +181,6 @@ function SharedMetricsConsentDialogForOwner({ connectionId, enabled, profile }: 
 
         <div className="grid gap-2 text-[0.8125rem] leading-5 text-(--ui-text-secondary)">
           <p>{copy.sending}</p>
-          <div>
-            <DocsLink href={SHARED_METRICS_DOCS_URL}>{copy.readDocs}</DocsLink>
-          </div>
         </div>
 
         <div className="grid gap-2">

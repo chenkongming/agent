@@ -11,7 +11,6 @@ import type { DesktopConnectionConfig, DesktopOauthLoginResult } from '@/global'
 import { useI18n } from '@/i18n'
 import { WEBAPP_LAUNCH_REQUIRED } from '@/lib/browser-launch-session'
 import { reestablishCloudAgentSession } from '@/lib/cloud-agent-session'
-import { DESKTOP_DOCS_URL } from '@/lib/docs'
 import { openExternalLink } from '@/lib/external-link'
 import { hostHas } from '@/lib/host-capabilities'
 import { ChevronLeft, ExternalLink, FileText, Loader2, LogIn, RefreshCw, SlidersHorizontal, Wrench } from '@/lib/icons'
@@ -152,17 +151,9 @@ function resolveRecoveryActions(input: RecoveryActionsInput): { actions: Recover
 
   const damagedPayload = input.bundled && classifyLocalBootFailure(input.bootError) === 'installMissing'
 
-  const fixAction: RecoveryAction | null = damagedPayload
-    ? {
-        key: 'reinstall',
-        label: copy.reinstallApp,
-        onClick: () => openExternalLink(DESKTOP_DOCS_URL),
-        icon: <ExternalLink />,
-        variant: 'secondary'
-      }
-    : input.bundled
-      ? null
-      : {
+  const fixAction: RecoveryAction | null = damagedPayload || input.bundled
+    ? null
+    : {
           key: 'repair',
           label: copy.repairInstall,
           onClick: input.onRepair,

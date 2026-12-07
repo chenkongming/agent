@@ -1,10 +1,11 @@
 import { useState } from 'react'
 
+import { BrandMark } from '@/components/brand-mark'
 import { useI18n } from '@/i18n'
+import { PRODUCT_NAME } from '@/lib/product'
 import { capitalize, normalize } from '@/lib/text'
 
 import introCopyJsonl from './intro-copy.jsonl?raw'
-import { Wing } from './wing'
 
 type IntroCopy = {
   headline: string
@@ -174,7 +175,8 @@ export function Intro({ personality, seed }: IntroProps) {
       data-slot="aui_intro"
     >
       <div className="w-full min-w-0">
-        <Wing className="mb-3" />
+        <BrandMark className="mb-4 size-20" />
+        <p className="cecw-name">{PRODUCT_NAME}</p>
 
         <p className="m-0 text-center leading-normal tracking-tight">{body}</p>
       </div>

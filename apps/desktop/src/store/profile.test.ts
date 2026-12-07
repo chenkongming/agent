@@ -91,8 +91,8 @@ afterEach(() => {
 })
 
 it('labels the untouched default profile as Hermes without changing its id', () => {
-  expect(profileLabel({ name: 'default' })).toBe('Hermes')
-  expect(profileLabel({ display_name: '   ', name: 'default' })).toBe('Hermes')
+  expect(profileLabel({ name: 'default' })).toBe('cecwhermes')
+  expect(profileLabel({ display_name: '   ', name: 'default' })).toBe('cecwhermes')
   expect(profileLabel({ display_name: 'Home', name: 'default' })).toBe('Home')
   expect(profileLabel({ name: 'research' })).toBe('research')
 })

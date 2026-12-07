@@ -9,11 +9,11 @@ export const enRedesign: RedesignOverlay = {
   sharedMetrics: {
     collectedMilestones: 'Setup: which steps finished, provider connections, how many skills, plugins and routines',
     sending:
-      'If you share, Hermes sends stats to Nous once a day with a random ID for this agent. Apart from a one-time note that Hermes was installed, stats from before you opt in are never sent. Change this anytime in Settings.',
+      'If you share, cecwhermes sends stats to Nous once a day with a random ID for this agent. Apart from a one-time note that cecwhermes was installed, stats from before you opt in are never sent. Change this anytime in Settings.',
     sendDesc:
       'Counts only, sent once a day with a random ID for this agent. Never your messages, files, paths or error text.',
     consentBody:
-      'Hermes can count how you use it: chat length, which models and tools run, and when something fails. It never records your messages, files, paths or error text.',
+      'cecwhermes can count how you use it: chat length, which models and tools run, and when something fails. It never records your messages, files, paths or error text.',
     collectedActivity: 'Chats: length, outcome, error type, active time per day'
   },
   appTour: {
@@ -33,7 +33,7 @@ export const enRedesign: RedesignOverlay = {
     },
     guide: {
       upgradeRequired:
-        'Hermes on this machine needs an update for chatless setup. On that machine, run hermes update, restart Hermes, then retry. Your chats are unchanged.'
+        'cecwhermes on this machine needs an update for chatless setup. On that machine, run hermes update, restart cecwhermes, then retry. Your chats are unchanged.'
     }
   },
   connectors: {
@@ -103,10 +103,10 @@ export const enRedesign: RedesignOverlay = {
   },
   notifications: {
     sharedProfileWarning:
-      'Another Hermes installation is using this agent. Both installations share its settings and data, so changes can conflict. You can continue, or close the other installation before making changes.',
+      'Another cecwhermes installation is using this agent. Both installations share its settings and data, so changes can conflict. You can continue, or close the other installation before making changes.',
     errors: {
       gatewayAuthFailed:
-        'This Hermes no longer accepts your saved sign-in. Open Machines and sign in again (or paste a new access token), then retry.'
+        'This cecwhermes no longer accepts your saved sign-in. Open Machines and sign in again (or paste a new access token), then retry.'
     },
     actions: {
       openGateways: 'Open Machines'
@@ -133,22 +133,22 @@ export const enRedesign: RedesignOverlay = {
     },
     desktopCommands: {
       configFooter:
-        'Change settings in Settings, or edit config.yaml with `hermes config edit` on the machine running Hermes.',
+        'Change settings in Settings, or edit config.yaml with `hermes config edit` on the machine running cecwhermes.',
       historyHermes: 'Agent',
       saveLegacyRefused:
-        'Not saved: Hermes on this machine cannot export a redacted, named or non-JSON copy. Update Hermes, or run /save with no options to write raw JSON on that machine.',
-      savedOnHost: path => `Saved on the machine running Hermes: ${path}`,
+        'Not saved: cecwhermes on this machine cannot export a redacted, named or non-JSON copy. Update cecwhermes, or run /save with no options to write raw JSON on that machine.',
+      savedOnHost: path => `Saved on the machine running cecwhermes: ${path}`,
       exportRemote:
-        '/export packages an agent from the machine running Hermes, which is not this computer. Run `hermes profile export` on that machine.',
+        '/export packages an agent from the machine running cecwhermes, which is not this computer. Run `hermes profile export` on that machine.',
       importRemote:
-        '/import installs an agent on the machine running Hermes, which is not this computer. Run `hermes profile import <archive>` on that machine.',
+        '/import installs an agent on the machine running cecwhermes, which is not this computer. Run `hermes profile import <archive>` on that machine.',
       checkpointsDisabled: 'Checkpoints are not enabled for this chat (set checkpoints.enabled in config.yaml).',
       backupUsage: 'usage: /backup export [agent] | /backup import — /backup snapshot runs in the terminal'
     }
   },
   sendDiagnostics: {
     privacyNotice:
-      'This uploads a debug bundle to Nous-internal storage (not a public paste). It includes system info (OS, versions, provider, which API keys are configured — never the keys themselves) and full agent, Hermes service, and desktop logs (up to 512 KB each), which likely contain conversation content, tool outputs, and file paths. Secrets are redacted before upload. The bundle is viewable only by Nous staff and allowlisted Discord moderators, and auto-deletes after 14 days.'
+      'This uploads a debug bundle to Nous-internal storage (not a public paste). It includes system info (OS, versions, provider, which API keys are configured — never the keys themselves) and full agent, cecwhermes service, and desktop logs (up to 512 KB each), which likely contain conversation content, tool outputs, and file paths. Secrets are redacted before upload. The bundle is viewable only by Nous staff and allowlisted Discord moderators, and auto-deletes after 14 days.'
   },
   keybinds: {
     categories: {
@@ -223,7 +223,7 @@ export const enRedesign: RedesignOverlay = {
         'One file with everything: every agent, settings, memory, skills, routines, chat history and keys. Keep it private.',
       replaces: ['Memory', 'Persona', 'Skills', 'Conversations', 'Routines', 'Settings', 'API keys and logins'],
       gatewayDown: agent =>
-        `The files arrived, but ${agent} did not start again, so its bots and routines are not running. Restart it from the Hermes Cloud portal, or run \`hermes gateway start\` on it.`
+        `The files arrived, but ${agent} did not start again, so its bots and routines are not running. Restart it from the cecwhermes Cloud portal, or run \`hermes gateway start\` on it.`
     },
     vault: {
       otpHint:
@@ -276,13 +276,13 @@ export const enRedesign: RedesignOverlay = {
     about: {
       channel: {
         heldBody: v =>
-          `This build is newer than stable release ${v}. Your chats already use a Hermes runtime that ${v} cannot open, so Hermes stays on this build until a newer stable release ships.`
+          `This build is newer than stable release ${v}. Your chats already use a cecwhermes runtime that ${v} cannot open, so cecwhermes stays on this build until a newer stable release ships.`
       }
     },
     connections: {
       title: 'Registered machines',
       intro:
-        'Manage this device and every machine running Hermes it can reach through remote, SSH, or Cloud connections.',
+        'Manage this device and every machine running cecwhermes it can reach through remote, SSH, or Cloud connections.',
       stagedNote:
         'Every machine stays connected. Agents, chats, messaging, and routines stay with their machine, and Chats can show all of them at once.',
       launchModeTitle: 'At startup, return to Chats on the last-used machine',
@@ -290,11 +290,11 @@ export const enRedesign: RedesignOverlay = {
       searchPlaceholder: 'Search machines…',
       noSearchResults: 'No machines match your search.',
       kindRemote: 'Remote machine',
-      kindRemoteDesc: 'A machine running Hermes reachable over HTTP(S) — LAN, Tailscale, or the internet.',
+      kindRemoteDesc: 'A machine running cecwhermes reachable over HTTP(S) — LAN, Tailscale, or the internet.',
       urlTitle: 'Machine URL',
       headersTitle: 'Extra connection headers',
       headersDesc:
-        'Sent with every HTTP and WebSocket request to this machine — for access proxies such as Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Values are stored encrypted. Headers Hermes manages (Authorization, Cookie, Host…) are ignored.',
+        'Sent with every HTTP and WebSocket request to this machine — for access proxies such as Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Values are stored encrypted. Headers cecwhermes manages (Authorization, Cookie, Host…) are ignored.',
       duplicateUrl: (label: string) => `A connection to this machine URL already exists (“${label}”).`
     },
     managedUpdates: {
@@ -308,34 +308,34 @@ export const enRedesign: RedesignOverlay = {
       loading: 'Loading machine settings...',
       unavailableTitle: 'Machine settings unavailable',
       webappHostDesc:
-        "The Webapp always runs on the machine that serves it. The saved connections below are this machine's list, shared with the Hermes Desktop app; other machines are reached through this one.",
+        "The Webapp always runs on the machine that serves it. The saved connections below are this machine's list, shared with the cecwhermes app; other machines are reached through this one.",
       webappOauthPaste: {
         description:
-          'If the sign-in tab ended on an address that would not load (this browser is not on the machine running Hermes), paste that address here.'
+          'If the sign-in tab ended on an address that would not load (this browser is not on the machine running cecwhermes), paste that address here.'
       },
       webAccess: {
-        pendingOn: 'Saved. The web app will be available after Hermes restarts.',
-        pendingOff: 'Turned off. The web app stays available until Hermes restarts.',
-        unavailableDetail: reason => `Hermes couldn't start the web app: ${reason}`,
-        restartBusy: "Saved. A chat is running, so Hermes didn't restart. Choose Restart Hermes once it ends.",
-        restartFailed: "Saved, but Hermes couldn't restart. Choose Restart Hermes to try again.",
-        restartFailedBecause: reason => `Hermes couldn't restart: ${reason}`,
-        startTimedOut: "Hermes didn't start the web app within 90 seconds.",
-        stopTimedOut: "Hermes didn't stop the web app within 90 seconds.",
+        pendingOn: 'Saved. The web app will be available after cecwhermes restarts.',
+        pendingOff: 'Turned off. The web app stays available until cecwhermes restarts.',
+        unavailableDetail: reason => `cecwhermes couldn't start the web app: ${reason}`,
+        restartBusy: "Saved. A chat is running, so cecwhermes didn't restart. Choose Restart cecwhermes once it ends.",
+        restartFailed: "Saved, but cecwhermes couldn't restart. Choose Restart cecwhermes to try again.",
+        restartFailedBecause: reason => `cecwhermes couldn't restart: ${reason}`,
+        startTimedOut: "cecwhermes didn't start the web app within 90 seconds.",
+        stopTimedOut: "cecwhermes didn't stop the web app within 90 seconds.",
         startStages: {
-          restarting: 'Restarting Hermes to start the web app.'
+          restarting: 'Restarting cecwhermes to start the web app.'
         },
-        restartGateway: 'Restart Hermes',
+        restartGateway: 'Restart cecwhermes',
         multiAccount: providers =>
-          `Sign-in through ${providers} can let in more than one account. Everyone who signs in acts as you, with the same chats, memory, agents and terminal. Give each person their own agent or Hermes install.`
+          `Sign-in through ${providers} can let in more than one account. Everyone who signs in acts as you, with the same chats, memory, agents and terminal. Give each person their own agent or cecwhermes install.`
       },
       title: 'Machine connection',
       intro:
-        'Local by default. Use remote when this app should run Hermes elsewhere. Connect a machine to discover its agents.',
+        'Local by default. Use remote when this app should run cecwhermes elsewhere. Connect a machine to discover its agents.',
       localTitle: 'Local machine',
-      localDesc: 'Hermes running on this computer.',
+      localDesc: 'cecwhermes running on this computer.',
       cloudDesc: 'Hosted for you. Nothing to install.',
-      remoteDesc: 'Hermes on a server you run.',
+      remoteDesc: 'cecwhermes on a server you run.',
       sshDesc: 'Connect to a machine over SSH.',
       remoteTitle: 'Remote machine',
       remoteAuthHint: 'Hosted machines use OAuth or a username and password; self-hosted ones may use a session token.',
@@ -352,7 +352,7 @@ export const enRedesign: RedesignOverlay = {
       plainTextConfirmTitle: 'Store the access token in plain text?',
       keychainEncryptionDesc:
         'Off by default. When on, access tokens and sign-in credentials are encrypted with your system keychain (Keychain Access, GNOME Keyring, or Windows DPAPI) — your system may ask for permission or a password. When off, they are stored as plain files readable only by your user account.',
-      diagnosticsDesc: 'Reveal desktop.log in your file manager — useful when Hermes fails to start.',
+      diagnosticsDesc: 'Reveal desktop.log in your file manager — useful when cecwhermes fails to start.',
       incompleteTitle: 'Remote machine setup incomplete',
       restartingTitle: 'Machine connection restarting',
       savedTitle: 'Machine settings saved',
@@ -362,7 +362,7 @@ export const enRedesign: RedesignOverlay = {
       testFailed: 'Remote machine test failed',
       applyFailed: 'Could not apply machine settings',
       saveFailed: 'Could not save machine settings',
-      webappHostTitle: 'Hermes machine'
+      webappHostTitle: 'cecwhermes machine'
     },
     profileScope: {
       editsProfile: profile => `Changes on this page apply to the “${profile}” agent.`
@@ -408,7 +408,7 @@ export const enRedesign: RedesignOverlay = {
           message: 'Your session was logged out. Sign in again from Settings → Machines.'
         },
         transport: {
-          message: 'Billing request failed before reaching Hermes.'
+          message: 'Billing request failed before reaching cecwhermes.'
         }
       }
     },
@@ -451,7 +451,7 @@ export const enRedesign: RedesignOverlay = {
   skills: {
     plugins: {
       agentBlurb:
-        'Add tools, hooks, and providers to the selected agent. Changes take effect after you restart Hermes.',
+        'Add tools, hooks, and providers to the selected agent. Changes take effect after you restart cecwhermes.',
       halfDesktopHint: 'this app, same for every agent',
       halfAgentIn: (profile: string) => `Agent: ${profile}`,
       defaultProfile: 'Default agent',
@@ -459,12 +459,12 @@ export const enRedesign: RedesignOverlay = {
         'The agent half is not installed for this agent, and this package was copied in by hand (no catalog entry or git remote), so it cannot be installed from here. Copy its folder into the agent’s directory or reinstall from Git.',
       empty: 'No plugins installed for this agent.',
       alreadyInstalled: (name: string) => `${name} is already installed for this agent.`,
-      updated: (name: string) => `${name} updated to the current catalog pin. Restart Hermes to apply.`,
+      updated: (name: string) => `${name} updated to the current catalog pin. Restart cecwhermes to apply.`,
       autoUpdateTip: hours =>
-        `Apply plugin updates automatically when Hermes checks (every ${hours} h). Updated code loads in new chats.`,
+        `Apply plugin updates automatically when cecwhermes checks (every ${hours} h). Updated code loads in new chats.`,
       uninstallConfirmBody: (name: string, profile: string) =>
         `This deletes the plugin's files from the ${profile} agent. Any desktop half it shipped is removed with it. Reinstall it from the catalog or from Git at any time.`,
-      uninstalled: (name: string) => `${name} uninstalled. Restart Hermes to unload it.`,
+      uninstalled: (name: string) => `${name} uninstalled. Restart cecwhermes to unload it.`,
       settingsForm: {
         secretStoredAs: (env: string) =>
           `Stored in the agent's .env as ${env}, never in config.yaml; leave blank to keep the current value.`
@@ -496,11 +496,11 @@ export const enRedesign: RedesignOverlay = {
     },
     gatewayRunning: 'Messaging is running',
     gatewayStopped: 'Messaging is stopped',
-    restartGateway: 'Restart Hermes',
-    gatewayRestartFailed: 'Hermes restart failed.',
-    sharedGatewayRestartTitle: 'Restart Hermes for all agents?',
+    restartGateway: 'Restart cecwhermes',
+    gatewayRestartFailed: 'cecwhermes restart failed.',
+    sharedGatewayRestartTitle: 'Restart cecwhermes for all agents?',
     sharedGatewayRestartDescription: bots => `All agents on this device reconnect: ${bots}`,
-    sharedGatewayRestarted: count => `Hermes restarted (${count} ${count === 1 ? 'agent' : 'agents'})`,
+    sharedGatewayRestarted: count => `cecwhermes restarted (${count} ${count === 1 ? 'agent' : 'agents'})`,
     searchPlaceholder: 'Search chats, views, and actions',
     goToSession: 'Go to chat',
     newSessionInProject: project => `New chat in ${project}`,
@@ -522,7 +522,7 @@ export const enRedesign: RedesignOverlay = {
     exportSession: 'Export chat',
     deleteSession: 'Delete chat',
     noSessions: 'No chats yet.',
-    hermesActiveSessions: (version, count) => `Hermes ${version} · Active chats ${count}`,
+    hermesActiveSessions: (version, count) => `cecwhermes ${version} · Active chats ${count}`,
     statSessions: 'Chats',
     maintenance: {
       backupDesc: 'Zip config, memories, skills, and chats',
@@ -533,22 +533,22 @@ export const enRedesign: RedesignOverlay = {
     states: {
       gateway_stopped: 'Messaging is stopped'
     },
-    hintPendingRestart: 'Restart Hermes from the status bar to apply this change.',
+    hintPendingRestart: 'Restart cecwhermes from the status bar to apply this change.',
     sharedListenerUrl: 'Available at',
-    hintGatewayStopped: 'Start Hermes from the status bar to connect.',
+    hintGatewayStopped: 'Start cecwhermes from the status bar to connect.',
     gatewayStopped: 'Messaging is stopped',
-    restartToApply: 'This change takes effect after you restart Hermes.',
-    restartToReconnect: 'New credentials take effect after you restart Hermes.',
-    appliedLive: 'Applied without restarting Hermes.',
+    restartToApply: 'This change takes effect after you restart cecwhermes.',
+    restartToReconnect: 'New credentials take effect after you restart cecwhermes.',
+    appliedLive: 'Applied without restarting cecwhermes.',
     connectingLive: 'Connecting with the new credentials.',
-    restartNeeded: 'Saved. Restart Hermes to apply your messaging settings.',
+    restartNeeded: 'Saved. Restart cecwhermes to apply your messaging settings.',
     relayLink: {
       managedNote: (platform: string) =>
-        `Team Gateway carries messaging on this deployment, so Hermes turns the direct ${platform} connection off at every start. To run it alongside the relay, set GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in the Hermes service's environment (a direct connection keeps the instance from scaling to zero and can deliver messages twice).`
+        `Team Gateway carries messaging on this deployment, so cecwhermes turns the direct ${platform} connection off at every start. To run it alongside the relay, set GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in the cecwhermes service's environment (a direct connection keeps the instance from scaling to zero and can deliver messages twice).`
     },
     telegramQr: {
-      savedRestarting: 'Telegram saved; restarting Hermes…',
-      savedRestartFailed: detail => `Telegram saved; Hermes could not restart${detail}`
+      savedRestarting: 'Telegram saved; restarting cecwhermes…',
+      savedRestartFailed: detail => `Telegram saved; cecwhermes could not restart${detail}`
     },
     fieldCopy: {
       DISCORD_HOME_CHANNEL: {
@@ -562,11 +562,11 @@ export const enRedesign: RedesignOverlay = {
   webhooks: {
     disabledBody:
       'Webhooks work independently of chat channels. Enable them here to accept incoming HTTP events; chat channels are only needed when a subscription delivers to Telegram, Discord, Slack, or another channel.',
-    restarting: 'Restarting Hermes...',
-    restartNeeded: 'Webhooks are enabled. Restart Hermes to start receiving events.',
-    restartGateway: 'Restart Hermes',
-    restartFailed: (detail: string) => `Hermes could not restart${detail}`,
-    enabledRestarting: 'Webhooks enabled; restarting Hermes...'
+    restarting: 'Restarting cecwhermes...',
+    restartNeeded: 'Webhooks are enabled. Restart cecwhermes to start receiving events.',
+    restartGateway: 'Restart cecwhermes',
+    restartFailed: (detail: string) => `cecwhermes could not restart${detail}`,
+    enabledRestarting: 'Webhooks enabled; restarting cecwhermes...'
   },
   profiles: {
     close: 'Close agents',
@@ -582,7 +582,7 @@ export const enRedesign: RedesignOverlay = {
     failedImport: 'Failed to import agent',
     failedExport: 'Failed to export agent',
     exportNeedsHost: name =>
-      `The browser can't save an agent archive. On the machine running Hermes, run: hermes profile export ${name}`,
+      `The browser can't save an agent archive. On the machine running cecwhermes, run: hermes profile export ${name}`,
     allProfiles: 'All agents',
     showAllProfiles: 'Show all agents',
     manageProfiles: 'Manage agents…',
@@ -590,12 +590,12 @@ export const enRedesign: RedesignOverlay = {
     fleet: {
       allOnGateway: 'All agents on this machine',
       gateway: gateway => `Agents on ${gateway}`,
-      localDevice: 'This device (local backend — installs Hermes if missing, otherwise opens a fresh chat)',
+      localDevice: 'This device (local backend — installs cecwhermes if missing, otherwise opens a fresh chat)',
       installDeviceDesc:
-        'This will install Hermes locally, then open a fresh chat on this computer. Nothing is installed until you confirm.'
+        'This will install cecwhermes locally, then open a fresh chat on this computer. Nothing is installed until you confirm.'
     },
     remoteOverride: {
-      description: 'This agent’s chats will run on the remote Hermes you choose, instead of this computer.',
+      description: 'This agent’s chats will run on the remote cecwhermes you choose, instead of this computer.',
       collisionWarning: (label: string) =>
         `A machine named “${label}” already exists in Settings. This agent connection is separate and will not change it.`,
       confirmTitle: 'Connect this agent to a remote machine?',
@@ -607,7 +607,7 @@ export const enRedesign: RedesignOverlay = {
       authFailedTitle: 'Remote machine rejected the saved token'
     },
     defaultProfile: 'Default agent',
-    defaultDescription: 'Used when Hermes opens and for new chats. Existing chats stay with their agents.',
+    defaultDescription: 'Used when cecwhermes opens and for new chats. Existing chats stay with their agents.',
     failedSetDefault: 'Could not set the default agent',
     noProfiles: 'No agents yet.',
     selectPrompt: 'Select an agent to view its details.',
@@ -696,10 +696,10 @@ export const enRedesign: RedesignOverlay = {
     },
     cronJobs: 'Routines',
     storageCorrupt: {
-      action: 'Quit Hermes for this agent, then inspect the file without changing it, or restore a snapshot:',
+      action: 'Quit cecwhermes for this agent, then inspect the file without changing it, or restore a snapshot:',
       title: 'Chat database is damaged',
       body: profiles =>
-        `Hermes can't read all of the chat history for ${profiles}. Chats missing from this list were not deleted; the file they are stored in is damaged.`
+        `cecwhermes can't read all of the chat history for ${profiles}. Chats missing from this list were not deleted; the file they are stored in is damaged.`
     },
     projects: {
       createdInPreviousContext:
@@ -755,7 +755,7 @@ export const enRedesign: RedesignOverlay = {
     },
     attachUrlDesc: 'The agent will fetch the page and include it as context for this turn.',
     queueLostDiscardTip:
-      'Hermes restarted mid-turn and cannot finish this one. Discard it so the queued turns behind it run.',
+      'cecwhermes restarted mid-turn and cannot finish this one. Discard it so the queued turns behind it run.',
     newSessionPlaceholders: [
       'What are we building?',
       'Give the agent a task',
@@ -782,15 +782,15 @@ export const enRedesign: RedesignOverlay = {
   },
   install: {
     setupChoiceDesc:
-      'Connect this app to a machine already running Hermes, or install Hermes locally on this computer.',
-    setupChoiceDescLocal: 'Install Hermes on this computer, or connect to a machine already running Hermes.',
-    remoteSetupDesc: 'Enter your machine URL. Hermes Desktop will detect whether it needs a token or browser sign-in.',
+      'Connect this app to a machine already running cecwhermes, or install cecwhermes locally on this computer.',
+    setupChoiceDescLocal: 'Install cecwhermes on this computer, or connect to a machine already running cecwhermes.',
+    remoteSetupDesc: 'Enter your machine URL. cecwhermes will detect whether it needs a token or browser sign-in.',
     remoteUrlTitle: 'Machine URL',
-    remoteUrlDesc: 'Use the base URL of Hermes on the machine, including https:// when remote.',
+    remoteUrlDesc: 'Use the base URL of cecwhermes on the machine, including https:// when remote.',
     probing: 'Detecting machine authentication...',
     authNeedsOauth: provider => `Sign in with ${provider} before testing this machine.`,
     enterUrlFirst: 'Enter a machine URL first.',
-    tokenDesc: 'Paste the session token from the Hermes .env file on the remote machine.',
+    tokenDesc: 'Paste the session token from the cecwhermes .env file on the remote machine.',
     incompleteSignInTest: 'Sign in before testing this machine that uses OAuth.',
     incompleteTokenTest: 'Enter a session token before testing this machine.',
     connectExistingDesc: 'Use a remote machine with a session token or browser sign-in. No local install will start.',
@@ -804,7 +804,7 @@ export const enRedesign: RedesignOverlay = {
       gateway: 'Machine',
       reconnectGateway: 'Reconnect machine',
       machineSettings: 'Machines',
-      restartTitle: 'Restart Hermes on this machine?',
+      restartTitle: 'Restart cecwhermes on this machine?',
       switchToMachine: 'Switch to this machine',
       restartBody: 'Turns running on this machine stop. It comes back in a few seconds and reconnects on its own.'
     },
@@ -871,7 +871,7 @@ export const enRedesign: RedesignOverlay = {
           body: 'This chat only runs its routine. Your message was not run. Start a new chat to send it.'
         },
         SESSION_OWNER_UNCONFIRMED: {
-          body: 'Hermes did not confirm your message in time. If it was queued, it runs once the earlier turn finishes or is resolved. Check the chat before sending it again.'
+          body: 'cecwhermes did not confirm your message in time. If it was queued, it runs once the earlier turn finishes or is resolved. Check the chat before sending it again.'
         },
         launch_credentials_unavailable: {
           body: 'This chat started with an API key that has since changed or been removed, so your message was not sent. An open chat never switches to a different key on its own. Start a new chat to use your current key.'
@@ -883,10 +883,10 @@ export const enRedesign: RedesignOverlay = {
     },
     approval: {
       access: {
-        alwaysDescription: 'The folder is added to this agent’s sandbox. Hermes won’t ask again for it in any chat.'
+        alwaysDescription: 'The folder is added to this agent’s sandbox. cecwhermes won’t ask again for it in any chat.'
       },
       network: {
-        alwaysDescription: 'The site is added to this agent’s allowed sites. Hermes won’t ask again for it in any chat.'
+        alwaysDescription: 'The site is added to this agent’s allowed sites. cecwhermes won’t ask again for it in any chat.'
       },
       timedOutSystemLine:
         'Approval timed out — the command was not run. Ask the agent to try again, or raise the limit in Settings → Safety → Approval timeout.',
@@ -938,7 +938,7 @@ export const enRedesign: RedesignOverlay = {
     newChatsProfile: name => `New chats will use agent ${name}.`,
     setProfileFailed: 'Failed to set agent',
     resumeStrandedBody:
-      'The connection to this chat failed and automatic retries gave up. Check that Hermes is running on the machine, then try again.',
+      'The connection to this chat failed and automatic retries gave up. Check that cecwhermes is running on the machine, then try again.',
     poolSlotTimeoutBody:
       "Too many agents are running at once for this computer's limit. Raise the limit in Settings → Advanced, or wait for one to finish and retry.",
     sessionUnavailable: 'Chat unavailable',
@@ -982,7 +982,7 @@ export const enRedesign: RedesignOverlay = {
     emptyHelp: 'Claude Code and Codex chats on this machine will appear here.',
     searchHelp: 'Try another title or folder, or load more chats.',
     more: 'Load more chats',
-    chooseHelp: 'Choose a chat to read its history before bringing it into Hermes.'
+    chooseHelp: 'Choose a chat to read its history before bringing it into cecwhermes.'
   },
   titlebar: {
     searchTitle: 'Search chats, views, and actions',
@@ -1007,14 +1007,14 @@ export const enRedesign: RedesignOverlay = {
   },
   updates: {
     applyStatus: {
-      noReturn: 'Backend didn’t come back online. The update may not have completed — check the machine running Hermes.'
+      noReturn: 'Backend didn’t come back online. The update may not have completed — check the machine running cecwhermes.'
     }
   },
   freeTier: {
     busyBody: wait =>
-      `Hermes couldn't finish signing you in because the Nous service is busy. Try again in ${wait}. Your chat is still here in the meantime.`,
+      `cecwhermes couldn't finish signing you in because the Nous service is busy. Try again in ${wait}. Your chat is still here in the meantime.`,
     unreachableBody:
-      "Hermes couldn't reach the Nous service to finish signing you in. Check your internet connection and try again. Your chat is still here.",
+      "cecwhermes couldn't reach the Nous service to finish signing you in. Check your internet connection and try again. Your chat is still here.",
     setupFailed: {
       locked: "This chat can't continue without signing in. Sign in or create a free Nous account to keep going."
     }

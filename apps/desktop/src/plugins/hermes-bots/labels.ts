@@ -8,6 +8,7 @@
  * of them can own it without the others importing a sibling surface.
  */
 
+import { PRODUCT_NAME } from '../../lib/product'
 import { aliasIdentityFor } from './routing'
 import type { BotMeta, RosterRow } from './types'
 
@@ -69,7 +70,7 @@ export function displayName(bot: Partial<RosterRow>, meta?: BotMeta | null): str
   // that reads like nobody bothered. Present it as Hermes (the agent it is)
   // unless the user gives it a real title.
   if ((bot.name || '').trim().toLowerCase() === 'default' && !bot.title) {
-    return 'Hermes'
+    return PRODUCT_NAME
   }
 
   const raw = (bot.title || bot.name || '').replace(/[-_]+/g, ' ').trim()

@@ -7,8 +7,6 @@ import { Codicon } from '@/components/ui/codicon'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
-import { DOCS_URL } from '@/lib/docs'
-import { openExternalLink } from '@/lib/external-link'
 import { cn } from '@/lib/utils'
 import { $activeConnectionId } from '@/store/connections'
 import { $globalNavEffectiveWidth, $globalSettingsMenuOpen, globalNavProgress } from '@/store/global-nav'
@@ -215,18 +213,6 @@ export function PortalSettingsMenu({ active, renderStatus }: PortalSettingsMenuP
                 <span className="truncate">{t.commandCenter.sections.system}</span>
               </button>
             )}
-            <button
-              className="portal-settings-menu-item"
-              onClick={() => {
-                setOpen(false)
-                void openExternalLink(DOCS_URL)
-              }}
-              role="menuitem"
-              type="button"
-            >
-              <span className="truncate">{t.catalog.documentation}</span>
-              <Codicon aria-hidden className="ms-auto size-3.5 opacity-60" name="link-external" />
-            </button>
           </div>
         )}
       </PopoverContent>

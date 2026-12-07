@@ -3,8 +3,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useI18n } from '@/i18n'
-import { ExternalLink } from '@/lib/icons'
-import { SHARED_METRICS_DOCS_URL, type SharedMetricsChoice } from '@/store/shared-metrics'
+import { type SharedMetricsChoice } from '@/store/shared-metrics'
 
 import { useUsageStatsCopy } from './usage-stats-copy'
 
@@ -70,14 +69,6 @@ export function UsageStatsDialog({ choose, onClose, reask, saving }: UsageStatsD
           {reask && <p>{t.sharedMetrics.stripReaskBody}</p>}
           <p>{copy.intro}</p>
           <p>{copy.sending}</p>
-          <p>
-            <Button asChild size="inline" variant="link">
-              <a href={SHARED_METRICS_DOCS_URL} rel="noreferrer" target="_blank">
-                {copy.seeShared}
-                <ExternalLink />
-              </a>
-            </Button>
-          </p>
         </div>
         <DialogFooter>
           <Button disabled={saving} onClick={() => void choose('share')} type="button" variant="secondary">

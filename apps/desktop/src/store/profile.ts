@@ -6,6 +6,7 @@ import { getProfiles, hermesApi, setApiRequestProfile, STARTUP_REQUEST_TIMEOUT_M
 import { hostHas } from '@/lib/host-capabilities'
 import { persistStore } from '@/lib/persist-store'
 import { initialGatewayProfile } from '@/lib/platform'
+import { PRODUCT_NAME } from '@/lib/product'
 import { sortByProfileOrder as sortProfilesByOrder } from '@/lib/profile-order'
 import { invalidateProfileScopedQueries } from '@/lib/query-client'
 import {
@@ -55,7 +56,7 @@ export function normalizeProfileKey(name: string | null | undefined): string {
 
 /** What the canonical `default` profile is called in the UI. The id itself
  *  stays `default` everywhere (RPC, storage, keys). */
-export const DEFAULT_AGENT_DISPLAY_NAME = 'Hermes'
+export const DEFAULT_AGENT_DISPLAY_NAME = PRODUCT_NAME
 
 /** Presentation-only name for an agent/profile: the default profile reads as
  *  `Hermes`, every other name is returned untouched (including whitespace —

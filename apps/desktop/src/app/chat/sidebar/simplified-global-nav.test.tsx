@@ -119,7 +119,7 @@ it.each([
   expect(screen.getByRole('button', { current: 'page' }).getAttribute('aria-label')).toBe(label)
 })
 
-it('opens the 240px Settings popover menu with sections, Agent settings, System status, and Documentation (HADESK-265)', () => {
+it('opens the Settings popover menu with sections, Agent settings, and System status', () => {
   render(
     <MemoryRouter initialEntries={['/']}>
       <RootTooltipProvider>
@@ -132,7 +132,6 @@ it('opens the 240px Settings popover menu with sections, Agent settings, System 
   expect(within(menu).getByRole('menuitem', { name: /Account & Plan/i })).toBeTruthy()
   expect(within(menu).getByRole('menuitem', { name: /Agent settings/i })).toBeTruthy()
   expect(within(menu).getByRole('menuitem', { name: /System/i })).toBeTruthy()
-  expect(within(menu).getByRole('menuitem', { name: /Documentation/i })).toBeTruthy()
 
   fireEvent.click(within(menu).getByRole('menuitem', { name: /System/i }))
   expect(screen.getByText('System status body')).toBeTruthy()

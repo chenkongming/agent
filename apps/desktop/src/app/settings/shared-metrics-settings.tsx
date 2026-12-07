@@ -1,7 +1,6 @@
 import { useStore } from '@nanostores/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { DocsLink } from '@/components/onboarding/flow'
 import { useI18n } from '@/i18n'
 import { $activeConnectionId } from '@/store/connections'
 import { captureDesktopMetricsGate } from '@/store/desktop-metrics'
@@ -11,7 +10,6 @@ import { $settingsScopeProfile } from '@/store/settings-scope'
 import {
   readSharedMetricsConsent,
   saveSharedMetricsConsent,
-  SHARED_METRICS_DOCS_URL,
   type SharedMetricsConsent,
   sharedMetricsProfileRequester
 } from '@/store/shared-metrics'
@@ -118,7 +116,6 @@ function SharedMetricsSettingsForOwner({ connectionId, profile }: SharedMetricsO
   return (
     <SettingsCard classicClassName="grid gap-1" id="setting-shared-metrics">
       <ToggleRow
-        below={<DocsLink href={SHARED_METRICS_DOCS_URL}>{copy.whatIsCollected}</DocsLink>}
         checked={sharing}
         description={copy.sendDesc}
         disabled={!consent || busy}

@@ -68,7 +68,7 @@ const keep = (reason: string, ...keys: string[]) => Object.fromEntries(keys.map(
 
 /** Redesign keys that keep a classic noun on purpose, grouped by why. */
 const REDESIGN_KEEPS: Record<string, string> = {
-  // A sign-in / auth "session" (and its token), not a Hermes conversation.
+  // A sign-in / auth "session" (and its token), not a cecwhermes conversation.
   ...keep(
     'sign-in session',
     'boot.failure.remoteDescription',
@@ -216,7 +216,7 @@ const REDESIGN_ONLY_BASE = [
   'skills.inventoryScopeHint'
 ]
 
-// Words that exist only in the redesign (Machines names a Hermes gateway there): classic must not gain
+// Words that exist only in the redesign (Machines names a cecwhermes gateway there): classic must not gain
 // them anywhere `main` did not have them.
 const REDESIGN_TERMS = /\b(routines?|library|machines?)\b/i
 
