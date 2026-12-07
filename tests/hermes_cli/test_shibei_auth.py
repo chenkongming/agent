@@ -12,6 +12,10 @@ def test_api_url_keeps_the_api_prefix_once():
     assert api_url(base, "/oauth/token") == "http://192.168.7.43:8084/api/oauth/token"
     assert api_url(base, "/api/oauth/token") == "http://192.168.7.43:8084/api/oauth/token"
     assert api_url(base, "http://example.test/oauth/token") == "http://example.test/oauth/token"
+    assert api_url(base, "/user") == "http://192.168.7.43:8084/api/user"
+    assert api_url(base, "/org/MicroAppService/queryList") == (
+        "http://192.168.7.43:8084/api/org/MicroAppService/queryList"
+    )
 
 
 def test_rsa_secret_uses_the_platform_prefix():

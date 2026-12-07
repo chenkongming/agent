@@ -71,6 +71,36 @@ def _post_empty(url: str) -> Any:
     return _read(request)
 
 
+def _authorized_get(url: str, token: str) -> Any:
+    """GET a platform route with the same bearer header the 拾贝 web app sends."""
+    request = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/json",
+            "Authorization": f"bearer {token}",
+            "JxudpAppId": _APP_ID,
+        },
+        method="GET",
+    )
+    return _read(request)
+
+
+def _unwrap(payload: Any) -> Any:
+    """Use a ``data`` envelope when the body is not itself the user record."""
+    if isinstance(payload, dict) and "data" in payload and not any(
+        key in payload for key in ("userId", "userFullName", "userAccount")
+    ):
+        return payload["data"]
+    return payload
+
+
+def _profile(base: str, token: str) -> tuple[Any, Any]:
+    """User record from ``/user``, tenant list from ``/org/MicroAppService/queryList``."""
+    user = _unwrap(_authorized_get(api_url(base, "/user"), token))
+    tenants = _unwrap(_authorized_get(api_url(base, "/org/MicroAppService/queryList"), token))
+    return user, tenants
+
+
 def _post_form(url: str, fields: dict[str, str]) -> Any:
     body = urllib.parse.urlencode(fields).encode("utf-8")
     request = urllib.request.Request(
@@ -233,9 +263,18 @@ def shibei_login(body: ShibeiLogin) -> dict[str, Any]:
     access = str(_field(token, "access_token", "accessToken") or "")
     if not access:
         raise HTTPException(status_code=502, detail=_error_text(json.dumps(token)) or "登录失败")
+    user, tenants = _profile(body.base_url, access)
+    record = user if isinstance(user, dict) else {}
+    name = str(
+        _field(record, "userFullName", "userAccount")
+        or _field(token, "userFullName", "user_full_name", "username")
+        or account
+    )
     return {
         "account": account,
         "accessToken": access,
         "refreshToken": str(_field(token, "refresh_token", "refreshToken") or ""),
-        "name": str(_field(token, "userFullName", "user_full_name", "username") or account),
+        "name": name,
+        "user": record,
+        "tenants": tenants if isinstance(tenants, list) else [],
     }
