@@ -20,6 +20,8 @@ const BASE_KEY = 'cecw.shibei.base'
 export interface ShibeiSession {
   account: string
   name: string
+  user?: Record<string, unknown>
+  tenants?: Array<Record<string, unknown>>
 }
 
 export function readShibeiSession(): ShibeiSession | null {
@@ -85,8 +87,16 @@ export function ShibeiLoginDialog({
       body: { baseUrl, account, password, uid: captcha?.uid ?? '', code }
     })
       .then(result => {
-        const session = { account: result.account, name: result.name }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...session, accessToken: result.accessToken, refreshToken: result.refreshToken }))
+        const session = {
+          account: result.account,
+          name: result.name,
+          user: result.user,
+          tenants: result.tenants
+        }
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ ...session, accessToken: result.accessToken, refreshToken: result.refreshToken })
+        )
         localStorage.setItem(BASE_KEY, baseUrl)
         onSignedIn(session)
         onClose()
@@ -157,6 +167,25 @@ export function ShibeiLoginDialog({
   )
 }
 
+function tenantNames(tenants: ShibeiSession['tenants']): string {
+  return (tenants ?? [])
+    .map(item => {
+      const value = item.appName || item.tenantName || item.orgName || item.name
+      return typeof value === 'string' ? value : ''
+    })
+    .filter(Boolean)
+    .slice(0, 4)
+    .join('、')
+}
+
+function signedInText(session: ShibeiSession): string {
+  const who = session.name || session.account
+  const org = typeof session.user?.orgName === 'string' ? session.user.orgName : ''
+  const tenants = tenantNames(session.tenants)
+  const extra = [org, tenants].filter(Boolean).join(' · ')
+  return extra ? `已登录 ${who} · ${extra}` : `已登录 ${who}`
+}
+
 function messageOf(reason: unknown): string {
   if (reason instanceof Error && reason.message) {
     return reason.message
@@ -176,7 +205,7 @@ export function ShibeiLoginRow() {
             登录
           </Button>
         }
-        description={session ? `已登录 ${session.name || session.account}` : '使用中能拾贝平台账号登录'}
+        description={session ? signedInText(session) : '使用中能拾贝平台账号登录'}
         title="中能拾贝登录"
       />
       {open && (
