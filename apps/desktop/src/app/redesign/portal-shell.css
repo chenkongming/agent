@@ -297,6 +297,12 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   margin-bottom: 0.25rem;
 }
 
+:root[data-shell='portal'] .portal-nav-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 8px;
+}
+
 :root[data-shell='portal'] .portal-nav-wing-badge {
   position: relative;
   display: inline-block;

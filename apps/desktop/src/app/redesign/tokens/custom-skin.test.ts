@@ -41,7 +41,7 @@ describe('the default Portal skin keeps Figma navy', () => {
 
   it('mixes every dark surface from the tint, which is still the Figma blue', () => {
     expect(value(portal, '--portal-surface-tint')).toBe('var(--portal-raw-blue)')
-    expect(value(raw, '--portal-raw-blue')).toBe('#0000f2')
+    expect(value(raw, '--portal-raw-blue')).toBe('#8a3d24')
 
     for (const name of [
       '--portal-composer-fill',
@@ -64,7 +64,7 @@ describe('the default Portal skin keeps Figma navy', () => {
     expect(value(portal, '--portal-surface-stage')).toContain('var(--portal-raw-black) 85%')
     expect(value(portal, '--portal-surface-stage')).toContain('var(--portal-surface-tint) 60%')
     expect(value(portal, '--portal-surface-elevated')).toBe('var(--portal-raw-elevated-dark)')
-    expect(value(raw, '--portal-raw-elevated-dark')).toBe('#0d0d1e')
+    expect(value(raw, '--portal-raw-elevated-dark')).toBe('#2a221c')
   })
 
   it('leaves the brand card branded, not neutral', () => {

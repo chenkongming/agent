@@ -110,7 +110,7 @@ const light = portalTheme.colors
 
 // The panels a brand mark sits on. Dark: the skin's window, stage, card and floating seeds, and the
 // conversation stage as color.css flattens it (white .05 / black .85 / blue .60 over the window).
-const darkWindow = rgb('#0a0a1a')
+const darkWindow = rgb('#1c1612')
 
 const darkPanels: Rgb[] = [
   rgb(dark.background),

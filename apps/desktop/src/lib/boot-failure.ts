@@ -62,7 +62,7 @@ function brandWing(): HTMLElement {
   wing.setAttribute('aria-hidden', 'true')
   Object.assign(wing.style, {
     aspectRatio: '1008.72 / 433.61',
-    color: '#0000f2',
+    color: '#8a3d24',
     flexShrink: '0',
     isolation: 'isolate',
     margin: '0 0 24px',
