@@ -1,0 +1,241 @@
+"""中能拾贝（jxtech）账号密码登录，供浏览器页面在本机网关后调用。
+
+协议与 llmaip-web 的平台登录一致：``getSysConfig``、验证码、RSA/AES 加密后向
+``/oauth/token`` 换 access token。平台地址由页面传入，网关只代发，避免浏览器跨域。
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import urllib.error
+import urllib.parse
+import urllib.request
+from typing import Any
+
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import padding
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
+router = APIRouter()
+
+_APP_ID = "llmaip"
+_APP_NAME = "智能分析高级应用集成平台"
+_TIMEOUT = 20
+
+
+class ShibeiChallenge(BaseModel):
+    base_url: str = Field(alias="baseUrl")
+
+    model_config = {"populate_by_name": True}
+
+
+class ShibeiLogin(BaseModel):
+    base_url: str = Field(alias="baseUrl")
+    account: str
+    password: str
+    uid: str = ""
+    code: str = ""
+
+    model_config = {"populate_by_name": True}
+
+
+def api_url(base: str, path: str) -> str:
+    """Join a platform API root with a path the sysconfig names."""
+    root = base.strip().rstrip("/")
+    if not root.startswith(("http://", "https://")):
+        raise ValueError("平台地址必须以 http:// 或 https:// 开头")
+    target = path.strip()
+    if target.startswith(("http://", "https://")):
+        return target
+    if not target.startswith("/"):
+        target = "/" + target
+    if target.startswith("/api/") or target == "/api":
+        origin = root[: root.rfind("/api")] if root.endswith("/api") or "/api/" in root else root
+        return origin.rstrip("/") + target
+    return root + target
+
+
+def _post_json(url: str, payload: dict[str, Any]) -> Any:
+    body = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        url, data=body, headers={"Content-Type": "application/json", "Accept": "application/json"}, method="POST"
+    )
+    return _read(request)
+
+
+def _post_empty(url: str) -> Any:
+    request = urllib.request.Request(url, data=b"", headers={"Accept": "application/json"}, method="POST")
+    return _read(request)
+
+
+def _post_form(url: str, fields: dict[str, str]) -> Any:
+    body = urllib.parse.urlencode(fields).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=body,
+        headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"},
+        method="POST",
+    )
+    return _read(request)
+
+
+def _read(request: urllib.request.Request) -> Any:
+    try:
+        with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
+            raw = response.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise HTTPException(status_code=502, detail=_error_text(detail) or f"平台返回 HTTP {exc.code}") from exc
+    except urllib.error.URLError as exc:
+        raise HTTPException(status_code=502, detail=f"无法连接平台：{exc.reason}") from exc
+    if not raw:
+        return {}
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise HTTPException(status_code=502, detail="平台返回的不是 JSON") from exc
+
+
+def _error_text(raw: str) -> str:
+    try:
+        body = json.loads(raw)
+    except json.JSONDecodeError:
+        return raw.strip()[:300]
+    if isinstance(body, dict):
+        for key in ("message", "error_description", "error", "msg"):
+            value = body.get(key)
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+    return raw.strip()[:300]
+
+
+def _field(payload: Any, *names: str) -> Any:
+    if not isinstance(payload, dict):
+        return None
+    for name in names:
+        if payload.get(name) not in (None, ""):
+            return payload[name]
+    nested = payload.get("data")
+    if isinstance(nested, dict) and nested is not payload:
+        return _field(nested, *names)
+    return None
+
+
+def _public_key(material: str):
+    text = material.strip()
+    if "BEGIN" not in text:
+        body = "".join(text.split())
+        lines = [body[i : i + 64] for i in range(0, len(body), 64)]
+        text = "-----BEGIN PUBLIC KEY-----\n" + "\n".join(lines) + "\n-----END PUBLIC KEY-----\n"
+    return serialization.load_pem_public_key(text.encode("utf-8"))
+
+
+def encrypt_secret(kind: str, secret: str, config: dict[str, Any]) -> str:
+    """Match jxtech login: ``rsa`` + PKCS1, or ``aes`` + CBC, else the raw secret."""
+    mode = str(kind or "").lower()
+    if mode == "rsa":
+        key_text = str(_field(config, "rsaPublicKey", "rsa_public_key") or "")
+        if not key_text:
+            return secret
+        cipher = _public_key(key_text).encrypt(secret.encode("utf-8"), padding.PKCS1v15())
+        return "rsa" + base64.b64encode(cipher).decode("ascii")
+    if mode == "aes":
+        key = bytes.fromhex(str(_field(config, "aeskey", "aesKey") or ""))
+        iv = bytes.fromhex(str(_field(config, "aesiv", "aesIv") or ""))
+        pad = 16 - (len(secret.encode("utf-8")) % 16)
+        data = secret.encode("utf-8") + bytes([pad]) * pad
+        encryptor = Cipher(algorithms.AES(key), modes.CBC(iv)).encryptor()
+        out = encryptor.update(data) + encryptor.finalize()
+        return "aes" + base64.b64encode(out).decode("ascii")
+    return secret
+
+
+def _sys_config(base: str) -> dict[str, Any]:
+    payload = _post_json(
+        api_url(base, "/getSysConfig"),
+        {
+            "appId": _APP_ID,
+            "appName": _APP_NAME,
+            "appDesc": _APP_NAME,
+            "appBusComps": ["org", "mcs"],
+            "clientSecret": "password",
+        },
+    )
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=502, detail="平台系统配置无效")
+    nested = payload.get("data")
+    return nested if isinstance(nested, dict) and "oauth2Url" not in payload and "oauth2-url" not in payload else payload
+
+
+def _captcha_on(config: dict[str, Any]) -> bool:
+    flag = _field(config, "randomCode", "random_code")
+    return bool(flag) and str(flag).lower() != "false"
+
+
+def _oauth_context(config: dict[str, Any]) -> str:
+    url = str(_field(config, "oauth2Url", "oauth2_url") or "/oauth/token")
+    context = url.replace("/oauth/token", "")
+    if context.startswith("http"):
+        parsed = urllib.parse.urlsplit(context)
+        return parsed.path or ""
+    return context
+
+
+@router.post("/api/shibei/challenge")
+def shibei_challenge(body: ShibeiChallenge) -> dict[str, Any]:
+    try:
+        config = _sys_config(body.base_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    captcha = None
+    if _captcha_on(config):
+        context = _oauth_context(config)
+        drawn = _post_empty(api_url(body.base_url, f"{context}/drawVueRand"))
+        captcha = {
+            "uid": str(_field(drawn, "uid") or ""),
+            "image": str(_field(drawn, "imgbase64", "imgBase64") or ""),
+        }
+    return {"captcha": captcha}
+
+
+@router.post("/api/shibei/login")
+def shibei_login(body: ShibeiLogin) -> dict[str, Any]:
+    account = body.account.strip()
+    if not account or not body.password:
+        raise HTTPException(status_code=400, detail="请填写账号和密码")
+    try:
+        config = _sys_config(body.base_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if _captcha_on(config):
+        if not body.uid or not body.code.strip():
+            raise HTTPException(status_code=400, detail="请填写验证码")
+        context = _oauth_context(config)
+        _post_json(api_url(body.base_url, f"{context}/checkVueRand"), {"uid": body.uid, "rand": body.code.strip()})
+    kind = str(_field(config, "encriptType", "encript_type") or "")
+    token_url = api_url(body.base_url, str(_field(config, "oauth2Url", "oauth2_url") or "/oauth/token"))
+    token = _post_form(
+        token_url,
+        {
+            "client_id": _APP_ID,
+            "client_secret": "password",
+            "grant_type": "password",
+            "username": encrypt_secret(kind, account, config),
+            "password": encrypt_secret(kind, body.password, config),
+            "locale": "zh-cn",
+        },
+    )
+    if not isinstance(token, dict):
+        raise HTTPException(status_code=502, detail="平台登录响应无效")
+    access = str(_field(token, "access_token", "accessToken") or "")
+    if not access:
+        raise HTTPException(status_code=502, detail=_error_text(json.dumps(token)) or "登录失败")
+    return {
+        "account": account,
+        "accessToken": access,
+        "refreshToken": str(_field(token, "refresh_token", "refreshToken") or ""),
+        "name": str(_field(token, "userFullName", "user_full_name", "username") or account),
+    }
