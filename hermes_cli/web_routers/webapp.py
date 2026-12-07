@@ -285,6 +285,37 @@ async def redeem_window_ticket(request: Request):
     return JSONResponse({"token": token}, headers={"Cache-Control": "no-store"})
 
 
+def _loopback_client(request: Request) -> bool:
+    host = request.client.host if request.client else ""
+    if host in {"127.0.0.1", "::1", "localhost"}:
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+@router.post("/webapp/local-session")
+async def local_session(request: Request):
+    """Sign in the browser that opened this computer's private Webapp directly.
+
+    The launch link remains for a gated or remote bind. On the unauthenticated loopback
+    listener, opening the page is enough: the credential stays out of the HTML and is
+    handed only to a loopback, same-origin request.
+    """
+    from hermes_cli import browser_credential
+
+    _require_private_webapp(request)
+    if not _loopback_client(request) or not _peer_is_server_user(request):
+        raise HTTPException(403, "This page can only sign in a browser on this computer")
+    origins = request.headers.getlist("origin")
+    origin = _http_origin(origins[0]) if len(origins) == 1 else None
+    target_origin = _http_origin(f"{request.url.scheme}://{request.url.netloc}")
+    if origin is None or origin != target_origin:
+        raise HTTPException(403, "Webapp sign-in requires a same-origin request")
+    return JSONResponse({"token": browser_credential.current()}, headers={"Cache-Control": "no-store"})
+
+
 # The credential goes to this tab's sessionStorage, where the Webapp reads it at boot
 # (browser-launch-session.ts), never into a URL: the browser keeps every address it opens in its history.
 _LAUNCH_SCRIPT = r"""
