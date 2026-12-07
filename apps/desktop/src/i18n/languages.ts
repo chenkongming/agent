@@ -14,6 +14,9 @@ import type { BundledLocale, Locale } from './types'
 
 export const DEFAULT_LOCALE: BundledLocale = 'en'
 
+/** Locale painted when the user has not chosen one. */
+export const BOOT_LOCALE: BundledLocale = 'zh'
+
 export const LOCALE_OPTIONS = [
   {
     id: 'en',
@@ -263,7 +266,7 @@ export function resolveInitialLocale(saved: string | null | undefined, osLocale:
     return normalizeLocale(saved)
   }
 
-  return osPreferredLocale(osLocale) ?? DEFAULT_LOCALE
+  return osPreferredLocale(osLocale) ?? BOOT_LOCALE
 }
 
 /** The `display.language` value for a picker choice — the bundled option's

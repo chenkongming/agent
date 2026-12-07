@@ -7,6 +7,7 @@ import { usePortalPresentation } from '@/store/shell-presentation'
 
 import { TRANSLATIONS } from './catalog'
 import {
+  BOOT_LOCALE,
   DEFAULT_LOCALE,
   isRtlLocale,
   isSupportedLocaleValue,
@@ -102,7 +103,9 @@ export function I18nProvider({
   initialLocale,
   scopeKey
 }: I18nProviderProps) {
-  const [locale, setLocaleState] = useState<Locale>(() => normalizeLocale(initialLocale))
+  const [locale, setLocaleState] = useState<Locale>(() =>
+    initialLocale === undefined ? BOOT_LOCALE : normalizeLocale(initialLocale)
+  )
   const [isLoadingConfig, setIsLoadingConfig] = useState(false)
   const [isSavingLocale, setIsSavingLocale] = useState(false)
   const [configLoadError, setConfigLoadError] = useState<Error | null>(null)

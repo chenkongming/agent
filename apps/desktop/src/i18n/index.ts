@@ -8,6 +8,7 @@ export {
   withConfigDisplayLanguage
 } from './context'
 export {
+  BOOT_LOCALE,
   DEFAULT_LOCALE,
   isLocale,
   isRtlLocale,
