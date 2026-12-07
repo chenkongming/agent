@@ -23,6 +23,7 @@ import {
 } from '../primitives'
 import { SettingsCard, SettingsGroup, SettingsOverview, SettingsPageDescription } from '../settings-card'
 import { useSettingsPagesCopy } from '../settings-pages-copy'
+import { ShibeiLoginRow } from '../shibei-login-dialog'
 
 import { RowValue } from './account-row-value'
 import { BillingApiProvider } from './api'
@@ -569,6 +570,7 @@ function BillingSettingsContent({
     <SettingsContent>
       <BillingHeader fixtureName={fixtureName} onFixtureChange={onFixtureChange} />
 
+      <ShibeiLoginRow />
       {view.notice && <NoticeCard notice={view.notice} />}
 
       <div className="@container mb-6">
@@ -645,6 +647,7 @@ function RedesignBillingOverview({ accountRows, billing, view, onViewPlans }: Re
 
   return (
     <SettingsOverview>
+      <ShibeiLoginRow />
       {view.notice && <NoticeCard inStack notice={view.notice} />}
       <SettingsGroup title={pages.account.planCredits}>
         <SettingsCard>

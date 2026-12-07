@@ -47,12 +47,13 @@ afterEach(() => {
 })
 
 describe('the global Settings menu after the sidebar removal (HADESK-371)', () => {
-  it('lists Providers & Keys directly under Account & Plan', () => {
+  it('lists 中能拾贝登录 and Providers & Keys under Account & Plan', () => {
     mount()
     const items = within(openMenu()).getAllByRole('menuitem')
 
     expect(items[0]?.textContent).toBe(labels.accountPlan)
-    expect(items[1]?.textContent).toBe('Providers & Keys')
+    expect(items[1]?.textContent).toBe('中能拾贝登录')
+    expect(items[2]?.textContent).toBe('Providers & Keys')
   })
 
   it('opens the active agent page on its Providers & Keys section', () => {

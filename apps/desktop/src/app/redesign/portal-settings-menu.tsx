@@ -18,6 +18,7 @@ import { agentSettingsHref } from '../agent-settings/settings-routes'
 import { SETTINGS_ROUTE } from '../routes'
 import { REDESIGN_SETTINGS_SECTIONS, redesignSettingsLabels } from '../settings/redesign-navigation'
 import { redesignNavigationCopy } from '../settings/redesign-navigation-copy'
+import { ShibeiLoginDialog } from '../settings/shibei-login-dialog'
 
 import { $widthClass } from './breakpoints'
 import { useRailMenuCollisionPadding } from './portal-status-menu'
@@ -44,6 +45,7 @@ export function PortalSettingsMenu({ active, renderStatus }: PortalSettingsMenuP
   const activeConnectionId = useStore($activeConnectionId)
   const activeProfile = useStore($activeGatewayProfile)
   const [statusOpen, setStatusOpen] = useState(false)
+  const [shibeiOpen, setShibeiOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const collisionPadding = useRailMenuCollisionPadding()
   const navCopy = redesignNavigationCopy(locale)
@@ -113,6 +115,7 @@ export function PortalSettingsMenu({ active, renderStatus }: PortalSettingsMenuP
   )
 
   return (
+    <>
     <Popover onOpenChange={setOpen} open={open}>
       <Tip disabled={!collapsed} label={t.commandCenter.settings} placement="left-rail">
         <PopoverTrigger asChild>{trigger}</PopoverTrigger>
@@ -170,6 +173,19 @@ export function PortalSettingsMenu({ active, renderStatus }: PortalSettingsMenuP
                   </button>
                   {section === 'billing' && (
                     <button
+                      className="portal-settings-menu-item"
+                      onClick={() => {
+                        setOpen(false)
+                        setShibeiOpen(true)
+                      }}
+                      role="menuitem"
+                      type="button"
+                    >
+                      <span className="truncate">中能拾贝登录</span>
+                    </button>
+                  )}
+                  {section === 'billing' && (
+                    <button
                       aria-current={providersActive ? 'page' : undefined}
                       className="portal-settings-menu-item"
                       data-active={providersActive || undefined}
@@ -217,5 +233,7 @@ export function PortalSettingsMenu({ active, renderStatus }: PortalSettingsMenuP
         )}
       </PopoverContent>
     </Popover>
+    {shibeiOpen && <ShibeiLoginDialog onClose={() => setShibeiOpen(false)} onSignedIn={() => setShibeiOpen(false)} />}
+    </>
   )
 }
