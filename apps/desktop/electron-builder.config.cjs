@@ -262,16 +262,32 @@ module.exports = {
   win: {
     executableName: windowsExecutableName,
     legalTrademarks: displayName,
-    target: ['msix'],
+    // MSIX target: ['msix']. For a classic .exe installer, use:
+    // target: ['nsis']          — NSIS 安装包 (Setup.exe)
+    // target: ['nsis', 'win-unpacked'] — NSIS 安装包 + 便携版目录
+    target: ['nsis'],
     // The updaters' relaunch waiter is PowerShell run outside the package. The
     // sealed payload's snapshot omits scripts/, so it ships as a resource
     // (RELAUNCH_WAITER_SCRIPT in electron/updater/relaunch-waiter.ts).
     extraResources: [
       { from: 'scripts/update-relaunch-waiter.ps1', to: 'update-relaunch-waiter.ps1' },
-      { from: 'scripts/stage-msix-update.ps1', to: 'stage-msix-update.ps1' },
       ...(autoUpdateFeed ? [{ from: 'build/Update.appinstaller', to: 'Update.appinstaller' }] : [])
     ],
     ...windowsSigning()
+  },
+  // NSIS 安装程序配置（classic .exe installer）
+  // 仅当 win.target 包含 'nsis' 时生效
+  nsis: {
+    oneClick: false,              // false = 显示安装向导；true = 一键静默安装
+    perMachine: false,            // false = 安装到当前用户；true = 所有用户
+    allowToChangeInstallationDirectory: true,  // 允许用户选择安装目录
+    createDesktopShortcut: true,  // 创建桌面快捷方式
+    createStartMenuShortcut: true,// 创建开始菜单快捷方式
+    shortcutName: displayName,    // 快捷方式名称
+    uninstallDisplayName: displayName,  // 控制面板卸载项显示名
+    installerIcon: 'assets/icon.ico',
+    uninstallerIcon: 'assets/icon.ico',
+    installerHeaderIcon: 'assets/icon.ico'
   },
   msix: {
     // A store build uses the Partner Center packaging identity (the Store
