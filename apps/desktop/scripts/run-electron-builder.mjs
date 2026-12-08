@@ -152,6 +152,9 @@ export function runElectronBuilder(args, { spawn = spawnSync } = {}) {
   const bin = require(path.join(builder, 'package.json')).bin['electron-builder']
   // --import reads a bare Windows path's drive letter as a URL scheme.
   const preloads = ['--import', pathToFileURL(path.join(import.meta.dirname, 'patch-electron-builder-copy.mjs')).href]
+  if (process.platform === 'win32') {
+    preloads.push('--import', pathToFileURL(path.join(import.meta.dirname, 'patch-electron-builder-nsis.mjs')).href)
+  }
   if (process.platform === 'darwin') {
     preloads.push('--import', path.join(import.meta.dirname, 'patch-electron-builder-mac-binary.mjs'))
     preloads.push('--require', path.join(import.meta.dirname, 'dmgbuild-diagnostics.cjs'))
@@ -171,7 +174,7 @@ export function runElectronBuilder(args, { spawn = spawnSync } = {}) {
 /** @param {string[]} args @returns {string[]} */
 function sourceFormats(args) {
   if (args.includes('--dir')) return ['dir']
-  const formats = args.filter(arg => ['dmg', 'zip', 'msix', 'AppImage', 'deb', 'rpm'].includes(arg))
+  const formats = args.filter(arg => ['dmg', 'zip', 'msix', 'nsis', 'AppImage', 'deb', 'rpm'].includes(arg))
   const platform = selectedPlatform(args)
   return formats.length ? formats : platform === 'darwin' ? ['dmg', 'zip'] : platform === 'win32' ? ['msix'] : ['AppImage']
 }
