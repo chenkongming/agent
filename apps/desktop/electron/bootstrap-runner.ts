@@ -188,13 +188,7 @@ function installScriptKind() {
   return process.platform === 'win32' ? 'powershell' : 'posix'
 }
 
-function resolveLocalInstallScript(sourceRepoRoot) {
-  if (!sourceRepoRoot) {
-    return null
-  }
-
-  const candidate = path.join(sourceRepoRoot, 'scripts', installScriptName())
-
+function readableInstallScript(candidate) {
   try {
     fs.accessSync(candidate, fs.constants.R_OK)
 
@@ -202,6 +196,27 @@ function resolveLocalInstallScript(sourceRepoRoot) {
   } catch {
     return null
   }
+}
+
+function resolveLocalInstallScript(sourceRepoRoot) {
+  if (!sourceRepoRoot) {
+    return null
+  }
+
+  return readableInstallScript(path.join(sourceRepoRoot, 'scripts', installScriptName()))
+}
+
+// Packaged apps ship the checkout's installer next to the Electron resources.
+// That file is the build's own script; GitHub raw is only the fallback when
+// this package was built without it.
+function resolvePackagedInstallScript(resourcesRoot) {
+  const root = resourcesRoot === undefined ? process.resourcesPath : resourcesRoot
+
+  if (!root) {
+    return null
+  }
+
+  return readableInstallScript(path.join(root, 'bootstrap', installScriptName()))
 }
 
 function bootstrapCacheDir(hermesHome) {
@@ -316,6 +331,7 @@ async function resolveInstallScript({
   hermesHome,
   emit,
   pinCommit = true,
+  packagedResourcesRoot,
   _download = downloadInstallScript
 }) {
   // 1. Dev shortcut: prefer a local checkout's installer so we can iterate
@@ -327,6 +343,14 @@ async function resolveInstallScript({
     emit({ type: 'log', line: `[bootstrap] using local ${installScriptName()} at ${localScript}` })
 
     return { path: localScript, source: 'local', kind: installScriptKind() }
+  }
+
+  const packagedScript = resolvePackagedInstallScript(packagedResourcesRoot)
+
+  if (packagedScript) {
+    emit({ type: 'log', line: `[bootstrap] using packaged ${installScriptName()} at ${packagedScript}` })
+
+    return { path: packagedScript, source: 'packaged', kind: installScriptKind() }
   }
 
   // 2. Packaged path: download using the same identity policy as the stages.

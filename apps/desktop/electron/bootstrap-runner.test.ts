@@ -254,6 +254,35 @@ test('resolveInstallScript refreshes an immutable-pin cache on a fresh install',
   }
 })
 
+test('resolveInstallScript uses the packaged installer and does not download', async () => {
+  const home = mkTmpHome()
+  const resources = mkTmpHome()
+
+  try {
+    const bundled = path.join(resources, 'bootstrap', SCRIPT_NAME)
+    fs.mkdirSync(path.dirname(bundled), { recursive: true })
+    fs.writeFileSync(bundled, 'packaged installer\n')
+
+    const result = await resolveInstallScript({
+      installStamp: { commit: 'a'.repeat(40), branch: 'main' },
+      sourceRepoRoot: null,
+      hermesHome: home,
+      emit: () => {},
+      packagedResourcesRoot: resources,
+      _download: async () => {
+        throw new Error('download should not run')
+      }
+    })
+
+    assert.equal(result.source, 'packaged')
+    assert.equal(result.path, bundled)
+    assert.equal(fs.readFileSync(bundled, 'utf8'), 'packaged installer\n')
+  } finally {
+    fs.rmSync(home, { recursive: true, force: true })
+    fs.rmSync(resources, { recursive: true, force: true })
+  }
+})
+
 test('resolveInstallScript fails closed instead of executing an installed stale script', async () => {
   const home = mkTmpHome()
 

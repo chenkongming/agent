@@ -153,6 +153,15 @@ module.exports = {
     {
       from: 'assets/icon.ico',
       to: 'icon.ico'
+    },
+    // First launch runs this script instead of downloading it from GitHub.
+    {
+      from: path.join(__dirname, '../../scripts/install.ps1'),
+      to: 'bootstrap/install.ps1'
+    },
+    {
+      from: path.join(__dirname, '../../scripts/install.sh'),
+      to: 'bootstrap/install.sh'
     }
   ],
   asar: {
