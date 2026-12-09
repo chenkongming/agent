@@ -48,7 +48,7 @@ describe('custom models', () => {
     expect(withCustomModels(providers, [])).toBe(providers)
   })
 
-  it('merges custom models into a usage-window Nous row too (window plans allow any model)', () => {
+  it('merges custom models into a usage-window cecwhermes row too (window plans allow any model)', () => {
     const nous: ModelOptionProvider = {
       ...provider('nous', ['example/model-b']),
       plan_usage: { kind: 'usage_window', gauges: [] }

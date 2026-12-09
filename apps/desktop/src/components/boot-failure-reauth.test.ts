@@ -110,9 +110,9 @@ describe('isRemoteReauthFailure', () => {
         'Timed out minting the gateway WebSocket URL',
         // What the IPC bridge hands the renderer for a ticket-mint transport
         // fault (electron/connection-config.ts gatewayTicketTransportMessage).
-        "Error invoking remote method 'hermes:connection': Error: Could not reach the remote Hermes gateway " +
+        "Error invoking remote method 'hermes:connection': Error: Could not reach the remote cecwhermes gateway " +
           'while refreshing its WebSocket ticket. Try reconnecting.',
-        'Hermes backend did not become ready: timeout'
+        'cecwhermes backend did not become ready: timeout'
       ]) {
         expect(isRemoteReauthFailure(config({ mode }), error), error).toBe(false)
       }
@@ -141,7 +141,7 @@ describe('isRemoteReauthError', () => {
   })
 
   it('ignores non-auth boot errors and nullish', () => {
-    expect(isRemoteReauthError('Hermes background process exited during startup.')).toBe(false)
+    expect(isRemoteReauthError('cecwhermes background process exited during startup.')).toBe(false)
     expect(isRemoteReauthError(null)).toBe(false)
   })
 })
@@ -151,7 +151,7 @@ describe('shouldApplyPostBootProgressError', () => {
     expect(shouldApplyPostBootProgressError('Your remote gateway session has expired.')).toBe(true)
     expect(
       shouldApplyPostBootProgressError(
-        'Could not reach the remote Hermes gateway while refreshing its WebSocket ticket. Try reconnecting.'
+        'Could not reach the remote cecwhermes gateway while refreshing its WebSocket ticket. Try reconnecting.'
       )
     ).toBe(false)
     expect(shouldApplyPostBootProgressError('Lost connection to the gateway')).toBe(false)
@@ -182,20 +182,20 @@ describe('deriveProviderShape', () => {
   })
 
   it('OAuth shape when the provider is a redirect IDP', () => {
-    expect(deriveProviderShape([{ name: 'nous', displayName: 'Nous Research', supportsPassword: false }])).toEqual({
+    expect(deriveProviderShape([{ name: 'nous', displayName: 'cecwhermes Research', supportsPassword: false }])).toEqual({
       isPassword: false,
-      providerLabel: 'Nous Research'
+      providerLabel: 'cecwhermes Research'
     })
   })
 
   it('mixed deployment keeps generic OAuth copy (not every provider is password)', () => {
     const shape = deriveProviderShape([
       { name: 'basic', displayName: 'Username & Password', supportsPassword: true },
-      { name: 'nous', displayName: 'Nous Research', supportsPassword: false }
+      { name: 'nous', displayName: 'cecwhermes Research', supportsPassword: false }
     ])
 
     expect(shape.isPassword).toBe(false)
-    expect(shape.providerLabel).toBe('Username & Password / Nous Research')
+    expect(shape.providerLabel).toBe('Username & Password / cecwhermes Research')
   })
 
   it('falls back to name when displayName is empty', () => {

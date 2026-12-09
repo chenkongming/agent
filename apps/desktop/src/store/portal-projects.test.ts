@@ -191,7 +191,7 @@ describe('portal-projects store', () => {
         created_at: 200,
         folders: [{ is_primary: true, path: '/work/hermes' }],
         id: 'p_hermes',
-        name: 'Hermes',
+        name: 'cecwhermes',
         primary_path: '/work/hermes',
         slug: 'hermes'
       }
@@ -234,7 +234,7 @@ describe('portal-projects store', () => {
         created_at: 999,
         folders: [{ is_primary: true, path: '/work/hermes' }],
         id: 'p_hermes',
-        name: 'Hermes',
+        name: 'cecwhermes',
         primary_path: '/work/hermes',
         slug: 'hermes'
       }

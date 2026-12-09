@@ -91,7 +91,7 @@ afterEach(() => {
 })
 
 describe('WebAccessSettings', () => {
-  it('offers Start only with a Nous account to sign in with', async () => {
+  it('offers Start only with a cecwhermes account to sign in with', async () => {
     const signedOut = renderPane({ ...OFF, nous_signed_in: false })
 
     expect((await screen.findByRole('button', { name: 'Start' })).hasAttribute('disabled')).toBe(true)
@@ -106,7 +106,7 @@ describe('WebAccessSettings', () => {
     renderPane({ ...SERVING, gateway: { ...SERVING.gateway, multi_account_sign_in: ['self-hosted'] } })
 
     expect(await screen.findByText(/Sign-in through self-hosted can let in more than one account/)).toBeTruthy()
-    const link = screen.getByRole('link', { name: /One owner per Hermes/ })
+    const link = screen.getByRole('link', { name: /One owner per cecwhermes/ })
     expect(link.getAttribute('href')).toContain('#one-owner-per-hermes')
   })
 
@@ -465,7 +465,7 @@ describe('WebAccessSettings while Start runs', () => {
     })
     vi.advanceTimersByTime(1000)
 
-    expect(await screen.findByText('Setting up Nous sign-in for this address.')).toBeTruthy()
+    expect(await screen.findByText('Setting up cecwhermes sign-in for this address.')).toBeTruthy()
   })
 
   it('shows a Start already running when the pane opens during it, and its result when it ends', async () => {

@@ -164,7 +164,7 @@ beforeEach(() => {
   getSkillContent.mockResolvedValue({
     name: 'web-research',
     path: '/skills/web-research/SKILL.md',
-    content: '---\nname: web-research\nversion: 1.2.0\nauthor: Nous\n---\n\n# Web Research\n\nDeep research steps.'
+    content: '---\nname: web-research\nversion: 1.2.0\nauthor: cecwhermes\n---\n\n# Web Research\n\nDeep research steps.'
   })
   // Single profile by default → the scope selector stays hidden (>1 gate),
   // so existing tests see unchanged single-profile behavior.
@@ -207,12 +207,12 @@ describe('CapabilitiesView tabs', { timeout: 60_000 }, () => {
     }
   }
 
-  it('gives the redesign two destinations: Hermes Market opens Plugins · Skills', async () => {
+  it('gives the redesign two destinations: cecwhermes Market opens Plugins · Skills', async () => {
     expect(await tabsAt('/capabilities')).toEqual({
       order: ['Plugins', 'Skills'],
       selected: 'Plugins'
     })
-    expect(screen.getByRole('heading', { name: 'Hermes Market' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'cecwhermes Market' })).toBeTruthy()
   })
 
   it('gives Apps · Messaging to Connections, in that order (HADESK-236)', async () => {
@@ -1184,9 +1184,9 @@ describe('CapabilitiesView plugins and tab counts', { timeout: 60_000 }, () => {
   })
 })
 
-// HADESK-336: Hermes Market keeps the tab row page-level (tabs + view toggle) and gives each tab
+// HADESK-336: cecwhermes Market keeps the tab row page-level (tabs + view toggle) and gives each tab
 // its own tools row directly below it.
-describe('Hermes Market two-row header (HADESK-336)', { timeout: 60_000 }, () => {
+describe('cecwhermes Market two-row header (HADESK-336)', { timeout: 60_000 }, () => {
   const slot = (name: string) => document.querySelector<HTMLElement>(`[data-slot="${name}"]`)
 
   beforeEach(() => {

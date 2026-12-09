@@ -20,7 +20,7 @@ const sidebarCss = readTokenCss('sidebar.css')
 // must keep every contrast duty the blue has, in light and in dark (WCAG AA, 4.5:1 for text): the
 // on-brand ink on the fill, the brand ink on every panel and on a brand selection, and the text on a
 // brand selection. A bright fill meets the first with a dark on-brand ink, not by being dimmed. Computed from the values the stylesheets ship: the primitives in raw.css (and the
-// accent each `data-portal-accent` block selects) and the Hermes Portal skin's seeds.
+// accent each `data-portal-accent` block selects) and the cecwhermes Cloud skin's seeds.
 
 const AA = 4.5
 

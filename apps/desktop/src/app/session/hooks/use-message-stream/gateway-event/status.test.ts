@@ -113,7 +113,7 @@ describe('gateway `error` event → error card + toast', () => {
     // (tui_gateway/server.py). The fix for this chat is setup, so the user must land there and
     // not on a toast — even after the sentence is reworded again.
     const { ctx } = errorContext(
-      'Hermes could not start the assistant. Details: something new we never matched.',
+      'cecwhermes could not start the assistant. Details: something new we never matched.',
       'provider_not_configured'
     )
 
@@ -123,7 +123,7 @@ describe('gateway `error` event → error card + toast', () => {
   })
 
   it('does not route an unrelated failure to onboarding', () => {
-    const { ctx } = errorContext('Hermes could not finish this turn. Try again.')
+    const { ctx } = errorContext('cecwhermes could not finish this turn. Try again.')
 
     handleStatusEvent(ctx)
 
@@ -133,7 +133,7 @@ describe('gateway `error` event → error card + toast', () => {
   it("keeps the server's own plain copy as the toast message when no code was recovered", () => {
     // tui_gateway/user_messages.py already writes actionable sentences for
     // pre-turn failures; the generic "couldn't finish" gloss must not bury them.
-    const serverCopy = 'Hermes could not start the assistant for this chat. Check your model settings and try again.'
+    const serverCopy = 'cecwhermes could not start the assistant for this chat. Check your model settings and try again.'
     const { ctx, failAssistantMessage } = errorContext(serverCopy)
 
     handleStatusEvent(ctx)
@@ -154,7 +154,7 @@ describe('gateway `error` event → error card + toast', () => {
   })
 
   it("still toasts a bare error's server sentence on screen: the card copy is generic", () => {
-    const sentence = 'Another Hermes process holds the auth store lock. Wait for it to finish or close it, then retry.'
+    const sentence = 'Another cecwhermes process holds the auth store lock. Wait for it to finish or close it, then retry.'
     const { ctx } = errorContext(sentence)
 
     handleStatusEvent({ ...ctx, isActiveEvent: true })
@@ -163,7 +163,7 @@ describe('gateway `error` event → error card + toast', () => {
   })
 })
 
-// One credits toast per key stands for every chat that raised it; a chat leaving the Nous route
+// One credits toast per key stands for every chat that raised it; a chat leaving the cecwhermes route
 // (`notification.clear` with `scope: 'session'`, agent/credits_tracker.py clear_off_route_notices)
 // withdraws only its own claim.
 describe('credits notice shared across sessions', () => {
@@ -216,7 +216,7 @@ describe('credits notice shared across sessions', () => {
     expect(depletedToasts()).toHaveLength(0)
   })
 
-  it('keeps the toast when one chat leaves Nous while another still raised it', () => {
+  it('keeps the toast when one chat leaves cecwhermes while another still raised it', () => {
     handleStatusEvent(frame('notification.show', 'sess-a', DEPLETED))
     handleStatusEvent(frame('notification.show', 'sess-b', DEPLETED))
     expect(depletedToasts()).toHaveLength(1)

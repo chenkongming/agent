@@ -90,7 +90,7 @@ afterEach(() => {
   $connection.set(null)
 })
 
-it('labels the untouched default profile as Hermes without changing its id', () => {
+it('labels the untouched default profile as cecwhermes without changing its id', () => {
   expect(profileLabel({ name: 'default' })).toBe('cecwhermes')
   expect(profileLabel({ display_name: '   ', name: 'default' })).toBe('cecwhermes')
   expect(profileLabel({ display_name: 'Home', name: 'default' })).toBe('Home')

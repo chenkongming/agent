@@ -11,7 +11,7 @@ import { nousTheme } from './presets'
 import type { DesktopTheme } from './types'
 import { $userThemes, installUserTheme, resolveTheme } from './user-themes'
 
-// These cases pin the CLASSIC shell's default skin (Nous); the redesign's own
+// These cases pin the CLASSIC shell's default skin (cecwhermes); the redesign's own
 // default (Portal) is covered in shell-default-skin.test.tsx.
 beforeEach(() => $shellChoice.set(false))
 afterEach(() => $shellChoice.set(null))
@@ -36,7 +36,7 @@ afterEach(() => {
 })
 
 describe('persistAccent', () => {
-  it('saves an accent as the profile theme and returns to Nous on null', () => {
+  it('saves an accent as the profile theme and returns to cecwhermes on null', () => {
     render(
       <ThemeProvider>
         <ThemeProbe />
