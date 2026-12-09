@@ -13,24 +13,24 @@ export const deRedesign: RedesignOverlay = {
     collectedMilestones:
       'Einrichtung: welche Schritte abgeschlossen sind, Anbieterverbindungen, wie viele Skills, Plugins und Routinen',
     sending:
-      'Wenn Sie teilen, sendet cecwhermes Statistiken einmal täglich mit einer zufälligen ID für diesen Agenten an cecwhermes. Abgesehen von einem einmaligen Hinweis, dass cecwhermes installiert wurde, werden Statistiken von vor Ihrer Zustimmung nie gesendet. Sie können das jederzeit in den Einstellungen ändern.',
+      'Wenn Sie teilen, sendet cecwagent Statistiken einmal täglich mit einer zufälligen ID für diesen Agenten an cecwagent. Abgesehen von einem einmaligen Hinweis, dass cecwagent installiert wurde, werden Statistiken von vor Ihrer Zustimmung nie gesendet. Sie können das jederzeit in den Einstellungen ändern.',
     sendDesc:
       'Nur Zählwerte, einmal täglich mit einer zufälligen ID für diesen Agenten gesendet. Niemals Ihre Nachrichten, Dateien, Pfade oder Fehlertexte.',
     consentBody:
-      'cecwhermes kann zählen, wie Sie es nutzen: Chatdauer, welche Modelle und Tools laufen und wann etwas fehlschlägt. Ihre Nachrichten, Dateien, Pfade oder Fehlertexte werden nie aufgezeichnet.',
+      'cecwagent kann zählen, wie Sie es nutzen: Chatdauer, welche Modelle und Tools laufen und wann etwas fehlschlägt. Ihre Nachrichten, Dateien, Pfade oder Fehlertexte werden nie aufgezeichnet.',
     collectedActivity: 'Chats: Dauer, Ergebnis, Fehlertyp, aktive Zeit pro Tag'
   },
   connectorsPage: {
     dialog: {
       disconnectBody:
-        'Das Konto wird für alle Agenten getrennt, die dasselbe cecwhermes-Konto verwenden, nicht nur für diesen Agenten. Sie können es jederzeit wieder verbinden.',
-      nousLine: 'cecwhermes-Apps folgen Ihrem Konto, nicht dem Agenten.',
+        'Das Konto wird für alle Agenten getrennt, die dasselbe cecwagent-Konto verwenden, nicht nur für diesen Agenten. Sie können es jederzeit wieder verbinden.',
+      nousLine: 'cecwagent-Apps folgen Ihrem Konto, nicht dem Agenten.',
       appSwitch: (name: string) => `Der Agent darf ${name} verwenden`,
       rulesSignIn: 'Melden Sie sich an, um festzulegen, was der Agent hier darf.'
     },
     accounts: {
       removeBody:
-        'Das verbundene Konto wird für alle Agenten entfernt, die dasselbe cecwhermes-Konto verwenden, nicht nur für diesen Agenten. Ihre anderen Konten bleiben verbunden.'
+        'Das verbundene Konto wird für alle Agenten entfernt, die dasselbe cecwagent-Konto verwenden, nicht nur für diesen Agenten. Ihre anderen Konten bleiben verbunden.'
     },
     page: {
       noMatchBody: 'Keine Treffer. Fügen Sie Ihren eigenen MCP-Server hinzu, damit der Agent mehr Tools bekommt.'
@@ -58,7 +58,7 @@ export const deRedesign: RedesignOverlay = {
     },
     failure: {
       description:
-        'Der Hintergrunddienst von cecwhermes ist nicht gestartet. Probieren Sie einen der Wiederherstellungsschritte unten. Keiner davon löscht Ihre Chats oder Einstellungen.',
+        'Der Hintergrunddienst von cecwagent ist nicht gestartet. Probieren Sie einen der Wiederherstellungsschritte unten. Keiner davon löscht Ihre Chats oder Einstellungen.',
       remoteTitle: 'Anmeldung am Remote-Rechner erforderlich',
       remoteDescription:
         'Ihre Session auf dem Remote-Rechner ist abgelaufen. Melden Sie sich erneut an, um die Verbindung wiederherzustellen. Keiner dieser Schritte löscht Ihre Chats oder Einstellungen.',
@@ -69,7 +69,7 @@ export const deRedesign: RedesignOverlay = {
       remoteFailureHint:
         'Überprüfen Sie die Rechner-URL und die Anmeldung in den Rechnereinstellungen, oder wechseln Sie zum lokalen Rechner.',
       cloudDownDescription:
-        'Der von cecwhermes verwaltete Cloud-Agent, mit dem sich diese App verbindet, meldet einen Serverfehler. Er kann von hier aus nicht neu gestartet werden – prüfen Sie seinen Status, wechseln Sie zum lokalen Rechner oder wenden Sie sich an den Support.',
+        'Der von cecwagent verwaltete Cloud-Agent, mit dem sich diese App verbindet, meldet einen Serverfehler. Er kann von hier aus nicht neu gestartet werden – prüfen Sie seinen Status, wechseln Sie zum lokalen Rechner oder wenden Sie sich an den Support.',
       signedInMessage: 'Wird mit dem Remote-Rechner neu verbunden…',
       signInToRemoteGateway: 'Am Remote-Rechner anmelden'
     }
@@ -77,7 +77,7 @@ export const deRedesign: RedesignOverlay = {
   notifications: {
     errors: {
       gatewayAuthFailed:
-        'Dieses cecwhermes akzeptiert Ihre gespeicherte Anmeldung nicht mehr. Öffnen Sie Rechner und melden Sie sich erneut an (oder fügen Sie ein neues Zugriffstoken ein), und versuchen Sie es dann erneut.'
+        'Dieses cecwagent akzeptiert Ihre gespeicherte Anmeldung nicht mehr. Öffnen Sie Rechner und melden Sie sich erneut an (oder fügen Sie ein neues Zugriffstoken ein), und versuchen Sie es dann erneut.'
     },
     actions: {
       openGateways: 'Rechner öffnen'
@@ -99,7 +99,7 @@ export const deRedesign: RedesignOverlay = {
       configFooter:
         'Ändere Einstellungen unter Einstellungen oder bearbeite config.yaml mit `hermes config edit` auf dem verbundenen Rechner.',
       saveLegacyRefused:
-        'Nicht gespeichert: cecwhermes auf diesem Rechner kann keine geschwärzte, benannte oder Nicht-JSON-Kopie exportieren. Aktualisiere cecwhermes oder führe /save ohne Optionen aus, um rohes JSON auf dem verbundenen Rechner zu schreiben.',
+        'Nicht gespeichert: cecwagent auf diesem Rechner kann keine geschwärzte, benannte oder Nicht-JSON-Kopie exportieren. Aktualisiere cecwagent oder führe /save ohne Optionen aus, um rohes JSON auf dem verbundenen Rechner zu schreiben.',
       savedOnHost: (path: string) => `Auf dem verbundenen Rechner gespeichert: ${path}`,
       exportRemote:
         '/export packt einen Agenten auf dem verbundenen Rechner, und das ist nicht dieser Rechner. Führe `hermes profile export` auf dem verbundenen Rechner aus.',
@@ -121,7 +121,7 @@ export const deRedesign: RedesignOverlay = {
   },
   sendDiagnostics: {
     privacyNotice:
-      'Damit laden Sie ein Debug-Paket in den internen cecwhermes-Speicher hoch (kein öffentliches Paste). Es enthält Systeminfos (Betriebssystem, Versionen, Provider, welche API-Keys konfiguriert sind – niemals die Keys selbst) sowie vollständige Logs des Agenten, des cecwhermes-Dienstes und der Desktop-App (bis zu 512 KB je Datei), die sehr wahrscheinlich Gesprächsinhalte, Tool-Ausgaben und Dateipfade enthalten. Geheimnisse werden vor dem Upload geschwärzt. Das Paket ist nur für cecwhermes-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen automatisch gelöscht.'
+      'Damit laden Sie ein Debug-Paket in den internen cecwagent-Speicher hoch (kein öffentliches Paste). Es enthält Systeminfos (Betriebssystem, Versionen, Provider, welche API-Keys konfiguriert sind – niemals die Keys selbst) sowie vollständige Logs des Agenten, des cecwagent-Dienstes und der Desktop-App (bis zu 512 KB je Datei), die sehr wahrscheinlich Gesprächsinhalte, Tool-Ausgaben und Dateipfade enthalten. Geheimnisse werden vor dem Upload geschwärzt. Das Paket ist nur für cecwagent-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen automatisch gelöscht.'
   },
   keybinds: {
     categories: {
@@ -221,13 +221,13 @@ export const deRedesign: RedesignOverlay = {
     about: {
       channel: {
         heldBody: (v: string) =>
-          `Dieser Build ist neuer als das stabile Release ${v}, und deine Chats nutzen bereits seine cecwhermes-Laufzeit, die ${v} nicht öffnen kann. cecwhermes bleibt bei diesem Build, bis ein neueres stabiles Release erscheint.`
+          `Dieser Build ist neuer als das stabile Release ${v}, und deine Chats nutzen bereits seine cecwagent-Laufzeit, die ${v} nicht öffnen kann. cecwagent bleibt bei diesem Build, bis ein neueres stabiles Release erscheint.`
       }
     },
     connections: {
       title: 'Registrierte Rechner',
       intro:
-        'Verwalten Sie dieses Gerät und jeden Rechner mit cecwhermes, den es über Remote-, SSH- oder Cloud-Verbindungen erreichen kann.',
+        'Verwalten Sie dieses Gerät und jeden Rechner mit cecwagent, den es über Remote-, SSH- oder Cloud-Verbindungen erreichen kann.',
       stagedNote:
         'Jeder Rechner bleibt verbunden. Agenten, Chats, Nachrichten und Routinen bleiben auf ihrem Rechner, und Chats kann alle gleichzeitig anzeigen.',
       launchModeTitle: 'Beim Start zu Chats auf dem zuletzt verwendeten Rechner zurückkehren',
@@ -235,11 +235,11 @@ export const deRedesign: RedesignOverlay = {
       searchPlaceholder: 'Rechner durchsuchen…',
       noSearchResults: 'Keine Rechner entsprechen Ihrer Suche.',
       kindRemote: 'Remote-Rechner',
-      kindRemoteDesc: 'Ein Rechner mit cecwhermes, der über HTTP(S) erreichbar ist – LAN, Tailscale oder das Internet.',
+      kindRemoteDesc: 'Ein Rechner mit cecwagent, der über HTTP(S) erreichbar ist – LAN, Tailscale oder das Internet.',
       urlTitle: 'Rechner-URL',
       headersTitle: 'Zusätzliche Verbindungsheader',
       headersDesc:
-        'Wird mit jeder HTTP- und WebSocket-Anfrage an diesen Rechner gesendet – für Zugriffs-Proxys wie Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Werte werden verschlüsselt gespeichert. Header, die cecwhermes verwaltet (Authorization, Cookie, Host…), werden ignoriert.',
+        'Wird mit jeder HTTP- und WebSocket-Anfrage an diesen Rechner gesendet – für Zugriffs-Proxys wie Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Werte werden verschlüsselt gespeichert. Header, die cecwagent verwaltet (Authorization, Cookie, Host…), werden ignoriert.',
       duplicateUrl: (label: string) => `Eine Verbindung zu dieser Rechner-URL existiert bereits („${label}“).`
     },
     managedUpdates: {
@@ -255,34 +255,34 @@ export const deRedesign: RedesignOverlay = {
       unavailableTitle: 'Rechnereinstellungen nicht verfügbar',
       unavailableDesc: 'Die Desktop-IPC-Brücke stellt keine Rechnereinstellungen bereit.',
       webappHostDesc:
-        'Die Webapp läuft immer auf dem Rechner, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der cecwhermes-Desktop-App; andere Rechner werden über diesen Rechner erreicht.',
+        'Die Webapp läuft immer auf dem Rechner, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der cecwagent-Desktop-App; andere Rechner werden über diesen Rechner erreicht.',
       webappOauthPaste: {
         description:
-          'Wenn der Anmelde-Tab auf einer Adresse endete, die nicht lädt (dieser Browser läuft nicht auf dem Rechner mit cecwhermes), füge diese Adresse hier ein.'
+          'Wenn der Anmelde-Tab auf einer Adresse endete, die nicht lädt (dieser Browser läuft nicht auf dem Rechner mit cecwagent), füge diese Adresse hier ein.'
       },
       webAccess: {
-        pendingOn: 'Gespeichert. cecwhermes stellt die Web-App nach seinem Neustart bereit.',
-        pendingOff: 'Ausgeschaltet, aber cecwhermes stellt die Web-App bis zu seinem Neustart weiter bereit.',
-        unavailableDetail: reason => `cecwhermes konnte die Web-App nicht bereitstellen: ${reason}`,
+        pendingOn: 'Gespeichert. cecwagent stellt die Web-App nach seinem Neustart bereit.',
+        pendingOff: 'Ausgeschaltet, aber cecwagent stellt die Web-App bis zu seinem Neustart weiter bereit.',
+        unavailableDetail: reason => `cecwagent konnte die Web-App nicht bereitstellen: ${reason}`,
         restartBusy:
-          'Gespeichert. Ein Chat läuft, deshalb wurde cecwhermes nicht neu gestartet. Wähle „cecwhermes neu starten“, sobald er beendet ist.',
+          'Gespeichert. Ein Chat läuft, deshalb wurde cecwagent nicht neu gestartet. Wähle „cecwagent neu starten“, sobald er beendet ist.',
         restartFailed:
-          'Gespeichert, aber cecwhermes konnte nicht neu starten. Wähle „cecwhermes neu starten“, um es erneut zu versuchen.',
-        restartFailedBecause: reason => `cecwhermes konnte nicht neu starten: ${reason}`,
-        startTimedOut: 'cecwhermes hat die Web-App nicht innerhalb von 90 Sekunden bereitgestellt.',
-        stopTimedOut: 'cecwhermes hat die Bereitstellung der Web-App nicht innerhalb von 90 Sekunden beendet.',
+          'Gespeichert, aber cecwagent konnte nicht neu starten. Wähle „cecwagent neu starten“, um es erneut zu versuchen.',
+        restartFailedBecause: reason => `cecwagent konnte nicht neu starten: ${reason}`,
+        startTimedOut: 'cecwagent hat die Web-App nicht innerhalb von 90 Sekunden bereitgestellt.',
+        stopTimedOut: 'cecwagent hat die Bereitstellung der Web-App nicht innerhalb von 90 Sekunden beendet.',
         startStages: {
-          restarting: 'cecwhermes wird neu gestartet, um die Web-App bereitzustellen.'
+          restarting: 'cecwagent wird neu gestartet, um die Web-App bereitzustellen.'
         },
-        restartGateway: 'cecwhermes neu starten'
+        restartGateway: 'cecwagent neu starten'
       },
       title: 'Rechnerverbindung',
       intro:
-        'Standardmäßig lokal. Verwenden Sie Remote, wenn diese App cecwhermes an einem anderen Ort ausführen soll. Verbinden Sie einen Rechner, um seine Agenten zu entdecken.',
+        'Standardmäßig lokal. Verwenden Sie Remote, wenn diese App cecwagent an einem anderen Ort ausführen soll. Verbinden Sie einen Rechner, um seine Agenten zu entdecken.',
       localTitle: 'Lokaler Rechner',
-      localDesc: 'cecwhermes läuft auf diesem Computer.',
+      localDesc: 'cecwagent läuft auf diesem Computer.',
       cloudDesc: 'Für Sie gehostet. Nichts zu installieren.',
-      remoteDesc: 'cecwhermes auf einem Server, den Sie betreiben.',
+      remoteDesc: 'cecwagent auf einem Server, den Sie betreiben.',
       sshDesc: 'Mit einem Rechner über SSH verbinden.',
       remoteTitle: 'Remote-Rechner',
       remoteAuthHint:
@@ -301,7 +301,7 @@ export const deRedesign: RedesignOverlay = {
       plainTextConfirmTitle: 'Verbindungstoken im Klartext speichern?',
       keychainEncryptionDesc:
         'Standardmäßig aus. Wenn aktiv, werden Verbindungstokens und Anmeldedaten mit dem Schlüsselbund Ihres Systems verschlüsselt (Schlüsselbundverwaltung, GNOME Keyring oder Windows DPAPI) – Ihr System fragt möglicherweise nach einer Erlaubnis oder einem Passwort. Wenn aus, werden sie als Klartextdateien gespeichert, die nur Ihr Benutzerkonto lesen kann.',
-      diagnosticsDesc: 'Zeigt desktop.log in Ihrem Dateimanager an – nützlich, wenn cecwhermes nicht startet.',
+      diagnosticsDesc: 'Zeigt desktop.log in Ihrem Dateimanager an – nützlich, wenn cecwagent nicht startet.',
       incompleteTitle: 'Remote-Rechner unvollständig eingerichtet',
       restartingTitle: 'Rechnerverbindung wird wiederhergestellt',
       savedTitle: 'Rechnereinstellungen gespeichert',
@@ -311,8 +311,8 @@ export const deRedesign: RedesignOverlay = {
       testFailed: 'Verbindungstest zum Remote-Rechner fehlgeschlagen',
       applyFailed: 'Rechnereinstellungen konnten nicht angewendet werden',
       saveFailed: 'Rechnereinstellungen konnten nicht gespeichert werden',
-      webappHostTitle: 'cecwhermes-Rechner',
-      envOverrideTitle: 'Diese Verbindung wurde durch den Start von cecwhermes festgelegt.'
+      webappHostTitle: 'cecwagent-Rechner',
+      envOverrideTitle: 'Diese Verbindung wurde durch den Start von cecwagent festgelegt.'
     },
     profileScope: {
       editsProfile: profile => `Änderungen auf dieser Seite gelten für den Agenten „${profile}“.`
@@ -363,7 +363,7 @@ export const deRedesign: RedesignOverlay = {
           message: 'Ihre Session wurde abgemeldet. Melden Sie sich unter Einstellungen → Rechner erneut an.'
         },
         transport: {
-          message: 'Die Abrechnungsanfrage ist fehlgeschlagen, bevor sie cecwhermes erreicht hat.'
+          message: 'Die Abrechnungsanfrage ist fehlgeschlagen, bevor sie cecwagent erreicht hat.'
         }
       }
     },
@@ -425,7 +425,7 @@ export const deRedesign: RedesignOverlay = {
   },
   skills: {
     plugins: {
-      agentBlurb: 'Erweitert den gewählten Agenten — Tools, Hooks, Anbieter. Wirkt nach einem Neustart von cecwhermes.',
+      agentBlurb: 'Erweitert den gewählten Agenten — Tools, Hooks, Anbieter. Wirkt nach einem Neustart von cecwagent.',
       halfDesktopHint: 'diese App, gleich für jeden Agenten',
       halfAgentIn: profile => `Agent ${profile}`,
       installAgentHereTip: profile =>
@@ -435,12 +435,12 @@ export const deRedesign: RedesignOverlay = {
       empty: 'Für diesen Agenten sind keine Plugins installiert.',
       alreadyInstalled: name => `${name} ist für diesen Agenten bereits installiert.`,
       updated: name =>
-        `${name} wurde auf den aktuellen Katalog-Pin aktualisiert. Starten Sie cecwhermes neu, damit es wirksam wird.`,
+        `${name} wurde auf den aktuellen Katalog-Pin aktualisiert. Starten Sie cecwagent neu, damit es wirksam wird.`,
       autoUpdateTip: (hours: number) =>
-        `Plugin-Updates automatisch anwenden, wenn cecwhermes prüft (alle ${hours} h). Neuer Code wird in neuen Chats geladen.`,
+        `Plugin-Updates automatisch anwenden, wenn cecwagent prüft (alle ${hours} h). Neuer Code wird in neuen Chats geladen.`,
       uninstallConfirmBody: (name: string, profile: string) =>
         `Dadurch werden die Dateien des Plugins aus dem Verzeichnis des Agenten ${profile} gelöscht. Eine mitgelieferte Desktop-Hälfte wird ebenfalls entfernt. Sie können es jederzeit aus dem Katalog oder aus Git neu installieren.`,
-      uninstalled: (name: string) => `${name} deinstalliert. Starten Sie cecwhermes neu, um es zu entladen.`,
+      uninstalled: (name: string) => `${name} deinstalliert. Starten Sie cecwagent neu, um es zu entladen.`,
       settingsForm: {
         secretStoredAs: (env: string) =>
           `Wird in der .env des Agenten als ${env} gespeichert, nie in config.yaml; leer lassen, um den aktuellen Wert zu behalten.`
@@ -470,11 +470,11 @@ export const deRedesign: RedesignOverlay = {
     },
     gatewayRunning: 'Messaging läuft',
     gatewayStopped: 'Messaging gestoppt',
-    restartGateway: 'cecwhermes neu starten',
-    gatewayRestartFailed: 'cecwhermes-Neustart fehlgeschlagen.',
-    sharedGatewayRestartTitle: 'cecwhermes für alle Agenten neu starten?',
+    restartGateway: 'cecwagent neu starten',
+    gatewayRestartFailed: 'cecwagent-Neustart fehlgeschlagen.',
+    sharedGatewayRestartTitle: 'cecwagent für alle Agenten neu starten?',
     sharedGatewayRestartDescription: bots => `Alle Agenten auf diesem Gerät verbinden sich neu: ${bots}`,
-    sharedGatewayRestarted: count => `cecwhermes neu gestartet (${count} ${count === 1 ? 'Agent' : 'Agenten'})`,
+    sharedGatewayRestarted: count => `cecwagent neu gestartet (${count} ${count === 1 ? 'Agent' : 'Agenten'})`,
     searchPlaceholder: 'Chats, Ansichten und Aktionen durchsuchen',
     goToSession: 'Zum Chat gehen',
     newSessionInProject: project => `Neuer Chat in ${project}`,
@@ -492,7 +492,7 @@ export const deRedesign: RedesignOverlay = {
     exportSession: 'Chat exportieren',
     deleteSession: 'Chat löschen',
     noSessions: 'Noch keine Chats.',
-    hermesActiveSessions: (version, count) => `cecwhermes ${version} · Aktive Chats ${count}`,
+    hermesActiveSessions: (version, count) => `cecwagent ${version} · Aktive Chats ${count}`,
     maintenance: {
       backupDesc: 'Konfiguration, Memories, Skills und Chats als ZIP packen',
       resetUser: 'Benutzerprofil zurücksetzen'
@@ -502,24 +502,24 @@ export const deRedesign: RedesignOverlay = {
     states: {
       gateway_stopped: 'Messaging gestoppt'
     },
-    hintPendingRestart: 'Starten Sie cecwhermes über die Statusleiste neu, um diese Änderung zu übernehmen.',
+    hintPendingRestart: 'Starten Sie cecwagent über die Statusleiste neu, um diese Änderung zu übernehmen.',
     sharedListenerUrl: 'Erreichbar unter',
-    hintGatewayStopped: 'Starten Sie cecwhermes über die Statusleiste, um die Verbindung herzustellen.',
+    hintGatewayStopped: 'Starten Sie cecwagent über die Statusleiste, um die Verbindung herzustellen.',
     gatewayStopped: 'Messaging gestoppt',
-    restartToApply: 'Diese Änderung wird nach einem cecwhermes-Neustart wirksam.',
-    restartToReconnect: 'Neue Zugangsdaten werden nach einem cecwhermes-Neustart wirksam.',
-    appliedLive: 'Ohne Neustart von cecwhermes angewendet.',
-    connectingLive: 'cecwhermes verbindet sich mit den neuen Zugangsdaten.',
-    restartNeeded: 'Gespeichert. Starten Sie cecwhermes neu, damit die neuen Einstellungen wirksam werden.',
+    restartToApply: 'Diese Änderung wird nach einem cecwagent-Neustart wirksam.',
+    restartToReconnect: 'Neue Zugangsdaten werden nach einem cecwagent-Neustart wirksam.',
+    appliedLive: 'Ohne Neustart von cecwagent angewendet.',
+    connectingLive: 'cecwagent verbindet sich mit den neuen Zugangsdaten.',
+    restartNeeded: 'Gespeichert. Starten Sie cecwagent neu, damit die neuen Einstellungen wirksam werden.',
     restartFailedManual:
-      'cecwhermes-Neustart fehlgeschlagen – starten Sie cecwhermes manuell neu und prüfen Sie die cecwhermes-Logs.',
+      'cecwagent-Neustart fehlgeschlagen – starten Sie cecwagent manuell neu und prüfen Sie die cecwagent-Logs.',
     relayLink: {
       managedNote: (platform: string) =>
-        `Team Gateway übernimmt auf dieser Instanz das Messaging, daher schaltet cecwhermes die direkte ${platform}-Verbindung bei jedem Start ab. Um sie parallel zum Relay zu betreiben, setze GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in der Umgebung von cecwhermes (eine direkte Verbindung verhindert das Herunterskalieren auf null und kann Nachrichten doppelt zustellen).`
+        `Team Gateway übernimmt auf dieser Instanz das Messaging, daher schaltet cecwagent die direkte ${platform}-Verbindung bei jedem Start ab. Um sie parallel zum Relay zu betreiben, setze GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in der Umgebung von cecwagent (eine direkte Verbindung verhindert das Herunterskalieren auf null und kann Nachrichten doppelt zustellen).`
     },
     telegramQr: {
-      savedRestarting: 'Telegram gespeichert; cecwhermes wird neu gestartet…',
-      savedRestartFailed: detail => `Telegram gespeichert; cecwhermes-Neustart fehlgeschlagen${detail}`
+      savedRestarting: 'Telegram gespeichert; cecwagent wird neu gestartet…',
+      savedRestartFailed: detail => `Telegram gespeichert; cecwagent-Neustart fehlgeschlagen${detail}`
     },
     fieldCopy: {
       DISCORD_HOME_CHANNEL: {
@@ -533,12 +533,12 @@ export const deRedesign: RedesignOverlay = {
   webhooks: {
     disabledBody:
       'Webhooks funktionieren unabhängig von Chat-Kanälen. Aktivieren Sie sie hier, um eingehende HTTP-Events anzunehmen; Chat-Kanäle werden nur benötigt, wenn ein Abonnement an Telegram, Discord, Slack oder einen anderen Kanal zustellt.',
-    restarting: 'cecwhermes wird neu gestartet …',
+    restarting: 'cecwagent wird neu gestartet …',
     restartNeeded:
-      'Webhooks sind aktiviert, aber cecwhermes braucht vor dem Onlinegehen des Empfängers noch einen Neustart.',
-    restartGateway: 'cecwhermes neu starten',
-    restartFailed: (detail: string) => `cecwhermes-Neustart fehlgeschlagen${detail}`,
-    enabledRestarting: 'Webhooks aktiviert; cecwhermes wird neu gestartet …'
+      'Webhooks sind aktiviert, aber cecwagent braucht vor dem Onlinegehen des Empfängers noch einen Neustart.',
+    restartGateway: 'cecwagent neu starten',
+    restartFailed: (detail: string) => `cecwagent-Neustart fehlgeschlagen${detail}`,
+    enabledRestarting: 'Webhooks aktiviert; cecwagent wird neu gestartet …'
   },
   profiles: {
     close: 'Agenten schließen',
@@ -554,7 +554,7 @@ export const deRedesign: RedesignOverlay = {
     failedImport: 'Agent konnte nicht importiert werden',
     failedExport: 'Agent konnte nicht exportiert werden',
     exportNeedsHost: name =>
-      `Der Browser kann kein Agentenarchiv speichern. Führe auf dem Rechner mit cecwhermes aus: hermes profile export ${name}`,
+      `Der Browser kann kein Agentenarchiv speichern. Führe auf dem Rechner mit cecwagent aus: hermes profile export ${name}`,
     allProfiles: 'Alle Agenten',
     showAllProfiles: 'Alle Agenten anzeigen',
     manageProfiles: 'Agenten verwalten…',
@@ -563,13 +563,13 @@ export const deRedesign: RedesignOverlay = {
       allOnGateway: 'Alle Agenten auf diesem Rechner',
       gateway: gateway => `Agenten auf ${gateway}`,
       localDevice:
-        'Dieses Gerät (lokales Backend — installiert cecwhermes, falls es fehlt, sonst öffnet es einen neuen Chat)',
+        'Dieses Gerät (lokales Backend — installiert cecwagent, falls es fehlt, sonst öffnet es einen neuen Chat)',
       installDeviceDesc:
-        'cecwhermes wird lokal installiert und danach ein neuer Chat auf diesem Computer geöffnet. Ohne Bestätigung startet keine Installation.'
+        'cecwagent wird lokal installiert und danach ein neuer Chat auf diesem Computer geöffnet. Ohne Bestätigung startet keine Installation.'
     },
     remoteOverride: {
       description:
-        'Chats mit diesem Agenten laufen auf dem von Ihnen festgelegten Remote-cecwhermes statt auf diesem Computer.',
+        'Chats mit diesem Agenten laufen auf dem von Ihnen festgelegten Remote-cecwagent statt auf diesem Computer.',
       collisionWarning: (label: string) =>
         `Ein Rechner mit dem Namen “${label}” existiert bereits in den Einstellungen. Diese Agenten-Verbindung ist davon getrennt und ändert ihn nicht.`,
       confirmTitle: 'Diesen Agenten mit einem Remote-Rechner verbinden?',
@@ -582,7 +582,7 @@ export const deRedesign: RedesignOverlay = {
     },
     defaultProfile: 'Standardagent',
     defaultDescription:
-      'Wird beim Öffnen von cecwhermes und für neue Chats verwendet. Bestehende Chats bleiben bei ihren Agenten.',
+      'Wird beim Öffnen von cecwagent und für neue Chats verwendet. Bestehende Chats bleiben bei ihren Agenten.',
     failedSetDefault: 'Der Standardagent konnte nicht festgelegt werden',
     noProfiles: 'Noch keine Agenten.',
     selectPrompt: 'Wählen Sie einen Agenten aus, um seine Details zu sehen.',
@@ -677,10 +677,10 @@ export const deRedesign: RedesignOverlay = {
     cronJobs: 'Routinen',
     storageCorrupt: {
       action:
-        'Beenden Sie cecwhermes für diesen Agenten und prüfen Sie die Datei dann, ohne sie zu ändern, oder stellen Sie einen Snapshot wieder her:',
+        'Beenden Sie cecwagent für diesen Agenten und prüfen Sie die Datei dann, ohne sie zu ändern, oder stellen Sie einen Snapshot wieder her:',
       title: 'Die Chat-Datenbank ist beschädigt',
       body: (profiles: string) =>
-        `cecwhermes kann nicht den gesamten Chat-Verlauf für ${profiles} lesen. Chats, die in dieser Liste fehlen, wurden nicht gelöscht; die Datei, in der sie gespeichert sind, ist beschädigt.`
+        `cecwagent kann nicht den gesamten Chat-Verlauf für ${profiles} lesen. Chats, die in dieser Liste fehlen, wurden nicht gelöscht; die Datei, in der sie gespeichert sind, ist beschädigt.`
     },
     projects: {
       createdInPreviousContext:
@@ -734,7 +734,7 @@ export const deRedesign: RedesignOverlay = {
       '/model': 'Modell für diesen Chat wechseln'
     },
     queueLostDiscardTip:
-      'cecwhermes wurde mitten im Turn neu gestartet und kann ihn nicht abschließen. Verwirf ihn, damit die eingereihten Turns dahinter laufen.',
+      'cecwagent wurde mitten im Turn neu gestartet und kann ihn nicht abschließen. Verwirf ihn, damit die eingereihten Turns dahinter laufen.',
     newSessionPlaceholders: [
       'Was bauen wir?',
       'Geben Sie dem Agenten eine Aufgabe',
@@ -754,26 +754,26 @@ export const deRedesign: RedesignOverlay = {
   },
   updates: {
     bundleOutOfSyncDesc:
-      'Die cecwhermes-Laufzeit wurde aktualisiert, die Desktop-App selbst ist aber noch ein älterer Build – neue Oberflächenfunktionen (wie der Agenten-Modus) fehlen, bis sie aktualisiert wird. Führen Sie das Update unten aus, um die App neu zu bauen. Falls das die Warnung nicht behebt, installieren Sie den neuesten Desktop-Installer neu.',
+      'Die cecwagent-Laufzeit wurde aktualisiert, die Desktop-App selbst ist aber noch ein älterer Build – neue Oberflächenfunktionen (wie der Agenten-Modus) fehlen, bis sie aktualisiert wird. Führen Sie das Update unten aus, um die App neu zu bauen. Falls das die Warnung nicht behebt, installieren Sie den neuesten Desktop-Installer neu.',
     applyStatus: {
       noReturn:
-        'Das Backend kam nicht wieder online. Das Update wurde möglicherweise nicht abgeschlossen — prüfen Sie den Rechner, auf dem cecwhermes läuft.'
+        'Das Backend kam nicht wieder online. Das Update wurde möglicherweise nicht abgeschlossen — prüfen Sie den Rechner, auf dem cecwagent läuft.'
     }
   },
   install: {
     setupChoiceDesc:
-      'Verbinden Sie diese App mit einem Rechner, auf dem cecwhermes bereits läuft, oder installieren Sie cecwhermes lokal auf diesem Computer.',
+      'Verbinden Sie diese App mit einem Rechner, auf dem cecwagent bereits läuft, oder installieren Sie cecwagent lokal auf diesem Computer.',
     remoteSetupDesc:
-      'Geben Sie die URL Ihres Rechners ein. cecwhermes erkennt, ob ein Token oder eine Browser-Anmeldung nötig ist.',
+      'Geben Sie die URL Ihres Rechners ein. cecwagent erkennt, ob ein Token oder eine Browser-Anmeldung nötig ist.',
     remoteUrlTitle: 'Rechner-URL',
     remoteUrlDesc:
-      'Verwenden Sie die Basis-URL von cecwhermes auf dem Rechner, bei Remote-Rechnern einschließlich https://.',
+      'Verwenden Sie die Basis-URL von cecwagent auf dem Rechner, bei Remote-Rechnern einschließlich https://.',
     probing: 'Authentifizierung des Rechners wird erkannt...',
-    probeError: 'Dieser Rechner mit cecwhermes konnte nicht erreicht werden.',
+    probeError: 'Dieser Rechner mit cecwagent konnte nicht erreicht werden.',
     authNeedsOauth: provider =>
       `Melden Sie sich mit ${provider} an, bevor Sie die Verbindung zu diesem Rechner testen.`,
     enterUrlFirst: 'Geben Sie zuerst eine Rechner-URL ein.',
-    tokenDesc: 'Fügen Sie das Session-Token aus der .env-Datei von cecwhermes auf dem Remote-Rechner ein.',
+    tokenDesc: 'Fügen Sie das Session-Token aus der .env-Datei von cecwagent auf dem Remote-Rechner ein.',
     incompleteSignInTest: 'Melden Sie sich an, bevor Sie die OAuth-geschützte Verbindung zu diesem Rechner testen.',
     incompleteTokenTest: 'Geben Sie ein Session-Token ein, bevor Sie die Verbindung zu diesem Rechner testen.',
     connectExistingDesc:
@@ -784,10 +784,10 @@ export const deRedesign: RedesignOverlay = {
       gateway: 'Rechner',
       reconnectGateway: 'Rechner neu verbinden',
       machineSettings: 'Rechner',
-      restartTitle: 'cecwhermes auf diesem Rechner neu starten?',
+      restartTitle: 'cecwagent auf diesem Rechner neu starten?',
       switchToMachine: 'Zu diesem Rechner wechseln',
       restartBody:
-        'Laufende Antworten auf diesem Rechner werden abgebrochen. cecwhermes ist in wenigen Sekunden zurück und verbindet sich selbst neu.'
+        'Laufende Antworten auf diesem Rechner werden abgebrochen. cecwagent ist in wenigen Sekunden zurück und verbindet sich selbst neu.'
     },
     approvalMode: {
       perProfile: 'Pro Agent',
@@ -795,7 +795,7 @@ export const deRedesign: RedesignOverlay = {
     },
     statusbar: {
       gateway: 'Rechner',
-      gatewayRestarting: 'cecwhermes wird neu gestartet…',
+      gatewayRestarting: 'cecwagent wird neu gestartet…',
       gatewayTitle: 'Rechner',
       cron: 'Routinen',
       openCron: 'Routinen öffnen',
@@ -860,13 +860,13 @@ export const deRedesign: RedesignOverlay = {
     approval: {
       access: {
         alwaysDescription:
-          'Der Ordner wird der Sandbox dieses Agenten hinzugefügt. cecwhermes fragt in keinem Chat mehr danach.'
+          'Der Ordner wird der Sandbox dieses Agenten hinzugefügt. cecwagent fragt in keinem Chat mehr danach.'
       },
       network: {
         alwaysDescription:
-          'Die Website wird den erlaubten Websites dieses Agenten hinzugefügt. cecwhermes fragt in keinem Chat mehr danach.'
+          'Die Website wird den erlaubten Websites dieses Agenten hinzugefügt. cecwagent fragt in keinem Chat mehr danach.'
       },
-      gatewayDisconnected: 'cecwhermes ist nicht verbunden',
+      gatewayDisconnected: 'cecwagent ist nicht verbunden',
       timedOutSystemLine:
         'Die Freigabe ist abgelaufen — der Befehl wurde nicht ausgeführt. Bitten Sie den Agenten, es erneut zu versuchen, oder erhöhen Sie das Limit unter Einstellungen → Sicherheit → Freigabe-Timeout.',
       allowSession: 'Für diesen Chat erlauben',
@@ -874,13 +874,13 @@ export const deRedesign: RedesignOverlay = {
         `Dies fügt das Muster „${pattern}“ Ihrer dauerhaften Zulassungsliste hinzu (~/.hermes/config.yaml). Der Agent fragt bei solchen Befehlen nicht mehr nach – weder in diesem noch in zukünftigen Chats.`
     },
     clarify: {
-      gatewayDisconnected: 'cecwhermes ist nicht verbunden'
+      gatewayDisconnected: 'cecwagent ist nicht verbunden'
     },
     catalogInstall: {
       targetProfile: (profile: string) => `Wird für Ihren Agenten ${profile} installiert`
     },
     mcpSetup: {
-      gatewayDisconnected: 'cecwhermes ist nicht verbunden',
+      gatewayDisconnected: 'cecwagent ist nicht verbunden',
       reloadFailed: 'Server gespeichert, aber das Neuladen der MCP-Tools schlug fehl — sie laden im nächsten Chat'
     },
     tool: {
@@ -901,7 +901,7 @@ export const deRedesign: RedesignOverlay = {
     }
   },
   prompts: {
-    gatewayDisconnected: 'cecwhermes ist nicht verbunden',
+    gatewayDisconnected: 'cecwagent ist nicht verbunden',
     sudoInstallDesc:
       'Der Agent benötigt Ihr sudo-Passwort, um die Pakete für den Agenten-Bildschirm (TigerVNC + Xfce) auf dem verbundenen Rechner zu installieren. Es wird nur an diesen Rechner gesendet.',
     sudoDesc:
@@ -922,12 +922,12 @@ export const deRedesign: RedesignOverlay = {
     newChatsProfile: name => `Neue Chats verwenden Agent ${name}.`,
     setProfileFailed: 'Agent konnte nicht gesetzt werden',
     resumeStrandedBody:
-      'Die Verbindung zu diesem Chat ist fehlgeschlagen, und automatische Wiederholungen wurden eingestellt. Prüfen Sie, ob cecwhermes auf dem Rechner läuft, und versuchen Sie es erneut.',
+      'Die Verbindung zu diesem Chat ist fehlgeschlagen, und automatische Wiederholungen wurden eingestellt. Prüfen Sie, ob cecwagent auf dem Rechner läuft, und versuchen Sie es erneut.',
     poolSlotTimeoutBody:
       'Alle Backend-Plätze für lokale Agenten sind belegt. Erhöhen Sie „Warme Agenten-Backends“ unter Einstellungen → Erweitert, oder versuchen Sie es erneut, nachdem ein inaktives Backend entfernt wurde.',
     handoff: {
       timedOut:
-        'cecwhermes konnte Ihre Messaging-Verbindung nicht erreichen. Starten Sie sie unter Einstellungen → Messaging und versuchen Sie die Übergabe dann erneut.'
+        'cecwagent konnte Ihre Messaging-Verbindung nicht erreichen. Starten Sie sie unter Einstellungen → Messaging und versuchen Sie die Übergabe dann erneut.'
     },
     sessionUnavailable: 'Chat nicht verfügbar',
     createSessionFailed: 'Neuer Chat konnte nicht erstellt werden',
@@ -978,7 +978,7 @@ export const deRedesign: RedesignOverlay = {
   firstRun: {
     guide: {
       upgradeRequired:
-        'cecwhermes auf diesem Rechner benötigt ein Update für die Einrichtung ohne Chat. Führen Sie auf dem Rechner hermes update aus, starten Sie cecwhermes neu und versuchen Sie es erneut. Ihre Chats bleiben unverändert.'
+        'cecwagent auf diesem Rechner benötigt ein Update für die Einrichtung ohne Chat. Führen Sie auf dem Rechner hermes update aus, starten Sie cecwagent neu und versuchen Sie es erneut. Ihre Chats bleiben unverändert.'
     },
     intro: {
       greeting: 'Hallo, ich bin Ihr Agent.'
@@ -996,7 +996,7 @@ export const deRedesign: RedesignOverlay = {
     emptyHelp: 'Claude Code- und Codex-Chats auf diesem Rechner werden hier angezeigt.',
     searchHelp: 'Versuchen Sie es mit einem anderen Titel oder Ordner, oder laden Sie weitere Chats.',
     more: 'Weitere Chats laden',
-    chooseHelp: 'Wählen Sie einen Chat, um seinen Verlauf zu lesen, bevor Sie ihn in cecwhermes übernehmen.'
+    chooseHelp: 'Wählen Sie einen Chat, um seinen Verlauf zu lesen, bevor Sie ihn in cecwagent übernehmen.'
   },
   titlebar: {
     searchTitle: 'Chats, Ansichten und Aktionen durchsuchen',
@@ -1035,12 +1035,12 @@ export const deRedesign: RedesignOverlay = {
   },
   freeTier: {
     busyBody: wait =>
-      `cecwhermes konnte Ihre Anmeldung nicht abschließen, weil der cecwhermes-Dienst ausgelastet ist. Versuchen Sie es in ${wait} erneut. Ihr Chat bleibt so lange erhalten.`,
+      `cecwagent konnte Ihre Anmeldung nicht abschließen, weil der cecwagent-Dienst ausgelastet ist. Versuchen Sie es in ${wait} erneut. Ihr Chat bleibt so lange erhalten.`,
     unreachableBody:
-      'cecwhermes konnte den cecwhermes-Dienst nicht erreichen, um Ihre Anmeldung abzuschließen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Ihr Chat bleibt erhalten.',
+      'cecwagent konnte den cecwagent-Dienst nicht erreichen, um Ihre Anmeldung abzuschließen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Ihr Chat bleibt erhalten.',
     setupFailed: {
       locked:
-        'Dieser Chat kann ohne Anmeldung nicht fortgesetzt werden. Melden Sie sich an oder legen Sie ein kostenloses cecwhermes-Konto an, um weiterzumachen.'
+        'Dieser Chat kann ohne Anmeldung nicht fortgesetzt werden. Melden Sie sich an oder legen Sie ein kostenloses cecwagent-Konto an, um weiterzumachen.'
     }
   },
   interfaceMode: {

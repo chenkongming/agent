@@ -18,23 +18,23 @@ export const esErrorCard: Pick<ThreadCopy, 'errorLayerBodies' | 'errorLayers' | 
     disk: 'Disco lleno',
     endpoint: 'No se puede conectar con tu servidor de modelos',
     gateway: 'No se pudo enviar tu mensaje',
-    generic: 'cecwhermes no pudo terminar esta respuesta',
+    generic: 'cecwagent no pudo terminar esta respuesta',
     provider: 'El servicio de IA devolvió un error',
-    runtime: 'cecwhermes tuvo un problema',
+    runtime: 'cecwagent tuvo un problema',
     streaming: 'La respuesta se cortó'
   },
   errorLayerBodies: {
     auth: 'El servicio de IA rechazó tu inicio de sesión. Revisa las credenciales de este proveedor y vuelve a enviar el mensaje.',
     billing: 'Tu cuenta no tiene créditos para este proveedor. Recarga o cambia de proveedor y vuelve a enviarlo.',
-    disk: 'Tu disco está lleno, así que cecwhermes no pudo guardar esta conversación. Libera espacio y reinténtalo.',
+    disk: 'Tu disco está lleno, así que cecwagent no pudo guardar esta conversación. Libera espacio y reinténtalo.',
     endpoint:
-      'cecwhermes no puede conectar con tu servidor de modelos personalizado. Comprueba que esté en ejecución y vuelve a enviar el mensaje.',
+      'cecwagent no puede conectar con tu servidor de modelos personalizado. Comprueba que esté en ejecución y vuelve a enviar el mensaje.',
     gateway:
-      'cecwhermes tuvo un problema interno al iniciar esta respuesta. Vuelve a enviar el mensaje; si sigue ocurriendo, envía un diagnóstico.',
-    generic: 'Algo salió mal mientras cecwhermes respondía. Reinténtalo o copia los detalles si sigue ocurriendo.',
+      'cecwagent tuvo un problema interno al iniciar esta respuesta. Vuelve a enviar el mensaje; si sigue ocurriendo, envía un diagnóstico.',
+    generic: 'Algo salió mal mientras cecwagent respondía. Reinténtalo o copia los detalles si sigue ocurriendo.',
     provider: 'El servicio de IA no pudo completar esta solicitud. Reinténtalo en un momento o cambia de proveedor.',
     runtime:
-      'cecwhermes tuvo un problema interno al iniciar esta respuesta. Vuelve a enviar el mensaje; si sigue ocurriendo, envía un diagnóstico.',
+      'cecwagent tuvo un problema interno al iniciar esta respuesta. Vuelve a enviar el mensaje; si sigue ocurriendo, envía un diagnóstico.',
     streaming: 'La conexión se cortó antes de que terminara la respuesta. Reinténtalo para enviarla de nuevo.'
   }
 }

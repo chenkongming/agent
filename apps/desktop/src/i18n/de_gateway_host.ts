@@ -4,9 +4,9 @@ import type { GatewayHostTranslations } from './types_gateway_host'
 export const deGatewayHost: GatewayHostTranslations = {
   unavailableTitle: 'Gateway-Einstellungen nicht verfügbar',
   unavailableDesc: 'Die Desktop-IPC-Brücke stellt keine Gateway-Einstellungen bereit.',
-  webappHostTitle: 'cecwhermes-Host',
+  webappHostTitle: 'cecwagent-Host',
   webappHostDesc:
-    'Die Webapp läuft immer auf dem cecwhermes-Host, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der cecwhermes-Desktop-App; andere Gateways werden über diesen Host erreicht.',
+    'Die Webapp läuft immer auf dem cecwagent-Host, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der cecwagent-Desktop-App; andere Gateways werden über diesen Host erreicht.',
   webappOauthPaste: {
     title: 'Anmeldung abschließen',
     description:
@@ -18,7 +18,7 @@ export const deGatewayHost: GatewayHostTranslations = {
   webAccess: {
     title: 'Webzugriff',
     intro:
-      'Öffne cecwhermes auf diesem Computer vom Handy oder einem anderen Computer aus, angemeldet mit deinem cecwhermes-Konto. Wer sich anmeldet, kann Befehle auf diesem Computer ausführen.',
+      'Öffne cecwagent auf diesem Computer vom Handy oder einem anderen Computer aus, angemeldet mit deinem cecwagent-Konto. Wer sich anmeldet, kann Befehle auf diesem Computer ausführen.',
     failed: 'Der Webzugriff konnte nicht geändert werden',
     running: 'Läuft',
     stopped: 'Gestoppt',
@@ -26,8 +26,8 @@ export const deGatewayHost: GatewayHostTranslations = {
     stopping: 'Wird gestoppt',
     restartNeeded: 'Neustart nötig',
     unavailable: 'Nicht verfügbar',
-    notRunningDetail: 'Starte ihn, um cecwhermes von einem anderen Gerät aus zu öffnen.',
-    needsNous: 'Melde dich zuerst unter Anbieter bei deinem cecwhermes-Konto an.',
+    notRunningDetail: 'Starte ihn, um cecwagent von einem anderen Gerät aus zu öffnen.',
+    needsNous: 'Melde dich zuerst unter Anbieter bei deinem cecwagent-Konto an.',
     runningLan: 'Öffne diese Adresse auf einem Gerät im selben Netzwerk.',
     runningPublic: 'Über deine URL bereitgestellt.',
     runningLocal:
@@ -45,7 +45,7 @@ export const deGatewayHost: GatewayHostTranslations = {
     startStages: {
       preparing: 'Die Web-App wird vorbereitet. Das Erstellen kann einige Minuten dauern.',
       building: 'Die Web-App wird erstellt. Das kann einige Minuten dauern.',
-      registering: 'Die cecwhermes-Anmeldung wird für diese Adresse eingerichtet.',
+      registering: 'Die cecwagent-Anmeldung wird für diese Adresse eingerichtet.',
       restarting: 'Das Gateway wird neu gestartet, um die Web-App bereitzustellen.'
     },
     startElapsed: time => `Verstrichene Zeit: ${time}`,
@@ -61,18 +61,18 @@ export const deGatewayHost: GatewayHostTranslations = {
     modePublicDetail: port =>
       `Eine HTTPS-Adresse, die du bereits betreibst, etwa Tailscale Serve oder ein Tunnel, die an http://127.0.0.1:${port} weiterleitet.`,
     multiAccount: providers =>
-      `Die Anmeldung über ${providers} kann mehr als ein Konto zulassen. Wer sich anmeldet, handelt als du, mit denselben Chats, demselben Gedächtnis, demselben Agenten und demselben Terminal. Gib jeder Person ein eigenes Profil oder eine eigene cecwhermes-Instanz.`,
-    multiAccountDocs: 'Ein Besitzer pro cecwhermes'
+      `Die Anmeldung über ${providers} kann mehr als ein Konto zulassen. Wer sich anmeldet, handelt als du, mit denselben Chats, demselben Gedächtnis, demselben Agenten und demselben Terminal. Gib jeder Person ein eigenes Profil oder eine eigene cecwagent-Instanz.`,
+    multiAccountDocs: 'Ein Besitzer pro cecwagent'
   },
   userDevice: {
     section: 'Dein Computer',
     title: 'Ausführung auf diesem Computer',
     description:
-      'Agenten auf deinen anderen Rechnern und in cecwhermes Cloud dürfen Befehle ausführen, Dateien lesen und bearbeiten und Apps auf diesem Computer nutzen. Die Befehlsfreigaben von cecwhermes gelten weiterhin.',
+      'Agenten auf deinen anderen Rechnern und in cecwagent Cloud dürfen Befehle ausführen, Dateien lesen und bearbeiten und Apps auf diesem Computer nutzen. Die Befehlsfreigaben von cecwagent gelten weiterhin.',
     modes: { off: 'Aus', ask: 'Jedes Mal fragen', always: 'Immer erlauben' },
     status: (os, shell) => `${os} · ${shell}`,
     noGitBash:
-      'Zum Ausführen von Befehlen wird Git for Windows benötigt. Installiere es von git-scm.com und starte cecwhermes neu.',
+      'Zum Ausführen von Befehlen wird Git for Windows benötigt. Installiere es von git-scm.com und starte cecwagent neu.',
     computerUseOn: 'Computersteuerung ist verfügbar.',
     computerUseOff: 'Computersteuerung ist auf diesem Computer nicht installiert.',
     failed: 'Einstellung konnte nicht geändert werden'

@@ -3,7 +3,7 @@ import type { TranslationOverrides } from './define-locale'
 export const zhHantDiagnostics = {
   notifications: {
     sharedProfileWarning:
-      '另一個 cecwhermes 安裝實例正在使用此設定檔。兩個實例共用此設定檔的設定和資料，因此變更可能發生衝突。你可以繼續使用，也可以在變更前關閉另一個實例。',
+      '另一個 cecwagent 安裝實例正在使用此設定檔。兩個實例共用此設定檔的設定和資料，因此變更可能發生衝突。你可以繼續使用，也可以在變更前關閉另一個實例。',
     region: '通知',
     hide: '隱藏',
     show: '顯示',
@@ -14,12 +14,12 @@ export const zhHantDiagnostics = {
     copyDetail: '複製詳情',
     copyDetailFailed: '無法複製通知詳情',
     backendOutOfDateTitle: '後端版本過舊',
-    backendOutOfDateMessage: '您的 cecwhermes 後端早於目前的桌面版本，可能無法正常運作。請更新以保持一致。',
+    backendOutOfDateMessage: '您的 cecwagent 後端早於目前的桌面版本，可能無法正常運作。請更新以保持一致。',
     desktopOutOfDateTitle: '應用程式版本過舊',
-    desktopOutOfDateMessage: '此 cecwhermes 應用程式早於所連接的後端，可能無法正常運作。請更新應用程式以保持一致。',
+    desktopOutOfDateMessage: '此 cecwagent 應用程式早於所連接的後端，可能無法正常運作。請更新應用程式以保持一致。',
     updateDesktopApp: '更新應用程式',
     installMethodUnsupportedTitle: '不受支援的安裝方式',
-    updateHermes: '更新 cecwhermes',
+    updateHermes: '更新 cecwagent',
     updateReadyTitle: '有可用更新',
     updateReadyMessage: count => `有 ${count} 項新變更可用。`,
     updateReadyMessageUnknown: '有新更新可用。',
@@ -37,14 +37,14 @@ export const zhHantDiagnostics = {
     },
     configIssues: {
       title: 'config.yaml 有問題',
-      message: (count: number) => `Hermes 在 config.yaml 中發現 ${count} 個問題。修正前這些設定可能會被忽略。`
+      message: (count: number) => `cecwagent 在 config.yaml 中發現 ${count} 個問題。修正前這些設定可能會被忽略。`
     },
     errors: {
       elevenLabsNeedsKey: 'ElevenLabs STT 需要 ELEVENLABS_API_KEY。',
       elevenLabsRejectedKey: 'ElevenLabs 拒絕了該 API 金鑰 (401)。',
       diskFull: '磁碟已滿 — 請騰出一些空間後再試。',
       gatewayAuthFailed: '閘道認證失敗 — 請檢查你的 API_SERVER_KEY。',
-      methodNotAllowed: '桌面後端拒絕了該請求 (405 Method Not Allowed)。請嘗試重新啟動 cecwhermes。',
+      methodNotAllowed: '桌面後端拒絕了該請求 (405 Method Not Allowed)。請嘗試重新啟動 cecwagent。',
       microphonePermission: '麥克風權限已被拒絕。',
       errorPage: (status: null | number) =>
         status === null ? '伺服器傳回了錯誤。請再試一次。' : `伺服器傳回了錯誤 (${status})。請再試一次。`,
@@ -88,8 +88,8 @@ export const zhHantDiagnostics = {
       denyAction: '拒絕',
       inputTitle: '需要輸入',
       inputTitleNamed: session => `需要輸入 — ${session}`,
-      inputBody: 'cecwhermes 正在等待你的回應。',
-      turnDoneTitle: 'cecwhermes 已完成',
+      inputBody: 'cecwagent 正在等待你的回應。',
+      turnDoneTitle: 'cecwagent 已完成',
       turnDoneBody: '訊息已完成。',
       turnErrorTitle: '本輪失敗',
       backgroundDoneTitle: '背景工作已完成',
@@ -99,9 +99,9 @@ export const zhHantDiagnostics = {
   },
 
   sendDiagnostics: {
-    title: '向 cecwhermes 傳送診斷資訊',
+    title: '向 cecwagent 傳送診斷資訊',
     privacyNotice:
-      '這會將偵錯套件上傳到 cecwhermes 內部儲存空間（並非公開貼上板）。內容包括系統資訊（作業系統、版本、服務商、已設定的 API 金鑰種類 — 絕不包含金鑰本身）以及完整的 agent、gateway 與桌面端日誌（每個最多 512 KB，很可能包含對話內容、工具輸出與檔案路徑）。上傳前會先遮罩機密資訊。僅 cecwhermes 員工與獲准的 Discord 版主可檢視，14 天後自動刪除。',
+      '這會將偵錯套件上傳到 cecwagent 內部儲存空間（並非公開貼上板）。內容包括系統資訊（作業系統、版本、服務商、已設定的 API 金鑰種類 — 絕不包含金鑰本身）以及完整的 agent、gateway 與桌面端日誌（每個最多 512 KB，很可能包含對話內容、工具輸出與檔案路徑）。上傳前會先遮罩機密資訊。僅 cecwagent 員工與獲准的 Discord 版主可檢視，14 天後自動刪除。',
     upload: '上傳',
     uploading: '上傳中…',
     cancel: '取消',
@@ -116,7 +116,7 @@ export const zhHantDiagnostics = {
     handoffLead: '在以下位置繼續討論:',
     links: {
       github: 'GitHub Issues',
-      portal: 'cecwhermes Cloud 支援',
+      portal: 'cecwagent Cloud 支援',
       discord: 'Discord'
     }
   },

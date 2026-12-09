@@ -2,9 +2,9 @@ import type { TranslationOverrides } from './define-locale'
 
 export const arDiagnostics = {
   sendDiagnostics: {
-    title: 'إرسال التشخيصات إلى cecwhermes',
+    title: 'إرسال التشخيصات إلى cecwagent',
     privacyNotice:
-      'سيؤدي هذا إلى رفع حزمة تصحيح إلى التخزين الداخلي لدى cecwhermes (ليست لصيقة عامة). تتضمن معلومات النظام (نظام التشغيل، الإصدارات، المزوّد، وأنواع مفاتيح API المُهيأة — وليس المفاتيح نفسها أبداً) والسجلات الكاملة للوكيل والبوابة وسطح المكتب (حتى 512 كيلوبايت لكل منها، ومن المرجح أن تحتوي على محتوى المحادثات ومخرجات الأدوات ومسارات الملفات). تُحجب الأسرار قبل الرفع. لا يمكن الاطلاع عليها إلا لموظفي cecwhermes ومشرفي Discord المعتمدين، وتُحذف تلقائياً بعد 14 يوماً.',
+      'سيؤدي هذا إلى رفع حزمة تصحيح إلى التخزين الداخلي لدى cecwagent (ليست لصيقة عامة). تتضمن معلومات النظام (نظام التشغيل، الإصدارات، المزوّد، وأنواع مفاتيح API المُهيأة — وليس المفاتيح نفسها أبداً) والسجلات الكاملة للوكيل والبوابة وسطح المكتب (حتى 512 كيلوبايت لكل منها، ومن المرجح أن تحتوي على محتوى المحادثات ومخرجات الأدوات ومسارات الملفات). تُحجب الأسرار قبل الرفع. لا يمكن الاطلاع عليها إلا لموظفي cecwagent ومشرفي Discord المعتمدين، وتُحذف تلقائياً بعد 14 يوماً.',
     upload: 'رفع',
     uploading: 'جارٍ الرفع…',
     cancel: 'إلغاء',
@@ -19,13 +19,13 @@ export const arDiagnostics = {
     handoffLead: 'تابع النقاش في:',
     links: {
       github: 'GitHub Issues',
-      portal: 'دعم بوابة cecwhermes',
+      portal: 'دعم بوابة cecwagent',
       discord: 'Discord'
     }
   },
   notifications: {
     sharedProfileWarning:
-      'تستخدم نسخة أخرى من cecwhermes هذا الملف الشخصي. تتشارك النسختان إعداداته وبياناته، لذا قد تتعارض التغييرات. يمكنك المتابعة أو إغلاق النسخة الأخرى قبل إجراء تغييرات.',
+      'تستخدم نسخة أخرى من cecwagent هذا الملف الشخصي. تتشارك النسختان إعداداته وبياناته، لذا قد تتعارض التغييرات. يمكنك المتابعة أو إغلاق النسخة الأخرى قبل إجراء تغييرات.',
     region: 'الإشعارات',
     hide: 'إخفاء',
     show: 'إظهار',
@@ -36,11 +36,11 @@ export const arDiagnostics = {
     copyDetail: 'نسخ التفاصيل',
     copyDetailFailed: 'تعذر نسخ تفاصيل الإشعار',
     backendOutOfDateTitle: 'الخلفية قديمة',
-    backendOutOfDateMessage: 'خلفية cecwhermes أقدم من إصدار سطح المكتب الحالي وقد لا تعمل كما يجب. حدثهما ليتوافقا.',
+    backendOutOfDateMessage: 'خلفية cecwagent أقدم من إصدار سطح المكتب الحالي وقد لا تعمل كما يجب. حدثهما ليتوافقا.',
     desktopOutOfDateTitle: 'التطبيق قديم',
-    desktopOutOfDateMessage: 'تطبيق cecwhermes أقدم من الخلفية المتصل بها وقد لا يعمل كما يجب. حدّث التطبيق ليتوافقا.',
+    desktopOutOfDateMessage: 'تطبيق cecwagent أقدم من الخلفية المتصل بها وقد لا يعمل كما يجب. حدّث التطبيق ليتوافقا.',
     updateDesktopApp: 'تحديث التطبيق',
-    updateHermes: 'تحديث cecwhermes',
+    updateHermes: 'تحديث cecwagent',
     updateReadyTitle: 'التحديث جاهز',
     updateReadyMessage: count => `${count} تغيير جديد متاح.`,
     updateReadyMessageUnknown: 'يتوفر تحديث جديد.',
@@ -58,13 +58,13 @@ export const arDiagnostics = {
     },
     configIssues: {
       title: 'مشكلات في config.yaml',
-      message: (count: number) => `عثر Hermes على ${count} من المشكلات في config.yaml. قد يتم تجاهل هذه الإعدادات حتى يتم إصلاحها.`
+      message: (count: number) => `عثر cecwagent على ${count} من المشكلات في config.yaml. قد يتم تجاهل هذه الإعدادات حتى يتم إصلاحها.`
     },
     errors: {
       elevenLabsNeedsKey: 'يتطلب ElevenLabs STT المفتاح ELEVENLABS_API_KEY.',
       elevenLabsRejectedKey: 'رفض ElevenLabs مفتاح API (401).',
       diskFull: 'القرص ممتلئ — حرّر مساحة ثم أعد المحاولة.',
-      methodNotAllowed: 'رفضت خلفية سطح المكتب هذا الطلب (405 Method Not Allowed). جرب إعادة تشغيل cecwhermes.',
+      methodNotAllowed: 'رفضت خلفية سطح المكتب هذا الطلب (405 Method Not Allowed). جرب إعادة تشغيل cecwagent.',
       microphonePermission: 'تم رفض إذن الميكروفون.',
       errorPage: (status: null | number) =>
         status === null ? 'أعاد الخادم خطأً. حاول مرة أخرى.' : `أعاد الخادم خطأً (${status}). حاول مرة أخرى.`,
@@ -108,8 +108,8 @@ export const arDiagnostics = {
       denyAction: 'رفض',
       inputTitle: 'مطلوب إدخال',
       inputTitleNamed: session => `مطلوب إدخال — ${session}`,
-      inputBody: 'ينتظر cecwhermes ردّك.',
-      turnDoneTitle: 'أنهى cecwhermes',
+      inputBody: 'ينتظر cecwagent ردّك.',
+      turnDoneTitle: 'أنهى cecwagent',
       turnDoneBody: 'اكتملت الرسالة.',
       turnErrorTitle: 'فشلت الجولة',
       backgroundDoneTitle: 'انتهت المهمة في الخلفية',

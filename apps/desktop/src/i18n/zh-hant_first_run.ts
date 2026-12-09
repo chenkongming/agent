@@ -2,10 +2,10 @@ import type { FirstRunCopy } from './types_first_run'
 
 export const zhHantFirstRun: FirstRunCopy = {
   guide: {
-    title: '設定 cecwhermes',
+    title: '設定 cecwagent',
     resume: '繼續設定',
     upgradeRequired:
-      '此機器上的 cecwhermes 需要更新才能進行無工作階段設定。請在該機器上執行 hermes update，重新啟動 cecwhermes，然後重試。你的聊天保持不變。',
+      '此機器上的 cecwagent 需要更新才能進行無工作階段設定。請在該機器上執行 hermes update，重新啟動 cecwagent，然後重試。你的聊天保持不變。',
     intro: '完成幾項可選的偏好設定後，即可正常聊天。設定過程不會建立對話。',
     appearance: '外觀',
     model: '選擇模型',
@@ -57,7 +57,7 @@ export const zhHantFirstRun: FirstRunCopy = {
     notNow: '暫時不要'
   },
   intro: {
-    greeting: '你好，我是 cecwhermes。',
+    greeting: '你好，我是 cecwagent。',
     plan: '我們先幫你把一切設定好，然後一起做點很酷的事。'
   },
   rerun: {

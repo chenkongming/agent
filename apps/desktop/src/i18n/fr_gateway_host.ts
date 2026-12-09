@@ -4,9 +4,9 @@ import type { GatewayHostTranslations } from './types_gateway_host'
 export const frGatewayHost: GatewayHostTranslations = {
   unavailableTitle: 'Paramètres du gateway indisponibles',
   unavailableDesc: "Le pont IPC du desktop n'expose pas les paramètres du gateway.",
-  webappHostTitle: 'Hôte cecwhermes',
+  webappHostTitle: 'Hôte cecwagent',
   webappHostDesc:
-    'La Webapp s’exécute toujours sur l’hôte cecwhermes qui la sert. Les connexions enregistrées ci-dessous sont la liste de cette machine, partagée avec l’app cecwhermes ; les autres passerelles sont atteintes via cet hôte.',
+    'La Webapp s’exécute toujours sur l’hôte cecwagent qui la sert. Les connexions enregistrées ci-dessous sont la liste de cette machine, partagée avec l’app cecwagent ; les autres passerelles sont atteintes via cet hôte.',
   webappOauthPaste: {
     title: 'Terminer la connexion',
     description:
@@ -18,7 +18,7 @@ export const frGatewayHost: GatewayHostTranslations = {
   webAccess: {
     title: 'Accès web',
     intro:
-      'Ouvrez cecwhermes sur cet ordinateur depuis votre téléphone ou un autre ordinateur, avec votre compte cecwhermes. Toute personne connectée peut exécuter des commandes sur cet ordinateur.',
+      'Ouvrez cecwagent sur cet ordinateur depuis votre téléphone ou un autre ordinateur, avec votre compte cecwagent. Toute personne connectée peut exécuter des commandes sur cet ordinateur.',
     failed: "Impossible de modifier l'accès web",
     running: 'En cours',
     stopped: 'Arrêté',
@@ -26,8 +26,8 @@ export const frGatewayHost: GatewayHostTranslations = {
     stopping: 'Arrêt en cours',
     restartNeeded: 'Redémarrage requis',
     unavailable: 'Indisponible',
-    notRunningDetail: 'Démarrez-le pour ouvrir cecwhermes depuis un autre appareil.',
-    needsNous: "Connectez-vous d'abord à votre compte cecwhermes dans Fournisseurs.",
+    notRunningDetail: 'Démarrez-le pour ouvrir cecwagent depuis un autre appareil.',
+    needsNous: "Connectez-vous d'abord à votre compte cecwagent dans Fournisseurs.",
     runningLan: 'Ouvrez cette adresse sur un appareil du même réseau.',
     runningPublic: 'Servi via votre URL.',
     runningLocal:
@@ -44,7 +44,7 @@ export const frGatewayHost: GatewayHostTranslations = {
     startStages: {
       preparing: "Préparation de l'application web. Sa compilation peut prendre quelques minutes.",
       building: "Compilation de l'application web. Cela peut prendre quelques minutes.",
-      registering: 'Configuration de la connexion cecwhermes pour cette adresse.',
+      registering: 'Configuration de la connexion cecwagent pour cette adresse.',
       restarting: "Redémarrage de la passerelle pour servir l'application web."
     },
     startElapsed: time => `Temps écoulé : ${time}`,
@@ -61,18 +61,18 @@ export const frGatewayHost: GatewayHostTranslations = {
     modePublicDetail: port =>
       `Une adresse HTTPS que vous gérez déjà, comme Tailscale Serve ou un tunnel, redirigée vers http://127.0.0.1:${port}.`,
     multiAccount: providers =>
-      `La connexion via ${providers} peut admettre plus d'un compte. Toute personne connectée agit en votre nom, avec les mêmes discussions, la même mémoire, le même agent et le même terminal. Donnez à chacun son propre profil ou sa propre instance cecwhermes.`,
-    multiAccountDocs: 'Un seul propriétaire par cecwhermes'
+      `La connexion via ${providers} peut admettre plus d'un compte. Toute personne connectée agit en votre nom, avec les mêmes discussions, la même mémoire, le même agent et le même terminal. Donnez à chacun son propre profil ou sa propre instance cecwagent.`,
+    multiAccountDocs: 'Un seul propriétaire par cecwagent'
   },
   userDevice: {
     section: 'Votre ordinateur',
     title: 'Exécution sur cet ordinateur',
     description:
-      'Autorisez les agents de vos autres machines et de cecwhermes Cloud à exécuter des commandes, lire et modifier des fichiers et utiliser des apps sur cet ordinateur. Les approbations de commandes de cecwhermes s’appliquent toujours.',
+      'Autorisez les agents de vos autres machines et de cecwagent Cloud à exécuter des commandes, lire et modifier des fichiers et utiliser des apps sur cet ordinateur. Les approbations de commandes de cecwagent s’appliquent toujours.',
     modes: { off: 'Désactivé', ask: 'Demander à chaque fois', always: 'Toujours autoriser' },
     status: (os, shell) => `${os} · ${shell}`,
     noGitBash:
-      'Git for Windows est nécessaire pour exécuter des commandes ici. Installez-le depuis git-scm.com, puis redémarrez cecwhermes.',
+      'Git for Windows est nécessaire pour exécuter des commandes ici. Installez-le depuis git-scm.com, puis redémarrez cecwagent.',
     computerUseOn: 'Le contrôle de l’ordinateur est disponible.',
     computerUseOff: 'Le contrôle de l’ordinateur n’est pas installé sur cet ordinateur.',
     failed: 'Impossible de modifier ce réglage'

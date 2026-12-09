@@ -4,8 +4,8 @@ import type { UninstallSectionTranslations } from './types_uninstall_section'
 export const enUninstallSection: UninstallSectionTranslations = {
   dangerZone: 'Danger zone',
   checkingInstalled: 'Checking what’s installed…',
-  uninstallHermes: 'Uninstall cecwhermes',
-  managedBody: 'This install is managed by your system, so cecwhermes cannot remove itself.',
+  uninstallHermes: 'Uninstall cecwagent',
+  managedBody: 'This install is managed by your system, so cecwagent cannot remove itself.',
   dataKept: path => `Your config, chats, and secrets live in ${path}. Removing the app does not delete them.`,
   openAppsSettings: 'Open Apps settings',
   chooseHowMuch:
@@ -19,18 +19,18 @@ export const enUninstallSection: UninstallSectionTranslations = {
   options: {
     gui: {
       title: 'Uninstall Chat GUI only',
-      description: 'Remove this desktop app. The cecwhermes agent, your config, and chats all stay.',
+      description: 'Remove this desktop app. The cecwagent agent, your config, and chats all stay.',
       consequence: 'the desktop Chat GUI (this app and its data)'
     },
     lite: {
       title: 'Uninstall GUI + agent, keep my data',
-      description: 'Remove the app and the cecwhermes agent, but keep config, chats, and secrets for a future reinstall.',
-      consequence: 'the Chat GUI and the cecwhermes agent (config, chats, and secrets are kept)'
+      description: 'Remove the app and the cecwagent agent, but keep config, chats, and secrets for a future reinstall.',
+      consequence: 'the Chat GUI and the cecwagent agent (config, chats, and secrets are kept)'
     },
     full: {
       title: 'Uninstall everything',
       description: 'Remove the app, the agent, and all user data — config, chats, scheduled jobs, secrets, logs.',
-      consequence: 'EVERYTHING — the Chat GUI, the cecwhermes agent, and all of your config, chats, secrets, and logs'
+      consequence: 'EVERYTHING — the Chat GUI, the cecwagent agent, and all of your config, chats, secrets, and logs'
     }
   }
 }

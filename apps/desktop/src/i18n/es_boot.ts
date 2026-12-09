@@ -3,54 +3,54 @@ import type { TranslationOverrides } from './define-locale'
 // The boot screen's copy (including the update-hold screen), composed by es.ts.
 export const esBoot = {
   boot: {
-    ready: 'cecwhermes está listo',
+    ready: 'cecwagent está listo',
     desktopBootFailedWithMessage: message => `Falló el arranque del escritorio: ${message}`,
     steps: {
       connectingGateway: 'Conectando el gateway de escritorio en vivo',
-      loadingSettings: 'Cargando la configuración de cecwhermes',
+      loadingSettings: 'Cargando la configuración de cecwagent',
       loadingSessions: 'Cargando sesiones recientes',
-      retryingRemoteBackend: 'Reconectando al backend remoto de cecwhermes…',
+      retryingRemoteBackend: 'Reconectando al backend remoto de cecwagent…',
       startingDesktopConnection: 'Iniciando la conexión de escritorio',
-      startingHermesDesktop: 'Iniciando cecwhermes…'
+      startingHermesDesktop: 'Iniciando cecwagent…'
     },
     // Los textos de arranque de la Webapp: una pestaña del navegador no nombra la app de escritorio (lib/boot-copy).
     webapp: {
-      ready: 'cecwhermes está listo',
+      ready: 'cecwagent está listo',
       steps: {
         startingConnection: 'Iniciando la conexión',
-        startingHermes: 'Iniciando cecwhermes…'
+        startingHermes: 'Iniciando cecwagent…'
       }
     },
     errors: {
       backgroundExited:
         'El servicio que ejecuta tus chats se cerró de forma inesperada. Reinícialo para continuar; tus chats y ajustes están a salvo.',
-      backgroundExitedDuringStartup: 'cecwhermes se detuvo justo después de iniciarse.',
-      backendStopped: 'cecwhermes dejó de funcionar en segundo plano',
-      restartHermes: 'Reiniciar cecwhermes',
+      backgroundExitedDuringStartup: 'cecwagent se detuvo justo después de iniciarse.',
+      backendStopped: 'cecwagent dejó de funcionar en segundo plano',
+      restartHermes: 'Reiniciar cecwagent',
       openLogs: 'Abrir registros',
-      desktopBootFailed: 'cecwhermes no pudo iniciarse',
-      gatewayConnectionLost: 'cecwhermes perdió la conexión',
+      desktopBootFailed: 'cecwagent no pudo iniciarse',
+      gatewayConnectionLost: 'cecwagent perdió la conexión',
       gatewayConnectionLostDetail:
         'Seguimos intentando reconectar. Puedes seguir leyendo y escribiendo borradores. Si continúa, reconecta ahora o revisa los ajustes de conexión.',
       reconnectNow: 'Reconectar ahora',
       connectionSettings: 'Configuración de conexión',
-      gatewaySignInRequired: 'Tu cecwhermes remoto cerró tu sesión',
+      gatewaySignInRequired: 'Tu cecwagent remoto cerró tu sesión',
       gatewaySignInRequiredDetail: 'Vuelve a iniciar sesión para reconectar. Tus chats y ajustes están a salvo.',
       signInAgain: 'Volver a iniciar sesión',
-      ipcBridgeUnavailable: 'cecwhermes no pudo comunicarse con su propia capa en segundo plano. Reinicia la app.'
+      ipcBridgeUnavailable: 'cecwagent no pudo comunicarse con su propia capa en segundo plano. Reinicia la app.'
     },
     causes: {
-      exitedEarly: 'El servicio en segundo plano de cecwhermes se detuvo justo después de iniciarse.',
-      timedOut: 'El servicio en segundo plano de cecwhermes no respondió a tiempo.',
-      permission: 'cecwhermes no pudo escribir en su carpeta de datos (problema de permisos).',
-      diskFull: 'El disco está lleno, así que cecwhermes no pudo iniciarse.',
-      portInUse: 'Otro programa está usando el puerto de red que necesita cecwhermes.',
-      installMissing: 'Falta parte de la instalación de cecwhermes. Elige Reparar instalación para restaurarla.'
+      exitedEarly: 'El servicio en segundo plano de cecwagent se detuvo justo después de iniciarse.',
+      timedOut: 'El servicio en segundo plano de cecwagent no respondió a tiempo.',
+      permission: 'cecwagent no pudo escribir en su carpeta de datos (problema de permisos).',
+      diskFull: 'El disco está lleno, así que cecwagent no pudo iniciarse.',
+      portInUse: 'Otro programa está usando el puerto de red que necesita cecwagent.',
+      installMissing: 'Falta parte de la instalación de cecwagent. Elige Reparar instalación para restaurarla.'
     },
     failure: {
-      title: 'cecwhermes no pudo iniciarse',
+      title: 'cecwagent no pudo iniciarse',
       description:
-        'El servicio en segundo plano de cecwhermes no arrancó. Prueba uno de los pasos de recuperación de abajo. Nada de esto elimina tus chats ni tus ajustes.',
+        'El servicio en segundo plano de cecwagent no arrancó. Prueba uno de los pasos de recuperación de abajo. Nada de esto elimina tus chats ni tus ajustes.',
       details: 'Detalles',
       remoteTitle: 'Se requiere iniciar sesión en el gateway remoto',
       remoteDescription:
@@ -66,11 +66,11 @@ export const esBoot = {
         `Cierra la sesión guardada del navegador remoto y abre ${signInLabel}. Usa el gateway local para cambiar al backend incluido.`,
       signOutAndSignIn: 'Cerrar sesión e iniciar sesión',
       remoteFailureHint: 'Revisa la URL e inicia sesión en Configuración del gateway, o cambia al gateway local.',
-      cloudDownTitle: 'El agente de cecwhermes Cloud no está disponible',
+      cloudDownTitle: 'El agente de cecwagent Cloud no está disponible',
       cloudDownDescription:
-        'El agente en la nube administrado por cecwhermes al que se conecta este gateway devuelve un error de servidor. No se puede reiniciar desde aquí: revisa su estado, cambia al gateway local o pide ayuda.',
+        'El agente en la nube administrado por cecwagent al que se conecta este gateway devuelve un error de servidor. No se puede reiniciar desde aquí: revisa su estado, cambia al gateway local o pide ayuda.',
       cloudDownHint:
-        'Los botones de abajo abren el cecwhermes Cloud (estado y controles de la instancia) y nuestro Discord para obtener ayuda.',
+        'Los botones de abajo abren el cecwagent Cloud (estado y controles de la instancia) y nuestro Discord para obtener ayuda.',
       cloudDownCheckPortal: 'Ver el estado en el Portal',
       cloudDownDiscord: 'Pedir ayuda en Discord',
       hideRecentLogs: 'Ocultar registros recientes',
@@ -86,30 +86,30 @@ export const esBoot = {
       identityProvider: 'tu proveedor de identidad'
     },
     updateHold: {
-      title: 'Una actualización anterior todavía retiene cecwhermes',
-      titleUnverified: 'cecwhermes no puede confirmar que la última actualización terminó',
+      title: 'Una actualización anterior todavía retiene cecwagent',
+      titleUnverified: 'cecwagent no puede confirmar que la última actualización terminó',
       description:
-        'cecwhermes espera antes de iniciar para no cargar archivos que una actualización quizá todavía esté cambiando. Se inicia solo en cuanto termine la retención.',
+        'cecwagent espera antes de iniciar para no cargar archivos que una actualización quizá todavía esté cambiando. Se inicia solo en cuanto termine la retención.',
       heldByProcess: pid =>
-        `La actualización (proceso ${pid}) terminó, pero un proceso que inició todavía retiene la instalación de cecwhermes.`,
-      heldUnknown: 'Una actualización terminó, pero un proceso que inició todavía retiene la instalación de cecwhermes.',
+        `La actualización (proceso ${pid}) terminó, pero un proceso que inició todavía retiene la instalación de cecwagent.`,
+      heldUnknown: 'Una actualización terminó, pero un proceso que inició todavía retiene la instalación de cecwagent.',
       unverified:
-        'El asistente de actualización no pudo comprobar quién tiene la instalación de cecwhermes. cecwhermes sigue comprobando.',
+        'El asistente de actualización no pudo comprobar quién tiene la instalación de cecwagent. cecwagent sigue comprobando.',
       since: time => `Esperando desde ${time}`,
       lastChecked: time => `Última comprobación ${time}`,
       recoveryHint:
-        'Esto suele resolverse en unos minutos. Si no: cierra cecwhermes, termina los procesos git o hermes que queden (o reinicia el equipo) y vuelve a abrir cecwhermes.',
+        'Esto suele resolverse en unos minutos. Si no: cierra cecwagent, termina los procesos git o hermes que queden (o reinicia el equipo) y vuelve a abrir cecwagent.',
       checkAgain: 'Comprobar de nuevo',
-      quit: 'Salir de cecwhermes',
+      quit: 'Salir de cecwagent',
       openLogs: 'Abrir registros',
       startAnyway: 'Iniciar de todos modos…',
-      confirmTitle: '¿Iniciar cecwhermes mientras la actualización todavía lo retiene?',
+      confirmTitle: '¿Iniciar cecwagent mientras la actualización todavía lo retiene?',
       confirmBody:
-        'El proceso de actualización restante quizá siga cambiando archivos de cecwhermes. Iniciar ahora puede cargar una instalación a medio actualizar, que puede no funcionar hasta que vuelvas a ejecutar la actualización. cecwhermes registra esta decisión y deja el marcador de actualización en su lugar.',
+        'El proceso de actualización restante quizá siga cambiando archivos de cecwagent. Iniciar ahora puede cargar una instalación a medio actualizar, que puede no funcionar hasta que vuelvas a ejecutar la actualización. cecwagent registra esta decisión y deja el marcador de actualización en su lugar.',
       confirmKeepWaiting: 'Seguir esperando',
       confirmStart: 'Iniciar de todos modos',
       startAnywayRefused:
-        'Lo que retiene la instalación cambió antes de que cecwhermes pudiera iniciar. Revísalo e inténtalo de nuevo.'
+        'Lo que retiene la instalación cambió antes de que cecwagent pudiera iniciar. Revísalo e inténtalo de nuevo.'
     }
   }
 } satisfies Pick<TranslationOverrides, 'boot'>

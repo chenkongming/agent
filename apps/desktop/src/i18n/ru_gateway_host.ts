@@ -4,9 +4,9 @@ import type { GatewayHostTranslations } from './types_gateway_host'
 export const ruGatewayHost: GatewayHostTranslations = {
   unavailableTitle: 'Настройки шлюза недоступны',
   unavailableDesc: 'IPC-мост приложения не предоставляет настройки шлюза.',
-  webappHostTitle: 'Хост cecwhermes',
+  webappHostTitle: 'Хост cecwagent',
   webappHostDesc:
-    'Webapp всегда работает на хосте cecwhermes, который её обслуживает. Сохранённые подключения ниже — список этого компьютера, общий с приложением cecwhermes; другие шлюзы доступны через этот хост.',
+    'Webapp всегда работает на хосте cecwagent, который её обслуживает. Сохранённые подключения ниже — список этого компьютера, общий с приложением cecwagent; другие шлюзы доступны через этот хост.',
   webappOauthPaste: {
     title: 'Завершить вход',
     description:
@@ -18,7 +18,7 @@ export const ruGatewayHost: GatewayHostTranslations = {
   webAccess: {
     title: 'Веб-доступ',
     intro:
-      'Откройте cecwhermes этого компьютера с телефона или другого компьютера, войдя через аккаунт cecwhermes. Вошедший может запускать команды на этом компьютере.',
+      'Откройте cecwagent этого компьютера с телефона или другого компьютера, войдя через аккаунт cecwagent. Вошедший может запускать команды на этом компьютере.',
     failed: 'Не удалось изменить веб-доступ',
     running: 'Работает',
     stopped: 'Остановлен',
@@ -26,8 +26,8 @@ export const ruGatewayHost: GatewayHostTranslations = {
     stopping: 'Останавливается',
     restartNeeded: 'Нужен перезапуск',
     unavailable: 'Недоступен',
-    notRunningDetail: 'Запустите его, чтобы открыть cecwhermes с другого устройства.',
-    needsNous: 'Сначала войдите в аккаунт cecwhermes в разделе «Провайдеры».',
+    notRunningDetail: 'Запустите его, чтобы открыть cecwagent с другого устройства.',
+    needsNous: 'Сначала войдите в аккаунт cecwagent в разделе «Провайдеры».',
     runningLan: 'Откройте этот адрес на устройстве в той же сети.',
     runningPublic: 'Доступен через ваш URL.',
     runningLocal:
@@ -45,7 +45,7 @@ export const ruGatewayHost: GatewayHostTranslations = {
     startStages: {
       preparing: 'Готовим веб-приложение. Сборка может занять несколько минут.',
       building: 'Собираем веб-приложение. Это может занять несколько минут.',
-      registering: 'Настраиваем вход через cecwhermes для этого адреса.',
+      registering: 'Настраиваем вход через cecwagent для этого адреса.',
       restarting: 'Перезапускаем шлюз, чтобы открыть веб-приложение.'
     },
     startElapsed: time => `Прошло: ${time}`,
@@ -60,18 +60,18 @@ export const ruGatewayHost: GatewayHostTranslations = {
     modePublicDetail: port =>
       `Уже работающий HTTPS-адрес, например Tailscale Serve или туннель, который перенаправляет на http://127.0.0.1:${port}.`,
     multiAccount: providers =>
-      `Вход через ${providers} может пускать больше одной учётной записи. Каждый вошедший действует от вашего имени: те же чаты, память, агент и терминал. Дайте каждому человеку свой профиль или свой экземпляр cecwhermes.`,
-    multiAccountDocs: 'Один владелец на cecwhermes'
+      `Вход через ${providers} может пускать больше одной учётной записи. Каждый вошедший действует от вашего имени: те же чаты, память, агент и терминал. Дайте каждому человеку свой профиль или свой экземпляр cecwagent.`,
+    multiAccountDocs: 'Один владелец на cecwagent'
   },
   userDevice: {
     section: 'Ваш компьютер',
     title: 'Выполнение на этом компьютере',
     description:
-      'Разрешите агентам на других ваших машинах и в cecwhermes Cloud выполнять команды, читать и изменять файлы и пользоваться приложениями на этом компьютере. Подтверждения команд cecwhermes по-прежнему действуют.',
+      'Разрешите агентам на других ваших машинах и в cecwagent Cloud выполнять команды, читать и изменять файлы и пользоваться приложениями на этом компьютере. Подтверждения команд cecwagent по-прежнему действуют.',
     modes: { off: 'Выкл.', ask: 'Спрашивать каждый раз', always: 'Всегда разрешать' },
     status: (os, shell) => `${os} · ${shell}`,
     noGitBash:
-      'Для запуска команд здесь нужен Git for Windows. Установите его с git-scm.com и перезапустите cecwhermes.',
+      'Для запуска команд здесь нужен Git for Windows. Установите его с git-scm.com и перезапустите cecwagent.',
     computerUseOn: 'Управление компьютером доступно.',
     computerUseOff: 'Управление компьютером не установлено на этом компьютере.',
     failed: 'Не удалось изменить настройку'

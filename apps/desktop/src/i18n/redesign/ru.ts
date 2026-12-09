@@ -15,11 +15,11 @@ export const ruRedesign: RedesignOverlay = {
     collectedMilestones:
       'Настройка: какие шаги завершены, подключения провайдеров, сколько навыков, плагинов и регулярных задач',
     sending:
-      'Если вы делитесь, cecwhermes раз в день отправляет статистику в cecwhermes со случайным идентификатором этого агента. Кроме разовой отметки об установке cecwhermes, статистика до вашего согласия никогда не отправляется. Изменить это можно в любой момент в настройках.',
+      'Если вы делитесь, cecwagent раз в день отправляет статистику в cecwagent со случайным идентификатором этого агента. Кроме разовой отметки об установке cecwagent, статистика до вашего согласия никогда не отправляется. Изменить это можно в любой момент в настройках.',
     sendDesc:
       'Только счётчики, раз в день со случайным идентификатором этого агента. Никогда — ваши сообщения, файлы, пути или тексты ошибок.',
     consentBody:
-      'cecwhermes может подсчитывать, как вы им пользуетесь: длительность чатов, какие модели и инструменты запускаются и когда что-то идёт не так. Он никогда не записывает ваши сообщения, файлы, пути или тексты ошибок.',
+      'cecwagent может подсчитывать, как вы им пользуетесь: длительность чатов, какие модели и инструменты запускаются и когда что-то идёт не так. Он никогда не записывает ваши сообщения, файлы, пути или тексты ошибок.',
     collectedActivity: 'Чаты: длительность, результат, тип ошибки, активное время за день'
   },
   firstRun: {
@@ -28,7 +28,7 @@ export const ruRedesign: RedesignOverlay = {
     },
     guide: {
       upgradeRequired:
-        'Для настройки без чата необходимо обновить cecwhermes на этом компьютере. Выполните на нём hermes update, перезапустите cecwhermes и повторите попытку. Ваши чаты не изменены.'
+        'Для настройки без чата необходимо обновить cecwagent на этом компьютере. Выполните на нём hermes update, перезапустите cecwagent и повторите попытку. Ваши чаты не изменены.'
     }
   },
   common: {
@@ -45,7 +45,7 @@ export const ruRedesign: RedesignOverlay = {
     },
     failure: {
       description:
-        'Фоновая служба cecwhermes не запустилась. Попробуйте один из шагов восстановления ниже. Ничто из этого не удаляет ваши чаты и настройки.',
+        'Фоновая служба cecwagent не запустилась. Попробуйте один из шагов восстановления ниже. Ничто из этого не удаляет ваши чаты и настройки.',
       remoteTitle: 'Требуется вход на удалённый компьютер',
       remoteDescription:
         'Сессия на удалённом компьютере истекла. Войдите снова, чтобы переподключиться. Ничто из этого не удаляет ваши чаты и настройки.',
@@ -60,7 +60,7 @@ export const ruRedesign: RedesignOverlay = {
   },
   notifications: {
     sharedProfileWarning:
-      'Другая установка cecwhermes использует этого агента. Обе установки используют общие настройки и данные, поэтому изменения могут конфликтовать. Можно продолжить работу или закрыть другую установку перед внесением изменений.',
+      'Другая установка cecwagent использует этого агента. Обе установки используют общие настройки и данные, поэтому изменения могут конфликтовать. Можно продолжить работу или закрыть другую установку перед внесением изменений.',
     errors: {
       gatewayAuthFailed: 'Аутентификация на компьютере не удалась — проверьте API_SERVER_KEY.'
     },
@@ -86,7 +86,7 @@ export const ruRedesign: RedesignOverlay = {
         'Меняйте настройки в «Настройках» или редактируйте config.yaml командой `hermes config edit` на подключённом компьютере.',
       historyHermes: 'Агент',
       saveLegacyRefused:
-        'Не сохранено: cecwhermes на этом компьютере не умеет экспортировать скрытую, именованную или не-JSON копию. Обновите cecwhermes или выполните /save без параметров, чтобы записать исходный JSON на подключённом компьютере.',
+        'Не сохранено: cecwagent на этом компьютере не умеет экспортировать скрытую, именованную или не-JSON копию. Обновите cecwagent или выполните /save без параметров, чтобы записать исходный JSON на подключённом компьютере.',
       savedOnHost: (path: string) => `Сохранено на подключённом компьютере: ${path}`,
       exportRemote:
         '/export упаковывает агента с подключённого компьютера, а не с этого устройства. Выполните `hermes profile export` на подключённом компьютере.',
@@ -200,13 +200,13 @@ export const ruRedesign: RedesignOverlay = {
     about: {
       channel: {
         heldBody: (v: string) =>
-          `Эта сборка новее стабильного релиза ${v}, и ваши чаты уже используют её среду выполнения cecwhermes, которую ${v} не может открыть. cecwhermes останется на этой сборке до выхода нового стабильного релиза.`
+          `Эта сборка новее стабильного релиза ${v}, и ваши чаты уже используют её среду выполнения cecwagent, которую ${v} не может открыть. cecwagent останется на этой сборке до выхода нового стабильного релиза.`
       }
     },
     connections: {
       title: 'Зарегистрированные компьютеры',
       intro:
-        'Управляйте этим устройством и всеми компьютерами с cecwhermes, доступными через удалённые, SSH или Cloud-соединения.',
+        'Управляйте этим устройством и всеми компьютерами с cecwagent, доступными через удалённые, SSH или Cloud-соединения.',
       stagedNote:
         'Все компьютеры остаются подключёнными. Агенты, чаты, мессенджеры и регулярные задачи остаются на своих компьютерах, а «Чаты» могут показывать их все сразу.',
       launchModeTitle: 'При запуске возвращаться к «Чатам» на последнем компьютере',
@@ -214,11 +214,11 @@ export const ruRedesign: RedesignOverlay = {
       searchPlaceholder: 'Поиск компьютеров…',
       noSearchResults: 'Компьютеры, подходящие под поиск, не найдены.',
       kindRemote: 'Удалённый компьютер',
-      kindRemoteDesc: 'Компьютер с cecwhermes, доступный по HTTP(S) — LAN, Tailscale или интернет.',
+      kindRemoteDesc: 'Компьютер с cecwagent, доступный по HTTP(S) — LAN, Tailscale или интернет.',
       urlTitle: 'URL компьютера',
       headersTitle: 'Дополнительные заголовки соединения',
       headersDesc:
-        'Отправляются с каждым HTTP- и WebSocket-запросом к этому компьютеру — например, для прокси доступа вроде Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Значения хранятся зашифрованными. Заголовки, которыми управляет cecwhermes (Authorization, Cookie, Host…), игнорируются.',
+        'Отправляются с каждым HTTP- и WebSocket-запросом к этому компьютеру — например, для прокси доступа вроде Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Значения хранятся зашифрованными. Заголовки, которыми управляет cecwagent (Authorization, Cookie, Host…), игнорируются.',
       duplicateUrl: label => `Соединение с этим URL компьютера уже есть («${label}»).`
     },
     gateway: {
@@ -226,34 +226,34 @@ export const ruRedesign: RedesignOverlay = {
       unavailableTitle: 'Настройки компьютера недоступны',
       unavailableDesc: 'IPC-мост приложения не предоставляет настройки компьютера.',
       webappHostDesc:
-        'Webapp всегда работает на компьютере, который её обслуживает. Сохранённые подключения ниже — список этого компьютера, общий с приложением cecwhermes; другие компьютеры доступны через этот.',
+        'Webapp всегда работает на компьютере, который её обслуживает. Сохранённые подключения ниже — список этого компьютера, общий с приложением cecwagent; другие компьютеры доступны через этот.',
       webappOauthPaste: {
         description:
-          'Если вкладка входа остановилась на адресе, который не открывается (этот браузер не на компьютере с cecwhermes), вставьте этот адрес сюда.'
+          'Если вкладка входа остановилась на адресе, который не открывается (этот браузер не на компьютере с cecwagent), вставьте этот адрес сюда.'
       },
       webAccess: {
-        pendingOn: 'Сохранено. cecwhermes откроет доступ к веб-приложению после перезапуска.',
-        pendingOff: 'Выключено, но cecwhermes продолжает предоставлять доступ к веб-приложению до перезапуска.',
-        unavailableDetail: reason => `cecwhermes не удалось открыть доступ к веб-приложению: ${reason}`,
+        pendingOn: 'Сохранено. cecwagent откроет доступ к веб-приложению после перезапуска.',
+        pendingOff: 'Выключено, но cecwagent продолжает предоставлять доступ к веб-приложению до перезапуска.',
+        unavailableDetail: reason => `cecwagent не удалось открыть доступ к веб-приложению: ${reason}`,
         restartBusy:
-          'Сохранено. Идёт чат, поэтому cecwhermes не перезапущен. Когда чат закончится, нажмите «Перезапустить cecwhermes».',
+          'Сохранено. Идёт чат, поэтому cecwagent не перезапущен. Когда чат закончится, нажмите «Перезапустить cecwagent».',
         restartFailed:
-          'Сохранено, но cecwhermes не удалось перезапустить. Нажмите «Перезапустить cecwhermes», чтобы попробовать снова.',
-        restartFailedBecause: reason => `Не удалось перезапустить cecwhermes: ${reason}`,
-        startTimedOut: 'cecwhermes не открыл доступ к веб-приложению за 90 секунд.',
-        stopTimedOut: 'cecwhermes не прекратил предоставлять доступ к веб-приложению за 90 секунд.',
+          'Сохранено, но cecwagent не удалось перезапустить. Нажмите «Перезапустить cecwagent», чтобы попробовать снова.',
+        restartFailedBecause: reason => `Не удалось перезапустить cecwagent: ${reason}`,
+        startTimedOut: 'cecwagent не открыл доступ к веб-приложению за 90 секунд.',
+        stopTimedOut: 'cecwagent не прекратил предоставлять доступ к веб-приложению за 90 секунд.',
         startStages: {
-          restarting: 'Перезапускаем cecwhermes, чтобы открыть веб-приложение.'
+          restarting: 'Перезапускаем cecwagent, чтобы открыть веб-приложение.'
         },
-        restartGateway: 'Перезапустить cecwhermes'
+        restartGateway: 'Перезапустить cecwagent'
       },
       title: 'Подключение компьютера',
       intro:
-        'По умолчанию — локальный. Используйте удалённый, когда приложение должно управлять бэкендом cecwhermes в другом месте. Подключения компьютеров сохраняются на этом устройстве; агенты обнаруживаются на подключённых компьютерах.',
+        'По умолчанию — локальный. Используйте удалённый, когда приложение должно управлять бэкендом cecwagent в другом месте. Подключения компьютеров сохраняются на этом устройстве; агенты обнаруживаются на подключённых компьютерах.',
       localTitle: 'Локальный компьютер',
-      localDesc: 'cecwhermes работает на этом компьютере.',
+      localDesc: 'cecwagent работает на этом компьютере.',
       cloudDesc: 'Размещено для вас. Ничего не нужно устанавливать.',
-      remoteDesc: 'cecwhermes на сервере, которым управляете вы.',
+      remoteDesc: 'cecwagent на сервере, которым управляете вы.',
       sshDesc: 'Подключение к компьютеру по SSH.',
       remoteTitle: 'Удалённый компьютер',
       remoteAuthHint:
@@ -267,7 +267,7 @@ export const ruRedesign: RedesignOverlay = {
       authNeedsOauth: provider =>
         `Этот компьютер использует OAuth. Войдите через ${provider}, чтобы авторизовать это приложение.`,
       plainTextConfirmTitle: 'Хранить токен подключения в открытом виде?',
-      diagnosticsDesc: 'Показать desktop.log в файловом менеджере — полезно, если cecwhermes не запускается.',
+      diagnosticsDesc: 'Показать desktop.log в файловом менеджере — полезно, если cecwagent не запускается.',
       incompleteTitle: 'Настройки удалённого компьютера неполные',
       restartingTitle: 'Восстановление подключения к компьютеру',
       savedTitle: 'Настройки компьютера сохранены',
@@ -277,7 +277,7 @@ export const ruRedesign: RedesignOverlay = {
       testFailed: 'Проверка подключения к удалённому компьютеру не удалась',
       applyFailed: 'Не удалось применить настройки компьютера',
       saveFailed: 'Не удалось сохранить настройки компьютера',
-      webappHostTitle: 'Компьютер cecwhermes',
+      webappHostTitle: 'Компьютер cecwagent',
       plainTextConfirmDesc:
         'Служба системного хранилища ключей на этом компьютере не найдена, поэтому токен будет сохранён без шифрования в файле настроек соединения приложения, и его сможет прочитать любой процесс, работающий от вашего имени. Для шифрованного хранилища установите и включите системное хранилище ключей (в Linux — GNOME Keyring или KWallet).'
     },
@@ -354,7 +354,7 @@ export const ruRedesign: RedesignOverlay = {
     plugins: {
       halfAgentIn: (profile: string) => `Агент: ${profile}`,
       autoUpdateTip: (hours: number) =>
-        `Автоматически применять обновления плагинов при проверке cecwhermes (каждые ${hours} ч). Новый код загружается в новых чатах.`
+        `Автоматически применять обновления плагинов при проверке cecwagent (каждые ${hours} ч). Новый код загружается в новых чатах.`
     },
     remotePluginHint:
       'Откройте этого агента на его компьютере, чтобы управлять плагинами. Для установки плагинов используется подключённый компьютер.',
@@ -382,11 +382,11 @@ export const ruRedesign: RedesignOverlay = {
     },
     gatewayRunning: 'Обмен сообщениями работает',
     gatewayStopped: 'Обмен сообщениями остановлен',
-    restartGateway: 'Перезапустить cecwhermes',
-    gatewayRestartFailed: 'Не удалось перезапустить cecwhermes.',
-    sharedGatewayRestartTitle: 'Перезапустить cecwhermes для всех агентов?',
+    restartGateway: 'Перезапустить cecwagent',
+    gatewayRestartFailed: 'Не удалось перезапустить cecwagent.',
+    sharedGatewayRestartTitle: 'Перезапустить cecwagent для всех агентов?',
     sharedGatewayRestartDescription: bots => `Все агенты на этом устройстве переподключатся: ${bots}`,
-    sharedGatewayRestarted: count => `cecwhermes перезапущен (агентов: ${count})`,
+    sharedGatewayRestarted: count => `cecwagent перезапущен (агентов: ${count})`,
     searchPlaceholder: 'Поиск чатов, представлений и действий',
     goToSession: 'Перейти к чату',
     newSessionInProject: project => `Новый чат в ${project}`,
@@ -408,7 +408,7 @@ export const ruRedesign: RedesignOverlay = {
     exportSession: 'Экспортировать чат',
     deleteSession: 'Удалить чат',
     noSessions: 'Чатов пока нет.',
-    hermesActiveSessions: (version, count) => `cecwhermes ${version} · Активные чаты: ${count}`,
+    hermesActiveSessions: (version, count) => `cecwagent ${version} · Активные чаты: ${count}`,
     statSessions: 'Чаты',
     maintenance: {
       backupDesc: 'Сжатие конфигурации, памяти, навыков и чатов в zip',
@@ -419,23 +419,23 @@ export const ruRedesign: RedesignOverlay = {
     states: {
       gateway_stopped: 'Обмен сообщениями остановлен'
     },
-    hintPendingRestart: 'Перезапустите cecwhermes из строки состояния, чтобы применить это изменение.',
-    sharedListenerUrl: 'Обслуживается общим слушателем cecwhermes по адресу',
-    hintGatewayStopped: 'Запустите cecwhermes из строки состояния для подключения.',
+    hintPendingRestart: 'Перезапустите cecwagent из строки состояния, чтобы применить это изменение.',
+    sharedListenerUrl: 'Обслуживается общим слушателем cecwagent по адресу',
+    hintGatewayStopped: 'Запустите cecwagent из строки состояния для подключения.',
     gatewayStopped: 'Обмен сообщениями остановлен',
-    restartToApply: 'Это изменение вступит в силу после перезапуска cecwhermes.',
-    restartToReconnect: 'Новые учётные данные вступят в силу после перезапуска cecwhermes.',
-    appliedLive: 'Применено к работающему cecwhermes.',
-    connectingLive: 'cecwhermes подключается с новыми учётными данными.',
-    restartNeeded: 'Сохранено. Перезапустите cecwhermes, чтобы применить новые настройки.',
-    restartFailedManual: 'Не удалось перезапустить cecwhermes — перезапустите его вручную и проверьте журналы.',
+    restartToApply: 'Это изменение вступит в силу после перезапуска cecwagent.',
+    restartToReconnect: 'Новые учётные данные вступят в силу после перезапуска cecwagent.',
+    appliedLive: 'Применено к работающему cecwagent.',
+    connectingLive: 'cecwagent подключается с новыми учётными данными.',
+    restartNeeded: 'Сохранено. Перезапустите cecwagent, чтобы применить новые настройки.',
+    restartFailedManual: 'Не удалось перезапустить cecwagent — перезапустите его вручную и проверьте журналы.',
     relayLink: {
       managedNote: (platform: string) =>
-        `На этом экземпляре сообщения идут через Team Gateway, поэтому cecwhermes отключает прямое подключение ${platform} при каждом запуске. Чтобы использовать его вместе с ретранслятором, задайте GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true в окружении cecwhermes (прямое подключение не даёт экземпляру масштабироваться до нуля и может доставлять сообщения дважды).`
+        `На этом экземпляре сообщения идут через Team Gateway, поэтому cecwagent отключает прямое подключение ${platform} при каждом запуске. Чтобы использовать его вместе с ретранслятором, задайте GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true в окружении cecwagent (прямое подключение не даёт экземпляру масштабироваться до нуля и может доставлять сообщения дважды).`
     },
     telegramQr: {
-      savedRestarting: 'Telegram сохранён; cecwhermes перезапускается…',
-      savedRestartFailed: detail => `Telegram сохранён; перезапуск cecwhermes не удался${detail}`
+      savedRestarting: 'Telegram сохранён; cecwagent перезапускается…',
+      savedRestartFailed: detail => `Telegram сохранён; перезапуск cecwagent не удался${detail}`
     },
     fieldCopy: {
       DISCORD_HOME_CHANNEL: {
@@ -448,12 +448,12 @@ export const ruRedesign: RedesignOverlay = {
   },
   webhooks: {
     disabledBody:
-      'Вебхуки — это отдельная платформа cecwhermes. Включите их здесь, чтобы принимать входящие HTTP-события; чат-каналы нужны только когда подписка доставляет в Telegram, Discord, Slack или другой канал.',
-    restarting: 'Перезапуск cecwhermes...',
-    restartNeeded: 'Вебхуки включены, но cecwhermes всё ещё нужно перезапустить, чтобы приёмник заработал.',
-    restartGateway: 'Перезапустить cecwhermes',
-    restartFailed: detail => `Не удалось перезапустить cecwhermes${detail}`,
-    enabledRestarting: 'Вебхуки включены; cecwhermes перезапускается...'
+      'Вебхуки — это отдельная платформа cecwagent. Включите их здесь, чтобы принимать входящие HTTP-события; чат-каналы нужны только когда подписка доставляет в Telegram, Discord, Slack или другой канал.',
+    restarting: 'Перезапуск cecwagent...',
+    restartNeeded: 'Вебхуки включены, но cecwagent всё ещё нужно перезапустить, чтобы приёмник заработал.',
+    restartGateway: 'Перезапустить cecwagent',
+    restartFailed: detail => `Не удалось перезапустить cecwagent${detail}`,
+    enabledRestarting: 'Вебхуки включены; cecwagent перезапускается...'
   },
   profiles: {
     close: 'Закрыть агентов',
@@ -469,13 +469,13 @@ export const ruRedesign: RedesignOverlay = {
     failedImport: 'Не удалось импортировать агента',
     failedExport: 'Не удалось экспортировать агента',
     exportNeedsHost: name =>
-      `Браузер не может сохранить архив агента. На компьютере с cecwhermes выполните: hermes profile export ${name}`,
+      `Браузер не может сохранить архив агента. На компьютере с cecwagent выполните: hermes profile export ${name}`,
     allProfiles: 'Все агенты',
     showAllProfiles: 'Показать всех агентов',
     manageProfiles: 'Управлять агентами…',
     connectGateway: 'Управлять компьютерами…',
     defaultProfile: 'Агент по умолчанию',
-    defaultDescription: 'Используется при запуске cecwhermes и для новых чатов. Агенты существующих чатов не меняются.',
+    defaultDescription: 'Используется при запуске cecwagent и для новых чатов. Агенты существующих чатов не меняются.',
     failedSetDefault: 'Не удалось установить агента по умолчанию',
     noProfiles: 'Агентов пока нет.',
     selectPrompt: 'Выберите агента, чтобы посмотреть его детали.',
@@ -503,9 +503,9 @@ export const ruRedesign: RedesignOverlay = {
     failedCreate: 'Не удалось создать агента',
     failedRename: 'Не удалось переименовать агента',
     fleet: {
-      localDevice: 'Это устройство (локальный бэкенд — установит cecwhermes, если его нет, иначе откроет новый чат)',
+      localDevice: 'Это устройство (локальный бэкенд — установит cecwagent, если его нет, иначе откроет новый чат)',
       installDeviceDesc:
-        'cecwhermes будет установлен локально, затем откроется новый чат на этом компьютере. Установка не начнётся, пока вы не подтвердите.'
+        'cecwagent будет установлен локально, затем откроется новый чат на этом компьютере. Установка не начнётся, пока вы не подтвердите.'
     }
   },
   cron: {
@@ -617,7 +617,7 @@ export const ruRedesign: RedesignOverlay = {
     },
     attachUrlDesc: 'Агент загрузит страницу и добавит её как контекст для этого хода.',
     queueLostDiscardTip:
-      'cecwhermes перезапустился посреди хода и не может его завершить. Отбросьте его, чтобы очередь продолжилась.',
+      'cecwagent перезапустился посреди хода и не может его завершить. Отбросьте его, чтобы очередь продолжилась.',
     newSessionPlaceholders: [
       'Что будем делать?',
       'Дайте агенту задачу',
@@ -646,23 +646,23 @@ export const ruRedesign: RedesignOverlay = {
   },
   updates: {
     bundleOutOfSyncDesc:
-      'Рантайм cecwhermes обновлён, но само приложение — ещё старая сборка: новые функции интерфейса (например, режим агента) не появятся до обновления. Запустите обновление ниже, чтобы пересобрать приложение. Если предупреждение не исчезнет, переустановите с последнего установщика.',
+      'Рантайм cecwagent обновлён, но само приложение — ещё старая сборка: новые функции интерфейса (например, режим агента) не появятся до обновления. Запустите обновление ниже, чтобы пересобрать приложение. Если предупреждение не исчезнет, переустановите с последнего установщика.',
     applyStatus: {
       noReturn:
-        'Бэкенд не вернулся в сеть. Обновление могло не завершиться — проверьте компьютер, на котором работает cecwhermes.'
+        'Бэкенд не вернулся в сеть. Обновление могло не завершиться — проверьте компьютер, на котором работает cecwagent.'
     }
   },
   install: {
     setupChoiceDesc:
-      'Подключите это приложение к компьютеру, на котором уже работает cecwhermes, или установите cecwhermes локально на этот компьютер.',
-    remoteSetupDesc: 'Введите URL вашего компьютера. cecwhermes определит, нужен токен или вход через браузер.',
+      'Подключите это приложение к компьютеру, на котором уже работает cecwagent, или установите cecwagent локально на этот компьютер.',
+    remoteSetupDesc: 'Введите URL вашего компьютера. cecwagent определит, нужен токен или вход через браузер.',
     remoteUrlTitle: 'URL компьютера',
-    remoteUrlDesc: 'Используйте базовый URL cecwhermes на компьютере, включая https:// для удалённых подключений.',
+    remoteUrlDesc: 'Используйте базовый URL cecwagent на компьютере, включая https:// для удалённых подключений.',
     probing: 'Определяем способ аутентификации на компьютере...',
-    probeError: 'Не удалось подключиться к этому компьютеру с cecwhermes.',
+    probeError: 'Не удалось подключиться к этому компьютеру с cecwagent.',
     authNeedsOauth: provider => `Сначала войдите через ${provider}, чтобы проверить подключение к этому компьютеру.`,
     enterUrlFirst: 'Сначала введите URL компьютера.',
-    tokenDesc: 'Вставьте сессионный токен из файла .env cecwhermes на удалённом компьютере.',
+    tokenDesc: 'Вставьте сессионный токен из файла .env cecwagent на удалённом компьютере.',
     incompleteSignInTest: 'Войдите, чтобы проверить подключение с OAuth-защитой к этому компьютеру.',
     incompleteTokenTest: 'Введите сессионный токен, чтобы проверить подключение к этому компьютеру.',
     connectExistingDesc:
@@ -683,10 +683,10 @@ export const ruRedesign: RedesignOverlay = {
       gateway: 'Компьютер',
       reconnectGateway: 'Переподключить компьютер',
       machineSettings: 'Компьютеры',
-      restartTitle: 'Перезапустить cecwhermes на этом компьютере?',
+      restartTitle: 'Перезапустить cecwagent на этом компьютере?',
       switchToMachine: 'Переключиться на этот компьютер',
       restartBody:
-        'Выполняющиеся ответы на этом компьютере остановятся. Через несколько секунд cecwhermes вернётся и переподключится сам.'
+        'Выполняющиеся ответы на этом компьютере остановятся. Через несколько секунд cecwagent вернётся и переподключится сам.'
     },
     approvalMode: {
       perProfile: 'Для каждого агента',
@@ -695,7 +695,7 @@ export const ruRedesign: RedesignOverlay = {
     statusbar: {
       gateway: 'Компьютер',
       messagingStopped: 'обмен сообщениями остановлен',
-      gatewayRestarting: 'перезапуск cecwhermes…',
+      gatewayRestarting: 'перезапуск cecwagent…',
       gatewayTitle: 'Компьютер',
       cron: 'Регулярные задачи',
       openCron: 'Открыть регулярные задачи',
@@ -755,19 +755,19 @@ export const ruRedesign: RedesignOverlay = {
     },
     approval: {
       access: {
-        alwaysDescription: 'Папка добавляется в песочницу этого агента. cecwhermes больше не спросит о ней ни в одном чате.'
+        alwaysDescription: 'Папка добавляется в песочницу этого агента. cecwagent больше не спросит о ней ни в одном чате.'
       },
       network: {
         alwaysDescription:
-          'Сайт добавляется в разрешённые сайты этого агента. cecwhermes больше не спросит о нём ни в одном чате.'
+          'Сайт добавляется в разрешённые сайты этого агента. cecwagent больше не спросит о нём ни в одном чате.'
       },
-      gatewayDisconnected: 'cecwhermes не подключён',
+      gatewayDisconnected: 'cecwagent не подключён',
       alwaysDescription: pattern =>
         `Это добавит паттерн «${pattern}» в ваш постоянный список разрешений (~/.hermes/config.yaml). Агент больше не будет спрашивать о подобных командах — ни в этом чате, ни в будущих.`,
       allowSession: 'Разрешить в этом чате'
     },
     clarify: {
-      gatewayDisconnected: 'cecwhermes не подключён'
+      gatewayDisconnected: 'cecwagent не подключён'
     },
     themePicker: {
       basicDetail: 'Для общения с агентом.'
@@ -776,7 +776,7 @@ export const ruRedesign: RedesignOverlay = {
       targetProfile: profile => `Установка для вашего агента ${profile}`
     },
     mcpSetup: {
-      gatewayDisconnected: 'cecwhermes не подключён',
+      gatewayDisconnected: 'cecwagent не подключён',
       reloadFailed: 'Сервер сохранён, но перезагрузка MCP-инструментов не удалась — они загрузятся в следующем чате'
     },
     tool: {
@@ -794,7 +794,7 @@ export const ruRedesign: RedesignOverlay = {
     }
   },
   prompts: {
-    gatewayDisconnected: 'cecwhermes не подключён',
+    gatewayDisconnected: 'cecwagent не подключён',
     sudoInstallDesc:
       'Нужен ваш пароль sudo, чтобы установить пакеты экрана агента (TigerVNC + Xfce) на подключённом компьютере. Он отправляется только на этот компьютер.',
     secretDesc: 'Агенту нужны учётные данные, чтобы продолжить.',
@@ -809,11 +809,11 @@ export const ruRedesign: RedesignOverlay = {
     newChatsProfile: name => `Новые чаты будут использовать агента ${name}.`,
     setProfileFailed: 'Не удалось выбрать агента',
     resumeStrandedBody:
-      'Соединение с этим чатом оборвалось, и автоматические повторные попытки исчерпаны. Проверьте, что cecwhermes работает на компьютере, и попробуйте снова.',
+      'Соединение с этим чатом оборвалось, и автоматические повторные попытки исчерпаны. Проверьте, что cecwagent работает на компьютере, и попробуйте снова.',
     poolSlotTimeoutBody:
       'Все слоты локальных бэкендов агентов заняты. Увеличьте лимит готовых бэкендов агентов в «Настройки» → «Дополнительно» или повторите попытку после освобождения неактивного бэкенда.',
     handoff: {
-      timedOut: 'Превышено время ожидания cecwhermes. Выполняется ли `hermes gateway`?'
+      timedOut: 'Превышено время ожидания cecwagent. Выполняется ли `hermes gateway`?'
     },
     sessionUnavailable: 'Чат недоступен',
     createSessionFailed: 'Не удалось создать новый чат',
@@ -836,7 +836,7 @@ export const ruRedesign: RedesignOverlay = {
     emptyHelp: 'Здесь появятся чаты Claude Code и Codex с этого компьютера.',
     searchHelp: 'Попробуйте другой заголовок или папку либо загрузите ещё чаты.',
     more: 'Загрузить ещё чаты',
-    chooseHelp: 'Выберите чат, чтобы прочитать историю перед импортом в cecwhermes.'
+    chooseHelp: 'Выберите чат, чтобы прочитать историю перед импортом в cecwagent.'
   },
   titlebar: {
     searchTitle: 'Поиск чатов, видов и действий',

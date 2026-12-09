@@ -90,7 +90,7 @@ export const en: Translations = {
       kindManaged: 'Managed',
       kindCustom: 'MCP · Custom',
       kindPlugin: (plugin: string) => `MCP · Plugin ${plugin}`,
-      inCatalog: 'In the cecwhermes catalog',
+      inCatalog: 'In the cecwagent catalog',
       open: (name: string) => `Open ${name}`,
       turnServerOn: (name: string) => `Turn ${name} on`,
       turnServerOff: (name: string) => `Turn ${name} off`,
@@ -137,7 +137,7 @@ export const en: Translations = {
       loading: 'Reading the catalog and the servers on this computer',
       emptyTitle: 'No apps here yet. Add a server on this computer to get started.',
       noMatchTitle: 'No matching apps',
-      noMatchBody: 'Nothing here matches. Point cecwhermes at your own MCP server to add it.',
+      noMatchBody: 'Nothing here matches. Point cecwagent at your own MCP server to add it.',
       clearSearch: 'Clear the search',
       hostedFailedTitle: 'Could not reach the hosted apps.',
       hostedFailedBody: 'The servers on this computer are unaffected and still running. Nothing was turned off.',
@@ -146,14 +146,14 @@ export const en: Translations = {
       showAllMatches: 'Show all matches',
       segmentNoMatch: (segment: string) => `No match in ${segment}, so every match is shown.`,
       freeTierNote: 'Connections stay on this computer until you sign in.',
-      signInLine: 'Sign in to cecwhermes to use managed apps.',
+      signInLine: 'Sign in to cecwagent to use managed apps.',
       signIn: 'Sign in',
       managedUnavailable: 'Managed apps are not available for this account yet.',
       writeFailed: 'That change was not saved.',
       refreshFailed: 'The tool list was not refreshed.',
-      disconnectNoAccount: 'cecwhermes has no account to disconnect here. Refresh the page and try again.',
+      disconnectNoAccount: 'Cecwagent has no account to disconnect here. Refresh the page and try again.',
       disconnectRefused:
-        'cecwhermes could not remove this sign-in right now. Turn the app off with the switch instead, or try again later.'
+        'Cecwagent could not remove this sign-in right now. Turn the app off with the switch instead, or try again later.'
     },
 
     add: {
@@ -193,18 +193,18 @@ export const en: Translations = {
     dialog: {
       disconnect: 'Disconnect',
       disconnectTitle: (name: string) => `Disconnect ${name}?`,
-      disconnectBody: 'cecwhermes stops acting as this account. You can connect again at any time.',
+      disconnectBody: 'cecwagent stops acting as this account. You can connect again at any time.',
       menuRefreshTools: 'Refresh tools',
       moreActions: 'More actions',
       removeServerTitle: (name: string) => `Remove ${name}?`,
       removeServerBody: 'The entry leaves mcp.json on this computer. Nothing else is deleted.',
-      appSwitch: (name: string) => `cecwhermes can use ${name}`,
+      appSwitch: (name: string) => `Cecwagent can use ${name}`,
       providedByPlugin: (plugin: string) => `Provided by plugin ${plugin}`,
       openPlugins: 'Open the Plugins tab',
-      nousLine: 'cecwhermes apps follow your account, not the profile.',
+      nousLine: 'cecwagent apps follow your account, not the profile.',
       rulesReadOnly: 'Rules cannot be changed right now.',
       rulesAppOff: (name: string) => `Turn ${name} on to change its tools.`,
-      rulesSignIn: 'Sign in to change what cecwhermes may do here.',
+      rulesSignIn: 'Sign in to change what cecwagent may do here.',
       orgNote: (count: number) => `Your organisation turned ${count} tools off.`,
       orgLink: 'Open the connectors admin',
       connectEnded: 'The sign-in did not finish.',
@@ -219,8 +219,8 @@ export const en: Translations = {
 
     tools: {
       title: 'Tools',
-      summaryTitle: (name: string) => `What cecwhermes may do with ${name}`,
-      summaryPreviewTitle: (name: string) => `What cecwhermes could do with ${name} once you connect`,
+      summaryTitle: (name: string) => `What cecwagent may do with ${name}`,
+      summaryPreviewTitle: (name: string) => `What cecwagent could do with ${name} once you connect`,
       summaryCount: (count: number) => `${count} tool${count === 1 ? '' : 's'}`,
       summaryAllTools: 'All tools',
       summaryOther: 'Other',
@@ -253,11 +253,11 @@ export const en: Translations = {
       needsAuthBody: 'The sign-in stays on this computer. Nothing leaves it.',
       retry: 'Retry',
       goneTitle: (name: string) => `${name} left the catalog.`,
-      goneBody: 'cecwhermes cannot call it any more. The row stays until you remove it, so nothing vanishes.',
+      goneBody: 'cecwagent cannot call it any more. The row stays until you remove it, so nothing vanishes.',
       remove: 'Remove',
       offTitle: (name: string) => `${name} is off.`,
       offBody: 'Turn it on with the switch above to read the tools it brings.',
-      signedOutTitle: 'Sign in to cecwhermes to read the tool list.',
+      signedOutTitle: 'Sign in to cecwagent to read the tool list.',
       signedOutBody: 'Your servers on this computer are unaffected.',
       conflictTitle: 'Someone changed this rule while you were editing.',
       // Two sentences at most, and the second says the work is still here.
@@ -297,7 +297,7 @@ export const en: Translations = {
 
   sessionImport: {
     title: 'Continue from another app',
-    subtitle: 'Bring a conversation into cecwhermes and pick up where you left off.',
+    subtitle: 'Bring a conversation into cecwagent and pick up where you left off.',
     action: 'Import session',
     readingFrom: 'Reading from',
     connectedComputer: 'the connected computer',
@@ -315,18 +315,18 @@ export const en: Translations = {
     more: 'Load more sessions',
     messages: 'messages',
     choose: 'A conversation worth continuing',
-    chooseHelp: 'Choose a session to read its history before bringing it into cecwhermes.',
+    chooseHelp: 'Choose a session to read its history before bringing it into cecwagent.',
     previewLoading: 'Opening preview',
     previewError: 'Preview unavailable',
     previewHelp: 'The source may have moved or changed. Refresh the list and try again.',
     previewLimit: 'Preview shortened for readability. The complete conversation is imported.',
     you: 'You',
-    snapshot: 'This conversation is already in cecwhermes. Open your existing copy to continue.',
+    snapshot: 'This conversation is already in cecwagent. Open your existing copy to continue.',
     copyNotice:
       'Copies conversation text. Source files stay unchanged. Tool output and reasoning are not carried over.',
     importing: 'Importing…',
-    open: 'Open in cecwhermes',
-    continue: 'Continue in cecwhermes',
+    open: 'Open in cecwagent',
+    continue: 'Continue in cecwagent',
     importError: 'Could not import this conversation.'
   },
   common: {
@@ -402,7 +402,7 @@ export const en: Translations = {
 
   notifications: {
     sharedProfileWarning:
-      'Another cecwhermes installation is using this profile. Both installations share its settings and data, so changes can conflict. You can continue, or close the other installation before making changes.',
+      'Another cecwagent installation is using this profile. Both installations share its settings and data, so changes can conflict. You can continue, or close the other installation before making changes.',
     region: 'Notifications',
     hide: 'Hide',
     show: 'Show',
@@ -415,17 +415,17 @@ export const en: Translations = {
     compressDeferredDone: 'Context compression finished',
     backendOutOfDateTitle: 'Backend out of date',
     backendOutOfDateMessage:
-      'Your cecwhermes backend is older than this desktop build and may not work correctly. Update to align them.',
-    desktopOutOfDateTitle: 'cecwhermes app out of date',
+      'Your cecwagent backend is older than this desktop build and may not work correctly. Update to align them.',
+    desktopOutOfDateTitle: 'cecwagent app out of date',
     desktopOutOfDateMessage:
-      'This cecwhermes app is older than the backend it is connected to and may not work correctly. Update the app to align them.',
+      'This cecwagent app is older than the backend it is connected to and may not work correctly. Update the app to align them.',
     updateDesktopApp: 'Update app',
     installMethodUnsupportedTitle: 'Unsupported install method',
-    updateHermes: 'Update cecwhermes',
+    updateHermes: 'Update cecwagent',
     updateReadyTitle: 'Update ready',
     updateReadyMessage: count => `${count} new change${count === 1 ? '' : 's'} available.`,
     updateReadyMessageUnknown: 'A new update is available.',
-    updateReadyMessageAppInstaller: 'A new version of cecwhermes is ready. Update now and Windows will finish it for you.',
+    updateReadyMessageAppInstaller: 'A new version of cecwagent is ready. Update now and Windows will finish it for you.',
     seeWhatsNew: "See what's new",
     mcp: {
       needsAuthTitle: 'MCP server needs re-authentication',
@@ -440,17 +440,17 @@ export const en: Translations = {
     },
     configIssues: {
       title: 'Problems in config.yaml',
-      message: count => `cecwhermes found ${count} problem${count === 1 ? '' : 's'} in config.yaml. Those settings may be ignored until they are fixed.`
+      message: count => `cecwagent found ${count} problem${count === 1 ? '' : 's'} in config.yaml. Those settings may be ignored until they are fixed.`
     },
     errors: {
       elevenLabsNeedsKey: 'Voice input needs an ElevenLabs key. Add one in Settings → Keys.',
       elevenLabsRejectedKey: "ElevenLabs didn't accept your API key. Update it in Settings → Keys, then try again.",
       diskFull: 'Disk full — free some space, then try again.',
-      storageFailure: "cecwhermes couldn't save to its data folder. Open Maintenance to check and repair it.",
+      storageFailure: "cecwagent couldn't save to its data folder. Open Maintenance to check and repair it.",
       gatewayAuthFailed:
-        'This cecwhermes no longer accepts your saved sign-in. Open Gateways and sign in again (or paste a new access token), then retry.',
+        'This cecwagent no longer accepts your saved sign-in. Open Gateways and sign in again (or paste a new access token), then retry.',
       methodNotAllowed:
-        "cecwhermes' background service is out of step with the app, probably after an update. Restart it to fix this.",
+        "cecwagent' background service is out of step with the app, probably after an update. Restart it to fix this.",
       microphonePermission: 'Microphone permission was denied.',
       errorPage: (status: null | number) =>
         status === null
@@ -459,12 +459,12 @@ export const en: Translations = {
       openaiRejectedApiKey: "OpenAI didn't accept your API key. Update it in Settings → Keys, then try again.",
       openaiTtsNeedsKey: 'Voice needs an OpenAI key. Add one in Settings → Keys.',
       codeSkewRestartRequired:
-        'cecwhermes was updated but is still running the old version. Restart it to finish the update.',
+        'Cecwagent was updated but is still running the old version. Restart it to finish the update.',
       rpcOutOfSync: 'The app and the backend are on different versions. Update both.',
-      restartHermesFailed: "Couldn't restart cecwhermes"
+      restartHermesFailed: "Couldn't restart cecwagent"
     },
     actions: {
-      restartHermes: 'Restart cecwhermes',
+      restartHermes: 'Restart cecwagent',
       openKeys: 'Open Keys',
       openGateways: 'Open Gateways',
       openMaintenance: 'Open Maintenance'
@@ -494,7 +494,7 @@ export const en: Translations = {
       liveEndedConnectionLost: 'The live voice session lost its connection.',
       liveEndedClosed: 'The live voice session was closed by the service.',
       liveError: 'Live voice',
-      liveDelegationFailed: 'Could not hand the request to cecwhermes',
+      liveDelegationFailed: 'Could not hand the request to cecwagent',
       liveUnavailable: reason => `GPT-Live voice chat is not available: ${reason}. Using speech-to-text instead.`
     },
     native: {
@@ -512,8 +512,8 @@ export const en: Translations = {
       denyAction: 'Deny',
       inputTitle: 'Input needed',
       inputTitleNamed: session => `Input needed — ${session}`,
-      inputBody: 'cecwhermes is waiting for your response.',
-      turnDoneTitle: 'cecwhermes finished',
+      inputBody: 'Cecwagent is waiting for your response.',
+      turnDoneTitle: 'cecwagent finished',
       turnDoneBody: 'Message complete.',
       turnErrorTitle: 'Turn failed',
       backgroundDoneTitle: 'Background task finished',
@@ -527,9 +527,9 @@ export const en: Translations = {
   ...enBilling,
 
   sendDiagnostics: {
-    title: 'Send diagnostics to cecwhermes',
+    title: 'Send diagnostics to cecwagent',
     privacyNotice:
-      'This uploads a debug bundle to cecwhermes-internal storage (not a public paste). It includes system info (OS, versions, provider, which API keys are configured — never the keys themselves) and full agent, gateway, and desktop logs (up to 512 KB each), which likely contain conversation content, tool outputs, and file paths. Secrets are redacted before upload. The bundle is viewable only by cecwhermes staff and allowlisted Discord moderators, and auto-deletes after 14 days.',
+      'This uploads a debug bundle to cecwagent-internal storage (not a public paste). It includes system info (OS, versions, provider, which API keys are configured — never the keys themselves) and full agent, gateway, and desktop logs (up to 512 KB each), which likely contain conversation content, tool outputs, and file paths. Secrets are redacted before upload. The bundle is viewable only by cecwagent staff and allowlisted Discord moderators, and auto-deletes after 14 days.',
     upload: 'Upload',
     uploading: 'Uploading…',
     cancel: 'Cancel',
@@ -545,7 +545,7 @@ export const en: Translations = {
     handoffLead: 'Pick up the discussion in:',
     links: {
       github: 'GitHub Issues',
-      portal: 'cecwhermes Portal Support',
+      portal: 'cecwagent Portal Support',
       discord: 'Discord'
     }
   },
@@ -772,7 +772,7 @@ export const en: Translations = {
     exportConfig: 'Export config',
     importConfig: 'Import config',
     resetToDefaults: 'Reset to defaults',
-    resetConfirm: 'Reset all settings to cecwhermes defaults?',
+    resetConfirm: 'Reset all settings to cecwagent defaults?',
     exportFailed: 'Export failed',
     resetFailed: 'Reset failed',
     pluginPages: {
@@ -825,7 +825,7 @@ export const en: Translations = {
         repoLabel: 'Repository',
         verified: 'Verified',
         unverified: 'Unverified',
-        reviewedByNous: 'Reviewed by cecwhermes.',
+        reviewedByNous: 'Reviewed by cecwagent.',
         installsAndEnables: profile => `Installs for ${profile} and turns on right away.`,
         installsOnly: profile => `Installs for ${profile}.`,
         advanced: 'Advanced',
@@ -882,7 +882,7 @@ export const en: Translations = {
         desktopSuccess: name => `Desktop plugin ${name} installed`,
         agentFailed: 'Agent plugin install failed',
         installUncertain:
-          'cecwhermes stopped waiting for the install result, but the plugin may still be installing. Close this dialog and use Rescan in Plugins before trying Install again.',
+          'cecwagent stopped waiting for the install result, but the plugin may still be installing. Close this dialog and use Rescan in Plugins before trying Install again.',
         desktopFailed: 'Desktop plugin install failed',
         missingEnv: (name, vars) =>
           `${name} is installed but needs a key before it can work: ${vars}. Add it now, or the plugin's tools will fail.`
@@ -940,11 +940,11 @@ export const en: Translations = {
       updated: 'Saved item updated',
       keepSecretPlaceholder: 'Leave blank to keep',
       editUnsupported:
-        'This cecwhermes version can’t edit saved items yet. Update cecwhermes, or delete this item and add it again.',
+        'This cecwagent version can’t edit saved items yet. Update cecwagent, or delete this item and add it again.',
       otpField: 'Authenticator key',
       otpPlaceholder: 'Base32 secret or otpauth:// link',
       otpHint:
-        'The "setup key" the site shows when you enable 2FA. With it saved, cecwhermes generates the codes itself.',
+        'The "setup key" the site shows when you enable 2FA. With it saved, cecwagent generates the codes itself.',
       twoFactorBadge: '2FA auto',
       deleteTitle: 'Delete this item?',
       deleteDescription: label => `"${label}" will be removed. This cannot be undone.`,
@@ -955,10 +955,10 @@ export const en: Translations = {
           'Installed password managers are picked up automatically. The agent asks you to unlock one the first time it needs a login from it (once per session); only a session token stays in memory, and the agent never sees your master password or any login.',
         toggleFailed: 'Could not update password manager',
         notInstalled: name =>
-          `Not detected. Install the ${name} command-line tool and sign in to it; cecwhermes picks it up automatically.`,
-        disabledDesc: 'Detected but turned off for cecwhermes.',
+          `Not detected. Install the ${name} command-line tool and sign in to it; cecwagent picks it up automatically.`,
+        disabledDesc: 'Detected but turned off for cecwagent.',
         lockedDesc: 'Detected. The agent will ask you to unlock it when it needs a login, or unlock now.',
-        unlockedDesc: 'Unlocked for this session. Locks automatically after 30 minutes idle or when cecwhermes closes.',
+        unlockedDesc: 'Unlocked for this session. Locks automatically after 30 minutes idle or when cecwagent closes.',
         statusLocked: 'Locked',
         statusNotDetected: 'Not detected',
         statusOff: 'Off',
@@ -985,7 +985,7 @@ export const en: Translations = {
       advanced: 'Advanced'
     },
     searchPlaceholder: {
-      about: 'About cecwhermes',
+      about: 'About cecwagent',
       config: 'Search settings...',
       gateway: 'Gateway connection...',
       keys: 'Search API keys...',
@@ -1011,7 +1011,7 @@ export const en: Translations = {
       title: 'Appearance',
       intro: 'Desktop-only. Mode is brightness; theme is palette and chat chrome.',
       colorMode: 'Color Mode',
-      colorModeDesc: 'Pick a fixed mode or let cecwhermes follow your system setting.',
+      colorModeDesc: 'Pick a fixed mode or let cecwagent follow your system setting.',
       toolViewTitle: 'Tool Call Display',
       toolViewDesc: 'Product hides raw tool payloads; Technical shows full input/output.',
       hideCodeDiffsTitle: 'Hide code diffs',
@@ -1084,14 +1084,14 @@ export const en: Translations = {
       modelPricingTitle: 'Model Pricing',
       modelPricingDesc: 'Show input, output, and cache-read prices per million tokens in the model picker.',
       reactionsTitle: 'Message Reactions',
-      reactionsDesc: 'iMessage-style emoji tapbacks — react to messages, and cecwhermes can react to yours.',
+      reactionsDesc: 'iMessage-style emoji tapbacks — react to messages, and cecwagent can react to yours.',
       tipsTitle: 'In-App Tips',
       tipsDesc:
-        'Occasional hints from the app and cecwhermes. Each tip appears once. Turns off automatically after your first 30 days; you can turn it back on.',
+        'Occasional hints from the app and cecwagent. Each tip appears once. Turns off automatically after your first 30 days; you can turn it back on.',
       tipsReset: (count: number) => `Show ${count} ${count === 1 ? 'tip' : 'tips'} again`,
       toursTitle: 'Guided Tours',
       toursDesc:
-        'Let cecwhermes spotlight each step as it guides you through the app. Turns off automatically after your first 30 days; you can turn it back on.',
+        'Let cecwagent spotlight each step as it guides you through the app. Turns off automatically after your first 30 days; you can turn it back on.',
       composerPopoutTitle: 'Floating Composer',
       composerPopoutDesc: 'Allow dragging the composer out of its dock. When off, it stays docked at the bottom.',
       fileBrowserTitle: 'File Browser',
@@ -1131,9 +1131,9 @@ export const en: Translations = {
       pet: {
         title: 'Pet',
         intro:
-          'Adopt an animated petdex mascot that floats over the app and reacts to what cecwhermes is doing — running while tools execute, celebrating on success, sulking on errors.',
+          'Adopt an animated petdex mascot that floats over the app and reacts to what cecwagent is doing — running while tools execute, celebrating on success, sulking on errors.',
         restartHint:
-          'Pets need a quick restart — the running app started before this feature was added. Quit and reopen cecwhermes, then come back here.',
+          'Pets need a quick restart — the running app started before this feature was added. Quit and reopen cecwagent, then come back here.',
         scaleTitle: 'Size',
         scaleDesc: 'Resize the floating mascot. Applies everywhere instantly.',
         roamTitle: 'Roam',
@@ -1222,13 +1222,13 @@ export const en: Translations = {
       updates: 'Updates',
       channel: enUpdateChannel,
       prestageTitle: 'Prepare updates in the background',
-      prestageDesc: 'Download and stage app updates while cecwhermes runs so restarting takes seconds.',
+      prestageDesc: 'Download and stage app updates while cecwagent runs so restarting takes seconds.',
       prestageFailed: 'Could not save background update setting'
     },
     config: {
       minimizeToTrayTitle: 'Minimize to tray',
       minimizeToTrayDesc:
-        'Minimize windows or close the main window to hide them in the system tray (menu bar on macOS) and keep cecwhermes running. Use Quit cecwhermes from the tray menu or Cmd+Q to exit. Off by default; applies only to this device.',
+        'Minimize windows or close the main window to hide them in the system tray (menu bar on macOS) and keep cecwagent running. Use Quit cecwagent from the tray menu or Cmd+Q to exit. Off by default; applies only to this device.',
       minimizeToTrayUnavailable:
         'The system tray is unavailable. Windows will minimize and close normally. Turn this off and on to retry.',
       none: 'None',
@@ -1239,7 +1239,7 @@ export const en: Translations = {
       searchPlaceholder: 'Search…',
       noResults: 'No results found',
       systemDefault: 'System default',
-      loading: 'Loading cecwhermes configuration...',
+      loading: 'Loading cecwagent configuration...',
       emptyTitle: 'Nothing to configure',
       emptyDesc: 'This section has no adjustable settings.',
       failedLoad: 'Settings failed to load',
@@ -1277,27 +1277,27 @@ export const en: Translations = {
       description:
         'Tap and release ⌘ + Option on Mac, or Ctrl + Alt on Windows/Linux, to bring the HUD forward from any app. Off by default; applies only to this device.',
       permission:
-        'Allow cecwhermes in System Settings → Privacy & Security → Input Monitoring, then retry. This gesture does not record keystrokes or capture your screen.',
+        'Allow cecwagent in System Settings → Privacy & Security → Input Monitoring, then retry. This gesture does not record keystrokes or capture your screen.',
       unavailable:
-        'The HUD gesture helper could not start or stopped unexpectedly. Retry, or restart cecwhermes. The existing HUD shortcut still works inside cecwhermes.',
+        'The HUD gesture helper could not start or stopped unexpectedly. Retry, or restart cecwagent. The existing HUD shortcut still works inside cecwagent.',
       missingHelper:
-        'This cecwhermes installation is missing the HUD gesture helper. Update or reinstall cecwhermes, then retry.',
+        'This cecwagent installation is missing the HUD gesture helper. Update or reinstall cecwagent, then retry.',
       unsupportedSession:
         'This desktop session does not support global modifier taps. Linux requires X11; Wayland is not supported.'
     },
     screenshot: {
       enabledTitle: 'Screenshot shortcut',
       enabledDesc:
-        'Press both Command keys together from any app to capture its frontmost window and attach it to your current cecwhermes draft. Never sends automatically. Off by default; applies only to this Mac. Window contents may be sensitive — review the attachment before sending.',
+        'Press both Command keys together from any app to capture its frontmost window and attach it to your current cecwagent draft. Never sends automatically. Off by default; applies only to this Mac. Window contents may be sensitive — review the attachment before sending.',
       statusTitle: 'Screenshot shortcut status',
       checking: 'Checking screenshot shortcut…',
       disabled: 'Screenshot shortcut is off.',
       starting: 'Starting the shortcut listener. It is not ready yet.',
       ready: 'Shortcut is ready. Screenshots attach to your current draft without sending.',
       inputPermission:
-        'Input Monitoring permission lets cecwhermes detect both Command keys while another app is active. Allow cecwhermes in System Settings → Privacy & Security → Input Monitoring, then return here and retry.',
+        'Input Monitoring permission lets cecwagent detect both Command keys while another app is active. Allow cecwagent in System Settings → Privacy & Security → Input Monitoring, then return here and retry.',
       screenPermission:
-        'Screen Recording permission lets cecwhermes capture the frontmost app window when you use this shortcut. Allow cecwhermes in System Settings → Privacy & Security → Screen Recording, then return here and retry. Restart cecwhermes if macOS asks.',
+        'Screen Recording permission lets cecwagent capture the frontmost app window when you use this shortcut. Allow cecwagent in System Settings → Privacy & Security → Screen Recording, then return here and retry. Restart cecwagent if macOS asks.',
       openSettings: 'Open System Settings',
       retry: 'Retry',
       unavailable: 'The screenshot shortcut is unavailable. Retry, or turn it off.',
@@ -1311,7 +1311,7 @@ export const en: Translations = {
     quickEntry: {
       enabledTitle: 'Quick Entry',
       enabledDesc:
-        'Summon a small composer from anywhere with a global shortcut and fire a prompt without opening cecwhermes.',
+        'Summon a small composer from anywhere with a global shortcut and fire a prompt without opening cecwagent.',
       shortcutTitle: 'Quick Entry shortcut',
       shortcutDesc: 'Needs at least one modifier, e.g. CommandOrControl+Shift+Space.',
       active: 'Shortcut is active.',
@@ -1342,7 +1342,7 @@ export const en: Translations = {
     connections: {
       title: 'Registered gateways',
       intro:
-        'Manage this device and every cecwhermes gateway it can reach through remote, SSH, or Cloud connections.',
+        'Manage this device and every cecwagent gateway it can reach through remote, SSH, or Cloud connections.',
       stagedNote:
         'Every gateway stays connected. Profiles, chats, messaging, and cron jobs stay with their gateway, and Sessions can show all of them at once.',
       launchModeTitle: 'At startup, return to Sessions on the last-used gateway',
@@ -1369,19 +1369,19 @@ export const en: Translations = {
       updateAllRunning: 'Updating all instances…',
       updateAllDone: 'Updates dispatched',
       updateAllFailed: 'Update fan-out failed',
-      updateAllConfirmTitle: 'Update cecwhermes everywhere?',
+      updateAllConfirmTitle: 'Update cecwagent everywhere?',
       updateAllConfirmDesc:
-        'cecwhermes updates and restarts on each of these. Turns running on them stop until it is back.',
-      updateSkippedCloud: 'Managed by cecwhermes Cloud',
+        'cecwagent updates and restarts on each of these. Turns running on them stop until it is back.',
+      updateSkippedCloud: 'Managed by cecwagent Cloud',
       updateSkippedTargetChanged: 'Not updated: it now points at a different address than the one you confirmed',
       kindLocal: 'Local',
       kindRemote: 'Remote gateway',
-      kindCloud: 'cecwhermes Cloud',
+      kindCloud: 'cecwagent Cloud',
       kindSsh: 'SSH',
-      kindLocalDesc: 'The cecwhermes runtime managed by this app.',
-      kindRemoteDesc: 'A cecwhermes gateway reachable over HTTP(S) — LAN, Tailscale, or the internet.',
-      kindCloudDesc: 'A cecwhermes Cloud machine, saved automatically once you sign in.',
-      kindSshDesc: 'A cecwhermes install reached over SSH.',
+      kindLocalDesc: 'The cecwagent runtime managed by this app.',
+      kindRemoteDesc: 'A cecwagent gateway reachable over HTTP(S) — LAN, Tailscale, or the internet.',
+      kindCloudDesc: 'A cecwagent Cloud machine, saved automatically once you sign in.',
+      kindSshDesc: 'A cecwagent install reached over SSH.',
       labelTitle: 'Name',
       labelDesc: 'Required. Shown everywhere this instance appears; must be unique (e.g. “Homelab”, “Work laptop”).',
       labelPlaceholder: 'Homelab',
@@ -1389,7 +1389,7 @@ export const en: Translations = {
       sshHostTitle: 'SSH host',
       headersTitle: 'Extra gateway headers',
       headersDesc:
-        'Sent with every HTTP and WebSocket request to this gateway — for access proxies such as Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Values are stored encrypted. Headers cecwhermes manages (Authorization, Cookie, Host…) are ignored.',
+        'Sent with every HTTP and WebSocket request to this gateway — for access proxies such as Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Values are stored encrypted. Headers cecwagent manages (Authorization, Cookie, Host…) are ignored.',
       headerValuePlaceholder: 'Value',
       headerValueSaved: 'Saved — leave blank to keep',
       headerAdd: 'Add header',
@@ -1400,7 +1400,7 @@ export const en: Translations = {
       sameBackendHint: (label: string) => `Same backend as “${label}”`,
       localAddHint: 'Local is unavailable: the managed local connection already exists (there is only ever one).',
       cloudAddHint:
-        'Tip: signing in under cecwhermes Cloud above adds your machines automatically — use this form only to register a known machine URL by hand.',
+        'Tip: signing in under cecwagent Cloud above adds your machines automatically — use this form only to register a known machine URL by hand.',
       save: 'Save connection',
       saving: 'Saving…',
       cancel: 'Cancel',
@@ -1430,26 +1430,26 @@ export const en: Translations = {
       title: 'Gateway Connection',
       envOverride: 'env override',
       intro:
-        'Local by default. Use remote when this app should drive a cecwhermes backend elsewhere. Gateway connections are machine-level; profiles are discovered from the gateways you connect.',
-      envOverrideTitle: 'This connection was fixed by the way cecwhermes was launched.',
+        'Local by default. Use remote when this app should drive a cecwagent backend elsewhere. Gateway connections are machine-level; profiles are discovered from the gateways you connect.',
+      envOverrideTitle: 'This connection was fixed by the way cecwagent was launched.',
       envOverrideDesc:
-        'A startup setting outside the app chose this connection, so the options below are read-only. Restart cecwhermes without that setting — or ask whoever set it up — to change it here.',
+        'A startup setting outside the app chose this connection, so the options below are read-only. Restart cecwagent without that setting — or ask whoever set it up — to change it here.',
       modeTitle: 'Connection mode',
       localTitle: 'Local gateway',
-      localDesc: 'Start a private cecwhermes backend on localhost. This is the default and works offline.',
+      localDesc: 'Start a private cecwagent backend on localhost. This is the default and works offline.',
       remoteTitle: 'Remote gateway',
-      remoteDesc: 'Connect this desktop shell to a remote cecwhermes backend.',
+      remoteDesc: 'Connect this desktop shell to a remote cecwagent backend.',
       remoteAuthHint: 'Hosted gateways use OAuth or a username and password; self-hosted ones may use a session token.',
-      cloudTitle: 'cecwhermes Cloud',
-      cloudDesc: 'Sign in once to cecwhermes Cloud and pick from the agents on your account — no URL to paste.',
+      cloudTitle: 'cecwagent Cloud',
+      cloudDesc: 'Sign in once to cecwagent Cloud and pick from the agents on your account — no URL to paste.',
       ...enCloudSignIn,
       cloudConnectFailed: 'Could not connect to that agent',
-      cloudSignInFailed: 'cecwhermes Cloud sign-in failed',
+      cloudSignInFailed: 'cecwagent Cloud sign-in failed',
       remoteUrlTitle: 'Remote URL',
       remoteUrlDesc: 'Base URL for the remote dashboard backend. Path prefixes are supported, for example /hermes.',
       probing: 'Checking how this gateway authenticates…',
       probeError:
-        "cecwhermes can't reach that address. Check the URL and that the other computer is running cecwhermes — sign-in options appear once it answers.",
+        "Cecwagent can't reach that address. Check the URL and that the other computer is running cecwagent — sign-in options appear once it answers.",
       signedIn: 'Signed in',
       signIn: 'Sign in',
       signOut: 'Sign out',
@@ -1490,9 +1490,9 @@ export const en: Translations = {
       enterUrlFirst: 'Enter a remote URL first.',
       restartingTitle: 'Gateway connection restarting',
       savedTitle: 'Gateway settings saved',
-      restartingMessage: 'cecwhermes will reconnect using the saved settings — the shell stays open.',
+      restartingMessage: 'Cecwagent will reconnect using the saved settings — the shell stays open.',
       savedMessage: 'Saved for the next restart.',
-      connectedTo: (baseUrl, version) => `Connected to ${baseUrl}${version ? ` · cecwhermes ${version}` : ''}`,
+      connectedTo: (baseUrl, version) => `Connected to ${baseUrl}${version ? ` · cecwagent ${version}` : ''}`,
       reachableTitle: 'Remote gateway reachable',
       signedOutTitle: 'Signed out',
       signedOutMessage: 'Cleared the remote gateway session.',
@@ -1504,7 +1504,7 @@ export const en: Translations = {
       saveFailed: 'Could not save gateway settings',
       sshTitle: 'Connect via SSH',
       sshDesc:
-        'cecwhermes is launched on the remote over SSH and tunneled to this app — nothing to start or expose yourself. Requires working key-based SSH access to the host.',
+        'Cecwagent is launched on the remote over SSH and tunneled to this app — nothing to start or expose yourself. Requires working key-based SSH access to the host.',
       sshTrustHint: 'The first presented host key is trusted and pinned; later changes fail closed.',
       sshHostTitle: 'Host',
       sshHostDesc: 'user@host, or a Host alias from ~/.ssh/config.',
@@ -1519,27 +1519,27 @@ export const en: Translations = {
       sshPortDesc: 'Blank = 22 or the ~/.ssh/config port.',
       sshKeyTitle: 'Identity file',
       sshKeyDesc: 'Private key path. Blank = ssh-agent or ~/.ssh/config.',
-      sshHermesPathTitle: 'cecwhermes path (optional)',
+      sshHermesPathTitle: 'cecwagent path (optional)',
       sshHermesPathDesc: 'Full path to the remote hermes binary. Blank = auto-detect.',
       sshHermesPathPlaceholder: 'auto-detect',
       sshTestConnection: 'Test SSH',
       sshConnect: 'Connect',
       sshButtonsHint: 'Save applies on the next launch. Connect reconnects now.',
-      sshReachable: (host, platform) => `Reachable: ${host} (${platform}) — cecwhermes found`,
+      sshReachable: (host, platform) => `Reachable: ${host} (${platform}) — cecwagent found`,
       sshIncompleteHost: 'Enter an SSH host before connecting.',
       sshErrUnreachable: 'Could not reach that host over SSH. Check the host, port, and your network.',
       sshErrAuth:
-        'SSH authentication failed. Load your key into the ssh-agent (ssh-add) or set an IdentityFile in ~/.ssh/config — cecwhermes runs ssh non-interactively.',
+        'SSH authentication failed. Load your key into the ssh-agent (ssh-add) or set an IdentityFile in ~/.ssh/config — cecwagent runs ssh non-interactively.',
       sshErrHostKey:
         'The host key has CHANGED since you last connected. Verify this is expected, then run ssh-keygen -R <host> and reconnect.',
       sshErrNotInstalled:
-        'cecwhermes is not installed on the remote host. Install it there or set the cecwhermes path.',
+        'Cecwagent is not installed on the remote host. Install it there or set the cecwagent path.',
       sshErrPlatform:
-        'Unsupported remote platform. cecwhermes SSH mode supports Linux, macOS, and Windows remote hosts.',
+        'Unsupported remote platform. cecwagent SSH mode supports Linux, macOS, and Windows remote hosts.',
       sshErrTimeout: 'SSH connection timed out. The host may be unreachable or asleep.',
-      sshErrUpdateRequired: 'Update cecwhermes on the remote host before connecting with Desktop SSH.',
+      sshErrUpdateRequired: 'Update cecwagent on the remote host before connecting with Desktop SSH.',
       sshErrInteractiveAuth:
-        'Tailscale SSH requires an interactive browser check. In Terminal, run `ssh <host> true`, complete the check, then retry — cecwhermes runs SSH non-interactively.',
+        'Tailscale SSH requires an interactive browser check. In Terminal, run `ssh <host> true`, complete the check, then retry — cecwagent runs SSH non-interactively.',
       sshErrUnknown: 'SSH connection failed.'
     },
     keys: {
@@ -1548,7 +1548,7 @@ export const en: Translations = {
       empty: 'Nothing configured in this category yet.',
       customTitle: 'Custom Keys',
       customHint:
-        'Environment variables in .env that cecwhermes doesn\'t define itself. Use them for skills, scripts, MCP servers or your own tools.',
+        'Environment variables in .env that cecwagent doesn\'t define itself. Use them for skills, scripts, MCP servers or your own tools.',
       addCustomKey: 'Add a custom key',
       customKeyName: 'Variable name',
       customKeyNamePlaceholder: 'e.g. MY_SERVICE_API_KEY',
@@ -1599,7 +1599,7 @@ export const en: Translations = {
       noOutput: 'No output yet.',
       deepLinkTitle: 'Add MCP server?',
       deepLinkDescription:
-        'A link asked to add this MCP server to cecwhermes. Review the exact configuration below — it comes from the link, not from cecwhermes.',
+        'A link asked to add this MCP server to cecwagent. Review the exact configuration below — it comes from the link, not from cecwagent.',
       deepLinkStdioWarning:
         'This server runs a local process on your machine with the command shown below. Only continue if you trust its source.',
       deepLinkConfirm: 'Add server',
@@ -1620,13 +1620,13 @@ export const en: Translations = {
       usageLabel: label => `${label} usage`,
       freeTier: {
         signIn: 'Sign in',
-        title: "You're on the cecwhermes free tier",
-        message: 'Sign in with a cecwhermes account to unlock more models and tools.',
+        title: "You're on the cecwagent free tier",
+        message: 'Sign in with a cecwagent account to unlock more models and tools.',
         caption:
           'Runs on nous/welcome with connectors included. Signing in keeps your connectors and adds the tools that need an account and every other model.',
-        name: 'cecwhermes · free tier',
+        name: 'cecwagent · free tier',
         footnote:
-          'The free tier has no balance and nothing to pay. Payment and usage appear when you sign in with a cecwhermes account.',
+          'The free tier has no balance and nothing to pay. Payment and usage appear when you sign in with a cecwagent account.',
         plan: 'Free tier',
         model: 'Model',
         connectors: 'Connectors',
@@ -1719,7 +1719,7 @@ export const en: Translations = {
       },
       keepGoingOnCredits: {
         title: 'Keep going on credits',
-        description: 'Use your credits when included usage runs out. Off: cecwhermes waits for the reset.',
+        description: 'Use your credits when included usage runs out. Off: cecwagent waits for the reset.',
         approveInBrowser: 'Approve Remote Spending in your browser to change this. It applies as soon as you approve.',
         openAgain: 'Open again',
         cancel: 'Cancel',
@@ -1744,8 +1744,8 @@ export const en: Translations = {
       state: {
         notice: {
           loggedOut: {
-            title: 'Connect your cecwhermes account',
-            message: 'Sign in with your cecwhermes account to see your balance, plan and usage here.',
+            title: 'Connect your cecwagent account',
+            message: 'Sign in with your cecwagent account to see your balance, plan and usage here.',
             action: 'Sign in'
           },
           openPortal: 'Open portal ↗',
@@ -1854,7 +1854,7 @@ export const en: Translations = {
         cliBillingDisabled: {
           title: 'Remote spending is off',
           message:
-            "Remote spending is off for this account — a billing admin can turn it on from the portal's cecwhermes page."
+            "Remote spending is off for this account — a billing admin can turn it on from the portal's cecwagent page."
         },
         roleRequired: {
           title: 'Admin role required',
@@ -1919,7 +1919,7 @@ export const en: Translations = {
       connectAccount: 'Connect an account',
       haveApiKey: 'Have an API key instead?',
       intro:
-        'Sign in with a subscription — no API key to copy. cecwhermes runs the browser sign-in for you, right here in the app.',
+        'Sign in with a subscription — no API key to copy. cecwagent runs the browser sign-in for you, right here in the app.',
       connected: 'Connected',
       collapse: 'Collapse',
       connectAnother: 'Connect another provider',
@@ -1941,14 +1941,14 @@ export const en: Translations = {
       signOutLocal: 'Sign out on this device',
       disconnectAccount: 'Disconnect account',
       signOutConfirm: 'Other devices signed in to this account stay connected.',
-      disconnectConfirm: 'This revokes cecwhermes\' access with the provider and removes credentials on this device.',
+      disconnectConfirm: 'This revokes cecwagent\' access with the provider and removes credentials on this device.',
       failedRemove: provider => `Could not remove ${provider}`,
       noProviderKeys: 'No provider API keys available.',
       searchKeys: 'Search providers…',
       noKeysMatch: 'No providers match your search.',
       localEndpoint: {
         title: 'Local / custom endpoint',
-        description: 'Point cecwhermes at any OpenAI-compatible endpoint (Zyphra, vLLM, llama.cpp, Ollama, etc).'
+        description: 'Point cecwagent at any OpenAI-compatible endpoint (Zyphra, vLLM, llama.cpp, Ollama, etc).'
       },
       loading: 'Loading providers...'
     },
@@ -2010,14 +2010,14 @@ export const en: Translations = {
       activeBackend: 'Active',
       activeBackendHint: 'This is your active backend',
       useBackend: 'Use this backend',
-      nousIncluded: 'Included with a cecwhermes subscription — sign in with your cecwhermes account to activate.',
-      nousAuthNeededTitle: 'Sign in with your cecwhermes account',
+      nousIncluded: 'Included with a cecwagent subscription — sign in with your cecwagent account to activate.',
+      nousAuthNeededTitle: 'Sign in with your cecwagent account',
       nousAuthNeededMessage: provider =>
-        `${provider} is saved but will only work once you sign in with your cecwhermes account.`,
+        `${provider} is saved but will only work once you sign in with your cecwagent account.`,
       nousAuthSignIn: 'Sign in',
-      nousAuthDoneTitle: 'cecwhermes account connected',
+      nousAuthDoneTitle: 'cecwagent account connected',
       nousAuthDoneMessage: 'Your subscription backends are now active.',
-      nousAuthFailed: 'cecwhermes sign-in did not complete',
+      nousAuthFailed: 'cecwagent sign-in did not complete',
       nousAuthFailedMessage: 'Try again.',
       nousAuthTryAgain: 'Try again',
       noApiKeyRequired: 'No API key required.',
@@ -2076,16 +2076,16 @@ export const en: Translations = {
         needsSetupConfirmAction: 'Select anyway',
         unavailableTitle: 'Terminal commands are unavailable',
         unavailableMessage: backend =>
-          `cecwhermes can't run shell commands right now: ${backend} isn't ready. Switch to Local, or finish setting up ${backend} and try again.`,
+          `Cecwagent can't run shell commands right now: ${backend} isn't ready. Switch to Local, or finish setting up ${backend} and try again.`,
         openBackendSettings: 'Open terminal settings',
         useLocal: 'Use Local',
         switchedToLocal: 'Terminal commands now run locally. Applies to new sessions.'
       },
       browserRealProfile: {
         unavailable:
-          'Not available: the machine running cecwhermes has no Chrome, Edge, Brave or Chromium set as its default browser, so there is no profile to copy. Cloud agents never have one.',
+          'Not available: the machine running cecwagent has no Chrome, Edge, Brave or Chromium set as its default browser, so there is no profile to copy. Cloud agents never have one.',
         unavailableNoProfile:
-          'Not available yet: the default browser on the machine running cecwhermes has never been opened, so it has no profile to copy. Open it once to create one, then come back.',
+          'Not available yet: the default browser on the machine running cecwagent has never been opened, so it has no profile to copy. Open it once to create one, then come back.',
         label: 'Use My Real Browser Profile',
         description:
           "Copies your default browser's logins and cookies into a managed snapshot the agent browses with, and signs the in-app Browser tab in with them too. Your live profile is never opened directly. Applies to new sessions.",
@@ -2104,7 +2104,7 @@ export const en: Translations = {
         signinsFailed: 'Could not import sign-ins into the in-app browser',
         prompt: {
           title: 'Stay signed in to your sites',
-          body: 'Let cecwhermes browse with a snapshot of your default browser profile, so sites open already signed in, both for the agent and in the in-app Browser tab.',
+          body: 'Let cecwagent browse with a snapshot of your default browser profile, so sites open already signed in, both for the agent and in the in-app Browser tab.',
           bulletSnapshot: 'Cookies and logins are copied into a managed snapshot.',
           bulletLiveProfile: 'Your live browser profile is never opened directly.',
           bulletLocal: 'Nothing leaves this computer.',
@@ -2119,10 +2119,10 @@ export const en: Translations = {
   skillDeepLink: enSkillDeepLink,
   skills: {
     inventoryScopeHint:
-      'Installations are scoped to the selected agent and machine. Agent-specific tool enablement and overrides live in Agent settings. Hosted connector accounts are shared by agents using the same cecwhermes account.',
+      'Installations are scoped to the selected agent and machine. Agent-specific tool enablement and overrides live in Agent settings. Hosted connector accounts are shared by agents using the same cecwagent account.',
     agentScopeHint: 'Changes apply only to this agent. Existing conversations keep their current tools.',
     toolSecretsHint:
-      'API keys, endpoints and providers used by this agent. Provider sign-ins can be shared across agents; hosted connector accounts are shared by agents using the same cecwhermes account.',
+      'API keys, endpoints and providers used by this agent. Provider sign-ins can be shared across agents; hosted connector accounts are shared by agents using the same cecwagent account.',
     openAgentSettings: 'Profile settings',
     openToolLibrary: 'Browse the tool library',
     remotePluginHint:
@@ -2196,7 +2196,7 @@ export const en: Translations = {
       halfDesktopHint: 'this app, same for every profile',
       halfAgent: 'Agent',
       halfAgentIn: (profile: string) => `Agent in ${profile}`,
-      defaultProfile: 'cecwhermes (default)',
+      defaultProfile: 'cecwagent (default)',
       kindAgent: 'Agent',
       kindDesktop: 'Desktop',
       kindBoth: 'Agent + Desktop',
@@ -2217,17 +2217,17 @@ export const en: Translations = {
       loadFailed: 'Could not load agent plugins',
       toggleFailed: (name: string) => `Could not toggle ${name}`,
       restartRequired: 'Restart required',
-      restartRequiredTip: 'Restart cecwhermes for this plugin to take effect.',
-      restartRequiredToast: (name: string) => `${name} is on. Restart cecwhermes for it to take effect.`,
+      restartRequiredTip: 'Restart cecwagent for this plugin to take effect.',
+      restartRequiredToast: (name: string) => `${name} is on. Restart cecwagent for it to take effect.`,
       restartRequiredBanner: (count: number, names: string) =>
         count === 1
-          ? `${names} needs a cecwhermes restart to take effect.`
-          : `${count} plugins need a cecwhermes restart to take effect: ${names}.`,
+          ? `${names} needs a cecwagent restart to take effect.`
+          : `${count} plugins need a cecwagent restart to take effect: ${names}.`,
       toolsetOn: (name: string, profile: string) => `${name} agent tools enabled for ${profile}`,
       toolsetOff: (name: string, profile: string) => `${name} agent tools disabled for ${profile}`,
       toolsetToggleFailed: (name: string) =>
         `Could not toggle the ${name} agent tools; the Desktop panel was left unchanged`,
-      legacyBackend: 'This backend predates key-addressed plugin toggles — update cecwhermes to manage it here.',
+      legacyBackend: 'This backend predates key-addressed plugin toggles — update cecwagent to manage it here.',
       portableBadge: 'portable',
       serverStates: {
         connected: 'connected',
@@ -2241,7 +2241,7 @@ export const en: Translations = {
         unknown: 'status unknown'
       },
       alreadyInstalled: (name: string) => `${name} is already installed in this profile.`,
-      catalogProvenance: (sha: string) => `Installed from the cecwhermes catalog${sha ? ` at pin ${sha}` : ''}.`,
+      catalogProvenance: (sha: string) => `Installed from the cecwagent catalog${sha ? ` at pin ${sha}` : ''}.`,
       pinnedProvenance: (sha: string) =>
         `Pinned to commit ${sha}. Updates are refused until it is reinstalled with a new pin.`,
       pinnedBadge: (sha: string) => `pinned @ ${sha}`,
@@ -2262,9 +2262,9 @@ export const en: Translations = {
       deepLinkErrorTitle: 'Plugin install link rejected',
       deepLinkCatalogInvalidName: 'The link\u2019s catalog name is missing or invalid.',
       deepLinkCatalogUnknown: (name: string) =>
-        `\u201C${name}\u201D is not in the cecwhermes plugin catalog. Nothing was installed.`,
+        `\u201C${name}\u201D is not in the cecwagent plugin catalog. Nothing was installed.`,
       deepLinkCatalogUnavailable:
-        'Could not load the cecwhermes plugin catalog. Check your connection and open the link again.',
+        'Could not load the cecwagent plugin catalog. Check your connection and open the link again.',
       settingsToggle: (name: string) => `Settings: ${name}`,
       settingsForm: {
         save: 'Save settings',
@@ -2348,7 +2348,7 @@ export const en: Translations = {
     loadFailed: 'Could not load memory graph',
     loading: 'Loading…',
     emptyTitle: 'Nothing learned yet',
-    emptyDesc: 'As cecwhermes builds skills and memories for your work, they appear here.',
+    emptyDesc: 'As cecwagent builds skills and memories for your work, they appear here.',
     share: 'Share map',
     shareHint:
       'Copy the code to share this map, or paste one to load. It only includes the layout, not your memory or skill text.',
@@ -2440,7 +2440,7 @@ export const en: Translations = {
       placeholder: 'Search pets…',
       loading: 'Loading petdex gallery…',
       error: 'Could not reach the petdex gallery.',
-      staleBackend: 'Restart cecwhermes to use pets — the backend predates this feature.',
+      staleBackend: 'Restart cecwagent to use pets — the backend predates this feature.',
       empty: 'No matching pets.',
       turnOff: 'Turn off',
       turnOn: 'Turn on',
@@ -2467,8 +2467,8 @@ export const en: Translations = {
       hatchComposing: 'Piecing it together…',
       hatchSaving: 'Almost there…',
       namePlaceholder: 'Name your pet',
-      staleBackend: 'Update cecwhermes to generate pets.',
-      backgroundHint: 'You can close this — cecwhermes will notify you when it’s done.',
+      staleBackend: 'Update cecwagent to generate pets.',
+      backgroundHint: 'You can close this — cecwagent will notify you when it’s done.',
       slowProviderHint: 'This can take several minutes',
       remix: 'Remix',
       remixConfirmTitle: 'Remix this look?',
@@ -2498,7 +2498,7 @@ export const en: Translations = {
     sections: { maintenance: 'Maintenance', sessions: 'Sessions', system: 'System', usage: 'Usage' },
     nav: {
       newChat: { title: 'New session', detail: 'Start a fresh session' },
-      settings: { title: 'Settings', detail: 'Configure cecwhermes desktop' },
+      settings: { title: 'Settings', detail: 'Configure cecwagent desktop' },
       capabilities: { title: 'Capabilities', detail: 'Skills, tools, MCP servers, and plugins' },
       messaging: { title: 'Messaging', detail: 'Set up Telegram, Slack, Discord, and more' },
       artifacts: { title: 'Artifacts', detail: 'Browse generated outputs' }
@@ -2520,7 +2520,7 @@ export const en: Translations = {
     noSessions: 'No sessions yet.',
     gatewayRunning: 'Messaging gateway running',
     gatewayStopped: 'Messaging gateway stopped',
-    hermesActiveSessions: (version, count) => `cecwhermes ${version} · Active sessions ${count}`,
+    hermesActiveSessions: (version, count) => `cecwagent ${version} · Active sessions ${count}`,
     restartGateway: 'Restart gateway',
     openBrowser: 'Toggle browser',
     toggleBrowser: 'Toggle browser',
@@ -2529,7 +2529,7 @@ export const en: Translations = {
     sharedGatewayRestartDescription: bots => `All bots on this device reconnect: ${bots}`,
     sharedGatewayRestartConfirm: 'Restart all',
     sharedGatewayRestarted: count => `Shared gateway restarted (${count} ${count === 1 ? 'bot' : 'bots'})`,
-    updateHermes: 'Update cecwhermes',
+    updateHermes: 'Update cecwagent',
     reloadWindow: 'Reload window',
     actionRunning: 'running',
     actionDone: 'done',
@@ -2571,7 +2571,7 @@ export const en: Translations = {
       debugShareDesc: 'Upload a summary (versions, config keys, error counts; no log text), get a shareable link (auto-deletes in 6h)',
       debugShareConfirm: 'Upload debug report to a public paste?',
       debugShareConfirmDesc:
-        'Uploads a summary to a public paste service: cecwhermes, Python and OS versions, connected platform and toolset names, config key names (no values) and warning/error counts. It contains no log lines or message text. Pastes auto-delete after 6 hours; if paste.rs is unreachable, the dpaste.com fallback keeps them public for 1 day and they cannot be deleted early.',
+        'Uploads a summary to a public paste service: cecwagent, Python and OS versions, connected platform and toolset names, config key names (no values) and warning/error counts. It contains no log lines or message text. Pastes auto-delete after 6 hours; if paste.rs is unreachable, the dpaste.com fallback keeps them public for 1 day and they cannot be deleted early.',
       debugShareRunning: 'Uploading debug report...',
       debugShareLinks: 'Share links',
       debugShareFailed: 'Debug share failed',
@@ -2622,14 +2622,14 @@ export const en: Translations = {
       sectionTitle: 'Available to install',
       badges: { official: 'Official', verified: 'Verified' },
       notInstalled: 'Not installed',
-      intro: (name: string) => `${name} is a plugin from the cecwhermes catalog. Install turns it on, then you can enter its credentials here.`,
+      intro: (name: string) => `${name} is a plugin from the cecwagent catalog. Install turns it on, then you can enter its credentials here.`,
       disclosure: 'Disclosure:',
       install: 'Install',
       installing: 'Installing…',
       installed: (name: string) => `${name} installed`,
       installedDetail: 'Enter its credentials to connect it.',
       installFailed: (name: string) => `Could not install ${name}`,
-      lazyOff: 'Automatic plugin installs are off (security.allow_lazy_installs), so cecwhermes does not install it from here.',
+      lazyOff: 'Automatic plugin installs are off (security.allow_lazy_installs), so cecwagent does not install it from here.',
       runCommand: 'Install it from a terminal:',
     },
     search: 'Search messaging...',
@@ -2714,7 +2714,7 @@ export const en: Translations = {
     restartNeeded: 'Saved. Restart the messaging gateway so the new settings take effect.',
     restartNow: 'Restart now',
     restarting: 'Restarting…',
-    restartFailedManual: "cecwhermes couldn't restart to apply your messaging settings",
+    restartFailedManual: "cecwagent couldn't restart to apply your messaging settings",
     restartFailedManualDetail: 'Try Restart again; if it still fails, open the logs and send diagnostics.',
     restartAgain: 'Restart again',
     openLogs: 'Open logs',
@@ -2722,7 +2722,7 @@ export const en: Translations = {
       title: 'Team Gateway',
       badge: 'No bot token needed',
       intro: (platform: string) =>
-        `${platform} reaches this agent through the shared cecwhermes bot. Link your ${platform} account to it and message the bot to talk to your agent.`,
+        `${platform} reaches this agent through the shared cecwagent bot. Link your ${platform} account to it and message the bot to talk to your agent.`,
       link: (platform: string) => `Link ${platform}`,
       linkAnother: (platform: string) => `Link another ${platform} account`,
       linkedAccounts: 'Linked accounts',
@@ -2730,7 +2730,7 @@ export const en: Translations = {
       unlinkFailed: 'Couldn’t unlink that account',
       unlinkConfirmTitle: 'Unlink this account?',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} can no longer message cecwhermes on ${platform} until it links again.`,
+        `${account} can no longer message cecwagent on ${platform} until it links again.`,
       stepOpen: (platform: string) => `1. Scan the code with your phone, or open the bot in ${platform}.`,
       stepSend: '2. Send the bot this message from the account you want to link:',
       open: (platform: string) => `Open ${platform}`,
@@ -2744,18 +2744,18 @@ export const en: Translations = {
       qrAlt: (platform: string) => `QR code for the shared ${platform} bot`,
       managed: 'Managed by Team Gateway',
       managedNote: (platform: string) => `Team Gateway carries messaging on this deployment, so the gateway turns the direct ${platform} connection off at every start. To run it alongside the relay, set GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in the gateway's environment (a direct connection keeps the instance from scaling to zero and can deliver messages twice).`,
-      managedIntro: "This agent's accounts are linked from cecwhermes Portal.",
-      openPortal: 'Link accounts in cecwhermes Portal',
+      managedIntro: "This agent's accounts are linked from cecwagent Portal.",
+      openPortal: 'Link accounts in cecwagent Portal',
       noNewAccount: (platform: string) =>
         `The code is no longer active and no new account appeared. If your ${platform} account isn't listed, get a new code and try again.`
     },
     telegramQr: {
       title: 'Choose how to connect your Telegram bot',
-      subtitle: 'Both options connect a bot you control and save its credentials only to this cecwhermes installation.',
+      subtitle: 'Both options connect a bot you control and save its credentials only to this cecwagent installation.',
       quickSetup: 'Quick setup',
       recommended: 'Recommended',
       quickHelp:
-        'Scan a QR code and confirm in Telegram. cecwhermes creates the bot and detects your Telegram user ID automatically.',
+        'Scan a QR code and confirm in Telegram. cecwagent creates the bot and detects your Telegram user ID automatically.',
       createWithQr: 'Create with QR',
       starting: 'Starting…',
       replaceWarning:
@@ -2953,7 +2953,7 @@ export const en: Translations = {
     failedImport: 'Failed to import profile',
     failedExport: 'Failed to export profile',
     exportNeedsHost: name =>
-      `The browser can't save a profile archive. On the cecwhermes host, run: hermes profile export ${name}`,
+      `The browser can't save a profile archive. On the cecwagent host, run: hermes profile export ${name}`,
     allProfiles: 'All profiles',
     showAllProfiles: 'Show all profiles',
     notServedHere: 'Not served here',
@@ -2969,10 +2969,10 @@ export const en: Translations = {
       onGateway: (name, gateway) => `${name} · ${gateway}`,
       switchTo: (name, gateway) => `Open ${name} on ${gateway}`,
       deleteOn: gateway => ` on ${gateway}`,
-      localDevice: 'This device (local backend — installs cecwhermes if missing, otherwise opens a fresh session)',
-      installDeviceTitle: 'Install cecwhermes on This device?',
+      localDevice: 'This device (local backend — installs cecwagent if missing, otherwise opens a fresh session)',
+      installDeviceTitle: 'Install cecwagent on This device?',
       installDeviceDesc:
-        'This will install cecwhermes locally, then open a fresh session on this computer. Nothing is installed until you confirm.',
+        'This will install cecwagent locally, then open a fresh session on this computer. Nothing is installed until you confirm.',
       installDeviceConfirm: 'Install locally',
       connectExistingInstead: 'Connect to existing instead'
     },
@@ -2988,7 +2988,7 @@ export const en: Translations = {
       runHere: 'Run on this computer…',
       sandboxed: 'Sandboxed',
       title: (profile: string) => `Connect ${profile} to a remote host`,
-      description: 'Sessions in this profile will run on the remote cecwhermes you point it at, instead of this computer.',
+      description: 'Sessions in this profile will run on the remote cecwagent you point it at, instead of this computer.',
       urlLabel: 'Remote address',
       urlPlaceholder: 'https://hermes.example.com',
       urlInvalid: 'Enter a full address starting with http:// or https://',
@@ -3023,7 +3023,7 @@ export const en: Translations = {
     setAsDefault: 'Set as default',
     defaultProfile: 'Default profile',
     defaultSet: name => `${name} is now the default`,
-    defaultDescription: 'Used when cecwhermes opens and for new chats. Existing sessions stay in their profiles.',
+    defaultDescription: 'Used when cecwagent opens and for new chats. Existing sessions stay in their profiles.',
     failedSetDefault: 'Could not set the default profile',
     setColor: color => `Set color ${color}`,
     autoColor: 'Auto',
@@ -3061,7 +3061,7 @@ export const en: Translations = {
     deleteDescMid: ' and remove its ',
     deleteDescSuffix: ' directory. This cannot be undone.',
     deleting: 'Deleting...',
-    createDesc: 'Profiles are independent cecwhermes environments: separate config, skills, and SOUL.md.',
+    createDesc: 'Profiles are independent cecwagent environments: separate config, skills, and SOUL.md.',
     nameLabel: 'Name',
     cloneFrom: 'Clone from',
     cloneFromNone: 'None (blank)',
@@ -3095,7 +3095,7 @@ export const en: Translations = {
   },
 
   modelAssignment: {
-    saveFailed: 'cecwhermes did not save that model change.',
+    saveFailed: 'Cecwagent did not save that model change.',
     confirmTitle: 'Model Selection Warning',
     confirmDetail: 'Confirm only if you accept this trade-off.',
     confirmAction: 'Confirm',
@@ -3165,7 +3165,7 @@ export const en: Translations = {
     everyHourAt: minute => `Every hour at :${minute}`,
     newCron: 'New cron',
     emptyDescNew:
-      'Schedule a prompt to run on a cron expression. cecwhermes will run it and deliver results to the destination you pick.',
+      'Schedule a prompt to run on a cron expression. cecwagent will run it and deliver results to the destination you pick.',
     emptyDescSearch: 'Try a broader search query.',
     emptyTitleNew: 'No scheduled jobs yet',
     emptyTitleSearch: 'No matches',
@@ -3384,8 +3384,8 @@ export const en: Translations = {
     storageCorrupt: {
       title: 'Session database is damaged',
       body: (profiles: string) =>
-        `cecwhermes can't read all of the session history for ${profiles}. Chats missing from this list were not deleted; the file they are stored in is damaged.`,
-      action: 'Quit cecwhermes on this profile, then inspect the file without changing it, or restore a snapshot:',
+        `Cecwagent can't read all of the session history for ${profiles}. Chats missing from this list were not deleted; the file they are stored in is damaged.`,
+      action: 'Quit cecwagent on this profile, then inspect the file without changing it, or restore a snapshot:',
       guide: 'Recovery guide'
     },
     noFilterMatches: 'No sessions match these filters',
@@ -3486,13 +3486,13 @@ export const en: Translations = {
     switchingProfileSlow: 'Still connecting. Messages you send now will wait and go to this agent.',
     switchProfileFailed: profile => `Couldn’t switch to ${profile}`,
     willSendTo: profile => `Will send to ${profile}`,
-    placeholderStarting: 'Starting cecwhermes...',
-    placeholderReconnecting: 'Reconnecting to cecwhermes…',
+    placeholderStarting: 'Starting cecwagent...',
+    placeholderReconnecting: 'Reconnecting to cecwagent…',
     placeholderFollowUp: 'Send follow-up',
     browseAllSessions: 'Browse all sessions…',
     newSessionPlaceholders: [
       'What are we building?',
-      'Give cecwhermes a task',
+      'Give cecwagent a task',
       "What's on your mind?",
       'Describe what you need',
       'What should we tackle?',
@@ -3531,8 +3531,8 @@ export const en: Translations = {
     voiceControls: 'Voice',
     sessionControls: 'Session controls',
     voiceEngine: 'Voice chat engine',
-    voiceEngineChained: 'Speech-to-text + cecwhermes voice',
-    voiceEngineLive: 'GPT-Live (full-duplex, delegates to cecwhermes)',
+    voiceEngineChained: 'Speech-to-text + cecwagent voice',
+    voiceEngineLive: 'GPT-Live (full-duplex, delegates to cecwagent)',
     voiceEngineLiveNeedsKey: 'Needs an OpenAI API key',
     voiceEngineChangeFailed: 'Could not change the voice chat engine',
     voiceEngineChainedShort: 'speech-to-text',
@@ -3583,7 +3583,7 @@ export const en: Translations = {
       '/journey': 'Open the memory graph — skills + memories over time',
       '/queue': 'Queue a prompt for the next turn, or list/edit/rm/move/clear queued prompts',
       '/steer': 'Inject a message after the next tool call without interrupting',
-      '/goal': 'Set a standing goal cecwhermes works on across turns until achieved',
+      '/goal': 'Set a standing goal cecwagent works on across turns until achieved',
       '/refine': 'Review this conversation now and save lessons to memory/skills',
       '/review': 'Spawn an independent subagent to review the work just discussed (PR, code, docs)',
       '/loop': 'Re-run a prompt on a recurring interval in this session',
@@ -3593,7 +3593,7 @@ export const en: Translations = {
       '/context':
         'Show detailed context window view with usage gauge, category breakdown, compression stats, and throughput',
       '/whoami': 'Show your slash command access (admin / user)',
-      '/profile': 'Switch the active cecwhermes profile',
+      '/profile': 'Switch the active cecwagent profile',
       '/personality': 'Set a predefined personality',
       '/timestamps': 'Toggle [HH:MM] timestamps on messages and /history',
       '/diff': 'Show git changes in the working directory',
@@ -3615,7 +3615,7 @@ export const en: Translations = {
       '/palette': 'Open the fuzzy command palette (also Ctrl+P)',
       '/usage': 'Show token usage and rate limits; `reset` redeems a banked Codex limit reset',
       '/platform': 'Pause, resume, or list a failing gateway platform',
-      '/version': 'Show cecwhermes version',
+      '/version': 'Show cecwagent version',
       '/debug': 'Debug report (versions, config keys, error counts; no log text): shows the privacy notice; /debug upload shares links',
       '/model': 'Switch the model for this session'
     },
@@ -3630,7 +3630,7 @@ export const en: Translations = {
       'composer.history': 'cycle popover / history'
     },
     attachUrlTitle: 'Attach a URL',
-    attachUrlDesc: 'cecwhermes will fetch the page and include it as context for this turn.',
+    attachUrlDesc: 'Cecwagent will fetch the page and include it as context for this turn.',
     urlPlaceholder: 'https://example.com/post',
     urlHintPre: 'Include the full URL, e.g. ',
     attach: 'Attach',
@@ -3694,20 +3694,20 @@ export const en: Translations = {
     snippetsDesc: 'Pick a starter prompt to drop into the composer.',
     dropFiles: 'Drop files to attach',
     dropSession: 'Drop to link this chat',
-    messageHermes: 'Message cecwhermes',
+    messageHermes: 'Message cecwagent',
     portalPlaceholders: [
       agent => `Ask ${agent} anything`,
       agent => `Give ${agent} a task`,
       agent => `Automate something with ${agent}`
     ],
-    talkToHermes: 'Talk to cecwhermes',
+    talkToHermes: 'Talk to cecwagent',
     dictate: 'Dictate',
     cancelDictation: 'Cancel dictation',
     stopAndSend: 'Stop and send',
     dictationStarted: 'Dictation started',
     dictationAdded: 'Dictation added to your message',
     dictationCanceled: 'Dictation canceled',
-    hermesWorking: 'cecwhermes is working',
+    hermesWorking: 'Cecwagent is working',
     stopAnnouncement: 'Stopped',
     hermesListening: agent => `${agent} is listening…`,
     hermesTalking: agent => `${agent} is talking…`,
@@ -3891,7 +3891,7 @@ export const en: Translations = {
       createPr: 'Create PR',
       openPr: 'Open PR',
       ghMissing: 'Install the GitHub CLI (gh) and sign in to open PRs',
-      agentShip: 'Ask cecwhermes to open PR',
+      agentShip: 'Ask cecwagent to open PR',
       agentShipUnavailable: "The chat that owns these changes isn't on screen.",
       agentShipPrompt:
         'Review the current changes, commit them with a clear conventional-commit message, push the branch, and open a pull request.',
@@ -3908,23 +3908,23 @@ export const en: Translations = {
   },
 
   updates: {
-    discontinuedTitle: 'This build of cecwhermes is no longer supported',
+    discontinuedTitle: 'This build of cecwagent is no longer supported',
     discontinuedBody:
-      'This build of cecwhermes is no longer supported and may break — uninstall it. Your data stays on disk.',
+      'This build of cecwagent is no longer supported and may break — uninstall it. Your data stays on disk.',
     channels: { stable: 'Stable', canary: 'Canary' },
     bundleSwapPending: 'Restart to finish the update',
     bundleSwapPendingDesc:
-      'The updated app is already installed — cecwhermes only needs to restart to load it. Chats and settings are untouched.',
-    bundleSwapPendingAction: 'Restart cecwhermes',
+      'The updated app is already installed — cecwagent only needs to restart to load it. Chats and settings are untouched.',
+    bundleSwapPendingAction: 'Restart cecwagent',
     stages: {
       idle: 'Getting ready…',
       prepare: 'Getting ready…',
       fetch: 'Downloading…',
       pull: 'Almost there…',
       pydeps: 'Finishing up…',
-      update: 'Updating cecwhermes…',
+      update: 'Updating cecwagent…',
       rebuild: 'Rebuilding the desktop app…',
-      restart: 'Restarting cecwhermes…',
+      restart: 'Restarting cecwagent…',
       done: 'Update complete',
       manual: 'Update from your terminal',
       guiSkew: 'Update the desktop app',
@@ -3934,10 +3934,10 @@ export const en: Translations = {
     checkFailedTitle: 'Couldn’t check for updates',
     tryAgain: 'Try again',
     notAvailableTitle: 'Update not available',
-    unsupportedMessage: 'This version of cecwhermes can’t update itself from inside the app.',
+    unsupportedMessage: 'This version of cecwagent can’t update itself from inside the app.',
     connectionRetry:
-      "cecwhermes couldn't reach the update server. Check your internet connection and try again. If you use a remote cecwhermes, make sure it is online.",
-    gitUnusable: 'cecwhermes could not run Git on this computer, so it could not check for updates.',
+      "cecwagent couldn't reach the update server. Check your internet connection and try again. If you use a remote cecwagent, make sure it is online.",
+    gitUnusable: 'Cecwagent could not run Git on this computer, so it could not check for updates.',
     connectionSettings: 'Connection settings',
     openDownloadPage: 'Open download page',
     latestBody: 'You’re running the latest version.',
@@ -3946,12 +3946,12 @@ export const en: Translations = {
     latestBodyBackendAhead: track => `The backend is ahead of the latest release (${track}).`,
     allSetTitle: 'You’re all set',
     availableTitle: 'New update available',
-    availableBody: 'A new version of cecwhermes is ready to install.',
+    availableBody: 'A new version of cecwagent is ready to install.',
     availableTitleBackend: 'Backend update available',
-    availableBodyBackend: 'A newer version of the connected cecwhermes backend is ready to install.',
+    availableBodyBackend: 'A newer version of the connected cecwagent backend is ready to install.',
     availableBodyNoChangelog: 'A newer version is ready. Release notes aren’t available for this install type.',
     availableBodyAppInstaller:
-      'A new version of cecwhermes is ready. cecwhermes will close, Windows will finish the update, and cecwhermes will reopen on its own.',
+      'A new version of cecwagent is ready. cecwagent will close, Windows will finish the update, and cecwagent will reopen on its own.',
     updateNow: 'Update now',
     restartToUpdate: 'Restart to update',
     updateStagedReady: 'Update ready — restart to apply',
@@ -3961,37 +3961,37 @@ export const en: Translations = {
     copyFullLog: 'Copy full changelog',
     manualTitle: 'Update from your terminal',
     manualUnavailableTitle: "Can't update from here",
-    manualBody: 'You installed cecwhermes from the command line, so updates run there too. Paste this into your terminal:',
-    manualBodyBackend: 'The cecwhermes backend is managed outside this app. Run this on the server that hosts it:',
-    manualPickedUp: 'cecwhermes will pick up the new version next time you launch it.',
+    manualBody: 'You installed cecwagent from the command line, so updates run there too. Paste this into your terminal:',
+    manualBodyBackend: 'The cecwagent backend is managed outside this app. Run this on the server that hosts it:',
+    manualPickedUp: 'Cecwagent will pick up the new version next time you launch it.',
     manualPickedUpBackend: 'The backend picks up the new version after the update completes.',
     guiSkewTitle: 'Update the desktop app',
     guiSkewBody:
-      'The backend was updated, but this desktop app package wasn’t changed. Update or reinstall the cecwhermes desktop app (your AppImage / .deb / .rpm) to match.',
+      'The backend was updated, but this desktop app package wasn’t changed. Update or reinstall the cecwagent desktop app (your AppImage / .deb / .rpm) to match.',
     copy: 'Copy',
     copied: 'Copied',
     done: 'Done',
     applyingBody:
-      'The cecwhermes updater takes over in its own window and reopens cecwhermes automatically when it’s done. Please don’t reopen cecwhermes yourself while it’s updating.',
+      'The cecwagent updater takes over in its own window and reopens cecwagent automatically when it’s done. Please don’t reopen cecwagent yourself while it’s updating.',
     applyingBodyBackend:
-      'The remote backend is applying the update and will restart. cecwhermes reconnects automatically when it’s back.',
-    applyingClose: 'This window will close while the update runs, then cecwhermes reopens on its own.',
+      'The remote backend is applying the update and will restart. cecwagent reconnects automatically when it’s back.',
+    applyingClose: 'This window will close while the update runs, then cecwagent reopens on its own.',
     applyingBodyAppInstaller:
-      'cecwhermes will close and Windows will finish the update. cecwhermes will reopen when it’s done — you don’t need to do anything.',
-    applyingCloseAppInstaller: 'This window will close, Windows finishes the update, and cecwhermes reopens on its own.',
+      'Cecwagent will close and Windows will finish the update. cecwagent will reopen when it’s done — you don’t need to do anything.',
+    applyingCloseAppInstaller: 'This window will close, Windows finishes the update, and cecwagent reopens on its own.',
     checkUnknownTitleAppInstaller: 'Couldn’t check for updates',
     checkUnknownBodyAppInstaller:
-      'Windows couldn’t check for updates right now. Updates also install automatically when you restart cecwhermes.',
+      'Windows couldn’t check for updates right now. Updates also install automatically when you restart cecwagent.',
     errorTitle: 'Update didn’t finish',
     errorBody: 'No worries — nothing was lost. You can try again now.',
-    blockerTitle: 'Close local previews to update cecwhermes?',
+    blockerTitle: 'Close local previews to update cecwagent?',
     blockerBody:
-      'cecwhermes needs to stop these local previews before updating. This will not modify or delete your files.',
-    foreignBlockerTitle: 'Close other processes to update cecwhermes',
+      'Cecwagent needs to stop these local previews before updating. This will not modify or delete your files.',
+    foreignBlockerTitle: 'Close other processes to update cecwagent',
     foreignBlockerBody:
-      'cecwhermes can’t safely close these processes automatically. Close the app, terminal, or service that owns each one, then try the update again.',
+      'Cecwagent can’t safely close these processes automatically. Close the app, terminal, or service that owns each one, then try the update again.',
     mixedBlockerBody:
-      'cecwhermes can close the local previews listed below. Other processes must be closed manually before the update can continue.',
+      'Cecwagent can close the local previews listed below. Other processes must be closed manually before the update can continue.',
     closePreviewsAndUpdate: 'Close previews and update',
     closePreviewsAndCheckAgain: 'Close previews and check again',
     localPreview: 'Local preview',
@@ -4024,7 +4024,7 @@ export const en: Translations = {
       noReturn: 'Backend didn’t come back online. The update may not have completed — check the backend host.',
       owed: steps => `Backend updated, but still owed: ${steps}. Re-run \`hermes update\` to finish them.`
     },
-    appName: 'cecwhermes', // Update-status overlay + version-details (mechanism-aware update UI).
+    appName: 'cecwagent', // Update-status overlay + version-details (mechanism-aware update UI).
     version: (value: string) => `Version ${value}`,
     versionUnavailable: 'Version unavailable',
     checkNow: 'Check now',
@@ -4046,7 +4046,7 @@ export const en: Translations = {
     justNowSuffix: ' · just now',
     bundleOutOfSync: 'App build out of date',
     bundleOutOfSyncDesc:
-      'The cecwhermes runtime was updated, but the desktop app itself is still an older build. Update it to pick up the latest fixes.',
+      'The cecwagent runtime was updated, but the desktop app itself is still an older build. Update it to pick up the latest fixes.',
     bundleOutOfSyncAction: 'Get the installer',
     checkingShort: 'Checking…',
     releaseAvailable: tag => `Version ${tag} is available.`,
@@ -4081,7 +4081,7 @@ export const en: Translations = {
       skipped: 'Skipped',
       failed: 'Failed'
     },
-    oneTimeTitle: 'cecwhermes needs a one-time install',
+    oneTimeTitle: 'Cecwagent needs a one-time install',
     unsupportedDesc: platform =>
       `Automated first-launch install isn’t available on ${platform} yet. Open Terminal and run the command below, then relaunch this app. Subsequent launches will skip this step.`,
     installCommand: 'Install command',
@@ -4089,27 +4089,27 @@ export const en: Translations = {
     viewDocs: 'View install docs',
     installTo: 'Will install to',
     retryAfterRun: 'I’ve run it -- retry',
-    setupChoiceTitle: 'Set up cecwhermes',
+    setupChoiceTitle: 'Set up cecwagent',
     setupChoiceDesc:
-      'Connect this app to a cecwhermes gateway you already run, or install cecwhermes locally on this computer.',
-    setupChoiceDescLocal: 'Install cecwhermes on this computer, or connect to a cecwhermes gateway you already run.',
-    connectExistingTitle: 'Connect to existing cecwhermes',
+      'Connect this app to a cecwagent gateway you already run, or install cecwagent locally on this computer.',
+    setupChoiceDescLocal: 'Install cecwagent on this computer, or connect to a cecwagent gateway you already run.',
+    connectExistingTitle: 'Connect to existing cecwagent',
     connectExistingShort: 'Connect existing',
     connectExistingDesc: 'Use a remote backend with a session token or browser sign-in. No local install will start.',
-    installLocalTitle: 'Install cecwhermes locally',
-    installLocalDesc: 'Download cecwhermes, create its Python environment, and run the backend on this computer.',
-    useLocalTitle: 'Use cecwhermes on this computer',
-    useLocalDesc: 'A cecwhermes runtime is already installed here — start it with one click. Nothing downloads.',
-    bundledLocalDesc: 'Use the cecwhermes runtime included with this app — the bundled backend is the local install.',
-    localStartUnavailable: 'Local installation could not start. Restart cecwhermes and try again.',
-    remoteSetupTitle: 'Connect to existing cecwhermes',
-    remoteSetupDesc: 'Enter your gateway URL. cecwhermes will detect whether it needs a token or browser sign-in.',
+    installLocalTitle: 'Install cecwagent locally',
+    installLocalDesc: 'Download cecwagent, create its Python environment, and run the backend on this computer.',
+    useLocalTitle: 'Use cecwagent on this computer',
+    useLocalDesc: 'A cecwagent runtime is already installed here — start it with one click. Nothing downloads.',
+    bundledLocalDesc: 'Use the cecwagent runtime included with this app — the bundled backend is the local install.',
+    localStartUnavailable: 'Local installation could not start. Restart cecwagent and try again.',
+    remoteSetupTitle: 'Connect to existing cecwagent',
+    remoteSetupDesc: 'Enter your gateway URL. cecwagent will detect whether it needs a token or browser sign-in.',
     remoteUrlTitle: 'Gateway URL',
-    remoteUrlDesc: 'Use the base URL of the cecwhermes gateway, including https:// when remote.',
+    remoteUrlDesc: 'Use the base URL of the cecwagent gateway, including https:// when remote.',
     remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: 'Detecting gateway authentication...',
     probeError:
-      "cecwhermes can't reach that address. Check the URL and that the other computer is running cecwhermes — sign-in options appear once it answers.",
+      "Cecwagent can't reach that address. Check the URL and that the other computer is running cecwagent — sign-in options appear once it answers.",
     probeErrorDetails: 'Details',
     identityProvider: 'your identity provider',
     authTitle: 'Authentication',
@@ -4130,12 +4130,12 @@ export const en: Translations = {
     applyRemote: 'Apply and reconnect',
     backToSetup: 'Back',
     failedTitle: 'Installation failed',
-    settingUpTitle: 'Setting up cecwhermes',
+    settingUpTitle: 'Setting up cecwagent',
     finishingTitle: 'Finishing up',
     failedDesc:
-      'One of the setup steps did not finish. This can happen when another copy of cecwhermes is running, the internet connection dropped, or antivirus blocked the installer. Close other cecwhermes windows, then choose Reload and retry. If it fails again, open the logs and send them to support.',
+      'One of the setup steps did not finish. This can happen when another copy of cecwagent is running, the internet connection dropped, or antivirus blocked the installer. Close other cecwagent windows, then choose Reload and retry. If it fails again, open the logs and send them to support.',
     activeDesc:
-      'This is a one-time setup. The cecwhermes installer is downloading dependencies and configuring your machine. Subsequent launches will skip this step.',
+      'This is a one-time setup. The cecwagent installer is downloading dependencies and configuring your machine. Subsequent launches will skip this step.',
     progress: (completed, total) => `${completed} of ${total} steps complete`,
     currentStage: stage => ` -- now: ${stage}`,
     fetchingManifest: 'Fetching installer manifest...',
@@ -4156,21 +4156,21 @@ export const en: Translations = {
   onboarding: enOnboarding,
 
   freeTier: {
-    providerRowTitle: 'cecwhermes · free tier',
-    providerRowPitch: 'Sign in with a cecwhermes account to unlock more models and tools.',
-    readyTitle: 'cecwhermes is ready.',
+    providerRowTitle: 'cecwagent · free tier',
+    providerRowPitch: 'Sign in with a cecwagent account to unlock more models and tools.',
+    readyTitle: 'Cecwagent is ready.',
     readyCaption: 'Free · connectors included',
     begin: 'Begin',
-    signInInstead: 'Sign in with a cecwhermes account instead',
+    signInInstead: 'Sign in with a cecwagent account instead',
     otherProviders: 'Other providers',
-    stripTitle: 'Free cecwhermes inference and connectors are now available.',
-    stripBody: 'Open the model picker to try them, or sign in with a cecwhermes account.',
+    stripTitle: 'Free cecwagent inference and connectors are now available.',
+    stripBody: 'Open the model picker to try them, or sign in with a cecwagent account.',
     openModelPicker: 'Open model picker',
     dismiss: 'Dismiss',
-    providerName: 'cecwhermes',
-    statusLabel: model => `cecwhermes · ${model}`,
+    providerName: 'cecwagent',
+    statusLabel: model => `cecwagent · ${model}`,
     signIn: 'Sign in',
-    signInHeading: 'Sign in with a cecwhermes account to unlock more models and tools.',
+    signInHeading: 'Sign in with a cecwagent account to unlock more models and tools.',
     settingUp: 'Setting up free inference…',
     finishInBrowser: 'Finish in your browser',
     doNotShare: 'Do not share it.',
@@ -4190,37 +4190,37 @@ export const en: Translations = {
     tryAgain: 'Try again',
     didNotComplete: "Sign-in didn't finish",
     timedOutHeading: 'That sign-in link has expired',
-    timedOutBody: "Start again whenever you're ready. You're still on the free cecwhermes service.",
+    timedOutBody: "Start again whenever you're ready. You're still on the free cecwagent service.",
     errorBody: "Sign-in didn't finish. Try again whenever you're ready.",
     busyHeading: 'Almost there',
     busyBody: wait =>
-      `cecwhermes couldn't finish signing you in because the cecwhermes service is busy. Try again in ${wait}. Your session is still here in the meantime.`,
+      `cecwagent couldn't finish signing you in because the cecwagent service is busy. Try again in ${wait}. Your session is still here in the meantime.`,
     unreachableBody:
-      "cecwhermes couldn't reach the cecwhermes service to finish signing you in. Check your internet connection and try again. Your session is still here.",
+      "cecwagent couldn't reach the cecwagent service to finish signing you in. Check your internet connection and try again. Your session is still here.",
     alreadySignedInHeading: 'Already signed in.',
-    alreadySignedInBody: 'This cecwhermes is already signed in to a cecwhermes account.',
+    alreadySignedInBody: 'This cecwagent is already signed in to a cecwagent account.',
     offer: {
-      heading: 'Keep going with cecwhermes',
-      body: "You're on the free allowance. If you keep using cecwhermes, you'll start running into limits. Sign in with a free cecwhermes account for a bigger allowance.",
+      heading: 'Keep going with cecwagent',
+      body: "You're on the free allowance. If you keep using cecwagent, you'll start running into limits. Sign in with a free cecwagent account for a bigger allowance.",
       signIn: 'Sign in',
       notNow: 'Not now'
     },
     setupFailed: {
       gateClosed:
-        "This version of cecwhermes can't start without a cecwhermes account. Sign in or create one, it's free and only takes a minute.",
+        "This version of cecwagent can't start without a cecwagent account. Sign in or create one, it's free and only takes a minute.",
       paused:
-        'Using cecwhermes without signing in is paused for a moment. cecwhermes will keep checking. Signing in is free and gets you going right now.',
+        'Using cecwagent without signing in is paused for a moment. cecwagent will keep checking. Signing in is free and gets you going right now.',
       rateLimited: wait =>
-        `Lots of people are getting started right now, so cecwhermes will try again in ${wait}. Signing in is free and skips the wait.`,
+        `Lots of people are getting started right now, so cecwagent will try again in ${wait}. Signing in is free and skips the wait.`,
       unreachable:
-        "cecwhermes couldn't reach the cecwhermes service. Check your internet connection, then tap Try again. Or connect another provider for now.",
-      serverError: 'The cecwhermes service had a hiccup. Tap Try again in a moment, or connect another provider for now.',
+        "cecwagent couldn't reach the cecwagent service. Check your internet connection, then tap Try again. Or connect another provider for now.",
+      serverError: 'The cecwagent service had a hiccup. Tap Try again in a moment, or connect another provider for now.',
       powRequired:
-        "The cecwhermes server asked for a proof of work, but that isn't implemented in your Agent yet. Sign in or create a free cecwhermes account to continue.",
-      locked: "This session can't continue without signing in. Sign in or create a free cecwhermes account to keep going.",
+        "The cecwagent server asked for a proof of work, but that isn't implemented in your Agent yet. Sign in or create a free cecwagent account to continue.",
+      locked: "This session can't continue without signing in. Sign in or create a free cecwagent account to keep going.",
       generic:
-        "cecwhermes couldn't set up free access without signing in. Signing in is free, or connect another provider.",
-      signInBelow: 'Signing in is free. Pick cecwhermes below.',
+        "cecwagent couldn't set up free access without signing in. Signing in is free, or connect another provider.",
+      signInBelow: 'Signing in is free. Pick cecwagent below.',
       tryAgain: 'Try again',
       retrying: 'Trying again…'
     }
@@ -4239,7 +4239,7 @@ export const en: Translations = {
     localDownloadsHeading: 'Local',
     noAuthenticatedProviders: 'No authenticated providers.',
     pro: 'Pro',
-    proNeedsSubscription: 'Pro models need a paid cecwhermes subscription.',
+    proNeedsSubscription: 'Pro models need a paid cecwagent subscription.',
     free: 'Free',
     freeTier: 'Free tier',
     priceTitle: 'Input / Output price per million tokens',
@@ -4366,13 +4366,13 @@ export const en: Translations = {
       updateInProgress: 'Update in progress',
       commitsBehind: (count, branch) => `${count} commit${count === 1 ? '' : 's'} behind ${branch}`,
       releaseAvailable: (tag: string) => `Version ${tag} is available.`,
-      desktopVersion: version => `cecwhermes v${version}`,
+      desktopVersion: version => `cecwagent v${version}`,
       backendVersion: version => `Backend v${version}`,
       clientLabel: version => `client v${version}`,
       connectionSsh: host => `SSH: ${host}`,
       connectionRemote: host => `Remote: ${host}`,
       connectionCloud: host => `Cloud: ${host}`,
-      connectionCloudTooltip: host => `cecwhermes Cloud · ${host}`,
+      connectionCloudTooltip: host => `cecwagent Cloud · ${host}`,
       connectionSshTooltip: host => `SSH · ${host}`,
       connectionRemoteTooltip: host => `Remote · ${host}`,
       backendLabel: version => `backend v${version}`,
@@ -4570,7 +4570,7 @@ export const en: Translations = {
     binaryTitle: 'This looks like a binary file',
     binaryBody: label => `Previewing ${label} may show unreadable text.`,
     largeTitle: 'This file is large',
-    largeBody: (label, size) => `${label} is ${size}. cecwhermes will only show the first 512 KB.`,
+    largeBody: (label, size) => `${label} is ${size}. cecwagent will only show the first 512 KB.`,
     previewAnyway: 'Preview anyway',
     truncated: 'Showing first 512 KB.',
     noInlineTitle: 'No inline preview',
@@ -4610,11 +4610,11 @@ export const en: Translations = {
 
   interfaceMode: {
     title: 'Interface mode',
-    hint: 'Changes what is shown, not what cecwhermes can do.',
+    hint: 'Changes what is shown, not what cecwagent can do.',
     sessionNote: 'Set by Simple mode. A change here lasts for this session; switch to Advanced to make it yours.',
     simple: {
       label: 'Simple',
-      description: 'For talking to cecwhermes. Sidebar and chat; no terminal, file or diff panes.'
+      description: 'For talking to cecwagent. Sidebar and chat; no terminal, file or diff panes.'
     },
     advanced: {
       label: 'Advanced',
@@ -4709,7 +4709,7 @@ export const en: Translations = {
       loadingSession: 'Loading session',
       showEarlier: 'Show earlier messages',
       showNewer: 'Show newer messages',
-      loadingResponse: 'cecwhermes is loading a response',
+      loadingResponse: 'Cecwagent is loading a response',
       loadingLocalModel: model => `Loading ${model} into memory`,
       processingPrompt: 'Processing prompt',
       resumeWhenBackgroundDone: count =>
@@ -4764,7 +4764,7 @@ export const en: Translations = {
       errorRetryAtResetShort: time => `Retry at ${time}`,
       errorRateLimitResetBody: (provider, time) => `You've hit ${provider}'s rate limit. It resets at ${time}.`,
       errorGenericProvider: 'The AI service',
-      errorToastTitle: "cecwhermes couldn't finish the reply",
+      errorToastTitle: "cecwagent couldn't finish the reply",
       errorRetry: 'Retry',
       errorRetryScheduled: (time, wait) => `Retrying at ${time} — in ${wait}`,
       errorRetryScheduledCancel: 'Cancel',
@@ -4779,11 +4779,11 @@ export const en: Translations = {
       errorOpenBillingSettings: 'Open billing settings',
       errorCompressConversation: 'Compress conversation',
       errorCompressFailed: 'Could not compress the conversation',
-      errorOpenHermesFolder: 'Open cecwhermes folder',
-      errorOpenHermesFolderFailed: 'Could not open the cecwhermes folder',
+      errorOpenHermesFolder: 'Open cecwagent folder',
+      errorOpenHermesFolderFailed: 'Could not open the cecwagent folder',
       errorUpdateApiKey: 'Update API key',
       errorSignInAgain: provider => `Sign in to ${provider} again`,
-      errorSignInFreeTier: 'Sign in or sign up for cecwhermes Portal',
+      errorSignInFreeTier: 'Sign in or sign up for cecwagent Portal',
       errorConnectProvider: 'Use a different provider',
       errorOauthExpired: provider => `Your ${provider} sign-in expired or was revoked. Sign in again to keep chatting.`,
       errorOpenLogs: 'Open logs',
@@ -4839,7 +4839,7 @@ export const en: Translations = {
       envRequired: 'Fill in the required credentials first',
       sendFailed: 'Could not send MCP setup response',
       reloadFailed: 'Server saved, but reloading MCP tools failed — they load next session',
-      gatewayDisconnected: 'cecwhermes is offline right now. Reconnect, then send it again.'
+      gatewayDisconnected: 'Cecwagent is offline right now. Reconnect, then send it again.'
     },
     tool: {
       copyCode: 'Copy code',
@@ -4952,21 +4952,21 @@ export const en: Translations = {
   },
 
   prompts: {
-    gatewayDisconnected: 'cecwhermes is offline right now. Reconnect, then send it again.',
+    gatewayDisconnected: 'Cecwagent is offline right now. Reconnect, then send it again.',
     reconnect: 'Reconnect',
     sudoSendFailed: 'Could not send sudo password',
     sudoRequestClosed: 'The command stopped waiting for the password. Run it again.',
     secretSendFailed: 'Could not send secret',
     sudoTitle: 'Administrator password',
     sudoDesc:
-      'Review the command before entering your sudo password. cecwhermes keeps it in memory and passes it to sudo, not to the model, for this command and any later sudo command in this session. The command output still goes to the model.',
+      'Review the command before entering your sudo password. cecwagent keeps it in memory and passes it to sudo, not to the model, for this command and any later sudo command in this session. The command output still goes to the model.',
     sudoCommandUnavailable:
       'This agent did not provide the command. Cancel if you cannot verify it in the conversation.',
     sudoInstallDesc:
-      'cecwhermes needs your sudo password to install the Bot Screen packages (TigerVNC + Xfce) on the gateway host. It is sent only to that host.',
+      'Cecwagent needs your sudo password to install the Bot Screen packages (TigerVNC + Xfce) on the gateway host. It is sent only to that host.',
     sudoPlaceholder: 'sudo password',
     secretTitle: 'Secret required',
-    secretDesc: 'cecwhermes needs a credential to continue.',
+    secretDesc: 'Cecwagent needs a credential to continue.',
     secretPlaceholder: 'secret value',
     vaultUnlockSendFailed: 'Could not send master password',
     vaultUnlockTitle: name => `Unlock ${name}`,
@@ -4978,7 +4978,7 @@ export const en: Translations = {
     vaultSaveSendFailed: 'Could not save the login',
     vaultSaveTitle: site => `Save your ${site} login?`,
     vaultSaveDesc: origin =>
-      `cecwhermes reached a sign-in page at ${origin} and has no login for it. Enter it once here; it is encrypted on this machine and filled into the page without the model ever seeing the password.`,
+      `cecwagent reached a sign-in page at ${origin} and has no login for it. Enter it once here; it is encrypted on this machine and filled into the page without the model ever seeing the password.`,
     vaultSaveIdentifierLabel: 'Email or username',
     vaultSaveIdentifierPlaceholder: 'you@example.com',
     vaultSavePasswordPlaceholder: 'Password',
@@ -4988,10 +4988,10 @@ export const en: Translations = {
     vaultCodeSendFailed: 'Could not send the code',
     vaultCodeTitle: site => `Verification code for ${site}`,
     vaultCodeDesc: site =>
-      `${site} is asking for a one-time code (text message, email or authenticator app). Enter it here and cecwhermes types it into the page; the model never sees it.`,
+      `${site} is asking for a one-time code (text message, email or authenticator app). Enter it here and cecwagent types it into the page; the model never sees it.`,
     vaultCodeLabel: 'Code',
     vaultCodeFootnote:
-      'Tip: save the authenticator key with this login in Settings → Passwords & Logins and cecwhermes enters codes for you.',
+      'Tip: save the authenticator key with this login in Settings → Passwords & Logins and cecwagent enters codes for you.',
     vaultCodeSkip: 'Skip',
     vaultCodeConfirm: 'Enter code'
   },
@@ -5070,8 +5070,8 @@ export const en: Translations = {
     sessionExportFailed: 'Could not export session',
     imageSaved: 'Image saved',
     downloadStarted: 'Download started',
-    restartToUseSaveImage: 'Restart cecwhermes to use Save Image.',
-    restartToSaveImages: 'Restart cecwhermes to save images',
+    restartToUseSaveImage: 'Restart cecwagent to use Save Image.',
+    restartToSaveImages: 'Restart cecwagent to save images',
     imageDownloadFailed: 'Image download failed',
     openImage: 'Open image',
     downloadImage: 'Download image',
@@ -5100,7 +5100,7 @@ export const en: Translations = {
       systemNote: platform => `↻ Handed off to ${platform} — resume here anytime.`,
       failed: error => `Handoff failed: ${error}`,
       timedOut:
-        "cecwhermes couldn't reach your messaging connection. Start it from Settings → Messaging, then try the handoff again.",
+        "cecwagent couldn't reach your messaging connection. Start it from Settings → Messaging, then try the handoff again.",
       startMessaging: 'Start messaging'
     }
   },
@@ -5114,14 +5114,14 @@ export const en: Translations = {
       },
       skills: {
         title: 'Teach it once',
-        text: 'Skills are folders of instructions cecwhermes loads when the work calls for them.'
+        text: 'Skills are folders of instructions cecwagent loads when the work calls for them.'
       },
       messaging: {
-        title: 'cecwhermes away from your desk',
+        title: 'cecwagent away from your desk',
         text: 'Connect Telegram, Discord, Slack and more — same agent, same memory.'
       },
       artifacts: {
-        title: 'Everything cecwhermes made',
+        title: 'Everything cecwagent made',
         text: 'Images, files and links from every session, indexed in one place.'
       },
       cron: {
@@ -5134,7 +5134,7 @@ export const en: Translations = {
       },
       profiles: {
         title: 'Profiles are separate',
-        text: 'Each one is its own cecwhermes — own keys, own memory, own sessions.'
+        text: 'Each one is its own cecwagent — own keys, own memory, own sessions.'
       },
       'composer-mentions': {
         title: 'Attach and command',
@@ -5160,7 +5160,7 @@ export const en: Translations = {
     mainModel: 'The model new chats start with, backup models if it fails, and how hard it thinks.',
     behavior: 'How your agents talk to you and what they show in a chat.',
     projectsDiscovery:
-      'Where your agents work on this computer, and which folders cecwhermes checks for projects.'
+      'Where your agents work on this computer, and which folders cecwagent checks for projects.'
   },
 
   errors: {

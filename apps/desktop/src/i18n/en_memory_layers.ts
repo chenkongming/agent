@@ -8,11 +8,11 @@ export const enMemoryLayers: MemoryLayersTranslations = {
   builtinMemory: 'built-in memory only',
   noProvider: 'None — built-in memory only',
   noProviderDesc:
-    'cecwhermes uses only the built-in layer below. Choose an external provider under Settings › Memory & Context to add one.',
+    'cecwagent uses only the built-in layer below. Choose an external provider under Settings › Memory & Context to add one.',
   providerDesc: name => `${name} adds its own recall to every session, on top of the built-in layer.`,
   providerNotReadyDesc: name =>
     `${name} is the saved provider but adds no recall until it is ready. The built-in layer works either way.`,
-  providerUnknownDesc: name => `${name} is the saved provider; cecwhermes couldn't read whether it is ready.`,
+  providerUnknownDesc: name => `${name} is the saved provider; cecwagent couldn't read whether it is ready.`,
   statusUnavailable: 'Memory status unavailable',
   statusUnavailableDesc: "Couldn't read which memory provider is active or whether it is ready.",
   retry: 'Retry',
@@ -28,5 +28,5 @@ export const enMemoryLayers: MemoryLayersTranslations = {
   off: 'Off',
   onlyFile: file => `${file} only`,
   builtinDesc:
-    'MEMORY.md and USER.md are cecwhermes’s own memory, separate from any external provider. Both load into sessions by default; the memory and user profile toggles in Settings › Memory & Context turn each off. A provider adds to this layer; it never replaces it.'
+    'MEMORY.md and USER.md are cecwagent’s own memory, separate from any external provider. Both load into sessions by default; the memory and user profile toggles in Settings › Memory & Context turn each off. A provider adds to this layer; it never replaces it.'
 }

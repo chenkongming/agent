@@ -1,12 +1,12 @@
 import type { TranslationOverrides } from './define-locale'
 
 export const ruOnboarding: TranslationOverrides['onboarding'] = {
-  headerTitle: 'Настроим для вас cecwhermes',
+  headerTitle: 'Настроим для вас cecwagent',
   headerDesc: 'Подключите провайдера модели, чтобы начать общение. Большинство вариантов — в один клик.',
-  preparingInstall: 'cecwhermes завершает установку. Обычно это занимает меньше минуты при первом запуске.',
-  starting: 'Запускаем cecwhermes…',
+  preparingInstall: 'cecwagent завершает установку. Обычно это занимает меньше минуты при первом запуске.',
+  starting: 'Запускаем cecwagent…',
   setupSlowTitle: 'Настройка занимает больше времени, чем обычно.',
-  setupSlowBody: 'cecwhermes всё ещё запускается в фоновом режиме.',
+  setupSlowBody: 'cecwagent всё ещё запускается в фоновом режиме.',
   continueWithoutSetup: 'Продолжить без настройки',
   lookingUpProviders: 'Ищем провайдеров...',
   collapse: 'Свернуть',
@@ -15,7 +15,7 @@ export const ruOnboarding: TranslationOverrides['onboarding'] = {
   chooseLater: 'Выберу провайдера позже',
   recommended: 'Рекомендуется',
   connected: 'Подключено',
-  featuredPitch: 'Одна подписка, 300+ передовых моделей — рекомендуемый способ запускать cecwhermes',
+  featuredPitch: 'Одна подписка, 300+ передовых моделей — рекомендуемый способ запускать cecwagent',
   fireworksPitch: 'Прямой API моделей — передовые модели на хостинге Fireworks',
   openRouterPitch: 'Один ключ, сотни моделей — надёжный вариант по умолчанию',
   apiKeyOptions: {
@@ -33,7 +33,7 @@ export const ruOnboarding: TranslationOverrides['onboarding'] = {
     local: {
       short: 'self-hosted',
       description:
-        'Укажите cecwhermes локальный или self-hosted OpenAI-совместимый endpoint (vLLM, llama.cpp, Ollama и т.д.).'
+        'Укажите cecwagent локальный или self-hosted OpenAI-совместимый endpoint (vLLM, llama.cpp, Ollama и т.д.).'
     }
   },
   backToSignIn: 'Назад ко входу',
@@ -46,7 +46,7 @@ export const ruOnboarding: TranslationOverrides['onboarding'] = {
   update: 'Обновить',
   flowSubtitles: {
     pkce: 'Откроет браузер для входа, затем продолжит здесь',
-    device_code: 'Откроет страницу подтверждения в браузере — cecwhermes подключится автоматически',
+    device_code: 'Откроет страницу подтверждения в браузере — cecwagent подключится автоматически',
     external: 'Войдите один раз в терминале, затем вернитесь в чат'
   },
   startingSignIn: provider => `Начинаем вход для ${provider}...`,
@@ -57,7 +57,7 @@ export const ruOnboarding: TranslationOverrides['onboarding'] = {
   pickDifferentProvider: 'Выбрать другого провайдера',
   signInWith: provider => `Войти через ${provider}`,
   openedBrowser: provider => `Мы открыли ${provider} в вашем браузере.`,
-  authorizeThere: 'Авторизуйте cecwhermes там.',
+  authorizeThere: 'Авторизуйте cecwagent там.',
   copyAuthCode: 'Если браузер не вернётся сюда автоматически, скопируйте код авторизации или полный адрес обратного вызова (callback URL) из адресной строки браузера и вставьте ниже.',
   pasteAuthCode: 'Вставьте код авторизации или callback URL',
   reopenAuthPage: 'Открыть страницу авторизации снова',

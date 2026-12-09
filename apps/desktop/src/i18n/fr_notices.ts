@@ -11,7 +11,7 @@ export const frNotices = {
   butterbar: {
     goTo: (index, total) => `Afficher l'avis ${index} sur ${total}`,
     legal: {
-      before: "L'utilisation de cecwhermes est soumise à nos ",
+      before: "L'utilisation de cecwagent est soumise à nos ",
       terms: "Conditions d'utilisation",
       between: ' et à notre ',
       privacy: 'Politique de confidentialité',
@@ -33,16 +33,16 @@ export const frNotices = {
     desktopCommands: frDesktopCommands
   },
   keepAwakeOffer: {
-    title: 'Votre ordinateur s’est mis en veille pendant que cecwhermes travaillait',
+    title: 'Votre ordinateur s’est mis en veille pendant que cecwagent travaillait',
     message:
-      'cecwhermes peut empêcher la mise en veille pendant qu’une tâche s’exécute. L’écran s’éteint toujours, et sur batterie l’ordinateur peut quand même se mettre en veille.',
+      'cecwagent peut empêcher la mise en veille pendant qu’une tâche s’exécute. L’écran s’éteint toujours, et sur batterie l’ordinateur peut quand même se mettre en veille.',
     action: 'Empêcher la veille pendant le travail'
   },
   freePlanLimit: {
     title: 'Vous avez épuisé votre quota gratuit',
     body: time =>
       (time ? `Votre quota gratuit sera renouvelé à ${time}. ` : '') +
-      'À partir de 20 $ US par mois, les forfaits incluent un quota utilisable avec tous les modèles et donnent accès à cecwhermes dans le cloud, qui continue de travailler même lorsque votre ordinateur est éteint.',
+      'À partir de 20 $ US par mois, les forfaits incluent un quota utilisable avec tous les modèles et donnent accès à cecwagent dans le cloud, qui continue de travailler même lorsque votre ordinateur est éteint.',
     status: time => (time ? `Quota gratuit épuisé · Renouvellement à ${time}` : 'Quota gratuit épuisé'),
     viewPlans: 'Voir les forfaits',
     sendWhenResets: 'Envoyer au renouvellement du quota',
@@ -51,7 +51,7 @@ export const frNotices = {
     sendPrompt: 'Envoyer le message précédent'
   },
   billingBlock: {
-    titleNous: 'Plus de crédits cecwhermes',
+    titleNous: 'Plus de crédits cecwagent',
     titleProvider: provider => `Plus de crédits — ${provider}`,
     fallbackMessage: 'Votre compte est à court de crédits. Ajoutez-en pour continuer.',
     openBilling: 'Ouvrir la facturation',

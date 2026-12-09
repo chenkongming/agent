@@ -5,7 +5,7 @@ export const enFirstRun: FirstRunCopy = {
     title: 'Set up your agent',
     resume: 'Resume setup',
     upgradeRequired:
-      'cecwhermes on this machine needs an update for sessionless setup. On that machine, run hermes update, restart cecwhermes, then retry. Your chats are unchanged.',
+      'cecwagent on this machine needs an update for sessionless setup. On that machine, run hermes update, restart cecwagent, then retry. Your chats are unchanged.',
     intro: 'A few optional preferences, then your normal chat. Setup never creates a conversation.',
     appearance: 'Appearance',
     model: 'Choose a model',
@@ -57,7 +57,7 @@ export const enFirstRun: FirstRunCopy = {
     notNow: 'Not now'
   },
   intro: {
-    greeting: "Hi, I'm cecwhermes.",
+    greeting: "Hi, I'm cecwagent.",
     plan: "Let's set things up for you. Then we'll get something cool done."
   },
   rerun: {

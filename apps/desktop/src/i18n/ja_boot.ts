@@ -3,27 +3,27 @@ import type { TranslationOverrides } from './define-locale'
 // The boot screen's copy, composed by ja.ts.
 export const jaBoot = {
   boot: {
-    ready: 'cecwhermes の準備ができました',
+    ready: 'cecwagent の準備ができました',
     desktopBootFailedWithMessage: message => `デスクトップの起動に失敗しました: ${message}`,
     steps: {
       connectingGateway: 'ライブデスクトップゲートウェイに接続中',
-      loadingSettings: 'cecwhermes の設定を読み込み中',
+      loadingSettings: 'cecwagent の設定を読み込み中',
       loadingSessions: '最近のセッションを読み込み中',
-      retryingRemoteBackend: 'リモート cecwhermes バックエンドに再接続中…',
+      retryingRemoteBackend: 'リモート cecwagent バックエンドに再接続中…',
       startingDesktopConnection: 'デスクトップ接続を開始中',
-      startingHermesDesktop: 'cecwhermes を起動中…'
+      startingHermesDesktop: 'cecwagent を起動中…'
     },
     // Webapp の起動時テキスト：ブラウザータブはデスクトップアプリを名乗らない（lib/boot-copy）。
     webapp: {
-      ready: 'cecwhermes の準備ができました',
+      ready: 'cecwagent の準備ができました',
       steps: {
         startingConnection: '接続を開始中',
-        startingHermes: 'cecwhermes を起動中…'
+        startingHermes: 'cecwagent を起動中…'
       }
     },
     errors: {
-      backgroundExited: 'cecwhermes バックグラウンドプロセスが終了しました。',
-      backgroundExitedDuringStartup: '起動中に cecwhermes バックグラウンドプロセスが終了しました。',
+      backgroundExited: 'cecwagent バックグラウンドプロセスが終了しました。',
+      backgroundExitedDuringStartup: '起動中に cecwagent バックグラウンドプロセスが終了しました。',
       backendStopped: 'バックエンドが停止しました',
       desktopBootFailed: 'デスクトップの起動に失敗しました',
       gatewayConnectionLost: 'ゲートウェイへの接続が切断されました',
@@ -33,7 +33,7 @@ export const jaBoot = {
       ipcBridgeUnavailable: 'デスクトップ IPC ブリッジが利用できません。'
     },
     failure: {
-      title: 'cecwhermes を起動できませんでした',
+      title: 'cecwagent を起動できませんでした',
       description:
         'バックグラウンドゲートウェイが起動しませんでした。以下の回復手順をお試しください。チャットや設定は削除されません。',
       remoteTitle: 'リモートゲートウェイへのサインインが必要です',
@@ -51,11 +51,11 @@ export const jaBoot = {
       signOutAndSignIn: 'サインアウトして再サインイン',
       remoteFailureHint:
         '「ゲートウェイ設定」でゲートウェイの URL とサインインを確認するか、ローカルゲートウェイに切り替えてください。',
-      cloudDownTitle: 'cecwhermes Cloud エージェントが停止しています',
+      cloudDownTitle: 'cecwagent Cloud エージェントが停止しています',
       cloudDownDescription:
-        'このゲートウェイが接続している cecwhermes 管理のクラウドエージェントがサーバーエラーを返しています。ここから再起動することはできません。ステータスを確認するか、ローカルゲートウェイに切り替えるか、サポートに連絡してください。',
+        'このゲートウェイが接続している cecwagent 管理のクラウドエージェントがサーバーエラーを返しています。ここから再起動することはできません。ステータスを確認するか、ローカルゲートウェイに切り替えるか、サポートに連絡してください。',
       cloudDownHint:
-        '下のボタンから cecwhermes Cloud（インスタンスの状態と操作）を開くか、Discord でサポートを受けられます。',
+        '下のボタンから cecwagent Cloud（インスタンスの状態と操作）を開くか、Discord でサポートを受けられます。',
       cloudDownCheckPortal: 'Portal のステータスを確認',
       cloudDownDiscord: 'Discord でサポートを受ける',
       hideRecentLogs: '最近のログを非表示',

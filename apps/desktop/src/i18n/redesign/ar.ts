@@ -12,11 +12,11 @@ export const arRedesign: RedesignOverlay = {
       'سلامة التطبيق: الأعطال، وسرعة البدء والرد، والتحديثات، واتصالات المراسلة، وعدد الأجهزة التي تتصل بها من كل نوع، وطريقة تسجيل دخولها وبدء تشغيلها، وما إذا كان الاتصال ينجح',
     collectedMilestones: 'الإعداد: الخطوات المكتملة، واتصالات المزوّدين، وعدد المهارات والإضافات والمهام الروتينية',
     sending:
-      'إذا اخترت المشاركة، يرسل cecwhermes الإحصاءات إلى cecwhermes مرة يوميًا مع معرّف عشوائي لهذا الوكيل. باستثناء ملاحظة لمرة واحدة بأن cecwhermes قد ثُبّت، لا تُرسل أبدًا الإحصاءات السابقة لموافقتك. يمكنك تغيير ذلك في أي وقت من الإعدادات.',
+      'إذا اخترت المشاركة، يرسل cecwagent الإحصاءات إلى cecwagent مرة يوميًا مع معرّف عشوائي لهذا الوكيل. باستثناء ملاحظة لمرة واحدة بأن cecwagent قد ثُبّت، لا تُرسل أبدًا الإحصاءات السابقة لموافقتك. يمكنك تغيير ذلك في أي وقت من الإعدادات.',
     sendDesc:
       'إحصاءات فقط، تُرسل مرة يوميًا مع معرّف عشوائي لهذا الوكيل. لا تشمل أبدًا رسائلك أو ملفاتك أو مساراتك أو نصوص الأخطاء.',
     consentBody:
-      'يمكن لـ cecwhermes إحصاء طريقة استخدامك له: طول المحادثات، والنماذج والأدوات التي تعمل، ومتى يفشل شيء ما. لا يسجّل أبدًا رسائلك أو ملفاتك أو مساراتك أو نصوص الأخطاء.',
+      'يمكن لـ cecwagent إحصاء طريقة استخدامك له: طول المحادثات، والنماذج والأدوات التي تعمل، ومتى يفشل شيء ما. لا يسجّل أبدًا رسائلك أو ملفاتك أو مساراتك أو نصوص الأخطاء.',
     collectedActivity: 'المحادثات: الطول، والنتيجة، ونوع الخطأ، ووقت النشاط في اليوم'
   },
   common: {
@@ -34,7 +34,7 @@ export const arRedesign: RedesignOverlay = {
       gatewaySignInRequired: 'تسجيل الدخول إلى الجهاز مطلوب'
     },
     failure: {
-      description: 'لم يبدأ cecwhermes في الخلفية. جرب إحدى خطوات الاسترداد أدناه. لن يحذف ذلك محادثاتك أو إعداداتك.',
+      description: 'لم يبدأ cecwagent في الخلفية. جرب إحدى خطوات الاسترداد أدناه. لن يحذف ذلك محادثاتك أو إعداداتك.',
       remoteTitle: 'تسجيل الدخول إلى الجهاز البعيد مطلوب',
       remoteDescription:
         'انتهت جلسة الاتصال بالجهاز البعيد. سجّل الدخول مرة أخرى لإعادة الاتصال. لن يؤدي أي شيء هنا إلى حذف محادثاتك أو إعداداتك.',
@@ -42,14 +42,14 @@ export const arRedesign: RedesignOverlay = {
       remoteSignInHint: signInLabel =>
         `يسجّل الخروج من جلسة المتصفح البعيدة المحفوظة، ثم يفتح ${signInLabel}. استخدم الجهاز المحلي للتبديل إلى الخلفية المضمنة.`,
       cloudDownDescription:
-        'يعيد الوكيل السحابي المُدار من cecwhermes والمتصل بهذا الجهاز خطأً من الخادم. لا يمكن إعادة تشغيله من هنا — تحقق من حالته، أو بدّل إلى الجهاز المحلي، أو احصل على الدعم.',
+        'يعيد الوكيل السحابي المُدار من cecwagent والمتصل بهذا الجهاز خطأً من الخادم. لا يمكن إعادة تشغيله من هنا — تحقق من حالته، أو بدّل إلى الجهاز المحلي، أو احصل على الدعم.',
       signedInMessage: 'جار إعادة الاتصال بالجهاز البعيد...',
       signInToRemoteGateway: 'تسجيل الدخول إلى الجهاز البعيد'
     }
   },
   notifications: {
     sharedProfileWarning:
-      'تستخدم نسخة أخرى من cecwhermes هذا الوكيل. تتشارك النسختان إعداداته وبياناته، لذا قد تتعارض التغييرات. يمكنك المتابعة أو إغلاق النسخة الأخرى قبل إجراء تغييرات.',
+      'تستخدم نسخة أخرى من cecwagent هذا الوكيل. تتشارك النسختان إعداداته وبياناته، لذا قد تتعارض التغييرات. يمكنك المتابعة أو إغلاق النسخة الأخرى قبل إجراء تغييرات.',
     voice: {
       couldNotStartSession: 'تعذر بدء محادثة صوتية'
     },
@@ -61,14 +61,14 @@ export const arRedesign: RedesignOverlay = {
   promptNotices: {
     desktopCommands: {
       configFooter:
-        'غيّر الإعدادات من الإعدادات، أو حرّر config.yaml باستخدام `hermes config edit` على الجهاز الذي يشغّل cecwhermes.',
+        'غيّر الإعدادات من الإعدادات، أو حرّر config.yaml باستخدام `hermes config edit` على الجهاز الذي يشغّل cecwagent.',
       saveLegacyRefused:
-        'لم يتم الحفظ: لا يستطيع cecwhermes على هذا الجهاز تصدير نسخة منقّحة أو باسم محدد أو بغير JSON. حدّث cecwhermes، أو شغّل /save دون خيارات لكتابة JSON خام على ذلك الجهاز.',
-      savedOnHost: (path: string) => `تم الحفظ على الجهاز الذي يشغّل cecwhermes: ${path}`,
+        'لم يتم الحفظ: لا يستطيع cecwagent على هذا الجهاز تصدير نسخة منقّحة أو باسم محدد أو بغير JSON. حدّث cecwagent، أو شغّل /save دون خيارات لكتابة JSON خام على ذلك الجهاز.',
+      savedOnHost: (path: string) => `تم الحفظ على الجهاز الذي يشغّل cecwagent: ${path}`,
       exportRemote:
-        'يحزم /export وكيلاً من الجهاز الذي يشغّل cecwhermes، وهو ليس هذا الجهاز. شغّل `hermes profile export` على ذلك الجهاز.',
+        'يحزم /export وكيلاً من الجهاز الذي يشغّل cecwagent، وهو ليس هذا الجهاز. شغّل `hermes profile export` على ذلك الجهاز.',
       importRemote:
-        'يثبّت /import وكيلاً على الجهاز الذي يشغّل cecwhermes، وهو ليس هذا الجهاز. شغّل `hermes profile import <archive>` على ذلك الجهاز.',
+        'يثبّت /import وكيلاً على الجهاز الذي يشغّل cecwagent، وهو ليس هذا الجهاز. شغّل `hermes profile import <archive>` على ذلك الجهاز.',
       historyHermes: 'الوكيل',
       checkpointsDisabled: 'نقاط الاستعادة غير مفعّلة لهذه المحادثة (اضبط checkpoints.enabled في config.yaml).',
       backupUsage: 'الاستخدام: /backup export [agent] | /backup import — يعمل /backup snapshot في الطرفية'
@@ -84,7 +84,7 @@ export const arRedesign: RedesignOverlay = {
   },
   sendDiagnostics: {
     privacyNotice:
-      'سيؤدي هذا إلى رفع حزمة تصحيح إلى التخزين الداخلي لدى cecwhermes (ليست لصيقة عامة). تتضمن معلومات النظام (نظام التشغيل، الإصدارات، المزوّد، وأنواع مفاتيح API المُهيأة — وليس المفاتيح نفسها أبداً) والسجلات الكاملة للوكيل وخدمة cecwhermes وسطح المكتب (حتى 512 كيلوبايت لكل منها، ومن المرجح أن تحتوي على محتوى المحادثات ومخرجات الأدوات ومسارات الملفات). تُحجب الأسرار قبل الرفع. لا يمكن الاطلاع عليها إلا لموظفي cecwhermes ومشرفي Discord المعتمدين، وتُحذف تلقائياً بعد 14 يوماً.'
+      'سيؤدي هذا إلى رفع حزمة تصحيح إلى التخزين الداخلي لدى cecwagent (ليست لصيقة عامة). تتضمن معلومات النظام (نظام التشغيل، الإصدارات، المزوّد، وأنواع مفاتيح API المُهيأة — وليس المفاتيح نفسها أبداً) والسجلات الكاملة للوكيل وخدمة cecwagent وسطح المكتب (حتى 512 كيلوبايت لكل منها، ومن المرجح أن تحتوي على محتوى المحادثات ومخرجات الأدوات ومسارات الملفات). تُحجب الأسرار قبل الرفع. لا يمكن الاطلاع عليها إلا لموظفي cecwagent ومشرفي Discord المعتمدين، وتُحذف تلقائياً بعد 14 يوماً.'
   },
   keybinds: {
     categories: {
@@ -170,7 +170,7 @@ export const arRedesign: RedesignOverlay = {
     about: {
       channel: {
         heldBody: (v: string) =>
-          `هذا الإصدار أحدث من الإصدار المستقر ${v}، ومحادثاتك تستخدم بالفعل بيئة تشغيل cecwhermes الخاصة به التي لا يستطيع ${v} فتحها. سيبقى cecwhermes على هذا الإصدار حتى يصدر إصدار مستقر أحدث.`
+          `هذا الإصدار أحدث من الإصدار المستقر ${v}، ومحادثاتك تستخدم بالفعل بيئة تشغيل cecwagent الخاصة به التي لا يستطيع ${v} فتحها. سيبقى cecwagent على هذا الإصدار حتى يصدر إصدار مستقر أحدث.`
       }
     },
     gateway: {
@@ -178,33 +178,33 @@ export const arRedesign: RedesignOverlay = {
       unavailableTitle: 'إعدادات الأجهزة غير متاحة',
       unavailableDesc: 'جسر IPC في سطح المكتب لا يوفّر إعدادات الأجهزة.',
       webappHostDesc:
-        'يعمل Webapp دائمًا على الجهاز الذي يقدّمه. الاتصالات المحفوظة أدناه هي قائمة هذا الجهاز، مشتركة مع تطبيق cecwhermes؛ ويتم الوصول إلى الأجهزة الأخرى عبر هذا الجهاز.',
+        'يعمل Webapp دائمًا على الجهاز الذي يقدّمه. الاتصالات المحفوظة أدناه هي قائمة هذا الجهاز، مشتركة مع تطبيق cecwagent؛ ويتم الوصول إلى الأجهزة الأخرى عبر هذا الجهاز.',
       webappOauthPaste: {
         description:
-          'إذا انتهت علامة تبويب تسجيل الدخول على عنوان لا يُحمَّل (هذا المتصفح ليس على الجهاز الذي يشغّل cecwhermes)، فالصق ذلك العنوان هنا.'
+          'إذا انتهت علامة تبويب تسجيل الدخول على عنوان لا يُحمَّل (هذا المتصفح ليس على الجهاز الذي يشغّل cecwagent)، فالصق ذلك العنوان هنا.'
       },
       webAccess: {
-        pendingOn: 'تم الحفظ. سيقدّم cecwhermes تطبيق الويب بعد إعادة تشغيله.',
-        pendingOff: 'تم الإيقاف، لكن cecwhermes يواصل تقديم تطبيق الويب حتى إعادة تشغيله.',
-        unavailableDetail: reason => `تعذّر على cecwhermes تقديم تطبيق الويب: ${reason}`,
+        pendingOn: 'تم الحفظ. سيقدّم cecwagent تطبيق الويب بعد إعادة تشغيله.',
+        pendingOff: 'تم الإيقاف، لكن cecwagent يواصل تقديم تطبيق الويب حتى إعادة تشغيله.',
+        unavailableDetail: reason => `تعذّر على cecwagent تقديم تطبيق الويب: ${reason}`,
         restartBusy:
-          'تم الحفظ. توجد محادثة قيد التشغيل، لذا لم تتم إعادة تشغيل cecwhermes. اختر «إعادة تشغيل cecwhermes» عند انتهائها.',
-        restartFailed: 'تم الحفظ، لكن تعذّرت إعادة تشغيل cecwhermes. اختر «إعادة تشغيل cecwhermes» للمحاولة مجددًا.',
-        restartFailedBecause: reason => `تعذّرت إعادة تشغيل cecwhermes: ${reason}`,
-        startTimedOut: 'لم يقدّم cecwhermes تطبيق الويب خلال 90 ثانية.',
-        stopTimedOut: 'لم يتوقف cecwhermes عن تقديم تطبيق الويب خلال 90 ثانية.',
+          'تم الحفظ. توجد محادثة قيد التشغيل، لذا لم تتم إعادة تشغيل cecwagent. اختر «إعادة تشغيل cecwagent» عند انتهائها.',
+        restartFailed: 'تم الحفظ، لكن تعذّرت إعادة تشغيل cecwagent. اختر «إعادة تشغيل cecwagent» للمحاولة مجددًا.',
+        restartFailedBecause: reason => `تعذّرت إعادة تشغيل cecwagent: ${reason}`,
+        startTimedOut: 'لم يقدّم cecwagent تطبيق الويب خلال 90 ثانية.',
+        stopTimedOut: 'لم يتوقف cecwagent عن تقديم تطبيق الويب خلال 90 ثانية.',
         startStages: {
-          restarting: 'جارٍ إعادة تشغيل cecwhermes لتقديم تطبيق الويب.'
+          restarting: 'جارٍ إعادة تشغيل cecwagent لتقديم تطبيق الويب.'
         },
-        restartGateway: 'إعادة تشغيل cecwhermes'
+        restartGateway: 'إعادة تشغيل cecwagent'
       },
       title: 'اتصال الجهاز',
       intro:
-        'محلي افتراضيًا. استخدم الجهاز البعيد عندما ينبغي لهذا التطبيق تشغيل cecwhermes في مكان آخر. صِل جهازًا لاكتشاف وكلائه.',
+        'محلي افتراضيًا. استخدم الجهاز البعيد عندما ينبغي لهذا التطبيق تشغيل cecwagent في مكان آخر. صِل جهازًا لاكتشاف وكلائه.',
       localTitle: 'جهاز محلي',
-      localDesc: 'cecwhermes يعمل على هذا الكمبيوتر.',
+      localDesc: 'cecwagent يعمل على هذا الكمبيوتر.',
       cloudDesc: 'مستضاف لك. لا شيء لتثبيته.',
-      remoteDesc: 'cecwhermes على خادم تديره أنت.',
+      remoteDesc: 'cecwagent على خادم تديره أنت.',
       sshDesc: 'اتصل بجهاز عبر SSH.',
       remoteTitle: 'جهاز بعيد',
       remoteUrlTitle: 'رابط الجهاز البعيد',
@@ -216,7 +216,7 @@ export const arRedesign: RedesignOverlay = {
       authNeedsOauth: provider => `يستخدم هذا الجهاز OAuth. سجل الدخول عبر ${provider} لتفويض تطبيق سطح المكتب.`,
       keychainEncryptionDesc:
         'معطّل افتراضياً. عند التفعيل، تُشفَّر رموز الجهاز وبيانات تسجيل الدخول باستخدام سلسلة مفاتيح النظام (Keychain Access أو GNOME Keyring أو Windows DPAPI) — وقد يطلب النظام إذناً أو كلمة مرور. عند التعطيل، تُخزَّن كملفات عادية لا يقرؤها سوى حساب المستخدم الحالي.',
-      diagnosticsDesc: 'اعرض desktop.log في مدير الملفات، وهذا مفيد عند فشل تشغيل cecwhermes.',
+      diagnosticsDesc: 'اعرض desktop.log في مدير الملفات، وهذا مفيد عند فشل تشغيل cecwagent.',
       incompleteTitle: 'إعداد الجهاز البعيد غير مكتمل',
       incompleteSignIn: 'أدخل رابط الجهاز البعيد وسجل الدخول قبل التبديل إلى البعيد.',
       incompleteToken: 'أدخل رابط الجهاز البعيد ورمز الجلسة قبل التبديل إلى البعيد.',
@@ -231,8 +231,8 @@ export const arRedesign: RedesignOverlay = {
       testFailed: 'فشل اختبار الجهاز البعيد',
       applyFailed: 'تعذر تطبيق إعدادات الجهاز',
       saveFailed: 'تعذر حفظ إعدادات الجهاز',
-      webappHostTitle: 'جهاز cecwhermes',
-      envOverrideTitle: 'تم تثبيت هذا الاتصال بحسب طريقة تشغيل cecwhermes.'
+      webappHostTitle: 'جهاز cecwagent',
+      envOverrideTitle: 'تم تثبيت هذا الاتصال بحسب طريقة تشغيل cecwagent.'
     },
     profileScope: {
       editsProfile: profile => `تنطبق التغييرات في هذه الصفحة على الوكيل «${profile}».`
@@ -307,7 +307,7 @@ export const arRedesign: RedesignOverlay = {
     plugins: {
       halfAgentIn: (profile: string) => `الوكيل: ${profile}`,
       autoUpdateTip: (hours: number) =>
-        `تطبيق تحديثات الإضافات تلقائيًا عندما يفحصها cecwhermes (كل ${hours} ساعة). تُحمَّل الشيفرة المحدّثة في المحادثات الجديدة.`
+        `تطبيق تحديثات الإضافات تلقائيًا عندما يفحصها cecwagent (كل ${hours} ساعة). تُحمَّل الشيفرة المحدّثة في المحادثات الجديدة.`
     },
     remotePluginHint: 'افتح هذا الوكيل على جهازه لإدارة إضافاته. يستخدم تثبيت الإضافات الجهاز المتصل.',
     openAgentSettings: 'إعدادات الوكيل',
@@ -329,11 +329,11 @@ export const arRedesign: RedesignOverlay = {
     },
     gatewayRunning: 'المراسلة تعمل',
     gatewayStopped: 'المراسلة متوقفة',
-    restartGateway: 'إعادة تشغيل cecwhermes',
-    gatewayRestartFailed: 'فشل إعادة تشغيل cecwhermes.',
-    sharedGatewayRestartTitle: 'إعادة تشغيل cecwhermes لجميع الوكلاء؟',
+    restartGateway: 'إعادة تشغيل cecwagent',
+    gatewayRestartFailed: 'فشل إعادة تشغيل cecwagent.',
+    sharedGatewayRestartTitle: 'إعادة تشغيل cecwagent لجميع الوكلاء؟',
     sharedGatewayRestartDescription: bots => `تتم إعادة اتصال جميع الوكلاء على هذا الجهاز: ${bots}`,
-    sharedGatewayRestarted: count => `تمت إعادة تشغيل cecwhermes (عدد الوكلاء: ${count})`,
+    sharedGatewayRestarted: count => `تمت إعادة تشغيل cecwagent (عدد الوكلاء: ${count})`,
     searchPlaceholder: 'ابحث في المحادثات والعروض والإجراءات',
     goToSession: 'الانتقال إلى المحادثة',
     sections: {
@@ -354,30 +354,30 @@ export const arRedesign: RedesignOverlay = {
     exportSession: 'تصدير المحادثة',
     deleteSession: 'حذف المحادثة',
     noSessions: 'لا توجد محادثات بعد.',
-    hermesActiveSessions: (version, count) => `cecwhermes ${version} · المحادثات النشطة ${count}`,
+    hermesActiveSessions: (version, count) => `cecwagent ${version} · المحادثات النشطة ${count}`,
     statSessions: 'المحادثات'
   },
   messaging: {
     states: {
       gateway_stopped: 'المراسلة متوقفة'
     },
-    hintPendingRestart: 'أعد تشغيل cecwhermes لتطبيق التغييرات.',
-    sharedListenerUrl: 'يُخدم عبر مستمع cecwhermes المشترك على',
+    hintPendingRestart: 'أعد تشغيل cecwagent لتطبيق التغييرات.',
+    sharedListenerUrl: 'يُخدم عبر مستمع cecwagent المشترك على',
     hintGatewayStopped: 'المراسلة متوقفة.',
     gatewayStopped: 'المراسلة متوقفة',
-    restartToApply: 'أعد تشغيل cecwhermes لتطبيق التغييرات.',
-    restartToReconnect: 'أعد تشغيل cecwhermes لإعادة الاتصال.',
-    appliedLive: 'تم التطبيق على cecwhermes قيد التشغيل.',
-    connectingLive: 'يتصل cecwhermes قيد التشغيل باستخدام بيانات الاعتماد الجديدة.',
-    restartNeeded: 'تم الحفظ. أعد تشغيل cecwhermes لتطبيق الإعدادات الجديدة.',
-    restartFailedManual: 'فشلت إعادة تشغيل cecwhermes — أعد تشغيله يدويًا وتحقق من سجلات cecwhermes.',
+    restartToApply: 'أعد تشغيل cecwagent لتطبيق التغييرات.',
+    restartToReconnect: 'أعد تشغيل cecwagent لإعادة الاتصال.',
+    appliedLive: 'تم التطبيق على cecwagent قيد التشغيل.',
+    connectingLive: 'يتصل cecwagent قيد التشغيل باستخدام بيانات الاعتماد الجديدة.',
+    restartNeeded: 'تم الحفظ. أعد تشغيل cecwagent لتطبيق الإعدادات الجديدة.',
+    restartFailedManual: 'فشلت إعادة تشغيل cecwagent — أعد تشغيله يدويًا وتحقق من سجلات cecwagent.',
     relayLink: {
       managedNote: (platform: string) =>
-        `يتولى Team Gateway المراسلة في هذا المثيل، لذا يوقف cecwhermes الاتصال المباشر بـ ${platform} عند كل تشغيل. لتشغيله بجانب المرحّل، اضبط GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true في بيئة cecwhermes (الاتصال المباشر يمنع المثيل من التقلص إلى الصفر وقد يسلّم الرسائل مرتين).`
+        `يتولى Team Gateway المراسلة في هذا المثيل، لذا يوقف cecwagent الاتصال المباشر بـ ${platform} عند كل تشغيل. لتشغيله بجانب المرحّل، اضبط GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true في بيئة cecwagent (الاتصال المباشر يمنع المثيل من التقلص إلى الصفر وقد يسلّم الرسائل مرتين).`
     },
     telegramQr: {
-      savedRestarting: 'تم حفظ Telegram؛ تجري إعادة تشغيل cecwhermes…',
-      savedRestartFailed: detail => `تم حفظ Telegram؛ فشلت إعادة تشغيل cecwhermes${detail}`
+      savedRestarting: 'تم حفظ Telegram؛ تجري إعادة تشغيل cecwagent…',
+      savedRestartFailed: detail => `تم حفظ Telegram؛ فشلت إعادة تشغيل cecwagent${detail}`
     },
     fieldCopy: {
       DISCORD_HOME_CHANNEL: {
@@ -401,18 +401,18 @@ export const arRedesign: RedesignOverlay = {
     failedImport: 'فشل استيراد الوكيل',
     failedExport: 'فشل تصدير الوكيل',
     exportNeedsHost: name =>
-      `لا يمكن للمتصفح حفظ أرشيف الوكيل. على الجهاز الذي يشغّل cecwhermes، شغّل: hermes profile export ${name}`,
+      `لا يمكن للمتصفح حفظ أرشيف الوكيل. على الجهاز الذي يشغّل cecwagent، شغّل: hermes profile export ${name}`,
     allProfiles: 'كل الوكلاء',
     showAllProfiles: 'إظهار كل الوكلاء',
     manageProfiles: 'إدارة الوكلاء',
     fleet: {
       allOnGateway: 'كل الوكلاء على هذا الجهاز',
       gateway: gateway => `الوكلاء على ${gateway}`,
-      localDevice: 'هذا الجهاز (خلفية محلية — تثبّت cecwhermes إن كان مفقودًا، وإلا تفتح محادثة جديدة)',
-      installDeviceDesc: 'سيُثبَّت cecwhermes محليًا ثم تُفتح محادثة جديدة على هذا الحاسوب. لا يبدأ التثبيت قبل التأكيد.'
+      localDevice: 'هذا الجهاز (خلفية محلية — تثبّت cecwagent إن كان مفقودًا، وإلا تفتح محادثة جديدة)',
+      installDeviceDesc: 'سيُثبَّت cecwagent محليًا ثم تُفتح محادثة جديدة على هذا الحاسوب. لا يبدأ التثبيت قبل التأكيد.'
     },
     remoteOverride: {
-      description: 'ستعمل محادثات هذا الوكيل على cecwhermes البعيد الذي تحدده، بدلاً من هذا الجهاز.',
+      description: 'ستعمل محادثات هذا الوكيل على cecwagent البعيد الذي تحدده، بدلاً من هذا الجهاز.',
       collisionWarning: (label: string) =>
         `يوجد جهاز باسم «${label}» في الإعدادات بالفعل. اتصال هذا الوكيل منفصل ولن يغيّره.`,
       confirmTitle: 'ربط هذا الوكيل بجهاز بعيد؟',
@@ -425,7 +425,7 @@ export const arRedesign: RedesignOverlay = {
     },
     defaultProfile: 'الوكيل الافتراضي',
     defaultSet: name => `أصبح ${name} الوكيل الافتراضي`,
-    defaultDescription: 'يُستخدم عند فتح cecwhermes وللمحادثات الجديدة. تبقى المحادثات الحالية مع وكلائها.',
+    defaultDescription: 'يُستخدم عند فتح cecwagent وللمحادثات الجديدة. تبقى المحادثات الحالية مع وكلائها.',
     failedSetDefault: 'تعذّر تعيين الوكيل الافتراضي',
     noProfiles: 'لا يوجد وكلاء',
     selectPrompt: 'اختر وكيلاً',
@@ -538,8 +538,8 @@ export const arRedesign: RedesignOverlay = {
       '/status': 'عرض حالة المحادثة الحالية',
       '/model': 'تبديل نموذج هذه المحادثة'
     },
-    queueLostDiscardTip: 'أُعيد تشغيل cecwhermes أثناء هذا الدور ولا يمكن إكماله. تجاهله لتستمر الأدوار المنتظرة خلفه.',
-    newSessionPlaceholders: ['اسأل cecwhermes عن شيء...', 'كلّف الوكيل بمهمة...', 'ابدأ محادثة جديدة...'],
+    queueLostDiscardTip: 'أُعيد تشغيل cecwagent أثناء هذا الدور ولا يمكن إكماله. تجاهله لتستمر الأدوار المنتظرة خلفه.',
+    newSessionPlaceholders: ['اسأل cecwagent عن شيء...', 'كلّف الوكيل بمهمة...', 'ابدأ محادثة جديدة...'],
     queueDroppedBody:
       'أُسقط هذا العنصر في الخلفية لأن محادثته تعذّر استئنافها بعد محاولات متكررة. بقية قائمة الانتظار لم تتأثر.',
     dropSession: 'أفلت لربط هذه المحادثة',
@@ -548,9 +548,9 @@ export const arRedesign: RedesignOverlay = {
   },
   updates: {
     bundleOutOfSyncDesc:
-      'تم تحديث وقت تشغيل cecwhermes، لكن تطبيق سطح المكتب نفسه لا يزال إصدارًا قديمًا — لن تظهر ميزات الواجهة الجديدة (مثل وضع الوكيل) حتى يتم تحديث التطبيق. شغّل التحديث أدناه لإعادة بناء التطبيق. إذا لم يختفِ هذا التحذير، فأعد التثبيت من أحدث مثبّت لسطح المكتب.',
+      'تم تحديث وقت تشغيل cecwagent، لكن تطبيق سطح المكتب نفسه لا يزال إصدارًا قديمًا — لن تظهر ميزات الواجهة الجديدة (مثل وضع الوكيل) حتى يتم تحديث التطبيق. شغّل التحديث أدناه لإعادة بناء التطبيق. إذا لم يختفِ هذا التحذير، فأعد التثبيت من أحدث مثبّت لسطح المكتب.',
     applyStatus: {
-      noReturn: 'لم تعد الواجهة الخلفية إلى الاتصال. قد لا يكون التحديث قد اكتمل — تحقق من الجهاز الذي يشغّل cecwhermes.'
+      noReturn: 'لم تعد الواجهة الخلفية إلى الاتصال. قد لا يكون التحديث قد اكتمل — تحقق من الجهاز الذي يشغّل cecwagent.'
     }
   },
   shell: {
@@ -558,7 +558,7 @@ export const arRedesign: RedesignOverlay = {
       gateway: 'الجهاز',
       reconnectGateway: 'إعادة الاتصال بالجهاز',
       machineSettings: 'الأجهزة',
-      restartTitle: 'إعادة تشغيل cecwhermes على هذا الجهاز؟',
+      restartTitle: 'إعادة تشغيل cecwagent على هذا الجهاز؟',
       switchToMachine: 'التبديل إلى هذا الجهاز',
       restartBody: 'ستتوقف الردود الجارية على هذا الجهاز. سيعود خلال ثوانٍ ويعيد الاتصال تلقائيًا.'
     },
@@ -624,11 +624,11 @@ export const arRedesign: RedesignOverlay = {
     },
     approval: {
       access: {
-        alwaysDescription: 'تتم إضافة المجلد إلى بيئة العزل لهذا الوكيل. لن يسأل cecwhermes عنه مرة أخرى في أي محادثة.'
+        alwaysDescription: 'تتم إضافة المجلد إلى بيئة العزل لهذا الوكيل. لن يسأل cecwagent عنه مرة أخرى في أي محادثة.'
       },
       network: {
         alwaysDescription:
-          'تتم إضافة الموقع إلى المواقع المسموح بها لهذا الوكيل. لن يسأل cecwhermes عنه مرة أخرى في أي محادثة.'
+          'تتم إضافة الموقع إلى المواقع المسموح بها لهذا الوكيل. لن يسأل cecwagent عنه مرة أخرى في أي محادثة.'
       },
       gatewayDisconnected: 'الجهاز غير متصل',
       allowSession: 'السماح لهذه المحادثة',
@@ -680,11 +680,11 @@ export const arRedesign: RedesignOverlay = {
     newChatsProfile: name => `ستستخدم المحادثات الجديدة الوكيل ${name}.`,
     setProfileFailed: 'فشل تعيين الوكيل',
     resumeStrandedBody:
-      'فشل الاتصال بهذه المحادثة وتوقفت إعادة المحاولة التلقائية. تأكد من تشغيل cecwhermes على الجهاز، ثم حاول مجددا.',
+      'فشل الاتصال بهذه المحادثة وتوقفت إعادة المحاولة التلقائية. تأكد من تشغيل cecwagent على الجهاز، ثم حاول مجددا.',
     poolSlotTimeoutBody:
       'يعمل عدد كبير جدًا من الوكلاء في وقت واحد بالنسبة إلى حد هذا الحاسوب. ارفع الحد من الإعدادات ← متقدم، أو انتظر حتى ينتهي أحدهم ثم أعد المحاولة.',
     handoff: {
-      timedOut: 'انتهت المهلة في انتظار cecwhermes. هل `hermes gateway` قيد التشغيل؟'
+      timedOut: 'انتهت المهلة في انتظار cecwagent. هل `hermes gateway` قيد التشغيل؟'
     },
     sessionUnavailable: 'المحادثة غير متاحة',
     createSessionFailed: 'فشل إنشاء محادثة جديدة',
@@ -723,7 +723,7 @@ export const arRedesign: RedesignOverlay = {
   firstRun: {
     guide: {
       upgradeRequired:
-        'يحتاج cecwhermes على هذا الجهاز إلى تحديث للإعداد دون محادثة. شغّل hermes update على ذلك الجهاز، وأعد تشغيل cecwhermes، ثم أعد المحاولة. محادثاتك لم تتغير.'
+        'يحتاج cecwagent على هذا الجهاز إلى تحديث للإعداد دون محادثة. شغّل hermes update على ذلك الجهاز، وأعد تشغيل cecwagent، ثم أعد المحاولة. محادثاتك لم تتغير.'
     },
     intro: {
       greeting: 'مرحبًا، أنا وكيلك.'
@@ -740,7 +740,7 @@ export const arRedesign: RedesignOverlay = {
     emptyHelp: 'ستظهر هنا محادثات Claude Code وCodex الموجودة على هذا الجهاز.',
     searchHelp: 'جرّب عنوانًا أو مجلدًا آخر، أو حمّل المزيد من المحادثات.',
     more: 'تحميل المزيد من المحادثات',
-    chooseHelp: 'اختر محادثة لقراءة سجلها قبل نقلها إلى cecwhermes.'
+    chooseHelp: 'اختر محادثة لقراءة سجلها قبل نقلها إلى cecwagent.'
   },
   titlebar: {
     searchTitle: 'البحث في المحادثات والعروض والإجراءات',

@@ -101,7 +101,7 @@ export const deOverrides = {
       kindManaged: 'Verwaltet',
       kindCustom: 'MCP · Benutzerdefiniert',
       kindPlugin: (plugin: string) => `MCP · Plugin ${plugin}`,
-      inCatalog: 'Im cecwhermes-Katalog',
+      inCatalog: 'Im cecwagent-Katalog',
       open: (name: string) => `${name} öffnen`,
       turnServerOn: (name: string) => `${name} einschalten`,
       turnServerOff: (name: string) => `${name} ausschalten`,
@@ -147,7 +147,7 @@ export const deOverrides = {
       loading: 'Katalog und Server auf diesem Computer werden gelesen',
       emptyTitle: 'Noch keine Apps. Fügen Sie einen Server auf diesem Computer hinzu, um loszulegen.',
       noMatchTitle: 'Keine passenden Apps',
-      noMatchBody: 'Keine Treffer. Verweisen Sie cecwhermes auf Ihren eigenen MCP-Server, um ihn hinzuzufügen.',
+      noMatchBody: 'Keine Treffer. Verweisen Sie cecwagent auf Ihren eigenen MCP-Server, um ihn hinzuzufügen.',
       clearSearch: 'Suche löschen',
       hostedFailedTitle: 'Die gehosteten Apps sind nicht erreichbar.',
       hostedFailedBody:
@@ -157,15 +157,15 @@ export const deOverrides = {
       showAllMatches: 'Alle Treffer anzeigen',
       segmentNoMatch: (segment: string) => `Kein Treffer in ${segment}, daher werden alle Treffer angezeigt.`,
       freeTierNote: 'Verbindungen bleiben auf diesem Computer, bis Sie sich anmelden.',
-      signInLine: 'Melden Sie sich bei cecwhermes an, um verwaltete Apps zu nutzen.',
+      signInLine: 'Melden Sie sich bei cecwagent an, um verwaltete Apps zu nutzen.',
       signIn: 'Anmelden',
       managedUnavailable: 'Verwaltete Apps sind für dieses Konto noch nicht verfügbar.',
       writeFailed: 'Diese Änderung wurde nicht gespeichert.',
       refreshFailed: 'Die Tool-Liste wurde nicht aktualisiert.',
       disconnectNoAccount:
-        'cecwhermes hat hier kein Konto zum Trennen. Aktualisieren Sie die Seite und versuchen Sie es erneut.',
+        'cecwagent hat hier kein Konto zum Trennen. Aktualisieren Sie die Seite und versuchen Sie es erneut.',
       disconnectRefused:
-        'cecwhermes kann diese Anmeldung gerade nicht entfernen. Schalten Sie die App stattdessen mit dem Schalter aus oder versuchen Sie es später erneut.'
+        'cecwagent kann diese Anmeldung gerade nicht entfernen. Schalten Sie die App stattdessen mit dem Schalter aus oder versuchen Sie es später erneut.'
     },
     add: {
       action: 'Eigenen hinzufügen',
@@ -203,18 +203,18 @@ export const deOverrides = {
     dialog: {
       disconnect: 'Trennen',
       disconnectTitle: (name: string) => `${name} trennen?`,
-      disconnectBody: 'cecwhermes handelt nicht mehr über dieses Konto. Sie können sich jederzeit wieder verbinden.',
+      disconnectBody: 'cecwagent handelt nicht mehr über dieses Konto. Sie können sich jederzeit wieder verbinden.',
       menuRefreshTools: 'Tools aktualisieren',
       moreActions: 'Weitere Aktionen',
       removeServerTitle: (name: string) => `${name} entfernen?`,
       removeServerBody: 'Der Eintrag wird aus mcp.json auf diesem Computer entfernt. Sonst wird nichts gelöscht.',
-      appSwitch: (name: string) => `cecwhermes darf ${name} verwenden`,
+      appSwitch: (name: string) => `cecwagent darf ${name} verwenden`,
       providedByPlugin: (plugin: string) => `Bereitgestellt vom Plugin ${plugin}`,
       openPlugins: 'Tab „Plugins“ öffnen',
-      nousLine: 'cecwhermes-Apps folgen Ihrem Konto, nicht dem Profil.',
+      nousLine: 'cecwagent-Apps folgen Ihrem Konto, nicht dem Profil.',
       rulesReadOnly: 'Die Regeln können gerade nicht geändert werden.',
       rulesAppOff: (name: string) => `Schalten Sie ${name} ein, um die Tools zu ändern.`,
-      rulesSignIn: 'Melden Sie sich an, um festzulegen, was cecwhermes hier darf.',
+      rulesSignIn: 'Melden Sie sich an, um festzulegen, was cecwagent hier darf.',
       orgNote: (count: number) => `Ihre Organisation hat ${count} Tool${count === 1 ? '' : 's'} deaktiviert.`,
       orgLink: 'Konnektor-Verwaltung öffnen',
       connectEnded: 'Die Anmeldung wurde nicht abgeschlossen.',
@@ -229,8 +229,8 @@ export const deOverrides = {
 
     tools: {
       title: 'Tools',
-      summaryTitle: (name: string) => `Was cecwhermes mit ${name} tun darf`,
-      summaryPreviewTitle: (name: string) => `Was cecwhermes mit ${name} tun könnte, sobald Sie verbunden sind`,
+      summaryTitle: (name: string) => `Was cecwagent mit ${name} tun darf`,
+      summaryPreviewTitle: (name: string) => `Was cecwagent mit ${name} tun könnte, sobald Sie verbunden sind`,
       summaryCount: (count: number) => `${count} Tool${count === 1 ? '' : 's'}`,
       summaryAllTools: 'Alle Tools',
       summaryOther: 'Sonstige',
@@ -264,11 +264,11 @@ export const deOverrides = {
       retry: 'Erneut versuchen',
       goneTitle: (name: string) => `${name} ist nicht mehr im Katalog.`,
       goneBody:
-        'cecwhermes kann ihn nicht mehr aufrufen. Die Zeile bleibt, bis Sie sie entfernen, damit nichts verschwindet.',
+        'cecwagent kann ihn nicht mehr aufrufen. Die Zeile bleibt, bis Sie sie entfernen, damit nichts verschwindet.',
       remove: 'Entfernen',
       offTitle: (name: string) => `${name} ist aus.`,
       offBody: 'Schalten Sie ihn mit dem Schalter oben ein, um seine Tools zu laden.',
-      signedOutTitle: 'Melden Sie sich bei cecwhermes an, um die Tool-Liste zu laden.',
+      signedOutTitle: 'Melden Sie sich bei cecwagent an, um die Tool-Liste zu laden.',
       signedOutBody: 'Ihre Server auf diesem Computer sind nicht betroffen.',
       conflictTitle: 'Jemand hat diese Regel geändert, während Sie sie bearbeitet haben.',
       conflictBody: (theyOff: number, theyOn: number) => {
@@ -337,7 +337,7 @@ export const deOverrides = {
   },
   sessionImport: {
     title: 'Von einer anderen App fortfahren',
-    subtitle: 'Holen Sie eine Konversation in cecwhermes und machen Sie dort weiter, wo Sie aufgehört haben.',
+    subtitle: 'Holen Sie eine Konversation in cecwagent und machen Sie dort weiter, wo Sie aufgehört haben.',
     action: 'Session importieren',
     readingFrom: 'Lesen von',
     connectedComputer: 'dem verbundenen Computer',
@@ -356,19 +356,19 @@ export const deOverrides = {
     more: 'Weitere Sessions laden',
     messages: 'Nachrichten',
     choose: 'Eine Konversation, die sich lohnt',
-    chooseHelp: 'Wählen Sie eine Session, um ihren Verlauf zu lesen, bevor Sie sie in cecwhermes übernehmen.',
+    chooseHelp: 'Wählen Sie eine Session, um ihren Verlauf zu lesen, bevor Sie sie in cecwagent übernehmen.',
     previewLoading: 'Vorschau wird geöffnet',
     previewError: 'Vorschau nicht verfügbar',
     previewHelp:
       'Die Quelle wurde möglicherweise verschoben oder geändert. Aktualisieren Sie die Liste und versuchen Sie es erneut.',
     previewLimit: 'Vorschau für bessere Lesbarkeit gekürzt. Die vollständige Konversation wird importiert.',
     you: 'Sie',
-    snapshot: 'Diese Konversation ist bereits in cecwhermes. Öffnen Sie Ihre vorhandene Kopie, um weiterzumachen.',
+    snapshot: 'Diese Konversation ist bereits in cecwagent. Öffnen Sie Ihre vorhandene Kopie, um weiterzumachen.',
     copyNotice:
       'Kopiert den Konversationstext. Quelldateien bleiben unverändert. Tool-Ausgaben und Überlegungen werden nicht übernommen.',
     importing: 'Importieren…',
-    open: 'In cecwhermes öffnen',
-    continue: 'In cecwhermes fortfahren',
+    open: 'In cecwagent öffnen',
+    continue: 'In cecwagent fortfahren',
     importError: 'Diese Konversation konnte nicht importiert werden.'
   },
   common: {
@@ -452,13 +452,13 @@ export const deOverrides = {
     copyDetailFailed: 'Notification-Detail konnte nicht kopiert werden',
     backendOutOfDateTitle: 'Backend veraltet',
     backendOutOfDateMessage:
-      'Ihr cecwhermes-Backend ist älter als dieser Desktop-Build und funktioniert möglicherweise nicht richtig. Aktualisieren Sie, um beide abzugleichen.',
-    desktopOutOfDateTitle: 'cecwhermes-App veraltet',
+      'Ihr cecwagent-Backend ist älter als dieser Desktop-Build und funktioniert möglicherweise nicht richtig. Aktualisieren Sie, um beide abzugleichen.',
+    desktopOutOfDateTitle: 'cecwagent-App veraltet',
     desktopOutOfDateMessage:
-      'Diese cecwhermes-App ist älter als das verbundene Backend und funktioniert möglicherweise nicht richtig. Aktualisieren Sie die App, um beide abzugleichen.',
+      'Diese cecwagent-App ist älter als das verbundene Backend und funktioniert möglicherweise nicht richtig. Aktualisieren Sie die App, um beide abzugleichen.',
     updateDesktopApp: 'App aktualisieren',
     installMethodUnsupportedTitle: 'Nicht unterstützte Installationsmethode',
-    updateHermes: 'cecwhermes aktualisieren',
+    updateHermes: 'cecwagent aktualisieren',
     updateReadyTitle: 'Update bereit',
     updateReadyMessage: count => `${count} neue Änderung${count === 1 ? '' : 'en'} verfügbar.`,
     updateReadyMessageUnknown: 'Ein neues Update ist verfügbar.',
@@ -477,17 +477,17 @@ export const deOverrides = {
     },
     configIssues: {
       title: 'Probleme in config.yaml',
-      message: (count: number) => `cecwhermes hat ${count} ${count === 1 ? 'Problem' : 'Probleme'} in config.yaml gefunden. Diese Einstellungen werden bis zur Korrektur eventuell ignoriert.`
+      message: (count: number) => `cecwagent hat ${count} ${count === 1 ? 'Problem' : 'Probleme'} in config.yaml gefunden. Diese Einstellungen werden bis zur Korrektur eventuell ignoriert.`
     },
     errors: {
       elevenLabsNeedsKey: 'ElevenLabs-STT braucht ELEVENLABS_API_KEY.',
       elevenLabsRejectedKey: 'ElevenLabs hat den API-Key abgelehnt (401).',
       diskFull: 'Festplatte voll – geben Sie Speicherplatz frei und versuchen Sie es dann erneut.',
       storageFailure:
-        'cecwhermes konnte nicht in seinen Datenordner speichern. Öffnen Sie die Wartung, um das Problem zu prüfen und zu beheben.',
+        'cecwagent konnte nicht in seinen Datenordner speichern. Öffnen Sie die Wartung, um das Problem zu prüfen und zu beheben.',
       gatewayAuthFailed: 'Gateway-Authentifizierung fehlgeschlagen – überprüfen Sie Ihren API_SERVER_KEY.',
       methodNotAllowed:
-        'Das Desktop-Backend hat diese Anfrage abgelehnt (405 Method Not Allowed). Starten Sie cecwhermes neu.',
+        'Das Desktop-Backend hat diese Anfrage abgelehnt (405 Method Not Allowed). Starten Sie cecwagent neu.',
       microphonePermission: 'Die Mikrofonberechtigung wurde verweigert.',
       errorPage: (status: null | number) =>
         status === null
@@ -499,10 +499,10 @@ export const deOverrides = {
       codeSkewRestartRequired:
         'Dieses Backend läuft nach einem Update mit altem Code. Starten Sie es neu, um den neuen Code zu laden.',
       rpcOutOfSync: 'App und Backend laufen in unterschiedlichen Versionen. Aktualisieren Sie beide.',
-      restartHermesFailed: 'cecwhermes konnte nicht neu gestartet werden'
+      restartHermesFailed: 'cecwagent konnte nicht neu gestartet werden'
     },
     actions: {
-      restartHermes: 'cecwhermes neu starten',
+      restartHermes: 'cecwagent neu starten',
       openKeys: 'Schlüssel öffnen',
       openGateways: 'Gateways öffnen',
       openMaintenance: 'Wartung öffnen'
@@ -532,7 +532,7 @@ export const deOverrides = {
       liveEndedConnectionLost: 'Die Live-Sprach-Session hat die Verbindung verloren.',
       liveEndedClosed: 'Die Live-Sprach-Session wurde vom Dienst geschlossen.',
       liveError: 'Live-Sprache',
-      liveDelegationFailed: 'Anfrage konnte nicht an cecwhermes übergeben werden',
+      liveDelegationFailed: 'Anfrage konnte nicht an cecwagent übergeben werden',
       liveUnavailable: reason =>
         `GPT-Live-Sprachchat ist nicht verfügbar: ${reason}. Stattdessen wird Sprache-zu-Text verwendet.`
     },
@@ -551,8 +551,8 @@ export const deOverrides = {
       denyAction: 'Ablehnen',
       inputTitle: 'Eingabe erforderlich',
       inputTitleNamed: session => `Eingabe erforderlich — ${session}`,
-      inputBody: 'cecwhermes wartet auf Ihre Antwort.',
-      turnDoneTitle: 'cecwhermes fertig',
+      inputBody: 'cecwagent wartet auf Ihre Antwort.',
+      turnDoneTitle: 'cecwagent fertig',
       turnDoneBody: '',
       turnErrorTitle: 'Turn fehlgeschlagen',
       backgroundDoneTitle: 'Hintergrundaufgabe abgeschlossen',
@@ -562,9 +562,9 @@ export const deOverrides = {
   },
   ...deNotices,
   sendDiagnostics: {
-    title: 'Diagnosedaten an cecwhermes senden',
+    title: 'Diagnosedaten an cecwagent senden',
     privacyNotice:
-      'Damit laden Sie ein Debug-Paket in den internen cecwhermes-Speicher hoch (kein öffentliches Paste). Es enthält Systeminfos (Betriebssystem, Versionen, Provider, welche API-Keys konfiguriert sind – niemals die Keys selbst) sowie vollständige Agent-, Gateway- und Desktop-Logs (bis zu 512 KB je Datei), die sehr wahrscheinlich Gesprächsinhalte, Tool-Ausgaben und Dateipfade enthalten. Geheimnisse werden vor dem Upload geschwärzt. Das Paket ist nur für cecwhermes-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen automatisch gelöscht.',
+      'Damit laden Sie ein Debug-Paket in den internen cecwagent-Speicher hoch (kein öffentliches Paste). Es enthält Systeminfos (Betriebssystem, Versionen, Provider, welche API-Keys konfiguriert sind – niemals die Keys selbst) sowie vollständige Agent-, Gateway- und Desktop-Logs (bis zu 512 KB je Datei), die sehr wahrscheinlich Gesprächsinhalte, Tool-Ausgaben und Dateipfade enthalten. Geheimnisse werden vor dem Upload geschwärzt. Das Paket ist nur für cecwagent-Mitarbeitende und freigeschaltete Discord-Moderatoren einsehbar und wird nach 14 Tagen automatisch gelöscht.',
     upload: 'Hochladen',
     uploading: 'Wird hochgeladen…',
     cancel: 'Abbrechen',
@@ -580,7 +580,7 @@ export const deOverrides = {
     handoffLead: 'Diskussion hier fortsetzen:',
     links: {
       github: 'GitHub Issues',
-      portal: 'cecwhermes-Portal-Support',
+      portal: 'cecwagent-Portal-Support',
       discord: 'Discord'
     }
   },
@@ -802,7 +802,7 @@ export const deOverrides = {
     exportConfig: 'Konfiguration exportieren',
     importConfig: 'Konfiguration importieren',
     resetToDefaults: 'Auf Standard zurücksetzen',
-    resetConfirm: 'Alle Einstellungen auf cecwhermes-Standard zurücksetzen?',
+    resetConfirm: 'Alle Einstellungen auf cecwagent-Standard zurücksetzen?',
     exportFailed: 'Export fehlgeschlagen',
     resetFailed: 'Zurücksetzen fehlgeschlagen',
     pluginPages: {
@@ -897,13 +897,13 @@ export const deOverrides = {
         desktopSuccess: name => `Desktop-Plugin ${name} installiert`,
         agentFailed: 'Installation des Agent-Plugins fehlgeschlagen',
         installUncertain:
-          'cecwhermes wartet nicht mehr auf das Installationsergebnis, aber das Plugin wird möglicherweise noch installiert. Schließe dieses Fenster und aktualisiere die Pluginliste, bevor du die Installation erneut startest.',
+          'cecwagent wartet nicht mehr auf das Installationsergebnis, aber das Plugin wird möglicherweise noch installiert. Schließe dieses Fenster und aktualisiere die Pluginliste, bevor du die Installation erneut startest.',
         desktopFailed: 'Installation des Desktop-Plugins fehlgeschlagen',
         missingEnv: (name, vars) =>
           `${name} ist installiert, benötigt aber einen Schlüssel, um zu funktionieren: ${vars}. Fügen Sie ihn jetzt hinzu, sonst schlagen die Tools des Plugins fehl.`,
         verified: 'Verifiziert',
         unverified: 'Nicht verifiziert',
-        reviewedByNous: 'Von cecwhermes geprüft.',
+        reviewedByNous: 'Von cecwagent geprüft.',
         installsAndEnables: profile => `Wird für ${profile} installiert und sofort eingeschaltet.`,
         installsOnly: profile => `Wird für ${profile} installiert.`,
         advanced: 'Erweitert',
@@ -985,11 +985,11 @@ export const deOverrides = {
       updated: 'Gespeicherter Eintrag aktualisiert',
       keepSecretPlaceholder: 'Leer lassen zum Beibehalten',
       editUnsupported:
-        'Diese cecwhermes-Version kann gespeicherte Einträge noch nicht bearbeiten. Aktualisieren Sie cecwhermes oder löschen Sie den Eintrag und fügen Sie ihn neu hinzu.',
+        'Diese cecwagent-Version kann gespeicherte Einträge noch nicht bearbeiten. Aktualisieren Sie cecwagent oder löschen Sie den Eintrag und fügen Sie ihn neu hinzu.',
       otpField: 'Authentifizierungsschlüssel',
       otpPlaceholder: 'Base32-Geheimnis oder otpauth://-Link',
       otpHint:
-        'Der „Einrichtungsschlüssel", den die Seite beim Aktivieren von 2FA anzeigt. Ist er gespeichert, erzeugt cecwhermes die Codes selbst.',
+        'Der „Einrichtungsschlüssel", den die Seite beim Aktivieren von 2FA anzeigt. Ist er gespeichert, erzeugt cecwagent die Codes selbst.',
       twoFactorBadge: '2FA automatisch',
       deleteTitle: 'Diesen Eintrag löschen?',
       deleteDescription: label => `„${label}" wird entfernt. Das kann nicht rückgängig gemacht werden.`,
@@ -1000,12 +1000,12 @@ export const deOverrides = {
           'Installierte Passwortmanager werden automatisch erkannt. Der Agent bittet Sie, einen zu entsperren, wenn er zum ersten Mal einen Login daraus braucht (einmal pro Session); nur ein Session-Token bleibt im Speicher, und der Agent sieht weder Ihr Master-Passwort noch einen Login.',
         toggleFailed: 'Passwortmanager konnte nicht geändert werden',
         notInstalled: name =>
-          `Nicht erkannt. Installieren Sie das ${name}-Kommandozeilenwerkzeug und melden Sie sich dort an; cecwhermes erkennt es automatisch.`,
-        disabledDesc: 'Erkannt, aber für cecwhermes ausgeschaltet.',
+          `Nicht erkannt. Installieren Sie das ${name}-Kommandozeilenwerkzeug und melden Sie sich dort an; cecwagent erkennt es automatisch.`,
+        disabledDesc: 'Erkannt, aber für cecwagent ausgeschaltet.',
         lockedDesc:
           'Erkannt. Der Agent bittet Sie, ihn zu entsperren, wenn er einen Login braucht – oder entsperren Sie ihn jetzt.',
         unlockedDesc:
-          'Für diese Session entsperrt. Sperrt automatisch nach 30 Minuten Inaktivität oder wenn cecwhermes geschlossen wird.',
+          'Für diese Session entsperrt. Sperrt automatisch nach 30 Minuten Inaktivität oder wenn cecwagent geschlossen wird.',
         statusLocked: 'Gesperrt',
         statusNotDetected: 'Nicht erkannt',
         statusOff: 'Aus',
@@ -1032,7 +1032,7 @@ export const deOverrides = {
       advanced: 'Erweitert'
     },
     searchPlaceholder: {
-      about: 'Über cecwhermes',
+      about: 'Über cecwagent',
       config: 'Einstellungen durchsuchen…',
       gateway: 'Gateway-Verbindung…',
       keys: 'API-Schlüssel durchsuchen…',
@@ -1067,7 +1067,7 @@ export const deOverrides = {
       title: 'Darstellung',
       intro: 'Nur für Desktop. Modus ist die Helligkeit; Theme ist Farbpalette und Chat-Design.',
       colorMode: 'Farbmodus',
-      colorModeDesc: 'Wählen Sie einen festen Modus oder lassen Sie cecwhermes Ihrer Systemeinstellung folgen.',
+      colorModeDesc: 'Wählen Sie einen festen Modus oder lassen Sie cecwagent Ihrer Systemeinstellung folgen.',
       toolViewTitle: 'Tool-Aufruf-Anzeige',
       toolViewDesc: 'Produkt versteckt rohe Tool-Payloads; Technisch zeigt vollständige Ein-/Ausgabe.',
       hideCodeDiffsTitle: 'Code-Diffs ausblenden',
@@ -1145,14 +1145,14 @@ export const deOverrides = {
       modelPricingDesc: 'Eingabe-, Ausgabe- und Cache-Lesepreise pro Million Tokens in der Modellauswahl anzeigen.',
       reactionsTitle: 'Nachrichten-Reaktionen',
       reactionsDesc:
-        'Emoji-Tapbacks im iMessage-Stil – reagieren Sie auf Nachrichten, und cecwhermes kann auf Ihre reagieren.',
+        'Emoji-Tapbacks im iMessage-Stil – reagieren Sie auf Nachrichten, und cecwagent kann auf Ihre reagieren.',
       tipsTitle: 'In-App-Tipps',
       tipsDesc:
-        'Eine kleine Blase, die auf einen Teil der App zeigt und gelegentlich im Leerlauf sowie von cecwhermes erscheint, wenn es hilft. Beim Schließen wird sie für immer ausgeblendet.',
+        'Eine kleine Blase, die auf einen Teil der App zeigt und gelegentlich im Leerlauf sowie von cecwagent erscheint, wenn es hilft. Beim Schließen wird sie für immer ausgeblendet.',
       tipsReset: (count: number) => `${count} geschlossene ${count === 1 ? 'Blase' : 'Blasen'} zurückholen`,
       toursTitle: 'Geführte Touren',
       toursDesc:
-        'Lassen Sie sich von cecwhermes durch die App führen – der Bildschirm wird abgedunkelt und jeder Schritt hervorgehoben.',
+        'Lassen Sie sich von cecwagent durch die App führen – der Bildschirm wird abgedunkelt und jeder Schritt hervorgehoben.',
       composerPopoutTitle: 'Schwebender Composer',
       composerPopoutDesc:
         'Erlaubt, den Composer aus seiner Ablage herauszuziehen. Wenn aus, bleibt er unten angedockt.',
@@ -1193,9 +1193,9 @@ export const deOverrides = {
       pet: {
         title: 'Haustier',
         intro:
-          'Adoptieren Sie ein animiertes Petdex-Maskottchen, das über der App schwebt und darauf reagiert, was cecwhermes gerade tut – es rennt, während Tools laufen, feiert bei Erfolg und schmollt bei Fehlern.',
+          'Adoptieren Sie ein animiertes Petdex-Maskottchen, das über der App schwebt und darauf reagiert, was cecwagent gerade tut – es rennt, während Tools laufen, feiert bei Erfolg und schmollt bei Fehlern.',
         restartHint:
-          'Haustiere erfordern einen kurzen Neustart – die laufende App wurde gestartet, bevor diese Funktion hinzugefügt wurde. Schließen Sie cecwhermes, öffnen Sie es erneut und kehren Sie dann hierher zurück.',
+          'Haustiere erfordern einen kurzen Neustart – die laufende App wurde gestartet, bevor diese Funktion hinzugefügt wurde. Schließen Sie cecwagent, öffnen Sie es erneut und kehren Sie dann hierher zurück.',
         scaleTitle: 'Größe',
         scaleDesc: 'Ändert die Größe des schwebenden Maskottchens. Wirkt überall sofort.',
         roamTitle: 'Herumstreifen',
@@ -1421,11 +1421,11 @@ export const deOverrides = {
       timezone: 'IANA-Zeitzonenkennung. Leer verwendet die Systemzeitzone.',
       browser: {
         useRealProfile:
-          'Lokales Browsen nutzt Ihre echten Anmeldungen. cecwhermes kopiert das Profil Ihres Standardbrowsers (Cookies, Anmeldungen, Einstellungen) in einen verwalteten Schnappschuss und steuert ihn mit seinem gebündelten Chromium – Ihr Live-Profil wird nie direkt geöffnet, und die Kopie wird bei jedem Lauf daraus aktualisiert. Erlaubt dem Agenten außerdem, auf Anfrage eine lokale Session mit echtem Profil zu öffnen, selbst wenn ein Cloud-Browser-Backend konfiguriert ist. Nur Chromium-Browser (Chrome, Edge, Brave, Brave Origin, Chromium) werden unterstützt; ein Nicht-Chromium-Standard schlägt mit einer klaren Meldung fehl. Standardmäßig aus.'
+          'Lokales Browsen nutzt Ihre echten Anmeldungen. cecwagent kopiert das Profil Ihres Standardbrowsers (Cookies, Anmeldungen, Einstellungen) in einen verwalteten Schnappschuss und steuert ihn mit seinem gebündelten Chromium – Ihr Live-Profil wird nie direkt geöffnet, und die Kopie wird bei jedem Lauf daraus aktualisiert. Erlaubt dem Agenten außerdem, auf Anfrage eine lokale Session mit echtem Profil zu öffnen, selbst wenn ein Cloud-Browser-Backend konfiguriert ist. Nur Chromium-Browser (Chrome, Edge, Brave, Brave Origin, Chromium) werden unterstützt; ein Nicht-Chromium-Standard schlägt mit einer klaren Meldung fehl. Standardmäßig aus.'
       },
       agent: {
         imageInputMode: 'Steuert, wie Bildanhänge an das Modell gesendet werden.',
-        maxTurns: 'Obergrenze für Tool-Aufruf-Runden, bevor cecwhermes einen Lauf stoppt.'
+        maxTurns: 'Obergrenze für Tool-Aufruf-Runden, bevor cecwagent einen Lauf stoppt.'
       },
       terminal: {
         cwd: 'Standard-Projektordner für Tool- und Terminal-Arbeit.',
@@ -1439,9 +1439,9 @@ export const deOverrides = {
       codeExecution: {
         mode: 'Wie streng die Code-Ausführung auf das aktuelle Projekt begrenzt ist.'
       },
-      fileReadMaxChars: 'Maximale Zeichenzahl, die cecwhermes aus einer Dateianfrage lesen kann.',
+      fileReadMaxChars: 'Maximale Zeichenzahl, die cecwagent aus einer Dateianfrage lesen kann.',
       approvals: {
-        mode: 'Wie cecwhermes Befehle behandelt, die eine explizite Genehmigung benötigen.',
+        mode: 'Wie cecwagent Befehle behandelt, die eine explizite Genehmigung benötigen.',
         timeout: 'Wie lange Genehmigungsaufforderungen warten, bevor sie ablaufen.'
       },
       security: {
@@ -1470,11 +1470,11 @@ export const deOverrides = {
       voice: {
         autoTts: 'Assistentenantworten automatisch vorlesen.',
         voiceChatMode:
-          'chained: Sprache zu Text → cecwhermes → Text zu Sprache mit den Anbietern unten. gpt-live: Ein Vollduplex-Sprachmodell von OpenAI (gpt-live-1) hört zu und spricht und übergibt jede echte Anfrage an cecwhermes – das von Ihnen gewählte Modell antwortet mit allen Tools. Erfordert einen OpenAI-API-Schlüssel; die Sprachschicht kostet 0,05 $ pro Minute.',
+          'chained: Sprache zu Text → cecwagent → Text zu Sprache mit den Anbietern unten. gpt-live: Ein Vollduplex-Sprachmodell von OpenAI (gpt-live-1) hört zu und spricht und übergibt jede echte Anfrage an cecwagent – das von Ihnen gewählte Modell antwortet mit allen Tools. Erfordert einen OpenAI-API-Schlüssel; die Sprachschicht kostet 0,05 $ pro Minute.',
         gptLive: {
           voice: 'Stimme für den GPT-Live-Modus. Eigene Stimm-IDs werden akzeptiert.',
           instructions:
-            'Zusätzliche Sätze für die Live-Sprachpersona (Ton, Tempo, Sprache). cecwhermes behält seinen eigenen System-Prompt.'
+            'Zusätzliche Sätze für die Live-Sprachpersona (Ton, Tempo, Sprache). cecwagent behält seinen eigenen System-Prompt.'
         }
       },
       tts: {
@@ -1501,13 +1501,13 @@ export const deOverrides = {
       },
       updates: {
         nonInteractiveLocalChanges:
-          'Wenn cecwhermes sich aus der App selbst aktualisiert (ohne Terminal-Aufforderung), lokale Quellcode-Änderungen behalten (stash) oder verwerfen (discard). Terminal-Updates fragen immer nach.'
+          'Wenn cecwagent sich aus der App selbst aktualisiert (ohne Terminal-Aufforderung), lokale Quellcode-Änderungen behalten (stash) oder verwerfen (discard). Terminal-Updates fragen immer nach.'
       }
     }),
     uninstallSection: {
       dangerZone: 'Gefahrenzone',
       checkingInstalled: 'Installierte Komponenten werden geprüft…',
-      uninstallHermes: 'cecwhermes deinstallieren',
+      uninstallHermes: 'cecwagent deinstallieren',
       chooseHowMuch:
         'Wählen Sie, wie viel entfernt werden soll. Die App wird zum Abschluss geschlossen; Sie können das Installationsprogramm jederzeit erneut öffnen, um zurückzukehren.',
       confirmUninstall: 'Deinstallation bestätigen',
@@ -1520,22 +1520,22 @@ export const deOverrides = {
         gui: {
           title: 'Nur die Chat-Oberfläche deinstallieren',
           description:
-            'Entfernt diese Desktop-App. Der cecwhermes-Agent, Ihre Konfiguration und Ihre Chats bleiben erhalten.',
+            'Entfernt diese Desktop-App. Der cecwagent-Agent, Ihre Konfiguration und Ihre Chats bleiben erhalten.',
           consequence: 'die Desktop-Chat-Oberfläche (diese App und ihre Daten)'
         },
         lite: {
           title: 'Oberfläche + Agent deinstallieren, Daten behalten',
           description:
-            'Entfernt die App und den cecwhermes-Agent, behält aber Konfiguration, Chats und Geheimnisse für eine spätere Neuinstallation.',
+            'Entfernt die App und den cecwagent-Agent, behält aber Konfiguration, Chats und Geheimnisse für eine spätere Neuinstallation.',
           consequence:
-            'die Chat-Oberfläche und den cecwhermes-Agent (Konfiguration, Chats und Geheimnisse bleiben erhalten)'
+            'die Chat-Oberfläche und den cecwagent-Agent (Konfiguration, Chats und Geheimnisse bleiben erhalten)'
         },
         full: {
           title: 'Alles deinstallieren',
           description:
             'Entfernt die App, den Agent und alle Benutzerdaten – Konfiguration, Chats, geplante Jobs, Geheimnisse, Logs.',
           consequence:
-            'ALLES – die Chat-Oberfläche, den cecwhermes-Agent sowie Ihre gesamte Konfiguration, Chats, Geheimnisse und Logs'
+            'ALLES – die Chat-Oberfläche, den cecwagent-Agent sowie Ihre gesamte Konfiguration, Chats, Geheimnisse und Logs'
         }
       }
     },
@@ -1589,13 +1589,13 @@ export const deOverrides = {
       updates: 'Updates',
       channel: deUpdateChannel,
       prestageTitle: 'Updates im Hintergrund vorbereiten',
-      prestageDesc: 'App-Updates herunterladen und vorbereiten, während cecwhermes läuft, damit der Neustart nur Sekunden dauert.',
+      prestageDesc: 'App-Updates herunterladen und vorbereiten, während cecwagent läuft, damit der Neustart nur Sekunden dauert.',
       prestageFailed: 'Hintergrund-Update-Einstellung konnte nicht gespeichert werden'
     },
     config: {
       minimizeToTrayTitle: 'In den Infobereich minimieren',
       minimizeToTrayDesc:
-        'Beim Minimieren von Fenstern oder Schließen des Hauptfensters werden diese im Infobereich (Menüleiste unter macOS) ausgeblendet und cecwhermes läuft weiter. Beenden Sie über „cecwhermes beenden“ im Infobereich-Menü oder mit Cmd+Q. Standardmäßig aus; gilt nur für dieses Gerät.',
+        'Beim Minimieren von Fenstern oder Schließen des Hauptfensters werden diese im Infobereich (Menüleiste unter macOS) ausgeblendet und cecwagent läuft weiter. Beenden Sie über „cecwagent beenden“ im Infobereich-Menü oder mit Cmd+Q. Standardmäßig aus; gilt nur für dieses Gerät.',
       minimizeToTrayUnavailable:
         'Der Infobereich ist nicht verfügbar. Fenster werden normal minimiert und geschlossen. Schalten Sie die Option aus und wieder ein, um es erneut zu versuchen.',
       none: 'Keine',
@@ -1606,7 +1606,7 @@ export const deOverrides = {
       searchPlaceholder: 'Suchen…',
       noResults: 'Keine Ergebnisse gefunden',
       systemDefault: 'Systemstandard',
-      loading: 'cecwhermes-Konfiguration wird geladen...',
+      loading: 'cecwagent-Konfiguration wird geladen...',
       emptyTitle: 'Nichts zu konfigurieren',
       emptyDesc: 'Dieser Bereich hat keine einstellbaren Optionen.',
       failedLoad: 'Einstellungen konnten nicht geladen werden',
@@ -1639,18 +1639,18 @@ export const deOverrides = {
       description:
         'Tippen Sie kurz auf ⌘ + Option (Mac) bzw. Strg + Alt (Windows/Linux), um das HUD aus jeder App nach vorn zu holen. Standardmäßig aus; gilt nur für dieses Gerät.',
       permission:
-        'Erlauben Sie cecwhermes unter Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung und versuchen Sie es erneut. Diese Geste zeichnet keine Tastenanschläge auf und nimmt Ihren Bildschirm nicht auf.',
+        'Erlauben Sie cecwagent unter Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung und versuchen Sie es erneut. Diese Geste zeichnet keine Tastenanschläge auf und nimmt Ihren Bildschirm nicht auf.',
       unavailable:
-        'Das Hilfsprogramm für die HUD-Geste konnte nicht starten oder wurde unerwartet beendet. Versuchen Sie es erneut oder starten Sie cecwhermes neu. Das bestehende HUD-Tastenkürzel funktioniert innerhalb von cecwhermes weiterhin.',
+        'Das Hilfsprogramm für die HUD-Geste konnte nicht starten oder wurde unerwartet beendet. Versuchen Sie es erneut oder starten Sie cecwagent neu. Das bestehende HUD-Tastenkürzel funktioniert innerhalb von cecwagent weiterhin.',
       missingHelper:
-        'In dieser cecwhermes-Installation fehlt das Hilfsprogramm für die HUD-Geste. Aktualisieren oder installieren Sie cecwhermes neu und versuchen Sie es erneut.',
+        'In dieser cecwagent-Installation fehlt das Hilfsprogramm für die HUD-Geste. Aktualisieren oder installieren Sie cecwagent neu und versuchen Sie es erneut.',
       unsupportedSession:
         'Diese Desktop-Session unterstützt keine globalen Modifikator-Taps. Linux erfordert X11; Wayland wird nicht unterstützt.'
     },
     screenshot: {
       enabledTitle: 'Screenshot-Kurzbefehl',
       enabledDesc:
-        'Drücken Sie in einer beliebigen App beide Befehlstasten gleichzeitig, um deren vorderstes Fenster aufzunehmen und an Ihren aktuellen cecwhermes-Entwurf anzuhängen. Es wird nie automatisch gesendet. Standardmäßig aus; gilt nur für diesen Mac. Fensterinhalte können vertraulich sein – prüfen Sie den Anhang vor dem Senden.',
+        'Drücken Sie in einer beliebigen App beide Befehlstasten gleichzeitig, um deren vorderstes Fenster aufzunehmen und an Ihren aktuellen cecwagent-Entwurf anzuhängen. Es wird nie automatisch gesendet. Standardmäßig aus; gilt nur für diesen Mac. Fensterinhalte können vertraulich sein – prüfen Sie den Anhang vor dem Senden.',
       statusTitle: 'Status des Screenshot-Kurzbefehls',
       checking: 'Screenshot-Kurzbefehl wird geprüft…',
       disabled: 'Der Screenshot-Kurzbefehl ist aus.',
@@ -1658,9 +1658,9 @@ export const deOverrides = {
       ready:
         'Der Kurzbefehl ist bereit. Screenshots werden an Ihren aktuellen Entwurf angehängt, ohne gesendet zu werden.',
       inputPermission:
-        'Mit der Berechtigung „Eingabeüberwachung“ kann cecwhermes beide Befehlstasten erkennen, während eine andere App aktiv ist. Erlauben Sie cecwhermes unter Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung, kehren Sie dann hierher zurück und versuchen Sie es erneut.',
+        'Mit der Berechtigung „Eingabeüberwachung“ kann cecwagent beide Befehlstasten erkennen, während eine andere App aktiv ist. Erlauben Sie cecwagent unter Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung, kehren Sie dann hierher zurück und versuchen Sie es erneut.',
       screenPermission:
-        'Mit der Berechtigung „Bildschirmaufnahme“ kann cecwhermes das vorderste App-Fenster aufnehmen, wenn Sie diesen Kurzbefehl verwenden. Erlauben Sie cecwhermes unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme, kehren Sie dann hierher zurück und versuchen Sie es erneut. Starten Sie cecwhermes neu, wenn macOS dazu auffordert.',
+        'Mit der Berechtigung „Bildschirmaufnahme“ kann cecwagent das vorderste App-Fenster aufnehmen, wenn Sie diesen Kurzbefehl verwenden. Erlauben Sie cecwagent unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme, kehren Sie dann hierher zurück und versuchen Sie es erneut. Starten Sie cecwagent neu, wenn macOS dazu auffordert.',
       openSettings: 'Systemeinstellungen öffnen',
       retry: 'Erneut versuchen',
       unavailable: 'Der Screenshot-Kurzbefehl ist nicht verfügbar. Versuchen Sie es erneut oder schalten Sie ihn aus.',
@@ -1678,7 +1678,7 @@ export const deOverrides = {
     quickEntry: {
       enabledTitle: 'Schnelleingabe',
       enabledDesc:
-        'Öffnen Sie mit einem globalen Tastaturkürzel von überall einen kleinen Eingabebereich und senden Sie einen Prompt, ohne cecwhermes zu öffnen.',
+        'Öffnen Sie mit einem globalen Tastaturkürzel von überall einen kleinen Eingabebereich und senden Sie einen Prompt, ohne cecwagent zu öffnen.',
       shortcutTitle: 'Tastaturkürzel der Schnelleingabe',
       shortcutDesc: 'Benötigt mindestens eine Zusatztaste, z. B. CommandOrControl+Shift+Leertaste.',
       active: 'Das Tastaturkürzel ist aktiv.',
@@ -1708,7 +1708,7 @@ export const deOverrides = {
     connections: {
       title: 'Registrierte Gateways',
       intro:
-        'Verwalten Sie dieses Gerät und jedes cecwhermes Gateway, das es über Remote-, SSH- oder Cloud-Verbindungen erreichen kann.',
+        'Verwalten Sie dieses Gerät und jedes cecwagent Gateway, das es über Remote-, SSH- oder Cloud-Verbindungen erreichen kann.',
       stagedNote:
         'Jedes Gateway bleibt verbunden. Profile, Chats, Nachrichten und Cron-Jobs bleiben bei ihrem Gateway, und Sessions kann alle gleichzeitig anzeigen.',
       launchModeTitle: 'Beim Start zu Sessions auf dem zuletzt verwendeten Gateway zurückkehren',
@@ -1735,19 +1735,19 @@ export const deOverrides = {
       updateAllRunning: 'Alle Instanzen werden aktualisiert…',
       updateAllDone: 'Updates versendet',
       updateAllFailed: 'Update-Verteilung fehlgeschlagen',
-      updateAllConfirmTitle: 'cecwhermes überall aktualisieren?',
+      updateAllConfirmTitle: 'cecwagent überall aktualisieren?',
       updateAllConfirmDesc:
-        'cecwhermes wird auf jedem dieser Systeme aktualisiert und neu gestartet. Laufende Turns stoppen, bis es wieder da ist.',
-      updateSkippedCloud: 'Wird von cecwhermes Cloud verwaltet',
+        'cecwagent wird auf jedem dieser Systeme aktualisiert und neu gestartet. Laufende Turns stoppen, bis es wieder da ist.',
+      updateSkippedCloud: 'Wird von cecwagent Cloud verwaltet',
       updateSkippedTargetChanged: 'Nicht aktualisiert: Die Verbindung zeigt jetzt auf eine andere Adresse als die bestätigte',
       kindLocal: 'Lokal',
       kindRemote: 'Remote-Gateway',
-      kindCloud: 'cecwhermes Cloud',
+      kindCloud: 'cecwagent Cloud',
       kindSsh: 'SSH',
-      kindLocalDesc: 'Die cecwhermes-Laufzeitumgebung, die von dieser App verwaltet wird.',
-      kindRemoteDesc: 'Ein cecwhermes Gateway, das über HTTP(S) erreichbar ist – LAN, Tailscale oder das Internet.',
-      kindCloudDesc: 'Eine cecwhermes-Cloud-Maschine, die nach der Anmeldung automatisch gespeichert wird.',
-      kindSshDesc: 'Eine cecwhermes-Installation, die über SSH erreicht wird.',
+      kindLocalDesc: 'Die cecwagent-Laufzeitumgebung, die von dieser App verwaltet wird.',
+      kindRemoteDesc: 'Ein cecwagent Gateway, das über HTTP(S) erreichbar ist – LAN, Tailscale oder das Internet.',
+      kindCloudDesc: 'Eine cecwagent-Cloud-Maschine, die nach der Anmeldung automatisch gespeichert wird.',
+      kindSshDesc: 'Eine cecwagent-Installation, die über SSH erreicht wird.',
       labelTitle: 'Name',
       labelDesc:
         'Pflichtfeld. Wird überall angezeigt, wo diese Instanz erscheint; muss eindeutig sein (z. B. „Homelab“, „Arbeitslaptop“).',
@@ -1756,7 +1756,7 @@ export const deOverrides = {
       sshHostTitle: 'SSH-Host',
       headersTitle: 'Zusätzliche Gateway-Header',
       headersDesc:
-        'Wird mit jeder HTTP- und WebSocket-Anfrage an dieses Gateway gesendet – für Zugriffs-Proxys wie Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Werte werden verschlüsselt gespeichert. Header, die cecwhermes verwaltet (Authorization, Cookie, Host…), werden ignoriert.',
+        'Wird mit jeder HTTP- und WebSocket-Anfrage an dieses Gateway gesendet – für Zugriffs-Proxys wie Cloudflare Access (CF-Access-Client-Id / CF-Access-Client-Secret). Werte werden verschlüsselt gespeichert. Header, die cecwagent verwaltet (Authorization, Cookie, Host…), werden ignoriert.',
       headerValuePlaceholder: 'Wert',
       headerValueSaved: 'Gespeichert – leer lassen, um zu behalten',
       headerAdd: 'Header hinzufügen',
@@ -1767,7 +1767,7 @@ export const deOverrides = {
       sameBackendHint: (label: string) => `Gleiches Backend wie „${label}“`,
       localAddHint: 'Lokal ist nicht verfügbar: Die verwaltete lokale Verbindung existiert bereits (es gibt nur eine).',
       cloudAddHint:
-        'Tipp: Die Anmeldung unter cecwhermes Cloud oben fügt Ihre Maschinen automatisch hinzu – verwenden Sie dieses Formular nur, um eine bekannte Maschinen-URL manuell zu registrieren.',
+        'Tipp: Die Anmeldung unter cecwagent Cloud oben fügt Ihre Maschinen automatisch hinzu – verwenden Sie dieses Formular nur, um eine bekannte Maschinen-URL manuell zu registrieren.',
       save: 'Verbindung speichern',
       saving: 'Wird gespeichert…',
       cancel: 'Abbrechen',
@@ -1798,23 +1798,23 @@ export const deOverrides = {
       title: 'Gateway-Verbindung',
       envOverride: 'ENV-Überschreibung',
       intro:
-        'Standardmäßig lokal. Verwenden Sie Remote, wenn diese App ein cecwhermes-Backend an einem anderen Ort steuern soll. Gateway-Verbindungen gelten pro Gerät; Profile werden von den Gateways ermittelt, mit denen Sie sich verbinden.',
+        'Standardmäßig lokal. Verwenden Sie Remote, wenn diese App ein cecwagent-Backend an einem anderen Ort steuern soll. Gateway-Verbindungen gelten pro Gerät; Profile werden von den Gateways ermittelt, mit denen Sie sich verbinden.',
       envOverrideTitle: 'Umgebungsvariablen steuern diese Desktop-Session.',
       envOverrideDesc:
         'Entfernen Sie HERMES_DESKTOP_REMOTE_URL und HERMES_DESKTOP_REMOTE_TOKEN, um die unten gespeicherte Einstellung zu verwenden.',
       modeTitle: 'Verbindungsmodus',
       localTitle: 'Lokales Gateway',
-      localDesc: 'Startet ein privates cecwhermes-Backend auf localhost. Das ist der Standard und funktioniert offline.',
+      localDesc: 'Startet ein privates cecwagent-Backend auf localhost. Das ist der Standard und funktioniert offline.',
       remoteTitle: 'Remote-Gateway',
-      remoteDesc: 'Verbindet diese Desktop-Shell mit einem entfernten cecwhermes-Backend.',
+      remoteDesc: 'Verbindet diese Desktop-Shell mit einem entfernten cecwagent-Backend.',
       remoteAuthHint:
         'Gehostete Gateways verwenden OAuth oder Benutzername und Passwort; selbst gehostete können ein Session-Token verwenden.',
-      cloudTitle: 'cecwhermes Cloud',
+      cloudTitle: 'cecwagent Cloud',
       cloudDesc:
-        'Melden Sie sich einmal bei cecwhermes Cloud an und wählen Sie aus den Agents in Ihrem Konto – ohne eine URL einzufügen.',
+        'Melden Sie sich einmal bei cecwagent Cloud an und wählen Sie aus den Agents in Ihrem Konto – ohne eine URL einzufügen.',
       ...deCloudSignIn,
       cloudConnectFailed: 'Keine Verbindung zu diesem Agent möglich',
-      cloudSignInFailed: 'Anmeldung bei cecwhermes Cloud fehlgeschlagen',
+      cloudSignInFailed: 'Anmeldung bei cecwagent Cloud fehlgeschlagen',
       remoteUrlTitle: 'Remote-URL',
       remoteUrlDesc: 'Basis-URL für das Remote-Dashboard-Backend. Pfad-Präfixe werden unterstützt, z. B. /hermes.',
       probing: 'Authentifizierungsmethode dieses Gateways wird geprüft…',
@@ -1865,9 +1865,9 @@ export const deOverrides = {
       restartingTitle: 'Gateway-Verbindung wird neu gestartet',
       savedTitle: 'Gateway-Einstellungen gespeichert',
       restartingMessage:
-        'cecwhermes stellt mit den gespeicherten Einstellungen die Verbindung wieder her — die Shell bleibt offen.',
+        'cecwagent stellt mit den gespeicherten Einstellungen die Verbindung wieder her — die Shell bleibt offen.',
       savedMessage: 'Für den nächsten Neustart gespeichert.',
-      connectedTo: (baseUrl, version) => `Verbunden mit ${baseUrl}${version ? ` · cecwhermes ${version}` : ''}`,
+      connectedTo: (baseUrl, version) => `Verbunden mit ${baseUrl}${version ? ` · cecwagent ${version}` : ''}`,
       reachableTitle: 'Remote-Gateway erreichbar',
       signedOutTitle: 'Abgemeldet',
       signedOutMessage: 'Die Remote-Gateway-Session wurde geleert.',
@@ -1879,7 +1879,7 @@ export const deOverrides = {
       saveFailed: 'Gateway-Einstellungen konnten nicht gespeichert werden',
       sshTitle: 'Über SSH verbinden',
       sshDesc:
-        'cecwhermes wird per SSH auf dem Remote-Gerät gestartet und in diese App getunnelt – Sie müssen nichts selbst starten oder freigeben. Erfordert funktionierenden, schlüsselbasierten SSH-Zugriff auf den Host.',
+        'cecwagent wird per SSH auf dem Remote-Gerät gestartet und in diese App getunnelt – Sie müssen nichts selbst starten oder freigeben. Erfordert funktionierenden, schlüsselbasierten SSH-Zugriff auf den Host.',
       sshTrustHint: 'Der erste präsentierte Host-Key wird vertraut und gepinnt; spätere Änderungen schlagen fehl.',
       sshHostTitle: 'Host',
       sshHostDesc: 'user@host oder ein Host-Alias aus ~/.ssh/config.',
@@ -1894,27 +1894,27 @@ export const deOverrides = {
       sshPortDesc: 'Leer = 22 oder der Port aus ~/.ssh/config.',
       sshKeyTitle: 'Identitätsdatei',
       sshKeyDesc: 'Pfad zum privaten Schlüssel. Leer = ssh-agent oder ~/.ssh/config.',
-      sshHermesPathTitle: 'cecwhermes-Pfad (optional)',
-      sshHermesPathDesc: 'Vollständiger Pfad zum Remote-cecwhermes-Binary. Leer = automatisch erkennen.',
+      sshHermesPathTitle: 'cecwagent-Pfad (optional)',
+      sshHermesPathDesc: 'Vollständiger Pfad zum Remote-cecwagent-Binary. Leer = automatisch erkennen.',
       sshHermesPathPlaceholder: 'automatisch erkennen',
       sshTestConnection: 'SSH testen',
       sshConnect: 'Verbinden',
       sshButtonsHint: 'Speichern wird beim nächsten Start angewendet. Verbinden verbindet sofort neu.',
-      sshReachable: (host, platform) => `Erreichbar: ${host} (${platform}) — cecwhermes gefunden`,
+      sshReachable: (host, platform) => `Erreichbar: ${host} (${platform}) — cecwagent gefunden`,
       sshIncompleteHost: 'Geben Sie einen SSH-Host ein, bevor Sie sich verbinden.',
       sshErrUnreachable: 'Dieser Host ist über SSH nicht erreichbar. Prüfen Sie Host, Port und Ihr Netzwerk.',
       sshErrAuth:
-        'SSH-Authentifizierung fehlgeschlagen. Laden Sie Ihren Schlüssel in den ssh-agent (ssh-add) oder setzen Sie eine IdentityFile in ~/.ssh/config – cecwhermes führt ssh nicht interaktiv aus.',
+        'SSH-Authentifizierung fehlgeschlagen. Laden Sie Ihren Schlüssel in den ssh-agent (ssh-add) oder setzen Sie eine IdentityFile in ~/.ssh/config – cecwagent führt ssh nicht interaktiv aus.',
       sshErrHostKey:
         'Der Host-Key hat sich seit Ihrer letzten Verbindung GEÄNDERT. Prüfen Sie, ob das erwartet ist, führen Sie dann ssh-keygen -R <host> aus und verbinden Sie sich erneut.',
       sshErrNotInstalled:
-        'cecwhermes ist auf dem Remote-Host nicht installiert. Installieren Sie es dort oder legen Sie den cecwhermes-Pfad fest.',
+        'cecwagent ist auf dem Remote-Host nicht installiert. Installieren Sie es dort oder legen Sie den cecwagent-Pfad fest.',
       sshErrPlatform:
-        'Nicht unterstützte Remote-Plattform. Der Desktop-SSH-Modus von cecwhermes unterstützt Linux-, macOS- und Windows-Remote-Hosts.',
+        'Nicht unterstützte Remote-Plattform. Der Desktop-SSH-Modus von cecwagent unterstützt Linux-, macOS- und Windows-Remote-Hosts.',
       sshErrTimeout: 'SSH-Verbindung ist ausgelaufen. Der Host ist möglicherweise nicht erreichbar oder schläft.',
-      sshErrUpdateRequired: 'Aktualisieren Sie cecwhermes auf dem Remote-Host, bevor Sie sich mit Desktop-SSH verbinden.',
+      sshErrUpdateRequired: 'Aktualisieren Sie cecwagent auf dem Remote-Host, bevor Sie sich mit Desktop-SSH verbinden.',
       sshErrInteractiveAuth:
-        'Tailscale SSH erfordert eine interaktive Browser-Prüfung. Führen Sie im Terminal `ssh <host> true` aus, schließen Sie die Prüfung ab und versuchen Sie es erneut – cecwhermes führt SSH nicht interaktiv aus.',
+        'Tailscale SSH erfordert eine interaktive Browser-Prüfung. Führen Sie im Terminal `ssh <host> true` aus, schließen Sie die Prüfung ab und versuchen Sie es erneut – cecwagent führt SSH nicht interaktiv aus.',
       sshErrUnknown: 'SSH-Verbindung fehlgeschlagen.'
     },
     keys: {
@@ -1923,7 +1923,7 @@ export const deOverrides = {
       empty: 'In dieser Kategorie ist noch nichts konfiguriert.',
       customTitle: 'Eigene Schlüssel',
       customHint:
-        'Umgebungsvariablen in der .env, die cecwhermes nicht selbst definiert. Nutze sie für Skills, Skripte, MCP-Server oder eigene Tools.',
+        'Umgebungsvariablen in der .env, die cecwagent nicht selbst definiert. Nutze sie für Skills, Skripte, MCP-Server oder eigene Tools.',
       addCustomKey: 'Eigenen Schlüssel hinzufügen',
       customKeyName: 'Variablenname',
       customKeyNamePlaceholder: 'z. B. MY_SERVICE_API_KEY',
@@ -1974,7 +1974,7 @@ export const deOverrides = {
       noOutput: 'Noch keine Ausgabe.',
       deepLinkTitle: 'MCP-Server hinzufügen?',
       deepLinkDescription:
-        'Ein Link möchte diesen MCP-Server zu cecwhermes hinzufügen. Prüfen Sie die genaue Konfiguration unten – sie stammt vom Link, nicht von cecwhermes.',
+        'Ein Link möchte diesen MCP-Server zu cecwagent hinzufügen. Prüfen Sie die genaue Konfiguration unten – sie stammt vom Link, nicht von cecwagent.',
       deepLinkStdioWarning:
         'Dieser Server führt mit dem unten angezeigten Befehl einen lokalen Prozess auf Ihrem Rechner aus. Fahren Sie nur fort, wenn Sie seiner Quelle vertrauen.',
       deepLinkConfirm: 'Server hinzufügen',
@@ -1996,13 +1996,13 @@ export const deOverrides = {
       usageLabel: (label: string) => `${label}-Nutzung`,
   freeTier: {
         signIn: 'Anmelden',
-        title: 'Sie nutzen den kostenlosen cecwhermes-Tarif',
-        message: 'Melden Sie sich mit einem cecwhermes-Konto an, um weitere Modelle und Tools freizuschalten.',
+        title: 'Sie nutzen den kostenlosen cecwagent-Tarif',
+        message: 'Melden Sie sich mit einem cecwagent-Konto an, um weitere Modelle und Tools freizuschalten.',
         caption:
           'Läuft mit nous/welcome, Konnektoren inklusive. Nach der Anmeldung bleiben Ihre Konnektoren erhalten, und Sie erhalten die kontopflichtigen Tools sowie alle weiteren Modelle.',
-        name: 'cecwhermes · kostenloser Tarif',
+        name: 'cecwagent · kostenloser Tarif',
         footnote:
-          'Der kostenlose Tarif hat kein Guthaben und nichts zu bezahlen. Zahlung und Nutzung werden angezeigt, sobald Sie sich mit einem cecwhermes-Konto anmelden.',
+          'Der kostenlose Tarif hat kein Guthaben und nichts zu bezahlen. Zahlung und Nutzung werden angezeigt, sobald Sie sich mit einem cecwagent-Konto anmelden.',
         plan: 'Kostenloser Tarif',
         model: 'Modell',
         connectors: 'Konnektoren',
@@ -2095,7 +2095,7 @@ export const deOverrides = {
       keepGoingOnCredits: {
         title: 'Mit Credits weitermachen',
         description:
-          'Nutzt Ihre Credits, wenn die enthaltene Nutzung aufgebraucht ist. Aus: cecwhermes wartet auf das Zurücksetzen.',
+          'Nutzt Ihre Credits, wenn die enthaltene Nutzung aufgebraucht ist. Aus: cecwagent wartet auf das Zurücksetzen.',
         approveInBrowser:
           'Bestätige Remote Spending im Browser, um das zu ändern. Es wird übernommen, sobald du bestätigst.',
         openAgain: 'Erneut öffnen',
@@ -2121,8 +2121,8 @@ export const deOverrides = {
       state: {
         notice: {
           loggedOut: {
-            title: 'cecwhermes-Konto verbinden',
-            message: 'Melden Sie sich mit Ihrem cecwhermes-Konto an, um hier Guthaben, Tarif und Nutzung zu sehen.',
+            title: 'cecwagent-Konto verbinden',
+            message: 'Melden Sie sich mit Ihrem cecwagent-Konto an, um hier Guthaben, Tarif und Nutzung zu sehen.',
             action: 'Anmelden'
           },
           openPortal: 'Portal öffnen ↗',
@@ -2234,7 +2234,7 @@ export const deOverrides = {
         cliBillingDisabled: {
           title: 'Remote-Ausgaben sind deaktiviert',
           message:
-            'Remote-Ausgaben sind für dieses Konto deaktiviert – ein Abrechnungsadministrator kann sie auf der cecwhermes-Agent-Seite des Portals aktivieren.'
+            'Remote-Ausgaben sind für dieses Konto deaktiviert – ein Abrechnungsadministrator kann sie auf der cecwagent-Agent-Seite des Portals aktivieren.'
         },
         roleRequired: {
           title: 'Administratorrolle erforderlich',
@@ -2303,7 +2303,7 @@ export const deOverrides = {
       connectAccount: 'Ein Konto verbinden',
       haveApiKey: 'Haben Sie stattdessen einen API-Key?',
       intro:
-        'Melden Sie sich mit einem Abo an – kein API-Key zum Kopieren. cecwhermes übernimmt die Browser-Anmeldung für Sie, direkt hier in der App.',
+        'Melden Sie sich mit einem Abo an – kein API-Key zum Kopieren. cecwagent übernimmt die Browser-Anmeldung für Sie, direkt hier in der App.',
       connected: 'Verbunden',
       collapse: 'Einklappen',
       connectAnother: 'Weiteren Provider verbinden',
@@ -2326,7 +2326,7 @@ export const deOverrides = {
       signOutLocal: 'Auf diesem Gerät abmelden',
       disconnectAccount: 'Konto trennen',
       signOutConfirm: 'Andere mit diesem Konto angemeldete Geräte bleiben verbunden.',
-      disconnectConfirm: 'Dadurch wird der Zugriff von cecwhermes beim Anbieter widerrufen und die Anmeldedaten auf diesem Gerät werden entfernt.',
+      disconnectConfirm: 'Dadurch wird der Zugriff von cecwagent beim Anbieter widerrufen und die Anmeldedaten auf diesem Gerät werden entfernt.',
       failedRemove: provider => `${provider} konnte nicht entfernt werden`,
       noProviderKeys: 'Keine Provider-API-Keys verfügbar.',
       searchKeys: 'Provider suchen…',
@@ -2334,7 +2334,7 @@ export const deOverrides = {
       localEndpoint: {
         title: 'Lokaler / eigener Endpoint',
         description:
-          'Verbinden Sie cecwhermes mit einem beliebigen OpenAI-kompatiblen Endpunkt (Zyphra, vLLM, llama.cpp, Ollama usw.).'
+          'Verbinden Sie cecwagent mit einem beliebigen OpenAI-kompatiblen Endpunkt (Zyphra, vLLM, llama.cpp, Ollama usw.).'
       },
       loading: 'Provider werden geladen…'
     },
@@ -2401,14 +2401,14 @@ export const deOverrides = {
       activeBackend: 'Aktiv',
       activeBackendHint: 'Das ist Ihr aktives Backend',
       useBackend: 'Dieses Backend verwenden',
-      nousIncluded: 'In einem cecwhermes-Abo enthalten – melden Sie sich im cecwhermes Portal an, um es zu aktivieren.',
-      nousAuthNeededTitle: 'Im cecwhermes Portal anmelden',
+      nousIncluded: 'In einem cecwagent-Abo enthalten – melden Sie sich im cecwagent Portal an, um es zu aktivieren.',
+      nousAuthNeededTitle: 'Im cecwagent Portal anmelden',
       nousAuthNeededMessage: provider =>
-        `${provider} ist gespeichert, wird aber erst aktiviert, wenn Sie sich im cecwhermes Portal anmelden.`,
+        `${provider} ist gespeichert, wird aber erst aktiviert, wenn Sie sich im cecwagent Portal anmelden.`,
       nousAuthSignIn: 'Anmelden',
-      nousAuthDoneTitle: 'cecwhermes Portal verbunden',
+      nousAuthDoneTitle: 'cecwagent Portal verbunden',
       nousAuthDoneMessage: 'Ihre Abo-Backends sind jetzt aktiv.',
-      nousAuthFailed: 'Die cecwhermes-Portal-Anmeldung wurde nicht abgeschlossen',
+      nousAuthFailed: 'Die cecwagent-Portal-Anmeldung wurde nicht abgeschlossen',
       nousAuthFailedMessage: 'Versuchen Sie es erneut.',
       nousAuthTryAgain: 'Erneut versuchen',
       noApiKeyRequired: 'Kein API-Key erforderlich.',
@@ -2467,16 +2467,16 @@ export const deOverrides = {
         needsSetupConfirmAction: 'Trotzdem auswählen',
         unavailableTitle: 'Terminalbefehle sind nicht verfügbar',
         unavailableMessage: backend =>
-          `cecwhermes kann gerade keine Shell-Befehle ausführen: ${backend} ist nicht bereit. Wechseln Sie zu Lokal oder schließen Sie die Einrichtung von ${backend} ab und versuchen Sie es erneut.`,
+          `cecwagent kann gerade keine Shell-Befehle ausführen: ${backend} ist nicht bereit. Wechseln Sie zu Lokal oder schließen Sie die Einrichtung von ${backend} ab und versuchen Sie es erneut.`,
         openBackendSettings: 'Terminal-Einstellungen öffnen',
         useLocal: 'Lokal verwenden',
         switchedToLocal: 'Terminalbefehle laufen jetzt lokal. Gilt für neue Sessions.'
       },
       browserRealProfile: {
         unavailable:
-          'Nicht verfügbar: Auf dem Rechner, auf dem cecwhermes läuft, ist weder Chrome, Edge, Brave noch Chromium als Standardbrowser eingestellt, daher gibt es kein Profil zum Kopieren. Cloud-Agenten haben nie eines.',
+          'Nicht verfügbar: Auf dem Rechner, auf dem cecwagent läuft, ist weder Chrome, Edge, Brave noch Chromium als Standardbrowser eingestellt, daher gibt es kein Profil zum Kopieren. Cloud-Agenten haben nie eines.',
         unavailableNoProfile:
-          'Noch nicht verfügbar: Der Standardbrowser auf dem Rechner, auf dem cecwhermes läuft, wurde noch nie geöffnet und hat daher kein Profil zum Kopieren. Öffnen Sie ihn einmal, um eines anzulegen, und kommen Sie dann zurück.',
+          'Noch nicht verfügbar: Der Standardbrowser auf dem Rechner, auf dem cecwagent läuft, wurde noch nie geöffnet und hat daher kein Profil zum Kopieren. Öffnen Sie ihn einmal, um eines anzulegen, und kommen Sie dann zurück.',
         label: 'Mein echtes Browser-Profil verwenden',
         description:
           'Kopiert die Anmeldungen und Cookies Ihres Standardbrowsers in einen verwalteten Schnappschuss, mit dem der Agent browst, und meldet auch den In-App-Browser damit an. Ihr Live-Profil wird nie direkt geöffnet. Gilt für neue Sessions.',
@@ -2495,7 +2495,7 @@ export const deOverrides = {
         signinsFailed: 'Anmeldungen konnten nicht in den In-App-Browser importiert werden',
         prompt: {
           title: 'Auf Ihren Websites angemeldet bleiben',
-          body: 'Lassen Sie cecwhermes mit einem Schnappschuss Ihres Standard-Browserprofils browsen, damit Websites bereits angemeldet öffnen, für den Agenten und im In-App-Browser.',
+          body: 'Lassen Sie cecwagent mit einem Schnappschuss Ihres Standard-Browserprofils browsen, damit Websites bereits angemeldet öffnen, für den Agenten und im In-App-Browser.',
           bulletSnapshot: 'Cookies und Anmeldungen werden in einen verwalteten Schnappschuss kopiert.',
           bulletLiveProfile: 'Ihr Live-Browserprofil wird nie direkt geöffnet.',
           bulletLocal: 'Nichts verlässt diesen Computer.',
@@ -2508,11 +2508,11 @@ export const deOverrides = {
   },
   skills: {
     inventoryScopeHint:
-      'Installationen gelten für den ausgewählten Agenten und Rechner. Agentenspezifische Tool-Aktivierung und Anpassungen finden Sie in den Agenten-Einstellungen. Gehostete Connector-Konten werden von Agenten geteilt, die dasselbe cecwhermes-Konto verwenden.',
+      'Installationen gelten für den ausgewählten Agenten und Rechner. Agentenspezifische Tool-Aktivierung und Anpassungen finden Sie in den Agenten-Einstellungen. Gehostete Connector-Konten werden von Agenten geteilt, die dasselbe cecwagent-Konto verwenden.',
     agentScopeHint:
       'Änderungen gelten nur für diesen Agenten. Bestehende Unterhaltungen behalten ihre aktuellen Tools.',
     toolSecretsHint:
-      'API-Schlüssel, Endpunkte und Anbieter, die dieser Agent nutzt. Anbieter-Anmeldungen können zwischen Agenten geteilt werden; gehostete Connector-Konten werden von Agenten geteilt, die dasselbe cecwhermes-Konto verwenden.',
+      'API-Schlüssel, Endpunkte und Anbieter, die dieser Agent nutzt. Anbieter-Anmeldungen können zwischen Agenten geteilt werden; gehostete Connector-Konten werden von Agenten geteilt, die dasselbe cecwagent-Konto verwenden.',
     openAgentSettings: 'Profileinstellungen',
     openToolLibrary: 'Tool-Bibliothek durchsuchen',
     remotePluginHint:
@@ -2586,7 +2586,7 @@ export const deOverrides = {
       halfDesktopHint: 'diese App, gleich für jedes Profil',
       halfAgent: 'Agent',
       halfAgentIn: profile => `Agent in ${profile}`,
-      defaultProfile: 'cecwhermes (Standard)',
+      defaultProfile: 'cecwagent (Standard)',
       kindAgent: 'Agent',
       kindDesktop: 'Desktop',
       kindBoth: 'Agent + Desktop',
@@ -2607,18 +2607,18 @@ export const deOverrides = {
       loadFailed: 'Agent-Plugins konnten nicht geladen werden',
       toggleFailed: name => `${name} konnte nicht umgeschaltet werden`,
       restartRequired: 'Neustart erforderlich',
-      restartRequiredTip: 'Starten Sie cecwhermes neu, damit dieses Plugin wirksam wird.',
-      restartRequiredToast: (name: string) => `${name} ist aktiviert. Starten Sie cecwhermes neu, damit es wirksam wird.`,
+      restartRequiredTip: 'Starten Sie cecwagent neu, damit dieses Plugin wirksam wird.',
+      restartRequiredToast: (name: string) => `${name} ist aktiviert. Starten Sie cecwagent neu, damit es wirksam wird.`,
       restartRequiredBanner: (count: number, names: string) =>
         count === 1
-          ? `${names} erfordert einen Neustart von cecwhermes, um wirksam zu werden.`
-          : `${count} Plugins erfordern einen Neustart von cecwhermes, um wirksam zu werden: ${names}.`,
+          ? `${names} erfordert einen Neustart von cecwagent, um wirksam zu werden.`
+          : `${count} Plugins erfordern einen Neustart von cecwagent, um wirksam zu werden: ${names}.`,
       toolsetOn: (name: string, profile: string) => `${name}-Agent-Tools für ${profile} aktiviert`,
       toolsetOff: (name: string, profile: string) => `${name}-Agent-Tools für ${profile} deaktiviert`,
       toolsetToggleFailed: (name: string) =>
         `Die ${name}-Agent-Tools konnten nicht umgeschaltet werden; das Desktop-Panel bleibt unverändert`,
       legacyBackend:
-        'Dieses Backend ist älter als schlüsseladressierte Plugin-Schalter — aktualisieren Sie cecwhermes, um es hier zu verwalten.',
+        'Dieses Backend ist älter als schlüsseladressierte Plugin-Schalter — aktualisieren Sie cecwagent, um es hier zu verwalten.',
       portableBadge: 'tragbar',
       serverStates: {
         connected: 'verbunden',
@@ -2632,7 +2632,7 @@ export const deOverrides = {
         unknown: 'Status unbekannt'
       },
       alreadyInstalled: name => `${name} ist in diesem Profil bereits installiert.`,
-      catalogProvenance: sha => `Aus dem cecwhermes-Katalog installiert${sha ? ` am Pin ${sha}` : ''}.`,
+      catalogProvenance: sha => `Aus dem cecwagent-Katalog installiert${sha ? ` am Pin ${sha}` : ''}.`,
       pinnedProvenance: sha =>
         `An Commit ${sha} gepinnt. Updates werden abgelehnt, bis es mit einem neuen Pin neu installiert wird.`,
       pinnedBadge: sha => `gepinnt @ ${sha}`,
@@ -2653,9 +2653,9 @@ export const deOverrides = {
       deepLinkErrorTitle: 'Plugin-Installationslink abgelehnt',
       deepLinkCatalogInvalidName: 'Der Katalogname im Link fehlt oder ist ungültig.',
       deepLinkCatalogUnknown: (name: string) =>
-        `\u201E${name}\u201C ist nicht im cecwhermes-Plugin-Katalog. Es wurde nichts installiert.`,
+        `\u201E${name}\u201C ist nicht im cecwagent-Plugin-Katalog. Es wurde nichts installiert.`,
       deepLinkCatalogUnavailable:
-        'Der cecwhermes-Plugin-Katalog konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und öffnen Sie den Link erneut.',
+        'Der cecwagent-Plugin-Katalog konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und öffnen Sie den Link erneut.',
       settingsToggle: (name: string) => `Einstellungen: ${name}`,
       settingsForm: {
         save: 'Einstellungen speichern',
@@ -2737,7 +2737,7 @@ export const deOverrides = {
     loadFailed: 'Speichergraph konnte nicht geladen werden',
     loading: 'Wird geladen…',
     emptyTitle: 'Noch nichts gelernt',
-    emptyDesc: 'Sobald cecwhermes Skills und Erinnerungen zu Ihrer Arbeit aufbaut, erscheinen sie hier.',
+    emptyDesc: 'Sobald cecwagent Skills und Erinnerungen zu Ihrer Arbeit aufbaut, erscheinen sie hier.',
     share: 'Map teilen',
     shareHint:
       'Kopieren Sie den Code, um diese Map zu teilen, oder fügen Sie einen ein, um sie zu laden. Er enthält nur das Layout, nicht Ihren Speicher oder Skill-Text.',
@@ -2826,7 +2826,7 @@ export const deOverrides = {
       placeholder: 'Pets suchen…',
       loading: 'Petdex-Galerie wird geladen…',
       error: 'Die Petdex-Galerie konnte nicht erreicht werden.',
-      staleBackend: 'Starten Sie cecwhermes neu, um Pets zu verwenden – das Backend ist älter als diese Funktion.',
+      staleBackend: 'Starten Sie cecwagent neu, um Pets zu verwenden – das Backend ist älter als diese Funktion.',
       empty: 'Keine passenden Pets.',
       turnOff: 'Ausschalten',
       turnOn: 'Einschalten',
@@ -2853,8 +2853,8 @@ export const deOverrides = {
       hatchComposing: 'Es wird zusammengesetzt…',
       hatchSaving: 'Fast geschafft…',
       namePlaceholder: 'Geben Sie Ihrem Pet einen Namen',
-      staleBackend: 'Aktualisieren Sie cecwhermes, um Pets zu generieren.',
-      backgroundHint: 'Sie können dieses Fenster schließen – cecwhermes benachrichtigt Sie, wenn es fertig ist.',
+      staleBackend: 'Aktualisieren Sie cecwagent, um Pets zu generieren.',
+      backgroundHint: 'Sie können dieses Fenster schließen – cecwagent benachrichtigt Sie, wenn es fertig ist.',
       slowProviderHint: 'Das kann mehrere Minuten dauern',
       remix: 'Remixen',
       remixConfirmTitle: 'Dieses Design remixen?',
@@ -2894,7 +2894,7 @@ export const deOverrides = {
       },
       settings: {
         title: 'Einstellungen',
-        detail: 'cecwhermes konfigurieren'
+        detail: 'cecwagent konfigurieren'
       },
       capabilities: {
         title: 'Fähigkeiten',
@@ -2935,7 +2935,7 @@ export const deOverrides = {
     noSessions: 'Noch keine Sessions.',
     gatewayRunning: 'Messaging-Gateway läuft',
     gatewayStopped: 'Messaging-Gateway gestoppt',
-    hermesActiveSessions: (version, count) => `cecwhermes ${version} · Aktive Sessions ${count}`,
+    hermesActiveSessions: (version, count) => `cecwagent ${version} · Aktive Sessions ${count}`,
     restartGateway: 'Gateway neu starten',
     openBrowser: 'Browser umschalten',
     toggleBrowser: 'Browser umschalten',
@@ -2944,7 +2944,7 @@ export const deOverrides = {
     sharedGatewayRestartDescription: bots => `Alle Bots auf diesem Gerät verbinden sich neu: ${bots}`,
     sharedGatewayRestartConfirm: 'Alle neu starten',
     sharedGatewayRestarted: count => `Gemeinsames Gateway neu gestartet (${count} ${count === 1 ? 'Bot' : 'Bots'})`,
-    updateHermes: 'cecwhermes aktualisieren',
+    updateHermes: 'cecwagent aktualisieren',
     reloadWindow: 'Fenster neu laden',
     actionRunning: 'läuft',
     actionDone: 'fertig',
@@ -2987,7 +2987,7 @@ export const deOverrides = {
         'Eine Zusammenfassung hochladen (Versionen, Konfigurationsschlüssel, Fehlerzähler; kein Logtext), teilbaren Link erhalten (wird nach 6h automatisch gelöscht)',
       debugShareConfirm: 'Debug-Bericht in ein öffentliches Paste hochladen?',
       debugShareConfirmDesc:
-        'Lädt eine Zusammenfassung zu einem öffentlichen Paste-Dienst hoch: cecwhermes-, Python- und OS-Versionen, Namen verbundener Plattformen und Toolsets, Konfigurationsschlüssel (ohne Werte) und Warnungs-/Fehlerzähler. Sie enthält keine Logzeilen und keinen Nachrichtentext. Pastes werden nach 6 Stunden automatisch gelöscht; ist paste.rs nicht erreichbar, bleiben sie beim Ausweichdienst dpaste.com 1 Tag öffentlich und lassen sich nicht vorzeitig löschen.',
+        'Lädt eine Zusammenfassung zu einem öffentlichen Paste-Dienst hoch: cecwagent-, Python- und OS-Versionen, Namen verbundener Plattformen und Toolsets, Konfigurationsschlüssel (ohne Werte) und Warnungs-/Fehlerzähler. Sie enthält keine Logzeilen und keinen Nachrichtentext. Pastes werden nach 6 Stunden automatisch gelöscht; ist paste.rs nicht erreichbar, bleiben sie beim Ausweichdienst dpaste.com 1 Tag öffentlich und lassen sich nicht vorzeitig löschen.',
       debugShareRunning: 'Debug-Bericht wird hochgeladen...',
       debugShareLinks: 'Freigabelinks',
       debugShareFailed: 'Debug-Freigabe fehlgeschlagen',
@@ -3037,14 +3037,14 @@ export const deOverrides = {
       sectionTitle: 'Zum Installieren verfügbar',
       badges: { official: 'Offiziell', verified: 'Geprüft' },
       notInstalled: 'Nicht installiert',
-      intro: (name: string) => `${name} ist ein Plugin aus dem cecwhermes-Katalog. Die Installation aktiviert es, danach kannst du hier die Zugangsdaten eingeben.`,
+      intro: (name: string) => `${name} ist ein Plugin aus dem cecwagent-Katalog. Die Installation aktiviert es, danach kannst du hier die Zugangsdaten eingeben.`,
       disclosure: 'Offenlegung:',
       install: 'Installieren',
       installing: 'Wird installiert…',
       installed: (name: string) => `${name} installiert`,
       installedDetail: 'Gib die Zugangsdaten ein, um es zu verbinden.',
       installFailed: (name: string) => `${name} konnte nicht installiert werden`,
-      lazyOff: 'Automatische Plugin-Installationen sind aus (security.allow_lazy_installs), daher installiert cecwhermes es nicht von hier.',
+      lazyOff: 'Automatische Plugin-Installationen sind aus (security.allow_lazy_installs), daher installiert cecwagent es nicht von hier.',
       runCommand: 'Im Terminal installieren:',
     },
     search: 'Messaging durchsuchen...',
@@ -3143,7 +3143,7 @@ export const deOverrides = {
       title: 'Team Gateway',
       badge: 'Kein Bot-Token nötig',
       intro: (platform: string) =>
-        `${platform} erreicht diesen Agenten über den gemeinsamen cecwhermes-Bot. Verknüpfe dein ${platform}-Konto damit und schreib dem Bot, um mit deinem Agenten zu sprechen.`,
+        `${platform} erreicht diesen Agenten über den gemeinsamen cecwagent-Bot. Verknüpfe dein ${platform}-Konto damit und schreib dem Bot, um mit deinem Agenten zu sprechen.`,
       link: (platform: string) => `${platform} verknüpfen`,
       linkAnother: (platform: string) => `Weiteres ${platform}-Konto verknüpfen`,
       linkedAccounts: 'Verknüpfte Konten',
@@ -3151,7 +3151,7 @@ export const deOverrides = {
       unlinkFailed: 'Konto konnte nicht getrennt werden',
       unlinkConfirmTitle: 'Dieses Konto trennen?',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} kann cecwhermes auf ${platform} erst wieder schreiben, nachdem es erneut verknüpft wurde.`,
+        `${account} kann cecwagent auf ${platform} erst wieder schreiben, nachdem es erneut verknüpft wurde.`,
       stepOpen: (platform: string) => `1. Scanne den Code mit dem Handy oder öffne den Bot in ${platform}.`,
       stepSend: '2. Sende dem Bot diese Nachricht von dem Konto, das du verknüpfen willst:',
       open: (platform: string) => `${platform} öffnen`,
@@ -3166,19 +3166,19 @@ export const deOverrides = {
       qrAlt: (platform: string) => `QR-Code für den gemeinsamen ${platform}-Bot`,
       managed: 'Von Team Gateway verwaltet',
       managedNote: (platform: string) => `Team Gateway übernimmt auf dieser Instanz das Messaging, daher schaltet das Gateway die direkte ${platform}-Verbindung bei jedem Start ab. Um sie parallel zum Relay zu betreiben, setze GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in der Umgebung des Gateways (eine direkte Verbindung verhindert das Herunterskalieren auf null und kann Nachrichten doppelt zustellen).`,
-      managedIntro: 'Die Konten dieses Agenten werden im cecwhermes Portal verknüpft.',
-      openPortal: 'Konten im cecwhermes Portal verknüpfen',
+      managedIntro: 'Die Konten dieses Agenten werden im cecwagent Portal verknüpft.',
+      openPortal: 'Konten im cecwagent Portal verknüpfen',
       noNewAccount: (platform: string) =>
         `Der Code ist nicht mehr aktiv und es ist kein neues Konto erschienen. Falls dein ${platform}-Konto nicht aufgeführt ist, hol dir einen neuen Code und versuche es erneut.`
     },
     telegramQr: {
       title: 'Wählen Sie, wie Sie Ihren Telegram-Bot verbinden',
       subtitle:
-        'Beide Optionen verbinden einen Bot, den Sie kontrollieren, und speichern seine Zugangsdaten nur in dieser cecwhermes-Installation.',
+        'Beide Optionen verbinden einen Bot, den Sie kontrollieren, und speichern seine Zugangsdaten nur in dieser cecwagent-Installation.',
       quickSetup: 'Schnelleinrichtung',
       recommended: 'Empfohlen',
       quickHelp:
-        'Scannen Sie einen QR-Code und bestätigen Sie in Telegram. cecwhermes legt den Bot an und erkennt Ihre Telegram-Benutzer-ID automatisch.',
+        'Scannen Sie einen QR-Code und bestätigen Sie in Telegram. cecwagent legt den Bot an und erkennt Ihre Telegram-Benutzer-ID automatisch.',
       createWithQr: 'Mit QR-Code anlegen',
       starting: 'Wird gestartet…',
       replaceWarning:
@@ -3418,7 +3418,7 @@ export const deOverrides = {
     failedImport: 'Profil konnte nicht importiert werden',
     failedExport: 'Profil konnte nicht exportiert werden',
     exportNeedsHost: name =>
-      `Der Browser kann kein Profilarchiv speichern. Führe auf dem cecwhermes-Host aus: hermes profile export ${name}`,
+      `Der Browser kann kein Profilarchiv speichern. Führe auf dem cecwagent-Host aus: hermes profile export ${name}`,
     allProfiles: 'Alle Profile',
     showAllProfiles: 'Alle Profile anzeigen',
     notServedHere: 'Hier nicht bereitgestellt',
@@ -3435,10 +3435,10 @@ export const deOverrides = {
       switchTo: (name, gateway) => `${name} auf ${gateway} öffnen`,
       deleteOn: gateway => ` auf ${gateway}`,
       localDevice:
-        'Dieses Gerät (lokales Backend — installiert cecwhermes, falls es fehlt, sonst öffnet es eine neue Sitzung)',
-      installDeviceTitle: 'cecwhermes auf diesem Gerät installieren?',
+        'Dieses Gerät (lokales Backend — installiert cecwagent, falls es fehlt, sonst öffnet es eine neue Sitzung)',
+      installDeviceTitle: 'cecwagent auf diesem Gerät installieren?',
       installDeviceDesc:
-        'cecwhermes wird lokal installiert und danach eine neue Sitzung auf diesem Computer geöffnet. Ohne Bestätigung startet keine Installation.',
+        'cecwagent wird lokal installiert und danach eine neue Sitzung auf diesem Computer geöffnet. Ohne Bestätigung startet keine Installation.',
       installDeviceConfirm: 'Lokal installieren',
       connectExistingInstead: 'Stattdessen vorhandenes verbinden'
     },
@@ -3455,7 +3455,7 @@ export const deOverrides = {
       sandboxed: 'In der Sandbox',
       title: (profile: string) => `${profile} mit einem Remote-Host verbinden`,
       description:
-        'Sessions in diesem Profil laufen auf dem von Ihnen festgelegten Remote-cecwhermes statt auf diesem Computer.',
+        'Sessions in diesem Profil laufen auf dem von Ihnen festgelegten Remote-cecwagent statt auf diesem Computer.',
       urlLabel: 'Remote-Adresse',
       urlPlaceholder: 'https://hermes.example.com',
       urlInvalid: 'Geben Sie eine vollständige Adresse ein, die mit http:// oder https:// beginnt',
@@ -3491,7 +3491,7 @@ export const deOverrides = {
     defaultProfile: 'Standardprofil',
     defaultSet: (name: string) => `${name} ist jetzt der Standard`,
     defaultDescription:
-      'Wird beim Öffnen von cecwhermes und für neue Chats verwendet. Bestehende Sessions bleiben in ihren Profilen.',
+      'Wird beim Öffnen von cecwagent und für neue Chats verwendet. Bestehende Sessions bleiben in ihren Profilen.',
     failedSetDefault: 'Das Standardprofil konnte nicht festgelegt werden',
     setColor: color => `Farbe ${color} setzen`,
     autoColor: 'Auto',
@@ -3528,7 +3528,7 @@ export const deOverrides = {
     deleteDescMid: ' und entfernt sein ',
     deleteDescSuffix: ' Verzeichnis. Das kann nicht rückgängig gemacht werden.',
     deleting: 'Wird gelöscht...',
-    createDesc: 'Profile sind unabhängige cecwhermes-Umgebungen: eigene Config, eigene Skills und eigene SOUL.md.',
+    createDesc: 'Profile sind unabhängige cecwagent-Umgebungen: eigene Config, eigene Skills und eigene SOUL.md.',
     nameLabel: 'Name',
     cloneFrom: 'Klonen von',
     cloneFromNone: 'Keine (leer)',
@@ -3562,7 +3562,7 @@ export const deOverrides = {
     failedRename: 'Profil konnte nicht umbenannt werden'
   },
   modelAssignment: {
-    saveFailed: 'cecwhermes hat diese Modelländerung nicht gespeichert.',
+    saveFailed: 'cecwagent hat diese Modelländerung nicht gespeichert.',
     confirmTitle: 'Warnung zur Modellauswahl',
     confirmDetail: 'Bestätigen Sie nur, wenn Sie diesen Kompromiss akzeptieren.',
     confirmAction: 'Bestätigen',
@@ -3630,7 +3630,7 @@ export const deOverrides = {
     topOfHour: 'Zu jeder vollen Stunde',
     everyHourAt: minute => `Jede Stunde um :${minute}`,
     newCron: 'Neuer Cron',
-    emptyDescNew: 'Planen Sie einen Prompt, der nach einem Cron-Ausdruck ausgeführt wird. cecwhermes führt ihn aus und liefert die Ergebnisse an das von Ihnen gewählte Ziel.',
+    emptyDescNew: 'Planen Sie einen Prompt, der nach einem Cron-Ausdruck ausgeführt wird. cecwagent führt ihn aus und liefert die Ergebnisse an das von Ihnen gewählte Ziel.',
     emptyDescSearch: 'Versuchen Sie eine breitere Suchanfrage.',
     emptyTitleNew: 'Noch keine geplanten Jobs',
     emptyTitleSearch: 'Keine Treffer',
@@ -3848,9 +3848,9 @@ export const deOverrides = {
     storageCorrupt: {
       title: 'Die Session-Datenbank ist beschädigt',
       body: (profiles: string) =>
-        `cecwhermes kann nicht den gesamten Session-Verlauf für ${profiles} lesen. Chats, die in dieser Liste fehlen, wurden nicht gelöscht; die Datei, in der sie gespeichert sind, ist beschädigt.`,
+        `cecwagent kann nicht den gesamten Session-Verlauf für ${profiles} lesen. Chats, die in dieser Liste fehlen, wurden nicht gelöscht; die Datei, in der sie gespeichert sind, ist beschädigt.`,
       action:
-        'Beenden Sie cecwhermes für dieses Profil und prüfen Sie die Datei dann, ohne sie zu ändern, oder stellen Sie einen Snapshot wieder her:',
+        'Beenden Sie cecwagent für dieses Profil und prüfen Sie die Datei dann, ohne sie zu ändern, oder stellen Sie einen Snapshot wieder her:',
       guide: 'Wiederherstellungsanleitung'
     },
     noFilterMatches: 'Keine Sessions passen zu diesen Filtern',
@@ -3950,13 +3950,13 @@ export const deOverrides = {
     switchingProfileSlow: 'Verbindung wird noch hergestellt. Nachrichten, die du jetzt sendest, warten und gehen an diesen Agenten.',
     switchProfileFailed: profile => `Wechsel zu ${profile} fehlgeschlagen`,
     willSendTo: profile => `Wird an ${profile} gesendet`,
-    placeholderStarting: 'cecwhermes wird gestartet…',
-    placeholderReconnecting: 'Verbindung zu cecwhermes wird wiederhergestellt…',
+    placeholderStarting: 'cecwagent wird gestartet…',
+    placeholderReconnecting: 'Verbindung zu cecwagent wird wiederhergestellt…',
     placeholderFollowUp: 'Folge senden',
     browseAllSessions: 'Alle Sessions durchsuchen…',
     newSessionPlaceholders: [
       'Was bauen wir?',
-      'Geben Sie cecwhermes eine Aufgabe',
+      'Geben Sie cecwagent eine Aufgabe',
       'Was ist Ihnen wichtig?',
       'Beschreiben Sie, was Sie brauchen',
       'Was sollen wir angehen?',
@@ -3995,8 +3995,8 @@ export const deOverrides = {
     voiceControls: 'Sprache',
     sessionControls: 'Sitzungssteuerung',
     voiceEngine: 'Sprachchat-Engine',
-    voiceEngineChained: 'Sprache-zu-Text + cecwhermes-Stimme',
-    voiceEngineLive: 'GPT-Live (Vollduplex, delegiert an cecwhermes)',
+    voiceEngineChained: 'Sprache-zu-Text + cecwagent-Stimme',
+    voiceEngineLive: 'GPT-Live (Vollduplex, delegiert an cecwagent)',
     voiceEngineLiveNeedsKey: 'Benötigt einen OpenAI-API-Schlüssel',
     voiceEngineChangeFailed: 'Sprachchat-Engine konnte nicht geändert werden',
     voiceEngineChainedShort: 'Sprache-zu-Text',
@@ -4047,7 +4047,7 @@ export const deOverrides = {
       '/queue':
         'Einen Prompt für den nächsten Turn einreihen oder eingereihte Prompts auflisten/bearbeiten/entfernen/verschieben/leeren',
       '/steer': 'Nach dem nächsten Tool-Aufruf eine Nachricht einfügen, ohne zu unterbrechen',
-      '/goal': 'Ein dauerhaftes Ziel festlegen, an dem cecwhermes über mehrere Turns arbeitet, bis es erreicht ist',
+      '/goal': 'Ein dauerhaftes Ziel festlegen, an dem cecwagent über mehrere Turns arbeitet, bis es erreicht ist',
       '/refine': 'Diese Unterhaltung jetzt prüfen und Erkenntnisse in Gedächtnis/Skills speichern',
       '/review': 'Einen unabhängigen Subagent starten, der die gerade besprochene Arbeit prüft (PR, Code, Doku)',
       '/loop': 'Einen Prompt in dieser Session in regelmäßigen Abständen erneut ausführen',
@@ -4057,7 +4057,7 @@ export const deOverrides = {
       '/context':
         'Detaillierte Ansicht des Kontextfensters mit Nutzungsanzeige, Aufschlüsselung nach Kategorie, Komprimierungsstatistik und Durchsatz anzeigen',
       '/whoami': 'Ihren Zugriff auf Slash-Befehle anzeigen (Admin / Benutzer)',
-      '/profile': 'Aktives cecwhermes-Profil wechseln',
+      '/profile': 'Aktives cecwagent-Profil wechseln',
       '/personality': 'Eine vordefinierte Persönlichkeit festlegen',
       '/timestamps': '[HH:MM]-Zeitstempel bei Nachrichten und /history umschalten',
       '/diff': 'Git-Änderungen im Arbeitsverzeichnis anzeigen',
@@ -4080,7 +4080,7 @@ export const deOverrides = {
       '/palette': 'Die unscharfe Befehlspalette öffnen (auch Strg+P)',
       '/usage': 'Token-Nutzung und Ratenlimits anzeigen; `reset` löst ein angespartes Codex-Limit-Reset ein',
       '/platform': 'Eine fehlerhafte Gateway-Plattform pausieren, fortsetzen oder auflisten',
-      '/version': 'cecwhermes-Agent-Version anzeigen',
+      '/version': 'cecwagent-Agent-Version anzeigen',
       '/debug': 'Debug-Bericht (Versionen, Konfigurationsschlüssel, Fehlerzähler; kein Logtext): zeigt zuerst den Datenschutzhinweis; /debug upload teilt Links',
       '/model': 'Modell für diese Session wechseln'
     },
@@ -4095,7 +4095,7 @@ export const deOverrides = {
       'composer.history': 'Popover / Verlauf durchblättern'
     },
     attachUrlTitle: 'URL anhängen',
-    attachUrlDesc: 'cecwhermes ruft die Seite ab und fügt sie als Kontext für diesen Turn hinzu.',
+    attachUrlDesc: 'cecwagent ruft die Seite ab und fügt sie als Kontext für diesen Turn hinzu.',
     urlPlaceholder: 'https://example.com/post',
     urlHintPre: 'Geben Sie die vollständige URL an, z. B. ',
     attach: 'Anhängen',
@@ -4321,7 +4321,7 @@ export const deOverrides = {
       createPr: 'PR erstellen',
       openPr: 'PR öffnen',
       ghMissing: 'Installieren Sie die GitHub CLI (gh) und melden Sie sich an, um PRs zu öffnen',
-      agentShip: 'cecwhermes bitten, einen PR zu öffnen',
+      agentShip: 'cecwagent bitten, einen PR zu öffnen',
       agentShipUnavailable: 'Der Chat, der diese Änderungen besitzt, ist nicht auf dem Bildschirm.',
       agentShipPrompt:
         'Überprüfe die aktuellen Änderungen, committe sie mit einer klaren Conventional-Commit-Message, pushe den Branch und öffne einen Pull Request.',
@@ -4337,23 +4337,23 @@ export const deOverrides = {
     }
   },
   updates: {
-    discontinuedTitle: 'Dieser cecwhermes-Build wird nicht mehr unterstützt',
+    discontinuedTitle: 'Dieser cecwagent-Build wird nicht mehr unterstützt',
     discontinuedBody:
-      'Dieser cecwhermes-Build wird nicht mehr unterstützt und funktioniert möglicherweise nicht mehr — deinstallieren Sie ihn. Ihre Daten bleiben auf dem Datenträger.',
+      'Dieser cecwagent-Build wird nicht mehr unterstützt und funktioniert möglicherweise nicht mehr — deinstallieren Sie ihn. Ihre Daten bleiben auf dem Datenträger.',
     channels: { stable: 'Stabil', canary: 'Canary' },
-    appName: 'cecwhermes',
+    appName: 'cecwagent',
     availableBodyRelease: tag => `Version ${tag} ist bereit zur Installation.`,
     releaseAvailable: tag => `Version ${tag} ist verfügbar.`,
     checkingShort: 'Wird geprüft…',
     availableBodyAppInstaller:
-      'Eine neue cecwhermes-Version ist bereit. cecwhermes wird geschlossen, Windows schließt das Update ab und cecwhermes startet automatisch neu.',
+      'Eine neue cecwagent-Version ist bereit. cecwagent wird geschlossen, Windows schließt das Update ab und cecwagent startet automatisch neu.',
     applyingBodyAppInstaller:
-      'cecwhermes wird geschlossen und Windows schließt das Update ab. Danach startet cecwhermes automatisch neu.',
+      'cecwagent wird geschlossen und Windows schließt das Update ab. Danach startet cecwagent automatisch neu.',
     applyingCloseAppInstaller:
-      'Dieses Fenster schließt sich, Windows schließt das Update ab und cecwhermes startet automatisch neu.',
+      'Dieses Fenster schließt sich, Windows schließt das Update ab und cecwagent startet automatisch neu.',
     checkUnknownTitleAppInstaller: 'Update-Check fehlgeschlagen',
     checkUnknownBodyAppInstaller:
-      'Windows konnte gerade nicht nach Updates suchen. Updates werden auch beim Neustart von cecwhermes automatisch installiert.',
+      'Windows konnte gerade nicht nach Updates suchen. Updates werden auch beim Neustart von cecwagent automatisch installiert.',
     versionDetailsTitle: 'Versionsdetails',
     versionDetailsBody:
       'Diese Installation wird außerhalb der App verwaltet. Aktualisieren Sie sie auf dieselbe Weise, wie Sie sie installiert haben.',
@@ -4380,12 +4380,12 @@ export const deOverrides = {
     versionUnavailable: 'Version nicht verfügbar',
     bundleOutOfSync: 'App-Build ist veraltet',
     bundleOutOfSyncDesc:
-      'Die cecwhermes-Laufzeit wurde aktualisiert, die Desktop-App selbst ist aber noch ein älterer Build – neue Oberflächenfunktionen (wie der Bot-Modus) fehlen, bis sie aktualisiert wird. Führen Sie das Update unten aus, um die App neu zu bauen. Falls das die Warnung nicht behebt, installieren Sie den neuesten Desktop-Installer neu.',
+      'Die cecwagent-Laufzeit wurde aktualisiert, die Desktop-App selbst ist aber noch ein älterer Build – neue Oberflächenfunktionen (wie der Bot-Modus) fehlen, bis sie aktualisiert wird. Führen Sie das Update unten aus, um die App neu zu bauen. Falls das die Warnung nicht behebt, installieren Sie den neuesten Desktop-Installer neu.',
     bundleOutOfSyncAction: 'Installer herunterladen',
     bundleSwapPending: 'Neustart zum Abschließen des Updates',
     bundleSwapPendingDesc:
-      'Die aktualisierte App ist bereits installiert — cecwhermes muss nur noch neu gestartet werden, um sie zu laden. Chats und Einstellungen bleiben unberührt.',
-    bundleSwapPendingAction: 'cecwhermes neu starten',
+      'Die aktualisierte App ist bereits installiert — cecwagent muss nur noch neu gestartet werden, um sie zu laden. Chats und Einstellungen bleiben unberührt.',
+    bundleSwapPendingAction: 'cecwagent neu starten',
     checkNow: 'Jetzt prüfen',
     seeWhatsNew: 'Neuigkeiten ansehen',
     releaseNotes: 'Versionshinweise',
@@ -4408,9 +4408,9 @@ export const deOverrides = {
       fetch: 'Wird heruntergeladen…',
       pull: 'Fast fertig…',
       pydeps: 'Wird abgeschlossen…',
-      update: 'Aktualisiert cecwhermes…',
+      update: 'Aktualisiert cecwagent…',
       rebuild: 'Baut die Desktop-App neu…',
-      restart: 'Startet cecwhermes neu…',
+      restart: 'Startet cecwagent neu…',
       done: 'Update abgeschlossen',
       manual: 'Über Ihr Terminal aktualisieren',
       guiSkew: 'Desktop-App aktualisieren',
@@ -4420,9 +4420,9 @@ export const deOverrides = {
     checkFailedTitle: 'Update-Check fehlgeschlagen',
     tryAgain: 'Erneut versuchen',
     notAvailableTitle: 'Kein Update verfügbar',
-    unsupportedMessage: 'Diese cecwhermes-Version kann sich nicht aus der App heraus aktualisieren.',
+    unsupportedMessage: 'Diese cecwagent-Version kann sich nicht aus der App heraus aktualisieren.',
     connectionRetry: 'Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
-    gitUnusable: 'cecwhermes konnte Git auf diesem Computer nicht ausführen und daher nicht nach Updates suchen.',
+    gitUnusable: 'cecwagent konnte Git auf diesem Computer nicht ausführen und daher nicht nach Updates suchen.',
     connectionSettings: 'Verbindungseinstellungen',
     openDownloadPage: 'Download-Seite öffnen',
     latestBody: 'Sie verwenden die neueste Version.',
@@ -4431,9 +4431,9 @@ export const deOverrides = {
     latestBodyBackendAhead: track => `Das Backend ist dem neuesten Release voraus (${track}).`,
     allSetTitle: 'Alles bereit',
     availableTitle: 'Neues Update verfügbar',
-    availableBody: 'Eine neue cecwhermes-Version ist bereit zur Installation.',
+    availableBody: 'Eine neue cecwagent-Version ist bereit zur Installation.',
     availableTitleBackend: 'Backend-Update verfügbar',
-    availableBodyBackend: 'Eine neuere Version des verbundenen cecwhermes-Backends ist bereit zur Installation.',
+    availableBodyBackend: 'Eine neuere Version des verbundenen cecwagent-Backends ist bereit zur Installation.',
     availableBodyNoChangelog:
       'Eine neuere Version ist bereit. Release-Notizen sind für diesen Installationstyp nicht verfügbar.',
     updateNow: 'Jetzt aktualisieren',
@@ -4446,32 +4446,32 @@ export const deOverrides = {
     manualTitle: 'Über Ihr Terminal aktualisieren',
     manualUnavailableTitle: 'Aktualisierung hier nicht möglich',
     manualBody:
-      'Sie haben cecwhermes über die Befehlszeile installiert, daher laufen Updates auch dort. Fügen Sie dies in Ihr Terminal ein:',
-    manualPickedUp: 'cecwhermes übernimmt die neue Version beim nächsten Start.',
+      'Sie haben cecwagent über die Befehlszeile installiert, daher laufen Updates auch dort. Fügen Sie dies in Ihr Terminal ein:',
+    manualPickedUp: 'cecwagent übernimmt die neue Version beim nächsten Start.',
     manualBodyBackend:
-      'Das cecwhermes-Backend wird außerhalb dieser App verwaltet. Führen Sie dies auf dem Server aus, der es hostet:',
+      'Das cecwagent-Backend wird außerhalb dieser App verwaltet. Führen Sie dies auf dem Server aus, der es hostet:',
     manualPickedUpBackend: 'Das Backend lädt die neue Version, sobald das Update abgeschlossen ist.',
     guiSkewTitle: 'Desktop-App aktualisieren',
     guiSkewBody:
-      'Das Backend wurde aktualisiert, aber dieses Desktop-App-Paket nicht. Aktualisieren oder installieren Sie die cecwhermes-Desktop-App neu (Ihr AppImage / .deb / .rpm), um beide abzugleichen.',
+      'Das Backend wurde aktualisiert, aber dieses Desktop-App-Paket nicht. Aktualisieren oder installieren Sie die cecwagent-Desktop-App neu (Ihr AppImage / .deb / .rpm), um beide abzugleichen.',
     copy: 'Kopieren',
     copied: 'Kopiert',
     done: 'Fertig',
     applyingBody:
-      'Der cecwhermes-Updater übernimmt in einem eigenen Fenster und öffnet cecwhermes automatisch wieder, wenn er fertig ist. Bitte öffnen Sie cecwhermes während des Updates nicht selbst erneut.',
+      'Der cecwagent-Updater übernimmt in einem eigenen Fenster und öffnet cecwagent automatisch wieder, wenn er fertig ist. Bitte öffnen Sie cecwagent während des Updates nicht selbst erneut.',
     applyingBodyBackend:
-      'Das Remote-Backend wendet das Update an und startet neu. cecwhermes verbindet sich automatisch wieder, wenn es zurück ist.',
-    applyingClose: 'Dieses Fenster schließt sich während des Updates, dann öffnet sich cecwhermes von selbst wieder.',
+      'Das Remote-Backend wendet das Update an und startet neu. cecwagent verbindet sich automatisch wieder, wenn es zurück ist.',
+    applyingClose: 'Dieses Fenster schließt sich während des Updates, dann öffnet sich cecwagent von selbst wieder.',
     errorTitle: 'Update nicht abgeschlossen',
     errorBody: 'Keine Sorge – es ging nichts verloren. Sie können es jetzt erneut versuchen.',
-    blockerTitle: 'Lokale Vorschauen schließen, um cecwhermes zu aktualisieren?',
+    blockerTitle: 'Lokale Vorschauen schließen, um cecwagent zu aktualisieren?',
     blockerBody:
-      'cecwhermes muss diese lokalen Vorschauen vor dem Update stoppen. Ihre Dateien werden dabei weder geändert noch gelöscht.',
-    foreignBlockerTitle: 'Andere Prozesse schließen, um cecwhermes zu aktualisieren',
+      'cecwagent muss diese lokalen Vorschauen vor dem Update stoppen. Ihre Dateien werden dabei weder geändert noch gelöscht.',
+    foreignBlockerTitle: 'Andere Prozesse schließen, um cecwagent zu aktualisieren',
     foreignBlockerBody:
-      'cecwhermes kann diese Prozesse nicht sicher automatisch beenden. Schließen Sie die App, das Terminal oder den Dienst, zu dem sie gehören, und versuchen Sie das Update erneut.',
+      'cecwagent kann diese Prozesse nicht sicher automatisch beenden. Schließen Sie die App, das Terminal oder den Dienst, zu dem sie gehören, und versuchen Sie das Update erneut.',
     mixedBlockerBody:
-      'cecwhermes kann die unten aufgeführten lokalen Vorschauen schließen. Andere Prozesse müssen manuell geschlossen werden, bevor das Update fortgesetzt werden kann.',
+      'cecwagent kann die unten aufgeführten lokalen Vorschauen schließen. Andere Prozesse müssen manuell geschlossen werden, bevor das Update fortgesetzt werden kann.',
     closePreviewsAndUpdate: 'Vorschauen schließen und aktualisieren',
     closePreviewsAndCheckAgain: 'Vorschauen schließen und erneut prüfen',
     localPreview: 'Lokale Vorschau',
@@ -4513,7 +4513,7 @@ export const deOverrides = {
       skipped: 'Übersprungen',
       failed: 'Fehlgeschlagen'
     },
-    oneTimeTitle: 'cecwhermes braucht eine einmalige Installation',
+    oneTimeTitle: 'cecwagent braucht eine einmalige Installation',
     unsupportedDesc: platform =>
       `Die automatische Installation beim ersten Start ist auf ${platform} noch nicht verfügbar. Öffnen Sie ein Terminal, führen Sie den Befehl unten aus und starten Sie die App dann neu. Bei späteren Starts wird dieser Schritt übersprungen.`,
     installCommand: 'Installationsbefehl',
@@ -4521,27 +4521,27 @@ export const deOverrides = {
     viewDocs: 'Installations-Doku ansehen',
     installTo: 'Wird installiert nach',
     retryAfterRun: "Ich hab's ausgeführt – erneut versuchen",
-    setupChoiceTitle: 'cecwhermes einrichten',
+    setupChoiceTitle: 'cecwagent einrichten',
     setupChoiceDesc:
-      'Verbinden Sie diese App mit einem cecwhermes Gateway, das Sie bereits betreiben, oder installieren Sie cecwhermes lokal auf diesem Computer.',
-    connectExistingTitle: 'Mit bestehendem cecwhermes verbinden',
+      'Verbinden Sie diese App mit einem cecwagent Gateway, das Sie bereits betreiben, oder installieren Sie cecwagent lokal auf diesem Computer.',
+    connectExistingTitle: 'Mit bestehendem cecwagent verbinden',
     connectExistingShort: 'Bestehendes verbinden',
     connectExistingDesc:
       'Ein Remote-Backend mit Session-Token oder Browser-Anmeldung verwenden. Es wird keine lokale Installation gestartet.',
-    installLocalTitle: 'cecwhermes lokal installieren',
+    installLocalTitle: 'cecwagent lokal installieren',
     installLocalDesc:
-      'cecwhermes herunterladen, seine Python-Umgebung erstellen und das Backend auf diesem Computer ausführen.',
+      'cecwagent herunterladen, seine Python-Umgebung erstellen und das Backend auf diesem Computer ausführen.',
     localStartUnavailable:
-      'Die lokale Installation konnte nicht gestartet werden. Starten Sie cecwhermes neu und versuchen Sie es erneut.',
-    remoteSetupTitle: 'Mit bestehendem cecwhermes verbinden',
+      'Die lokale Installation konnte nicht gestartet werden. Starten Sie cecwagent neu und versuchen Sie es erneut.',
+    remoteSetupTitle: 'Mit bestehendem cecwagent verbinden',
     remoteSetupDesc:
-      'Geben Sie die URL Ihres Gateways ein. cecwhermes erkennt, ob ein Token oder eine Browser-Anmeldung nötig ist.',
+      'Geben Sie die URL Ihres Gateways ein. cecwagent erkennt, ob ein Token oder eine Browser-Anmeldung nötig ist.',
     remoteUrlTitle: 'Gateway-URL',
     remoteUrlDesc:
-      'Verwenden Sie die Basis-URL des cecwhermes Gateways, bei Remote-Gateways einschließlich https://.',
+      'Verwenden Sie die Basis-URL des cecwagent Gateways, bei Remote-Gateways einschließlich https://.',
     remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
     probing: 'Gateway-Authentifizierung wird erkannt...',
-    probeError: 'Dieses cecwhermes Gateway konnte nicht erreicht werden.',
+    probeError: 'Dieses cecwagent Gateway konnte nicht erreicht werden.',
     probeErrorDetails: 'Details',
     identityProvider: 'Ihr Identity-Provider',
     authTitle: 'Authentifizierung',
@@ -4562,12 +4562,12 @@ export const deOverrides = {
     applyRemote: 'Übernehmen und neu verbinden',
     backToSetup: 'Zurück',
     failedTitle: 'Installation fehlgeschlagen',
-    settingUpTitle: 'cecwhermes wird eingerichtet',
+    settingUpTitle: 'cecwagent wird eingerichtet',
     finishingTitle: 'Wird abgeschlossen',
     failedDesc:
-      'Einer der Installationsschritte ist fehlgeschlagen. Unter Windows kann das passieren, wenn eine andere cecwhermes-CLI- oder Desktop-Instanz läuft. Beenden Sie alle laufenden cecwhermes-Instanzen und versuchen Sie es dann erneut. Das vollständige Protokoll finden Sie in den Details unten oder im Desktop-Log.',
+      'Einer der Installationsschritte ist fehlgeschlagen. Unter Windows kann das passieren, wenn eine andere cecwagent-CLI- oder Desktop-Instanz läuft. Beenden Sie alle laufenden cecwagent-Instanzen und versuchen Sie es dann erneut. Das vollständige Protokoll finden Sie in den Details unten oder im Desktop-Log.',
     activeDesc:
-      'Das ist eine einmalige Einrichtung. Der cecwhermes-Installer lädt Abhängigkeiten herunter und konfiguriert Ihren Computer. Bei späteren Starts wird dieser Schritt übersprungen.',
+      'Das ist eine einmalige Einrichtung. Der cecwagent-Installer lädt Abhängigkeiten herunter und konfiguriert Ihren Computer. Bei späteren Starts wird dieser Schritt übersprungen.',
     progress: (completed, total) => `${completed} von ${total} Schritten fertig`,
     currentStage: stage => ` – gerade: ${stage}`,
     fetchingManifest: 'Installer-Manifest wird geholt...',
@@ -4594,24 +4594,24 @@ export const deOverrides = {
     mainModel: 'Das Modell, mit dem neue Chats starten, und wie gründlich es nachdenkt.',
     behavior: 'Wie deine Agenten mit dir sprechen und was sie in einem Chat anzeigen.',
     projectsDiscovery:
-      'Wo deine Agenten auf diesem Computer arbeiten und welche Ordner cecwhermes nach Projekten durchsucht.'
+      'Wo deine Agenten auf diesem Computer arbeiten und welche Ordner cecwagent nach Projekten durchsucht.'
   },
   freeTier: {
-    providerRowTitle: 'cecwhermes · Gratis-Tarif',
-    providerRowPitch: 'Melden Sie sich mit einem cecwhermes-Konto an, um mehr Modelle und Tools freizuschalten.',
-    readyTitle: 'cecwhermes ist bereit.',
+    providerRowTitle: 'cecwagent · Gratis-Tarif',
+    providerRowPitch: 'Melden Sie sich mit einem cecwagent-Konto an, um mehr Modelle und Tools freizuschalten.',
+    readyTitle: 'cecwagent ist bereit.',
     readyCaption: 'Kostenlos · Verbindungen inklusive',
     begin: 'Loslegen',
-    signInInstead: 'Stattdessen mit einem cecwhermes-Konto anmelden',
+    signInInstead: 'Stattdessen mit einem cecwagent-Konto anmelden',
     otherProviders: 'Andere Anbieter',
-    stripTitle: 'Kostenlose cecwhermes-Inferenz und Verbindungen sind jetzt verfügbar.',
-    stripBody: 'Öffnen Sie die Modellauswahl, um sie auszuprobieren, oder melden Sie sich mit einem cecwhermes-Konto an.',
+    stripTitle: 'Kostenlose cecwagent-Inferenz und Verbindungen sind jetzt verfügbar.',
+    stripBody: 'Öffnen Sie die Modellauswahl, um sie auszuprobieren, oder melden Sie sich mit einem cecwagent-Konto an.',
     openModelPicker: 'Modellauswahl öffnen',
     dismiss: 'Ausblenden',
-    providerName: 'cecwhermes',
-    statusLabel: model => `cecwhermes · ${model}`,
+    providerName: 'cecwagent',
+    statusLabel: model => `cecwagent · ${model}`,
     signIn: 'Anmelden',
-    signInHeading: 'Melden Sie sich mit einem cecwhermes-Konto an, um mehr Modelle und Tools freizuschalten.',
+    signInHeading: 'Melden Sie sich mit einem cecwagent-Konto an, um mehr Modelle und Tools freizuschalten.',
     settingUp: 'Kostenlose Inferenz wird eingerichtet…',
     finishInBrowser: 'Im Browser abschließen',
     doNotShare: 'Diesen Code nicht weitergeben.',
@@ -4635,35 +4635,35 @@ export const deOverrides = {
     errorBody: 'Die Anmeldung wurde nicht abgeschlossen; starten Sie sie erneut.',
     busyHeading: 'Fast geschafft',
     busyBody: wait =>
-      `cecwhermes konnte Ihre Anmeldung nicht abschließen, weil der cecwhermes-Dienst ausgelastet ist. Versuchen Sie es in ${wait} erneut. Ihre Session bleibt so lange erhalten.`,
+      `cecwagent konnte Ihre Anmeldung nicht abschließen, weil der cecwagent-Dienst ausgelastet ist. Versuchen Sie es in ${wait} erneut. Ihre Session bleibt so lange erhalten.`,
     unreachableBody:
-      'cecwhermes konnte den cecwhermes-Dienst nicht erreichen, um Ihre Anmeldung abzuschließen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Ihre Session bleibt erhalten.',
+      'cecwagent konnte den cecwagent-Dienst nicht erreichen, um Ihre Anmeldung abzuschließen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Ihre Session bleibt erhalten.',
     alreadySignedInHeading: 'Bereits angemeldet.',
-    alreadySignedInBody: 'Dieses cecwhermes ist bereits mit einem cecwhermes-Konto angemeldet.',
+    alreadySignedInBody: 'Dieses cecwagent ist bereits mit einem cecwagent-Konto angemeldet.',
     offer: {
-      heading: 'Mit cecwhermes weitermachen',
-      body: 'Sie nutzen das kostenlose Kontingent. Wenn Sie cecwhermes weiter verwenden, stoßen Sie bald an Grenzen. Melden Sie sich mit einem kostenlosen cecwhermes-Konto an, um ein größeres Kontingent zu erhalten.',
+      heading: 'Mit cecwagent weitermachen',
+      body: 'Sie nutzen das kostenlose Kontingent. Wenn Sie cecwagent weiter verwenden, stoßen Sie bald an Grenzen. Melden Sie sich mit einem kostenlosen cecwagent-Konto an, um ein größeres Kontingent zu erhalten.',
       signIn: 'Anmelden',
       notNow: 'Nicht jetzt'
     },
     setupFailed: {
       gateClosed:
-        'Diese cecwhermes-Version kann ohne cecwhermes-Konto nicht starten. Melden Sie sich an oder legen Sie eines an – kostenlos und in einer Minute erledigt.',
+        'Diese cecwagent-Version kann ohne cecwagent-Konto nicht starten. Melden Sie sich an oder legen Sie eines an – kostenlos und in einer Minute erledigt.',
       paused:
-        'Chatten ohne Anmeldung ist vorübergehend pausiert. cecwhermes prüft weiter. Die Anmeldung ist kostenlos, und Sie können sofort weitermachen.',
+        'Chatten ohne Anmeldung ist vorübergehend pausiert. cecwagent prüft weiter. Die Anmeldung ist kostenlos, und Sie können sofort weitermachen.',
       rateLimited: wait =>
-        `Gerade starten sehr viele Leute, deshalb versucht cecwhermes es in ${wait} erneut. Die Anmeldung ist kostenlos und überspringt das Warten.`,
+        `Gerade starten sehr viele Leute, deshalb versucht cecwagent es in ${wait} erneut. Die Anmeldung ist kostenlos und überspringt das Warten.`,
       unreachable:
-        'cecwhermes konnte den cecwhermes-Dienst nicht erreichen. Prüfen Sie Ihre Internetverbindung und tippen Sie dann auf „Erneut versuchen“. Oder verbinden Sie vorerst einen anderen Anbieter.',
+        'cecwagent konnte den cecwagent-Dienst nicht erreichen. Prüfen Sie Ihre Internetverbindung und tippen Sie dann auf „Erneut versuchen“. Oder verbinden Sie vorerst einen anderen Anbieter.',
       serverError:
-        'Beim cecwhermes-Dienst ist ein Fehler aufgetreten. Tippen Sie gleich auf „Erneut versuchen“ oder verbinden Sie vorerst einen anderen Anbieter.',
+        'Beim cecwagent-Dienst ist ein Fehler aufgetreten. Tippen Sie gleich auf „Erneut versuchen“ oder verbinden Sie vorerst einen anderen Anbieter.',
       powRequired:
-        'Der cecwhermes-Server verlangt einen Proof of Work, den Ihr Agent noch nicht unterstützt. Melden Sie sich an oder legen Sie ein kostenloses cecwhermes-Konto an, um fortzufahren.',
+        'Der cecwagent-Server verlangt einen Proof of Work, den Ihr Agent noch nicht unterstützt. Melden Sie sich an oder legen Sie ein kostenloses cecwagent-Konto an, um fortzufahren.',
       locked:
-        'Diese Session kann ohne Anmeldung nicht fortgesetzt werden. Melden Sie sich an oder legen Sie ein kostenloses cecwhermes-Konto an, um weiterzumachen.',
+        'Diese Session kann ohne Anmeldung nicht fortgesetzt werden. Melden Sie sich an oder legen Sie ein kostenloses cecwagent-Konto an, um weiterzumachen.',
       generic:
-        'cecwhermes konnte den kostenlosen Zugang ohne Anmeldung nicht einrichten. Die Anmeldung ist kostenlos — oder verbinden Sie einen anderen Anbieter.',
-      signInBelow: 'Die Anmeldung ist kostenlos. Wählen Sie unten cecwhermes.',
+        'cecwagent konnte den kostenlosen Zugang ohne Anmeldung nicht einrichten. Die Anmeldung ist kostenlos — oder verbinden Sie einen anderen Anbieter.',
+      signInBelow: 'Die Anmeldung ist kostenlos. Wählen Sie unten cecwagent.',
       tryAgain: 'Erneut versuchen',
       retrying: 'Wird erneut versucht…'
     }
@@ -4681,7 +4681,7 @@ export const deOverrides = {
     localDownloadsHeading: 'Lokal',
     noAuthenticatedProviders: 'Keine authentifizierten Anbieter.',
     pro: 'Pro',
-    proNeedsSubscription: 'Pro-Modelle benötigen ein bezahltes cecwhermes-Abo.',
+    proNeedsSubscription: 'Pro-Modelle benötigen ein bezahltes cecwagent-Abo.',
     free: 'Kostenlos',
     freeTier: 'Kostenlose Stufe',
     priceTitle: 'Eingabe-/Ausgabepreis pro Million Tokens',
@@ -4811,13 +4811,13 @@ export const deOverrides = {
       update: 'Update',
       updateInProgress: 'Update läuft',
       commitsBehind: (count, branch) => `${count} commit${count === 1 ? '' : 's'} hinter ${branch}`,
-      desktopVersion: version => `cecwhermes v${version}`,
+      desktopVersion: version => `cecwagent v${version}`,
       backendVersion: version => `Backend v${version}`,
       clientLabel: version => `Client v${version}`,
       connectionSsh: host => `SSH: ${host}`,
       connectionRemote: host => `Remote: ${host}`,
       connectionCloud: host => `Cloud: ${host}`,
-      connectionCloudTooltip: host => `cecwhermes Cloud · ${host}`,
+      connectionCloudTooltip: host => `cecwagent Cloud · ${host}`,
       connectionSshTooltip: host => `SSH · ${host}`,
       connectionRemoteTooltip: host => `Remote · ${host}`,
       backendLabel: version => `Backend v${version}`,
@@ -4998,7 +4998,7 @@ export const deOverrides = {
     binaryTitle: 'Das sieht wie eine Binärdatei aus',
     binaryBody: label => `Die Vorschau von ${label} könnte unlesbaren Text zeigen.`,
     largeTitle: 'Diese Datei ist groß',
-    largeBody: (label, size) => `${label} ist ${size}. cecwhermes zeigt nur die ersten 512 KB an.`,
+    largeBody: (label, size) => `${label} ist ${size}. cecwagent zeigt nur die ersten 512 KB an.`,
     previewAnyway: 'Trotzdem anzeigen',
     truncated: 'Die ersten 512 KB werden angezeigt.',
     noInlineTitle: 'Keine Inline-Vorschau',
@@ -5038,12 +5038,12 @@ export const deOverrides = {
   },
   interfaceMode: {
     title: 'Oberflächenmodus',
-    hint: 'Ändert, was angezeigt wird, nicht was cecwhermes kann.',
+    hint: 'Ändert, was angezeigt wird, nicht was cecwagent kann.',
     sessionNote:
       'Vom einfachen Modus festgelegt. Eine Änderung hier gilt für diese Session; wechseln Sie zu „Erweitert“, um sie dauerhaft zu übernehmen.',
     simple: {
       label: 'Einfach',
-      description: 'Zum Chatten mit cecwhermes. Seitenleiste und Chat; keine Terminal-, Datei- oder Diff-Bereiche.'
+      description: 'Zum Chatten mit cecwagent. Seitenleiste und Chat; keine Terminal-, Datei- oder Diff-Bereiche.'
     },
     advanced: {
       label: 'Erweitert',
@@ -5136,7 +5136,7 @@ export const deOverrides = {
       loadingSession: 'Session wird geladen',
       showEarlier: 'Frühere Nachrichten anzeigen',
       showNewer: 'Neuere Nachrichten anzeigen',
-      loadingResponse: 'cecwhermes lädt eine Antwort',
+      loadingResponse: 'cecwagent lädt eine Antwort',
       loadingLocalModel: model => `${model} wird in den Speicher geladen`,
       processingPrompt: 'Verarbeite Prompt',
       resumeWhenBackgroundDone: count =>
@@ -5199,11 +5199,11 @@ export const deOverrides = {
         timeout: {
           title: provider => `${provider} nicht erreichbar`,
           body: provider =>
-            `cecwhermes konnte ${provider} nicht erreichen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.`
+            `cecwagent konnte ${provider} nicht erreichen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.`
         },
         no_reply: {
           title: 'Die Antwort ist nicht angekommen',
-          body: 'cecwhermes hat diesen Durchlauf beendet, aber keine Antwort hat dieses Fenster erreicht. Versuchen Sie es erneut, um sie noch einmal zu senden.'
+          body: 'cecwagent hat diesen Durchlauf beendet, aber keine Antwort hat dieses Fenster erreicht. Versuchen Sie es erneut, um sie noch einmal zu senden.'
         },
         stream_drop: {
           title: 'Die Antwort wurde abgebrochen',
@@ -5270,23 +5270,23 @@ export const deOverrides = {
         agent_init_failed: {
           title: 'Chat konnte nicht starten',
           body: provider =>
-            `cecwhermes konnte für diesen Chat keine Verbindung zu ${provider} herstellen. Versuchen Sie es erneut; wenn es weiter fehlschlägt, prüfen Sie den Anbieter in den Einstellungen.`
+            `cecwagent konnte für diesen Chat keine Verbindung zu ${provider} herstellen. Versuchen Sie es erneut; wenn es weiter fehlschlägt, prüfen Sie den Anbieter in den Einstellungen.`
         },
         SESSION_NOT_OWNED: {
           title: 'Chat ist woanders geöffnet',
-          body: 'Dieser Chat ist in einem anderen cecwhermes-Fenster oder Terminal geöffnet. Starten Sie hier einen neuen Chat oder schließen Sie ihn zuerst dort.'
+          body: 'Dieser Chat ist in einem anderen cecwagent-Fenster oder Terminal geöffnet. Starten Sie hier einen neuen Chat oder schließen Sie ihn zuerst dort.'
         },
         disk_full: {
           title: 'Ihre Festplatte ist voll',
-          body: 'cecwhermes konnte dieses Gespräch nicht speichern. Geben Sie Speicherplatz frei und versuchen Sie es erneut.'
+          body: 'cecwagent konnte dieses Gespräch nicht speichern. Geben Sie Speicherplatz frei und versuchen Sie es erneut.'
         },
         free_tier_disabled: {
           title: 'Anmelden, um weiterzuchatten',
-          body: 'Melden Sie sich mit einem cecwhermes-Konto an, um weiterzuschreiben – es ist kostenlos.'
+          body: 'Melden Sie sich mit einem cecwagent-Konto an, um weiterzuschreiben – es ist kostenlos.'
         },
         free_tier_rate_limited: {
           title: 'Kostenloses Kontingent aufgebraucht',
-          body: 'Melden Sie sich bei cecwhermes Portal an oder registrieren Sie sich, um weiterzumachen, oder verbinden Sie einen anderen Anbieter.'
+          body: 'Melden Sie sich bei cecwagent Portal an oder registrieren Sie sich, um weiterzumachen, oder verbinden Sie einen anderen Anbieter.'
         },
         free_tier_at_capacity: {
           title: 'Kostenloser Zugang ist ausgelastet',
@@ -5294,11 +5294,11 @@ export const deOverrides = {
         },
         free_tier_model_not_free: {
           title: 'Dieses Modell erfordert Anmeldung',
-          body: 'cecwhermes verwendet vorerst das kostenlose Modell. Melden Sie sich mit einem cecwhermes-Konto an, um mehr Modelle zu nutzen – es ist kostenlos.'
+          body: 'cecwagent verwendet vorerst das kostenlose Modell. Melden Sie sich mit einem cecwagent-Konto an, um mehr Modelle zu nutzen – es ist kostenlos.'
         },
         free_tier_route: {
           title: 'Kostenloses Modell nicht erreichbar',
-          body: 'Melden Sie sich mit einem cecwhermes-Konto an – es ist kostenlos – oder prüfen Sie die Einstellung NOUS_INFERENCE_BASE_URL.'
+          body: 'Melden Sie sich mit einem cecwagent-Konto an – es ist kostenlos – oder prüfen Sie die Einstellung NOUS_INFERENCE_BASE_URL.'
         },
         free_tier_outage: {
           title: 'Kostenloses Modell hat Probleme',
@@ -5306,7 +5306,7 @@ export const deOverrides = {
         },
         free_tier_refused: {
           title: 'Anmelden, um weiterzuchatten',
-          body: 'Eine Anmeldung mit einem cecwhermes-Konto ist kostenlos.'
+          body: 'Eine Anmeldung mit einem cecwagent-Konto ist kostenlos.'
         },
         usage_window: {
           title: 'Enthaltene Nutzung aufgebraucht',
@@ -5338,7 +5338,7 @@ export const deOverrides = {
       errorRateLimitResetBody: (provider, time) =>
         `Sie haben das Anfragelimit von ${provider} erreicht. Es wird um ${time} zurückgesetzt.`,
       errorGenericProvider: 'Der KI-Dienst',
-      errorToastTitle: 'cecwhermes konnte die Antwort nicht fertigstellen',
+      errorToastTitle: 'cecwagent konnte die Antwort nicht fertigstellen',
       errorRetry: 'Erneut versuchen',
       errorSwitchToModel: (model, note) => (note ? `Zu ${model} wechseln (${note})` : `Zu ${model} wechseln`),
       errorSwitchModelFailed: 'Modell konnte nicht gewechselt werden',
@@ -5354,11 +5354,11 @@ export const deOverrides = {
       errorChooseModel: 'Modell wählen',
       errorCompressConversation: 'Gespräch komprimieren',
       errorCompressFailed: 'Das Gespräch konnte nicht komprimiert werden',
-      errorOpenHermesFolder: 'cecwhermes-Ordner öffnen',
-      errorOpenHermesFolderFailed: 'Der cecwhermes-Ordner konnte nicht geöffnet werden',
+      errorOpenHermesFolder: 'cecwagent-Ordner öffnen',
+      errorOpenHermesFolderFailed: 'Der cecwagent-Ordner konnte nicht geöffnet werden',
       errorUpdateApiKey: 'API-Key aktualisieren',
       errorSignInAgain: provider => `Erneut bei ${provider} anmelden`,
-      errorSignInFreeTier: 'Bei cecwhermes Portal anmelden oder registrieren',
+      errorSignInFreeTier: 'Bei cecwagent Portal anmelden oder registrieren',
       errorOauthExpired: provider =>
         `Ihre Anmeldung bei ${provider} ist abgelaufen oder wurde widerrufen. Melden Sie sich erneut an, um weiterzuchatten.`,
       errorOpenLogs: 'Logs öffnen',
@@ -5450,7 +5450,7 @@ export const deOverrides = {
       sendFailed: 'MCP-Einrichtungsantwort konnte nicht gesendet werden',
       reloadFailed:
         'Server gespeichert, aber das Neuladen der MCP-Tools schlug fehl — sie laden in der nächsten Session',
-      gatewayDisconnected: 'cecwhermes-Gateway ist nicht verbunden'
+      gatewayDisconnected: 'cecwagent-Gateway ist nicht verbunden'
     },
     tool: {
       copyCode: 'Code kopieren',
@@ -5642,21 +5642,21 @@ export const deOverrides = {
     }
   },
   prompts: {
-    gatewayDisconnected: 'Das cecwhermes-Gateway ist nicht verbunden',
+    gatewayDisconnected: 'Das cecwagent-Gateway ist nicht verbunden',
     reconnect: 'Neu verbinden',
     sudoSendFailed: 'Sudo-Passwort konnte nicht gesendet werden',
     sudoRequestClosed: 'Der Befehl wartet nicht mehr auf das Passwort. Führe ihn erneut aus.',
     secretSendFailed: 'Geheimnis konnte nicht gesendet werden',
     sudoTitle: 'Administrator-Passwort',
     sudoDesc:
-      'Prüfen Sie den Befehl, bevor Sie Ihr sudo-Passwort eingeben. cecwhermes behält es im Arbeitsspeicher und übergibt es an sudo, nicht an das Modell, für diesen Befehl und jeden weiteren sudo-Befehl in dieser Sitzung. Die Ausgabe des Befehls geht weiterhin an das Modell.',
+      'Prüfen Sie den Befehl, bevor Sie Ihr sudo-Passwort eingeben. cecwagent behält es im Arbeitsspeicher und übergibt es an sudo, nicht an das Modell, für diesen Befehl und jeden weiteren sudo-Befehl in dieser Sitzung. Die Ausgabe des Befehls geht weiterhin an das Modell.',
     sudoCommandUnavailable:
       'Dieser Agent hat den Befehl nicht mitgeliefert. Brechen Sie ab, wenn Sie ihn im Gespräch nicht überprüfen können.',
     sudoInstallDesc:
-      'cecwhermes benötigt Ihr sudo-Passwort, um die Bot-Screen-Pakete (TigerVNC + Xfce) auf dem Gateway-Host zu installieren. Es wird nur an diesen Host gesendet.',
+      'cecwagent benötigt Ihr sudo-Passwort, um die Bot-Screen-Pakete (TigerVNC + Xfce) auf dem Gateway-Host zu installieren. Es wird nur an diesen Host gesendet.',
     sudoPlaceholder: 'Sudo-Passwort',
     secretTitle: 'Geheimnis erforderlich',
-    secretDesc: 'cecwhermes benötigt eine Zugangsdaten, um fortzufahren.',
+    secretDesc: 'cecwagent benötigt eine Zugangsdaten, um fortzufahren.',
     secretPlaceholder: 'Geheimnis-Wert',
     vaultUnlockSendFailed: 'Master-Passwort konnte nicht gesendet werden',
     vaultUnlockTitle: name => `${name} entsperren`,
@@ -5668,7 +5668,7 @@ export const deOverrides = {
     vaultSaveSendFailed: 'Login konnte nicht gespeichert werden',
     vaultSaveTitle: site => `${site}-Login speichern?`,
     vaultSaveDesc: origin =>
-      `cecwhermes ist auf eine Anmeldeseite unter ${origin} gestoßen und hat dafür keinen Login. Geben Sie ihn einmal hier ein; er wird auf diesem Rechner verschlüsselt und in die Seite eingetragen, ohne dass das Modell das Passwort je sieht.`,
+      `cecwagent ist auf eine Anmeldeseite unter ${origin} gestoßen und hat dafür keinen Login. Geben Sie ihn einmal hier ein; er wird auf diesem Rechner verschlüsselt und in die Seite eingetragen, ohne dass das Modell das Passwort je sieht.`,
     vaultSaveIdentifierLabel: 'E-Mail oder Benutzername',
     vaultSaveIdentifierPlaceholder: 'name@example.com',
     vaultSavePasswordPlaceholder: 'Passwort',
@@ -5678,10 +5678,10 @@ export const deOverrides = {
     vaultCodeSendFailed: 'Code konnte nicht gesendet werden',
     vaultCodeTitle: site => `Bestätigungscode für ${site}`,
     vaultCodeDesc: site =>
-      `${site} verlangt einen Einmalcode (SMS, E-Mail oder Authenticator-App). Geben Sie ihn hier ein, cecwhermes trägt ihn in die Seite ein; das Modell sieht ihn nie.`,
+      `${site} verlangt einen Einmalcode (SMS, E-Mail oder Authenticator-App). Geben Sie ihn hier ein, cecwagent trägt ihn in die Seite ein; das Modell sieht ihn nie.`,
     vaultCodeLabel: 'Code',
     vaultCodeFootnote:
-      'Tipp: Speichern Sie den Authentifizierungsschlüssel zusammen mit diesem Login unter Einstellungen → Passwörter & Logins, dann gibt cecwhermes die Codes für Sie ein.',
+      'Tipp: Speichern Sie den Authentifizierungsschlüssel zusammen mit diesem Login unter Einstellungen → Passwörter & Logins, dann gibt cecwagent die Codes für Sie ein.',
     vaultCodeSkip: 'Überspringen',
     vaultCodeConfirm: 'Code eingeben'
   },
@@ -5759,8 +5759,8 @@ export const deOverrides = {
     sessionExportFailed: 'Session konnte nicht exportiert werden',
     imageSaved: 'Bild gespeichert',
     downloadStarted: 'Download gestartet',
-    restartToUseSaveImage: 'Starten Sie cecwhermes neu, um „Bild speichern“ zu verwenden.',
-    restartToSaveImages: 'Starten Sie cecwhermes neu, um Bilder zu speichern',
+    restartToUseSaveImage: 'Starten Sie cecwagent neu, um „Bild speichern“ zu verwenden.',
+    restartToSaveImages: 'Starten Sie cecwagent neu, um Bilder zu speichern',
     imageDownloadFailed: 'Bild-Download fehlgeschlagen',
     openImage: 'Bild öffnen',
     downloadImage: 'Bild herunterladen',
@@ -5798,14 +5798,14 @@ export const deOverrides = {
       },
       skills: {
         title: 'Einmal beibringen',
-        text: 'Skills sind Ordner mit Anweisungen, die cecwhermes lädt, wenn die Arbeit danach verlangt.'
+        text: 'Skills sind Ordner mit Anweisungen, die cecwagent lädt, wenn die Arbeit danach verlangt.'
       },
       messaging: {
-        title: 'cecwhermes abseits Ihres Schreibtischs',
+        title: 'cecwagent abseits Ihres Schreibtischs',
         text: 'Verbinden Sie Telegram, Discord, Slack und mehr – derselbe Agent, dasselbe Gedächtnis.'
       },
       artifacts: {
-        title: 'Alles, was cecwhermes gemacht hat',
+        title: 'Alles, was cecwagent gemacht hat',
         text: 'Bilder, Dateien und Links aus jeder Session, an einem Ort indexiert.'
       },
       cron: {
@@ -5818,7 +5818,7 @@ export const deOverrides = {
       },
       profiles: {
         title: 'Profile sind getrennt',
-        text: 'Jedes ist sein eigenes cecwhermes — eigene Schlüssel, eigenes Gedächtnis, eigene Sessions.'
+        text: 'Jedes ist sein eigenes cecwagent — eigene Schlüssel, eigenes Gedächtnis, eigene Sessions.'
       },
       'composer-mentions': {
         title: 'Anhängen und befehlen',

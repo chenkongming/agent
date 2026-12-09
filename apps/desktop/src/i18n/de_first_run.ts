@@ -2,10 +2,10 @@ import type { FirstRunCopy } from './types_first_run'
 
 export const deFirstRun: FirstRunCopy = {
   guide: {
-    title: 'cecwhermes einrichten',
+    title: 'cecwagent einrichten',
     resume: 'Einrichtung fortsetzen',
     upgradeRequired:
-      'cecwhermes auf diesem Rechner benötigt ein Update für die Einrichtung ohne Sitzung. Führen Sie auf dem Rechner hermes update aus, starten Sie cecwhermes neu und versuchen Sie es erneut. Ihre Chats bleiben unverändert.',
+      'cecwagent auf diesem Rechner benötigt ein Update für die Einrichtung ohne Sitzung. Führen Sie auf dem Rechner hermes update aus, starten Sie cecwagent neu und versuchen Sie es erneut. Ihre Chats bleiben unverändert.',
     intro:
       'Ein paar optionale Einstellungen, dann Ihr normaler Chat. Die Einrichtung erstellt niemals eine Unterhaltung.',
     appearance: 'Darstellung',
@@ -61,7 +61,7 @@ export const deFirstRun: FirstRunCopy = {
     notNow: 'Nicht jetzt'
   },
   intro: {
-    greeting: 'Hallo, ich bin cecwhermes.',
+    greeting: 'Hallo, ich bin cecwagent.',
     plan: 'Richten wir alles für Sie ein. Danach machen wir etwas Cooles.'
   },
   rerun: {

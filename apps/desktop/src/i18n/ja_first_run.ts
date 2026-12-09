@@ -2,10 +2,10 @@ import type { FirstRunCopy } from './types_first_run'
 
 export const jaFirstRun: FirstRunCopy = {
   guide: {
-    title: 'cecwhermes を設定',
+    title: 'cecwagent を設定',
     resume: 'セットアップを再開',
     upgradeRequired:
-      'セッションなしのセットアップには、このマシン上の cecwhermes の更新が必要です。そのマシンで hermes update を実行し、cecwhermes を再起動してから再試行してください。チャットは変更されません。',
+      'セッションなしのセットアップには、このマシン上の cecwagent の更新が必要です。そのマシンで hermes update を実行し、cecwagent を再起動してから再試行してください。チャットは変更されません。',
     intro: '任意の設定をいくつか選ぶと、いつものチャットを使えます。セットアップで会話が作成されることはありません。',
     appearance: '外観',
     model: 'モデルを選択',
@@ -58,7 +58,7 @@ export const jaFirstRun: FirstRunCopy = {
     notNow: '今はしない'
   },
   intro: {
-    greeting: 'こんにちは、cecwhermes です。',
+    greeting: 'こんにちは、cecwagent です。',
     plan: 'まずはあなたに合わせて設定しましょう。そのあと、何かすごいものを作りましょう。'
   },
   rerun: {

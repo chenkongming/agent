@@ -3,61 +3,61 @@ import type { Translations } from './types'
 // The boot screen's copy (including the update-hold screen), composed by en.ts.
 export const enBoot = {
   boot: {
-    ready: 'cecwhermes is ready',
+    ready: 'Cecwagent is ready',
     desktopBootFailedWithMessage: message => `Desktop boot failed: ${message}`,
     steps: {
       connectingGateway: 'Connecting live desktop gateway',
-      loadingSettings: 'Loading cecwhermes settings',
+      loadingSettings: 'Loading cecwagent settings',
       loadingSessions: 'Loading recent sessions',
-      retryingRemoteBackend: 'Reconnecting to the remote cecwhermes backend…',
+      retryingRemoteBackend: 'Reconnecting to the remote cecwagent backend…',
       startingDesktopConnection: 'Starting desktop connection',
-      startingHermesDesktop: 'Starting cecwhermes…'
+      startingHermesDesktop: 'Starting cecwagent…'
     },
     // The Webapp's boot copy: a browser tab does not name the Desktop app (lib/boot-copy).
     webapp: {
-      ready: 'cecwhermes is ready',
+      ready: 'Cecwagent is ready',
       steps: {
         startingConnection: 'Starting connection',
-        startingHermes: 'Starting cecwhermes…'
+        startingHermes: 'Starting cecwagent…'
       }
     },
     errors: {
       backgroundExited:
         'The service that runs your chats closed unexpectedly. Restart it to keep going — your chats and settings are safe.',
-      backgroundExitedDuringStartup: 'cecwhermes stopped right after it started.',
-      backendStopped: 'cecwhermes stopped working in the background',
-      restartHermes: 'Restart cecwhermes',
+      backgroundExitedDuringStartup: 'cecwagent stopped right after it started.',
+      backendStopped: 'cecwagent stopped working in the background',
+      restartHermes: 'Restart cecwagent',
       openLogs: 'Open logs',
-      desktopBootFailed: "cecwhermes couldn't start",
-      gatewayConnectionLost: 'cecwhermes lost its connection',
+      desktopBootFailed: "cecwagent couldn't start",
+      gatewayConnectionLost: 'cecwagent lost its connection',
       gatewayConnectionLostDetail:
         'Still trying to reconnect. You can keep reading and drafting. If this keeps up, reconnect now or check your connection settings.',
       reconnectNow: 'Reconnect now',
       connectionSettings: 'Connection settings',
-      gatewaySignInRequired: 'Your remote cecwhermes signed you out',
+      gatewaySignInRequired: 'Your remote cecwagent signed you out',
       gatewaySignInRequiredDetail: 'Sign in again to reconnect. Your chats and settings are safe.',
       signInAgain: 'Sign in again',
-      ipcBridgeUnavailable: "cecwhermes couldn't talk to its own background layer. Restart the app."
+      ipcBridgeUnavailable: "cecwagent couldn't talk to its own background layer. Restart the app."
     },
     // Plain causes for a local backend boot failure (`classifyBootFailure`);
     // the raw output stays behind "Show recent logs".
     causes: {
-      exitedEarly: "cecwhermes' background service stopped right after starting.",
-      timedOut: "cecwhermes' background service didn't answer in time.",
-      permission: "cecwhermes couldn't write to its data folder (permission problem).",
-      diskFull: 'The disk is full, so cecwhermes could not start.',
-      portInUse: 'Another program is using the network port cecwhermes needs.',
-      installMissing: "Part of cecwhermes' installation is missing. Choose Repair install to put it back."
+      exitedEarly: "cecwagent' background service stopped right after starting.",
+      timedOut: "cecwagent' background service didn't answer in time.",
+      permission: "cecwagent couldn't write to its data folder (permission problem).",
+      diskFull: 'The disk is full, so cecwagent could not start.',
+      portInUse: 'Another program is using the network port cecwagent needs.',
+      installMissing: "Part of cecwagent' installation is missing. Choose Repair install to put it back."
     },
     failure: {
-      title: "cecwhermes couldn't start",
+      title: "cecwagent couldn't start",
       description:
-        "cecwhermes' background service didn't come up. Try one of the recovery steps below. Nothing here deletes your chats or settings.",
+        "cecwagent' background service didn't come up. Try one of the recovery steps below. Nothing here deletes your chats or settings.",
       details: 'Details',
       remoteTitle: 'Remote gateway sign-in required',
       remoteDescription:
         'Your remote gateway session has expired. Sign in again to reconnect. Nothing here deletes your chats or settings.',
-      webappTitle: 'Sign in to cecwhermes',
+      webappTitle: 'Sign in to cecwagent',
       webappDescription: 'Run hermes webapp on this computer to sign this browser in.',
       retry: 'Retry',
       repairInstall: 'Repair install',
@@ -73,11 +73,11 @@ export const enBoot = {
         `Signs out of the saved remote browser session, then opens ${signInLabel}. Use local gateway to switch to the bundled backend instead.`,
       signOutAndSignIn: 'Sign out & sign in',
       remoteFailureHint: 'Check the gateway URL and sign-in under Gateway settings, or switch to the local gateway.',
-      cloudDownTitle: 'cecwhermes Cloud agent is down',
+      cloudDownTitle: 'cecwagent Cloud agent is down',
       cloudDownDescription:
-        'The cecwhermes-managed cloud agent this gateway connects to is returning a server error. It cannot be restarted from here — check its status, switch to the local gateway, or get support.',
+        'The cecwagent-managed cloud agent this gateway connects to is returning a server error. It cannot be restarted from here — check its status, switch to the local gateway, or get support.',
       cloudDownHint:
-        'The buttons below open the cecwhermes Cloud (instance status and controls) and our Discord for support.',
+        'The buttons below open the cecwagent Cloud (instance status and controls) and our Discord for support.',
       cloudDownCheckPortal: 'Check Portal status',
       cloudDownDiscord: 'Get help on Discord',
       hideRecentLogs: 'Hide recent logs',
@@ -93,28 +93,28 @@ export const enBoot = {
       identityProvider: 'your identity provider'
     },
     updateHold: {
-      title: 'An earlier update still holds cecwhermes',
-      titleUnverified: "cecwhermes can't confirm the last update finished",
+      title: 'An earlier update still holds cecwagent',
+      titleUnverified: "Cecwagent can't confirm the last update finished",
       description:
-        "cecwhermes is holding off on starting so it can't load files an update may still be changing. It starts by itself as soon as the hold ends.",
+        "Cecwagent is holding off on starting so it can't load files an update may still be changing. It starts by itself as soon as the hold ends.",
       heldByProcess: pid =>
-        `The update (process ${pid}) exited, but a process it started still holds the cecwhermes install.`,
-      heldUnknown: 'An update exited, but a process it started still holds the cecwhermes install.',
-      unverified: "The update helper couldn't check who owns the cecwhermes install right now. cecwhermes keeps checking.",
+        `The update (process ${pid}) exited, but a process it started still holds the cecwagent install.`,
+      heldUnknown: 'An update exited, but a process it started still holds the cecwagent install.',
+      unverified: "The update helper couldn't check who owns the cecwagent install right now. cecwagent keeps checking.",
       since: time => `Waiting since ${time}`,
       lastChecked: time => `Last checked ${time}`,
       recoveryHint:
-        'This usually clears in a few minutes. If it does not: quit cecwhermes, end leftover git or hermes processes (or restart the computer), then open cecwhermes again.',
+        'This usually clears in a few minutes. If it does not: quit cecwagent, end leftover git or hermes processes (or restart the computer), then open cecwagent again.',
       checkAgain: 'Check again',
-      quit: 'Quit cecwhermes',
+      quit: 'Quit cecwagent',
       openLogs: 'Open logs',
       startAnyway: 'Start anyway…',
-      confirmTitle: 'Start cecwhermes while the update still holds it?',
+      confirmTitle: 'Start cecwagent while the update still holds it?',
       confirmBody:
-        "The leftover update process may still be changing cecwhermes' files. Starting now can load a half-updated install, which may not work until you run the update again. cecwhermes records this choice in its log and leaves the update marker in place.",
+        "The leftover update process may still be changing cecwagent' files. Starting now can load a half-updated install, which may not work until you run the update again. cecwagent records this choice in its log and leaves the update marker in place.",
       confirmKeepWaiting: 'Keep waiting',
       confirmStart: 'Start anyway',
-      startAnywayRefused: 'What holds the install changed before cecwhermes could start. Review it and try again.'
+      startAnywayRefused: 'What holds the install changed before cecwagent could start. Review it and try again.'
     }
   }
 } satisfies Pick<Translations, 'boot'>

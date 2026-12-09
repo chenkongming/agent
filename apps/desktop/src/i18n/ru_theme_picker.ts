@@ -7,7 +7,7 @@ export const ruThemePicker: ThemePickerCopy = {
   customColor: 'Свой цвет',
   themeAccent: 'Цвет темы',
   basic: 'Базовый',
-  basicDetail: 'Для общения с cecwhermes.',
+  basicDetail: 'Для общения с cecwagent.',
   elite: 'Элитный',
   eliteDetail: 'Для разработчиков: терминал, файлы, диффы.',
   noPick: 'Не выбрано'

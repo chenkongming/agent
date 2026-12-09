@@ -4,9 +4,9 @@ import type { GatewayHostTranslations } from './types_gateway_host'
 export const jaGatewayHost: GatewayHostTranslations = {
   unavailableTitle: 'ゲートウェイ設定は利用できません',
   unavailableDesc: 'デスクトップ IPC ブリッジはゲートウェイ設定を公開していません。',
-  webappHostTitle: 'cecwhermes ホスト',
+  webappHostTitle: 'cecwagent ホスト',
   webappHostDesc:
-    'Webapp は常にそれを配信する cecwhermes ホスト上で動作します。下の保存済み接続はこのマシンの一覧で、cecwhermes アプリと共有されます。他のゲートウェイにはこのホスト経由で接続します。',
+    'Webapp は常にそれを配信する cecwagent ホスト上で動作します。下の保存済み接続はこのマシンの一覧で、cecwagent アプリと共有されます。他のゲートウェイにはこのホスト経由で接続します。',
   webappOauthPaste: {
     title: 'サインインを完了',
     description: 'サインインのタブが読み込めないアドレスで止まった場合（このブラウザがゲートウェイのマシン上にない場合）、そのアドレスをここに貼り付けてください。',
@@ -16,7 +16,7 @@ export const jaGatewayHost: GatewayHostTranslations = {
   },
   webAccess: {
     title: 'Web アクセス',
-    intro: 'スマートフォンや別のコンピューターから、cecwhermes アカウントでサインインしてこのコンピューターの cecwhermes を開きます。サインインした人はこのコンピューターでコマンドを実行できます。',
+    intro: 'スマートフォンや別のコンピューターから、cecwagent アカウントでサインインしてこのコンピューターの cecwagent を開きます。サインインした人はこのコンピューターでコマンドを実行できます。',
     failed: 'Web アクセスを変更できませんでした',
     running: '実行中',
     stopped: '停止中',
@@ -24,8 +24,8 @@ export const jaGatewayHost: GatewayHostTranslations = {
     stopping: '停止処理中',
     restartNeeded: '再起動が必要',
     unavailable: '利用できません',
-    notRunningDetail: '起動すると、別のデバイスから cecwhermes を開けます。',
-    needsNous: '先に「プロバイダー」で cecwhermes アカウントにサインインしてください。',
+    notRunningDetail: '起動すると、別のデバイスから cecwagent を開けます。',
+    needsNous: '先に「プロバイダー」で cecwagent アカウントにサインインしてください。',
     runningLan: '同じネットワーク上のデバイスでこのアドレスを開いてください。',
     runningPublic: 'あなたの URL 経由で提供中です。',
     runningLocal: 'このコンピューターからのみ開けます。他のデバイスから開くには、停止してからもう一度起動してください。',
@@ -40,7 +40,7 @@ export const jaGatewayHost: GatewayHostTranslations = {
     startStages: {
       preparing: 'Web アプリを準備しています。ビルドには数分かかることがあります。',
       building: 'Web アプリをビルドしています。数分かかることがあります。',
-      registering: 'このアドレスの cecwhermes サインインを設定しています。',
+      registering: 'このアドレスの cecwagent サインインを設定しています。',
       restarting: 'Web アプリを提供するためにゲートウェイを再起動しています。'
     },
     startElapsed: time => `経過時間 ${time}`,
@@ -54,18 +54,18 @@ export const jaGatewayHost: GatewayHostTranslations = {
     modePublic: '独自の URL',
     modePublicDetail: port => `Tailscale Serve やトンネルなど、すでに運用している HTTPS アドレスで、http://127.0.0.1:${port} に転送するもの。`,
     multiAccount: providers =>
-      `${providers} によるサインインでは複数のアカウントが入れる場合があります。サインインした人は全員あなたとして動作し、同じチャット、メモリー、エージェント、ターミナルを使います。一人ひとりに専用のプロファイルまたは cecwhermes インスタンスを用意してください。`,
-    multiAccountDocs: 'cecwhermes の所有者は一人'
+      `${providers} によるサインインでは複数のアカウントが入れる場合があります。サインインした人は全員あなたとして動作し、同じチャット、メモリー、エージェント、ターミナルを使います。一人ひとりに専用のプロファイルまたは cecwagent インスタンスを用意してください。`,
+    multiAccountDocs: 'cecwagent の所有者は一人'
   },
   userDevice: {
     section: 'あなたのコンピューター',
     title: 'このコンピューターでの実行',
     description:
-      '他のマシンや cecwhermes Cloud のエージェントが、このコンピューターでコマンドの実行、ファイルの読み取りと編集、アプリの操作を行えるようにします。cecwhermes のコマンド承認は引き続き適用されます。',
+      '他のマシンや cecwagent Cloud のエージェントが、このコンピューターでコマンドの実行、ファイルの読み取りと編集、アプリの操作を行えるようにします。cecwagent のコマンド承認は引き続き適用されます。',
     modes: { off: 'オフ', ask: '毎回確認する', always: '常に許可' },
     status: (os, shell) => `${os} · ${shell}`,
     noGitBash:
-      'ここでコマンドを実行するには Git for Windows が必要です。git-scm.com からインストールし、cecwhermes を再起動してください。',
+      'ここでコマンドを実行するには Git for Windows が必要です。git-scm.com からインストールし、cecwagent を再起動してください。',
     computerUseOn: 'コンピューター操作を利用できます。',
     computerUseOff: 'このコンピューターにはコンピューター操作がインストールされていません。',
     failed: 'この設定を変更できませんでした'
