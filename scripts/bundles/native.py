@@ -503,7 +503,7 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
     if python_bin is None:
         raise FileNotFoundError("staged Python executable is missing")
     with _phase("pm-runtime (independent locked dependencies)"):
-        stage_pm_runtime(out, python_bin, repo_dir, cache=cache)
+        stage_pm_runtime(out, python_bin, repo_dir, cache=cache, offline=True)
 
     # Build + sync INSIDE the staged repo: the editable project install
     # must point at the payload's own tree, not this checkout.
@@ -516,7 +516,7 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
     # Cold native wheels need a larger budget than interactive installs.
     build_environment(source=repo_dir, python=python_bin, out=venv_dir,
                       env=env, cache=cache, all_extras=True, sealed=True, explicit=True,
-                      timeout=2 * 60 * 60)
+                      timeout=2 * 60 * 60, offline=True)
     print("✓ venv (all extras, on the staged interpreter)")
 
     # Inventory the staged interpreter before publishing the bundle contract.

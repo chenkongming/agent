@@ -20,6 +20,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out", required=True)
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--cache", type=Path, help="persistent uv build cache")
+    parser.add_argument("--tools", type=Path, help="reuse a prepared tool store instead of downloading pins")
     parser.add_argument("--tui", type=Path)
     parser.add_argument("--web", type=Path)
     args = parser.parse_args(argv)
@@ -34,7 +35,9 @@ def main(argv=None) -> int:
     node = shutil.which("node")
     if node is None:
         raise FileNotFoundError("Node is required to build frontend products")
-    with tempfile.TemporaryDirectory(prefix="hermes-products-") as temp:
+    # pnpm leaves junctions under node_modules; rmtree can fail on them after a
+    # successful build. Cleanup must never mask the payload result.
+    with tempfile.TemporaryDirectory(prefix="hermes-products-", ignore_cleanup_errors=True) as temp:
         products = Path(temp)
         source = products / "source"
         from scripts.bundles.payload import snapshot

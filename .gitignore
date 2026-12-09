@@ -176,6 +176,7 @@ models-dev-upstream/
 .mcp.json
 opencode.json
 config/mcporter.json
+.workbuddy-ai/
 
 hermes_cli/tui_dist/*
 hermes_cli/scripts/
