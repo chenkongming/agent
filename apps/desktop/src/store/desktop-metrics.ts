@@ -1167,7 +1167,7 @@ export function completeFlow(flow: DesktopFlowId): void {
 
 /** The primary gateway socket dropped after a healthy boot. Classified a few
  *  seconds later: a backend process exit around it makes it `backend_exit`, a
- *  gateway switch starting in the window (Restart cecwhermes recycles the backend
+ *  gateway switch starting in the window (Restart cecwagent recycles the backend
  *  before the switch flag rises) cancels it. */
 export function noteBackendDrop(reason: 'timeout' | null, now = Date.now()): void {
   if (pendingDrop || !desktopMetricsEnabled()) {
@@ -1354,7 +1354,7 @@ export function trackDesktopVisibleTime(maxSpanMs: number): () => void {
   }
 }
 
-/** Configured bots (Bot Mode roster = cecwhermes profiles) — a count, never names. */
+/** Configured bots (Bot Mode roster = cecwagent profiles) — a count, never names. */
 export function setDesktopBotCount(count: number): void {
   const observed = Math.max(0, Math.floor(finite(count)))
 

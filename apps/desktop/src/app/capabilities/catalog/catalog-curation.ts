@@ -55,7 +55,7 @@ export type PluginTier = 'official' | 'verified' | 'community'
 export const PLUGIN_TIER_ORDER: readonly PluginTier[] = ['official', 'verified', 'community']
 
 /** Catalog tier straight from the feed (`tier` in plugin-catalog/*.yaml):
- *  official and bundled are cecwhermes, verified is granted by cecwhermes to plugins from
+ *  official and bundled are cecwagent, verified is granted by cecwagent to plugins from
  *  the company behind the integration, everything else is community —
  *  including installed-only values (`user`, `git`, desktop kinds). */
 export function pluginTier(entry: { source: string }): PluginTier {

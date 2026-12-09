@@ -36,14 +36,14 @@ export interface UsageStatsCopy {
 const en: UsageStatsCopy = {
   card: {
     title: 'Share usage stats?',
-    body: 'Help improve your experience by sharing cecwhermes usage.',
+    body: 'Help improve your experience by sharing cecwagent usage.',
     details: 'Details',
-    share: 'Share with cecwhermes',
+    share: 'Share with cecwagent',
     decline: 'No thanks',
     later: 'Move to notifications'
   },
   dialog: {
-    title: 'Help improve cecwhermes',
+    title: 'Help improve cecwagent',
     intro: 'Share usage stats so we can find bugs and see what works. Your chats and files are never shared.',
     sending: 'Sent once a day with a random ID. Turn it off anytime in Settings.',
     seeShared: 'See what’s shared',
@@ -52,7 +52,7 @@ const en: UsageStatsCopy = {
   },
   tray: {
     title: 'Share usage stats?',
-    description: 'Help improve cecwhermes. Your chats and files are never shared.',
+    description: 'Help improve cecwagent. Your chats and files are never shared.',
     action: 'Review',
     clear: 'Clear'
   }
@@ -61,14 +61,14 @@ const en: UsageStatsCopy = {
 const fr: UsageStatsCopy = {
   card: {
     title: 'Partager les statistiques d’utilisation ?',
-    body: 'Aidez à améliorer votre expérience en partageant votre utilisation de cecwhermes.',
+    body: 'Aidez à améliorer votre expérience en partageant votre utilisation de cecwagent.',
     details: 'Détails',
-    share: 'Partager avec cecwhermes',
+    share: 'Partager avec cecwagent',
     decline: 'Non merci',
     later: 'Déplacer vers les notifications'
   },
   dialog: {
-    title: 'Aidez à améliorer cecwhermes',
+    title: 'Aidez à améliorer cecwagent',
     intro:
       'Partagez les statistiques d’utilisation pour nous aider à trouver les bugs et voir ce qui fonctionne. Vos discussions et vos fichiers ne sont jamais partagés.',
     sending:
@@ -79,7 +79,7 @@ const fr: UsageStatsCopy = {
   },
   tray: {
     title: 'Partager les statistiques d’utilisation ?',
-    description: 'Aidez à améliorer cecwhermes. Vos discussions et vos fichiers ne sont jamais partagés.',
+    description: 'Aidez à améliorer cecwagent. Vos discussions et vos fichiers ne sont jamais partagés.',
     action: 'Examiner',
     clear: 'Effacer'
   }
@@ -88,14 +88,14 @@ const fr: UsageStatsCopy = {
 const de: UsageStatsCopy = {
   card: {
     title: 'Nutzungsstatistiken teilen?',
-    body: 'Helfen Sie, Ihr Erlebnis zu verbessern, indem Sie Ihre cecwhermes-Nutzung teilen.',
+    body: 'Helfen Sie, Ihr Erlebnis zu verbessern, indem Sie Ihre cecwagent-Nutzung teilen.',
     details: 'Details',
-    share: 'Mit cecwhermes teilen',
+    share: 'Mit cecwagent teilen',
     decline: 'Nein, danke',
     later: 'In die Benachrichtigungen verschieben'
   },
   dialog: {
-    title: 'cecwhermes verbessern',
+    title: 'cecwagent verbessern',
     intro:
       'Teilen Sie Nutzungsstatistiken, damit wir Fehler finden und sehen, was funktioniert. Ihre Chats und Dateien werden nie geteilt.',
     sending: 'Einmal täglich mit einer zufälligen ID gesendet. Jederzeit in den Einstellungen abschaltbar.',
@@ -105,7 +105,7 @@ const de: UsageStatsCopy = {
   },
   tray: {
     title: 'Nutzungsstatistiken teilen?',
-    description: 'Helfen Sie, cecwhermes zu verbessern. Ihre Chats und Dateien werden nie geteilt.',
+    description: 'Helfen Sie, cecwagent zu verbessern. Ihre Chats und Dateien werden nie geteilt.',
     action: 'Ansehen',
     clear: 'Entfernen'
   }
@@ -114,14 +114,14 @@ const de: UsageStatsCopy = {
 const es: UsageStatsCopy = {
   card: {
     title: '¿Compartir estadísticas de uso?',
-    body: 'Ayuda a mejorar tu experiencia compartiendo el uso de cecwhermes.',
+    body: 'Ayuda a mejorar tu experiencia compartiendo el uso de cecwagent.',
     details: 'Detalles',
-    share: 'Compartir con cecwhermes',
+    share: 'Compartir con cecwagent',
     decline: 'No, gracias',
     later: 'Mover a notificaciones'
   },
   dialog: {
-    title: 'Ayuda a mejorar cecwhermes',
+    title: 'Ayuda a mejorar cecwagent',
     intro:
       'Comparte estadísticas de uso para que podamos encontrar errores y ver qué funciona. Tus chats y archivos nunca se comparten.',
     sending: 'Se envían una vez al día con un ID aleatorio. Desactívalo cuando quieras en Ajustes.',
@@ -131,7 +131,7 @@ const es: UsageStatsCopy = {
   },
   tray: {
     title: '¿Compartir estadísticas de uso?',
-    description: 'Ayuda a mejorar cecwhermes. Tus chats y archivos nunca se comparten.',
+    description: 'Ayuda a mejorar cecwagent. Tus chats y archivos nunca se comparten.',
     action: 'Revisar',
     clear: 'Quitar'
   }
@@ -140,14 +140,14 @@ const es: UsageStatsCopy = {
 const ja: UsageStatsCopy = {
   card: {
     title: '利用統計を共有しますか？',
-    body: 'cecwhermes の利用状況を共有して、使い心地の改善にご協力ください。',
+    body: 'cecwagent の利用状況を共有して、使い心地の改善にご協力ください。',
     details: '詳細',
-    share: 'cecwhermes と共有する',
+    share: 'cecwagent と共有する',
     decline: '共有しない',
     later: '通知に移動'
   },
   dialog: {
-    title: 'cecwhermes の改善にご協力ください',
+    title: 'cecwagent の改善にご協力ください',
     intro:
       '利用統計を共有いただくと、不具合の発見や効果の確認に役立ちます。チャットやファイルが共有されることはありません。',
     sending: '1 日 1 回、ランダムな ID で送信されます。設定からいつでもオフにできます。',
@@ -157,7 +157,7 @@ const ja: UsageStatsCopy = {
   },
   tray: {
     title: '利用統計を共有しますか？',
-    description: 'cecwhermes の改善にご協力ください。チャットやファイルが共有されることはありません。',
+    description: 'cecwagent の改善にご協力ください。チャットやファイルが共有されることはありません。',
     action: '確認する',
     clear: '消去'
   }
@@ -166,14 +166,14 @@ const ja: UsageStatsCopy = {
 const zh: UsageStatsCopy = {
   card: {
     title: '分享使用统计？',
-    body: '分享 cecwhermes 的使用情况，帮助改进你的体验。',
+    body: '分享 cecwagent 的使用情况，帮助改进你的体验。',
     details: '详情',
-    share: '分享给 cecwhermes',
+    share: '分享给 cecwagent',
     decline: '不用了',
     later: '移到通知'
   },
   dialog: {
-    title: '帮助改进 cecwhermes',
+    title: '帮助改进 cecwagent',
     intro: '分享使用统计，帮助我们发现问题、了解哪些功能有效。你的对话和文件绝不会被分享。',
     sending: '每天发送一次，使用随机 ID。可随时在设置中关闭。',
     seeShared: '查看分享的内容',
@@ -182,7 +182,7 @@ const zh: UsageStatsCopy = {
   },
   tray: {
     title: '分享使用统计？',
-    description: '帮助改进 cecwhermes。你的对话和文件绝不会被分享。',
+    description: '帮助改进 cecwagent。你的对话和文件绝不会被分享。',
     action: '查看',
     clear: '清除'
   }
@@ -191,14 +191,14 @@ const zh: UsageStatsCopy = {
 const zhHant: UsageStatsCopy = {
   card: {
     title: '分享使用統計？',
-    body: '分享 cecwhermes 的使用情況，協助改善你的體驗。',
+    body: '分享 cecwagent 的使用情況，協助改善你的體驗。',
     details: '詳情',
-    share: '分享給 cecwhermes',
+    share: '分享給 cecwagent',
     decline: '不用了',
     later: '移到通知'
   },
   dialog: {
-    title: '協助改善 cecwhermes',
+    title: '協助改善 cecwagent',
     intro: '分享使用統計，協助我們找出問題、了解哪些功能有效。你的對話和檔案絕不會被分享。',
     sending: '每天傳送一次，使用隨機 ID。可隨時在設定中關閉。',
     seeShared: '查看分享的內容',
@@ -207,7 +207,7 @@ const zhHant: UsageStatsCopy = {
   },
   tray: {
     title: '分享使用統計？',
-    description: '協助改善 cecwhermes。你的對話和檔案絕不會被分享。',
+    description: '協助改善 cecwagent。你的對話和檔案絕不會被分享。',
     action: '查看',
     clear: '清除'
   }
@@ -216,14 +216,14 @@ const zhHant: UsageStatsCopy = {
 const ru: UsageStatsCopy = {
   card: {
     title: 'Делиться статистикой использования?',
-    body: 'Помогите сделать работу удобнее, поделившись статистикой использования cecwhermes.',
+    body: 'Помогите сделать работу удобнее, поделившись статистикой использования cecwagent.',
     details: 'Подробнее',
-    share: 'Делиться с cecwhermes',
+    share: 'Делиться с cecwagent',
     decline: 'Нет, спасибо',
     later: 'Перенести в уведомления'
   },
   dialog: {
-    title: 'Помогите улучшить cecwhermes',
+    title: 'Помогите улучшить cecwagent',
     intro:
       'Делитесь статистикой использования, чтобы мы находили ошибки и видели, что работает. Ваши чаты и файлы никогда не передаются.',
     sending: 'Отправляется раз в день со случайным ID. Отключить можно в любой момент в настройках.',
@@ -233,7 +233,7 @@ const ru: UsageStatsCopy = {
   },
   tray: {
     title: 'Делиться статистикой использования?',
-    description: 'Помогите улучшить cecwhermes. Ваши чаты и файлы никогда не передаются.',
+    description: 'Помогите улучшить cecwagent. Ваши чаты и файлы никогда не передаются.',
     action: 'Посмотреть',
     clear: 'Убрать'
   }
@@ -242,14 +242,14 @@ const ru: UsageStatsCopy = {
 const ar: UsageStatsCopy = {
   card: {
     title: 'مشاركة إحصاءات الاستخدام؟',
-    body: 'ساعد في تحسين تجربتك بمشاركة استخدامك لـ cecwhermes.',
+    body: 'ساعد في تحسين تجربتك بمشاركة استخدامك لـ cecwagent.',
     details: 'التفاصيل',
-    share: 'المشاركة مع cecwhermes',
+    share: 'المشاركة مع cecwagent',
     decline: 'لا، شكرًا',
     later: 'نقل إلى الإشعارات'
   },
   dialog: {
-    title: 'ساعد في تحسين cecwhermes',
+    title: 'ساعد في تحسين cecwagent',
     intro: 'شارك إحصاءات الاستخدام لنكتشف الأخطاء ونعرف ما الذي ينجح. لا تتم مشاركة محادثاتك وملفاتك أبدًا.',
     sending: 'تُرسل مرة يوميًا مع معرّف عشوائي. يمكنك إيقافها في أي وقت من الإعدادات.',
     seeShared: 'اطّلع على ما تتم مشاركته',
@@ -258,7 +258,7 @@ const ar: UsageStatsCopy = {
   },
   tray: {
     title: 'مشاركة إحصاءات الاستخدام؟',
-    description: 'ساعد في تحسين cecwhermes. لا تتم مشاركة محادثاتك وملفاتك أبدًا.',
+    description: 'ساعد في تحسين cecwagent. لا تتم مشاركة محادثاتك وملفاتك أبدًا.',
     action: 'مراجعة',
     clear: 'مسح'
   }

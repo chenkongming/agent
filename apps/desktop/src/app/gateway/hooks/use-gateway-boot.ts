@@ -243,7 +243,7 @@ async function openWebappTabProfile(desktop: Window['hermesDesktop'], primary: s
 // A freshly spawned backend can block its event loop for 15-30s while it
 // connects MCP servers and discovers plugins, so a single initial connect
 // attempt races backend cold-start and loses intermittently — the renderer
-// surfaced "Could not connect to cecwhermes gateway" even though the backend
+// surfaced "Could not connect to cecwagent gateway" even though the backend
 // became healthy moments later (#49645). Retry the initial dial, re-minting
 // the WS URL on every attempt (OAuth tickets are single-use), instead of
 // failing the whole boot on the first transport error. Reauth failures
@@ -399,7 +399,7 @@ export function useGatewayBoot({
     // --- Reconnect-after-sleep machinery -------------------------------------
     // macOS sleep silently drops the renderer's WebSocket. The backend Python
     // process keeps running, but nothing re-opened the socket on wake, so the
-    // composer stayed disabled forever on "Starting cecwhermes...". Once the
+    // composer stayed disabled forever on "Starting cecwagent...". Once the
     // initial boot succeeds we treat any non-open state as recoverable and
     // reconnect with backoff, and we nudge a reconnect on the OS/browser
     // signals that fire around wake (power resume, network online, the window
@@ -531,7 +531,7 @@ export function useGatewayBoot({
         // remote backend can become unreachable, but it has no child process
         // whose 'exit' would clear the main process's cached descriptor — without
         // this the renderer re-dials the same dead endpoint forever and stays on
-        // "Starting cecwhermes…". The probe is a no-op for a healthy or local backend.
+        // "Starting cecwagent…". The probe is a no-op for a healthy or local backend.
         // Bounded like the two awaits below: a wedged revalidation (#93454) is
         // the specific hang this loop must survive, not just a rejection.
         await withTimeout(
@@ -554,7 +554,7 @@ export function useGatewayBoot({
         let conn = await withTimeout(
           fetchPrimaryConnection(),
           budget(),
-          'Timed out reconnecting to cecwhermes backend'
+          'Timed out reconnecting to cecwagent backend'
         )
 
         // A boot/connection apply that recorded a newer primary route during
@@ -577,7 +577,7 @@ export function useGatewayBoot({
         // Re-mint the WS URL before reconnecting. OAuth tickets are single-use
         // with a short TTL, so the ticket baked into the cached conn.wsUrl is
         // dead on every reconnect after the initial boot — reusing it surfaces
-        // as an opaque "Could not connect to cecwhermes gateway". resolveGatewayWsUrl
+        // as an opaque "Could not connect to cecwagent gateway". resolveGatewayWsUrl
         // mints a fresh ticket rather than connecting with a stale one. An
         // explicit auth rejection asks for sign-in; transport failures stay in
         // this reconnect loop. For local/token gateways the URL carries a
@@ -988,7 +988,7 @@ export function useGatewayBoot({
         const conn = await withTimeout(
           getWindowBackend(),
           BACKEND_BOOT_WAIT_TIMEOUT_MS,
-          'Timed out reconnecting to cecwhermes backend'
+          'Timed out reconnecting to cecwagent backend'
         )
 
         if (!ownsSwitch()) {
@@ -1207,7 +1207,7 @@ export function useGatewayBoot({
     configureGatewayRegistry({
       onServerRequest: request => {
         if (!callbacksRef.current.handleServerRequest(request)) {
-          request.fail(JSON_RPC_METHOD_NOT_FOUND, `cecwhermes cannot answer ${request.method}`)
+          request.fail(JSON_RPC_METHOD_NOT_FOUND, `cecwagent cannot answer ${request.method}`)
         }
       },
       // The primary socket has no secondary entry to carry registry identity.
@@ -1416,7 +1416,7 @@ export function useGatewayBoot({
         activeGateway()?.close()
 
         if (!(await ensureActiveGatewayOpen({ explicit: true }))) {
-          throw new Error('cecwhermes gateway is not connected')
+          throw new Error('cecwagent gateway is not connected')
         }
 
         return
@@ -1647,14 +1647,14 @@ export function useGatewayBoot({
         // A profile-pinned helper window (the HUD) dials its target profile's backend directly —
         // ensureBackend spawns/reuses it from the pool. Full peers use the source/profile Electron
         // pinned before loading. Bounded like the reconnect path (#93454): a wedged main-process
-        // round-trip must not hang "Starting cecwhermes…" forever. Initial boot rides out a full backend
+        // round-trip must not hang "Starting cecwagent…" forever. Initial boot rides out a full backend
         // cold spawn, so it gets the shared 45s backend-boot budget, not the 20s reconnect budget.
         const first = await cloudPrimary.startupDial(() => getWindowBackend(true), BACKEND_BOOT_WAIT_TIMEOUT_MS)
 
         const conn = await withPausableTimeout(
           first.dial,
           first.budgetMs,
-          'Timed out connecting to cecwhermes backend',
+          'Timed out connecting to cecwagent backend',
           onChange => $desktopBoot.subscribe(onChange),
           () => $desktopBoot.get().phase === 'backend.default-plugins',
           undefined,
@@ -1711,7 +1711,7 @@ export function useGatewayBoot({
         // conn.wsUrl is stale; resolveGatewayWsUrl() re-mints it rather than
         // connecting with a dead ticket. Auth rejection asks for sign-in. This
         // await is bounded like the reconnect path (#93454) so a wedged mint
-        // reaches the recovery affordance instead of hanging "Starting cecwhermes…".
+        // reaches the recovery affordance instead of hanging "Starting cecwagent…".
         const wsUrl = await mintBootGatewayWsUrl(desktop, conn, bootAbort.signal)
 
         // Only a valid WebSocket dial against a remote descriptor counts as a
@@ -1733,7 +1733,7 @@ export function useGatewayBoot({
           // still stall its event loop for seconds on the first WS handshake —
           // a local boot failure is latched non-retryable, so without this
           // retry the one lost race ended the boot in "Could not connect to
-          // cecwhermes gateway". The first attempt reuses the URL minted at the
+          // cecwagent gateway". The first attempt reuses the URL minted at the
           // boot boundary above — the mint count stays observable (#93454) —
           // while later attempts re-mint; local token URLs are long-lived, so
           // the re-mint is a cheap no-op.
@@ -1786,7 +1786,7 @@ export function useGatewayBoot({
           // already open by this point — a failed sidebar fetch (transient
           // blip, or an endpoint the fallback couldn't cover) must leave the
           // app usable with an empty sidebar (the reconnect/turn refreshes
-          // retry it), not brick boot behind the "cecwhermes couldn't start"
+          // retry it), not brick boot behind the "cecwagent couldn't start"
           // overlay. Matches the reconnect + softSwitch call sites.
           callbacksRef.current
             .refreshSessions()

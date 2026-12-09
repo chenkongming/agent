@@ -11,7 +11,7 @@ export interface PluginProfileRoute {
   primary?: true
   /** Desktop profile used to select the connection route. */
   profile: string
-  /** Backend cecwhermes profile served by that route. */
+  /** Backend cecwagent profile served by that route. */
   targetProfile: string
 }
 

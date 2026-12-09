@@ -16,7 +16,7 @@ import { $voiceLiveStatus, selectedVoiceChatMode, setVoiceChatMode } from '@/sto
 const VOICE_SETTINGS_ROUTE = '/settings?tab=config:voice&full=1'
 /**
  * Which engine the next voice conversation mounts: the chained
- * speech-to-text → cecwhermes → speech loop, or GPT-Live delegating to cecwhermes.
+ * speech-to-text → cecwagent → speech loop, or GPT-Live delegating to cecwagent.
  *
  * Radio rows, not a toggle: the user is choosing between two named things and
  * the checked row tells them which one the next press starts. Rendered inside

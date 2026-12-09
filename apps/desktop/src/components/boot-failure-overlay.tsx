@@ -235,7 +235,7 @@ export function BootFailureOverlay() {
   // to the full Settings page (keeps the user on the recovery surface, no z-index
   // juggling, no second connection form to maintain).
   const [view, setView] = useState<RecoveryView>('recovery')
-  // A cecwhermes Cloud browser sign-in started from this card is pending.
+  // A cecwagent Cloud browser sign-in started from this card is pending.
   const [cloudBrowserPending, setCloudBrowserPending] = useState(false)
   // Dismissal hides the modal only. The latched boot error stays so recovery
   // can return, and a later clear or a different error shows the overlay again.
@@ -410,7 +410,7 @@ export function BootFailureOverlay() {
   }
 
   // Clear this gateway's stale auth first, then re-establish it through the
-  // connection's owning login flow. cecwhermes Cloud reuses its desktop session
+  // connection's owning login flow. cecwagent Cloud reuses its desktop session
   // (browser sign-in only when absent) and the per-agent token exchange;
   // generic remote gateways use native/embedded OAuth.
   // Reload after success so boot mints a fresh ticket against the new session.
@@ -514,7 +514,7 @@ export function BootFailureOverlay() {
     withProvider: copy.signInWithProvider
   })
 
-  // The electron boot path flags a cecwhermes Cloud backend-down (502/503/504) with
+  // The electron boot path flags a cecwagent Cloud backend-down (502/503/504) with
   // the structured isCloudBackendDown/statusCode it carries through boot
   // progress. When set, the recovery screen leads with the cloud-specific
   // guidance instead of the generic remote-failure copy (#85335).

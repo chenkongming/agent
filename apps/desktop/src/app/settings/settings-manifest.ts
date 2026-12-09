@@ -498,7 +498,7 @@ export const SETTINGS_MANIFEST = {
   },
   about: {
     updates: {
-      // A Webapp served by cecwhermes Cloud renders no Updates section.
+      // A Webapp served by cecwagent Cloud renders no Updates section.
       available: () => !servedByHermesCloud(),
       subpage: 'updates',
       keywords: ['update', 'auto update', 'download', 'release', 'version'],

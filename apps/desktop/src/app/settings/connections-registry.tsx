@@ -252,7 +252,7 @@ function ComposeCard({ dialogs, fields }: { dialogs: ReactNode; fields: ReactNod
 
 /**
  * The connections registry section of Settings → Gateways: manage the named
- * agent sources (local runtime + any number of remote gateways / cecwhermes Cloud
+ * agent sources (local runtime + any number of remote gateways / cecwagent Cloud
  * machines / SSH hosts). Storage-level management — the active/primary
  * switchover UX is the connection-mode controls above this section.
  */
@@ -572,7 +572,7 @@ export function ConnectionsRegistrySection({
 
   // Fan out `hermes update` to every eligible source; per-connection results
   // land as individual toasts so one dead box doesn't hide the others. Every
-  // listed machine updates and restarts, so ask first and name them; cecwhermes
+  // listed machine updates and restarts, so ask first and name them; cecwagent
   // Cloud updates its own agents and is skipped by the fan-out.
   const updateAll = useCallback(async () => {
     if (!bridge?.updateAll) {
@@ -583,7 +583,7 @@ export function ConnectionsRegistrySection({
     // led to when the dialog drew. A machine added meanwhile is not in the plan, and a listed id
     // pointed elsewhere meanwhile is refused, so nothing is updated without being named.
     const listed = registry?.connections ?? []
-    // A cecwhermes Cloud machine (by its machine link: an adopted `remote` row too) is updated by the platform.
+    // A cecwagent Cloud machine (by its machine link: an adopted `remote` row too) is updated by the platform.
     const targets = listed.filter(connection => connection.kind !== 'cloud' && !cloudMachineLink(connection))
 
     const confirmed = await confirm({

@@ -205,7 +205,7 @@ export async function dialRoute(
   }
 }
 
-/** The Hermes Cloud machine row a user's own open (*wake*) of *entry* dials, if it is one. */
+/** The cecwagent Cloud machine row a user's own open (*wake*) of *entry* dials, if it is one. */
 function wakingCloudRow(entry: Pick<Secondary, 'connectionId'>, wake: boolean) {
   const row = wake ? $connectionsRegistry.get()?.connections.find(conn => conn.id === entry.connectionId) : undefined
 

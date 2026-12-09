@@ -83,7 +83,7 @@ export function QuickEntryApp() {
 
     const offLateResult = api?.onLateResult(payload => {
       dispatch({
-        message: payload?.result?.message ?? 'cecwhermes could not deliver the prompt.',
+        message: payload?.result?.message ?? 'Cecwagent could not deliver the prompt.',
         ok: payload?.result?.ok === true,
         type: 'late-result'
       })
@@ -162,7 +162,7 @@ export function QuickEntryApp() {
                 dispatch({ type: 'dismiss' })
               }
             }}
-            placeholder={state.connected ? 'Ask cecwhermes…' : 'Not connected — open cecwhermes to reconnect'}
+            placeholder={state.connected ? 'Ask cecwagent…' : 'Not connected — open cecwagent to reconnect'}
             ref={inputRef}
             spellCheck={false}
             style={{

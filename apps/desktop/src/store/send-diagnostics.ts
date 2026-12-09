@@ -3,8 +3,8 @@
 // Flow: an error card (or any surface) calls requestSendDiagnostics() with
 // optional error context → the modal host renders the privacy notice → the
 // user explicitly clicks Upload → diagnostics.share_nous runs backend-side
-// (collect + force-redact + cecwhermes-S3 upload) → the modal shows the private
-// view link plus the support handoff (GitHub Issues · cecwhermes Cloud Support ·
+// (collect + force-redact + cecwagent-S3 upload) → the modal shows the private
+// view link plus the support handoff (GitHub Issues · cecwagent Cloud Support ·
 // Discord).
 //
 // Consent is per-upload and explicit — no "always allow", mirroring the CLI's
@@ -110,7 +110,7 @@ export async function confirmSendDiagnostics(): Promise<void> {
     const gateway = $gateway.get()
 
     if (!gateway) {
-      throw new Error('cecwhermes gateway unavailable')
+      throw new Error('cecwagent gateway unavailable')
     }
 
     const extraFiles = { ...(await collectLocalExtras()), ...current.extraFiles }

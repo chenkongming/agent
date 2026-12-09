@@ -11,8 +11,8 @@ import { createCloudMachinesClient } from '@/lib/cloud-machines-client'
 type Api = <T>(request: HermesApiRequest) => Promise<T>
 
 /**
- * cecwhermes Cloud for the Webapp. Native Desktop lists cloud agents through its own portal browser
- * session; a browser tab has none, so the gateway serving it asks cecwhermes Cloud with its own sign-in
+ * cecwagent Cloud for the Webapp. Native Desktop lists cloud agents through its own portal browser
+ * session; a browser tab has none, so the gateway serving it asks cecwagent Cloud with its own sign-in
  * (`GET /api/cloud/agents`). Signing in to one agent is the serving gateway's saved-connection
  * OAuth, the flow Settings ▸ Gateway already runs here. `machines` is the renderer's REST client
  * over the serving gateway, which holds the Nous accounts and saves their machines.
@@ -33,7 +33,7 @@ export function createBrowserCloudBridge({
   return {
     machines: createCloudMachinesClient({ api }),
     status,
-    // The install signs in to cecwhermes Cloud from Settings ▸ Providers; a browser tab cannot run it here.
+    // The install signs in to cecwagent Cloud from Settings ▸ Providers; a browser tab cannot run it here.
     login: async () => ({ ...(await status()), ok: false }),
     logout: async () => ({ ...(await status()), ok: false }),
     // No browser sign-in runs from a tab, so there is none to cancel or link to.
@@ -49,7 +49,7 @@ export function createBrowserCloudBridge({
         return { baseUrl: dashboardUrl, connected: false }
       }
 
-      const label = new URL(dashboardUrl).hostname.split('.')[0] || 'cecwhermes Cloud'
+      const label = new URL(dashboardUrl).hostname.split('.')[0] || 'cecwagent Cloud'
       const result = await signInSavedConnection(api, relays, dashboardUrl, { kind: 'cloud', label })
 
       return { baseUrl: dashboardUrl, connected: result.connected, connectionId: result.connectionId }

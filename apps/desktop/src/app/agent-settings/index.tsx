@@ -101,7 +101,7 @@ export function AgentSettingsView(props: AgentSettingsViewProps) {
 
       return true
     } catch (err) {
-      // A refused cecwhermes login reads as the sign-in prompt's own words, and offers that prompt.
+      // A refused cecwagent login reads as the sign-in prompt's own words, and offers that prompt.
       setError(offerCloudSignInRefusal(err)?.message ?? (err instanceof Error ? err.message : t.errors.genericFailure))
 
       return false
@@ -127,7 +127,7 @@ export function AgentSettingsView(props: AgentSettingsViewProps) {
           }
           className="mt-6"
           description={error ? <span role="alert">{error}</span> : c.openAgentDescription}
-          // Every machine's default agent is "cecwhermes": the machine badge says which one this is.
+          // Every machine's default agent is "cecwagent": the machine badge says which one this is.
           title={
             <span className="agent-management-gated-title">
               {label}
@@ -508,8 +508,8 @@ function MachineBadge({ children, connected, name }: MachineBadgeProps) {
 }
 
 /** The agent's machine: the roster's label (what the chat opener records) and the label the chat
- *  sidebar shows ("cecwhermes host"), never the raw serving address; plus the agent's own name as the
- *  Agents list shows it ("cecwhermes" for a default). */
+ *  sidebar shows ("cecwagent host"), never the raw serving address; plus the agent's own name as the
+ *  Agents list shows it ("cecwagent" for a default). */
 function useAgentMachine(owner: AgentRouteOwner) {
   const { t } = useI18n()
   const roster = useStore($fleetRoster)

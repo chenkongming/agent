@@ -606,11 +606,11 @@ function capabilitiesShellMeta({
   }
 
   return {
-    // cecwhermes Market's category page draws the HADESK-387 breadcrumb/H1 itself, like Connections'
+    // cecwagent Market's category page draws the HADESK-387 breadcrumb/H1 itself, like Connections'
     // category page; the shell hides its header and tabs while it is open.
     hideHeader: catalogDrilldown,
     pageDescription: presentation.pageTitle && !catalogDrilldown ? description : undefined,
-    pageTitle: presentation.pageTitle && !catalogDrilldown ? 'cecwhermes Market' : undefined,
+    pageTitle: presentation.pageTitle && !catalogDrilldown ? 'cecwagent Market' : undefined,
     tabs
   }
 }

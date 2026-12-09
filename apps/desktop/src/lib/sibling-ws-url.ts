@@ -55,7 +55,7 @@ export async function resolveSiblingWsUrl(
   const desktop = window.hermesDesktop
 
   if (!desktop?.getConnection) {
-    throw new Error('cecwhermes Desktop connection bridge unavailable')
+    throw new Error('cecwagent Desktop connection bridge unavailable')
   }
 
   const connectionId = route.connectionId?.trim() || null

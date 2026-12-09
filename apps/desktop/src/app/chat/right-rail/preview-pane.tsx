@@ -223,7 +223,7 @@ function isModuleMimeError(message: string): boolean {
  */
 const PREVIEW_PRINT_GUARD_SCRIPT =
   '(function(){if(window.__hermesPrintGuard)return;window.__hermesPrintGuard=true;' +
-  'window.print=function(){console.warn("[cecwhermes] Printing is disabled in the in-app preview. ' +
+  'window.print=function(){console.warn("[cecwagent] Printing is disabled in the in-app preview. ' +
   'Open the page in your browser to print.");};})()'
 
 export function PreviewLoadError({
@@ -766,7 +766,7 @@ export function PreviewPane({
 
     // Auto-open the preview console so the user can see progress events
     // streaming back from the background agent. Without this, clicking
-    // "Ask cecwhermes to restart the server" looked like it did nothing —
+    // "Ask cecwagent to restart the server" looked like it did nothing —
     // the work was happening, but in a collapsed pane.
     consoleState.setOpen(true)
 

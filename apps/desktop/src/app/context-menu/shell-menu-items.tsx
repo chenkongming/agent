@@ -136,7 +136,7 @@ function shellSections(
     onSelect: () => navigateToWorkspacePage(navigate, SETTINGS_ROUTE)
   })
 
-  // A Webapp served by cecwhermes Cloud has nothing to update. Desktop connected to Cloud keeps
+  // A Webapp served by cecwagent Cloud has nothing to update. Desktop connected to Cloud keeps
   // the row: it updates this machine's app and skips the agent.
   const updateHidden = cloudOwnsUpdates('client')
 

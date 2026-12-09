@@ -221,7 +221,7 @@ export function createBrowserSavedConnections({
     const pending = api<DesktopConnectionsRegistry | null>({ path: ROUTE })
       .then(read => {
         if (!Array.isArray(read?.connections)) {
-          throw new Error('cecwhermes did not return the saved connections')
+          throw new Error('Cecwagent did not return the saved connections')
         }
 
         return publish(read)
@@ -269,7 +269,7 @@ export function createBrowserSavedConnections({
     const ticket = String(minted?.ticket || '').trim()
 
     if (!ticket) {
-      throw new Error('cecwhermes did not return a relay ticket')
+      throw new Error('Cecwagent did not return a relay ticket')
     }
 
     const url = new URL(websocketUrl(relayed.basePath, path, {}, profile))
@@ -339,7 +339,7 @@ export function createBrowserSavedConnections({
   const serves = (connectionId: string, profile?: null | string) =>
     !profile?.trim() || (served.get(servedKey(connectionId))?.serves(profile) ?? true)
 
-  // `background`: the roster's poll, which must not wake a sleeping Hermes Cloud machine.
+  // `background`: the roster's poll, which must not wake a sleeping cecwagent Cloud machine.
   const installedProfiles = async (connectionId: string, timeoutMs: number, background = false) => {
     const result = await browserApi<{ profiles?: { name?: string }[] }>(bootstrapFor(connectionId), {
       path: '/api/profiles',

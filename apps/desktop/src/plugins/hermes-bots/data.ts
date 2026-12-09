@@ -1385,7 +1385,7 @@ export function claimDefaultHandles<T extends Partial<RosterRow>>(rows: T[]): T[
  *  display name (`hermes profile rename`) and the Bot Mode title. Free text
  *  reduces to the mention charset two ways: slugified ("Research Buddy" →
  *  research-buddy, the form autocomplete inserts) and collapsed
- *  (researchbuddy). Reserved tokens are dropped so a bot renamed "cecwhermes"
+ *  (researchbuddy). Reserved tokens are dropped so a bot renamed "cecwagent"
  *  can never hijack the primary profile's @hermes alias. */
 export function mentionNameForms(value: null | string | undefined): string[] {
   const name = String(value || '')
@@ -1402,7 +1402,7 @@ export function mentionNameForms(value: null | string | undefined): string[] {
   return [...new Set([slug, collapsed])].filter(
     form =>
       /^[a-z0-9][a-z0-9_-]*$/.test(form) &&
-      !['all', 'everyone', 'user', 'default', 'hermes', 'cecwhermes'].includes(form)
+      !['all', 'everyone', 'user', 'default', 'hermes', 'cecwagent'].includes(form)
   )
 }
 
@@ -1505,7 +1505,7 @@ export function newBotChat(bot: RosterRow) {
     host.notify?.({
       kind: 'error',
       message:
-        getPluginCtx()?.i18n?.t('bot.openAnotherChatUnsupported') ?? 'Update cecwhermes Desktop to open another bot chat.'
+        getPluginCtx()?.i18n?.t('bot.openAnotherChatUnsupported') ?? 'Update cecwagent Desktop to open another bot chat.'
     })
 
     return
@@ -1517,7 +1517,7 @@ export function newBotChat(bot: RosterRow) {
     host.notify?.({
       kind: 'error',
       message:
-        getPluginCtx()?.i18n?.t('bot.openAnotherChatUnsupported') ?? 'Update cecwhermes Desktop to open another bot chat.'
+        getPluginCtx()?.i18n?.t('bot.openAnotherChatUnsupported') ?? 'Update cecwagent Desktop to open another bot chat.'
     })
 
     return

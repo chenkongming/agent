@@ -15,7 +15,7 @@ export interface BrowserBootstrap {
   token: string
 }
 
-const SESSION_HEADER = 'X-cecwhermes-Session-Token'
+const SESSION_HEADER = 'X-cecwagent-Session-Token'
 const DEFAULT_TIMEOUT_MS = 30_000
 // Exceeds Cloud's 15s webappWakeBudget so waking instances are not aborted early.
 export const GATEWAY_TICKET_MINT_TIMEOUT_MS = 20_000
@@ -36,8 +36,8 @@ export class BrowserApiError extends Error {
 }
 
 /**
- * The serving gateway's relay refused a cecwhermes Cloud machine because this cecwhermes's cecwhermes login
- * cannot open it (409 `cloud_signin_required`): only a new cecwhermes sign-in helps. Still an HTTP error
+ * The serving gateway's relay refused a cecwagent Cloud machine because this cecwagent's cecwagent login
+ * cannot open it (409 `cloud_signin_required`): only a new cecwagent sign-in helps. Still an HTTP error
  * (callers that read a 409 keep reading it), worded for its cause instead of the raw body.
  */
 export class CloudSignInRequiredError extends BrowserApiError {
@@ -94,7 +94,7 @@ function cloudSignInRefusal(response: Response, text: string, announce: boolean)
 }
 
 /**
- * The relayed Cloud machines whose cecwhermes login the serving gateway's relay refused, by the relay's
+ * The relayed Cloud machines whose cecwagent login the serving gateway's relay refused, by the relay's
  * base path. A background read (`passive`: the roster and Bots polls) of one is answered from its
  * refusal and never sent, so an open tab does not keep asking for a machine only a sign-in can open;
  * a request the user makes still goes, and the first one that gets through lifts the park.
@@ -111,7 +111,7 @@ export function forgetParkedSignIn(basePath: string): void {
 const typedIpcRefusals = new WeakMap<object, CloudSignInRequiredError>()
 
 /**
- * The one reader of a refused cecwhermes login, for both shells: the typed error itself (the Webapp's
+ * The one reader of a refused cecwagent login, for both shells: the typed error itself (the Webapp's
  * relay refusal), or Desktop main's structured IPC rejection (`@hermes/shared` cloud-signin-ipc).
  * Never text: a remote's error message or body that mentions the marker stays an ordinary error.
  */
@@ -268,11 +268,11 @@ export function endpointUrl(path: string, basePath: string, profile?: null | str
   const url = new URL(`${normalizedBase}${suffix}`, window.location.origin)
 
   if (url.origin !== window.location.origin) {
-    throw new Error('cecwhermes API paths must remain on the Webapp origin')
+    throw new Error('cecwagent API paths must remain on the Webapp origin')
   }
 
   if (normalizedBase && url.pathname !== normalizedBase && !url.pathname.startsWith(`${normalizedBase}/`)) {
-    throw new Error('cecwhermes API paths must remain inside the configured base path')
+    throw new Error('cecwagent API paths must remain inside the configured base path')
   }
 
   if (profile && !url.searchParams.has('profile')) {
@@ -489,22 +489,22 @@ export async function browserFetchBlob(bootstrap: BrowserBootstrap, request: Bro
   return (await browserFetchBlobResponse(bootstrap, request)).blob
 }
 
-/** An automatic dial refused because its cecwhermes Cloud machine sleeps: nothing was sent, so it was
+/** An automatic dial refused because its cecwagent Cloud machine sleeps: nothing was sent, so it was
  *  not woken. The dial parks until the user's own open, which wakes it. */
 export class CloudMachineAsleepError extends Error {
   constructor(
     readonly connectionId: string,
     label: string
   ) {
-    super(`The cecwhermes Cloud machine "${label}" is asleep; open it to wake it.`)
+    super(`The cecwagent Cloud machine "${label}" is asleep; open it to wake it.`)
     this.name = 'CloudMachineAsleepError'
   }
 }
 
 /** Marks a background read; the relay answers `machine_asleep` instead of waking a sleeping machine. */
-export const BACKGROUND_HEADER = 'X-cecwhermes-Background'
+export const BACKGROUND_HEADER = 'X-cecwagent-Background'
 
-/** The relay's answer to a background read of a sleeping cecwhermes Cloud machine (nothing was sent). */
+/** The relay's answer to a background read of a sleeping cecwagent Cloud machine (nothing was sent). */
 export function isMachineAsleep(error: unknown): boolean {
   if (!(error instanceof BrowserApiError) || error.status !== 409) {
     return false
@@ -540,7 +540,7 @@ export async function browserApi<T>(
   }
 
   // A background read (no user asked for it): the serving gateway's relay does not wake a sleeping
-  // cecwhermes Cloud machine for it (`webapp_relay_proxy.BACKGROUND_HEADER`).
+  // cecwagent Cloud machine for it (`webapp_relay_proxy.BACKGROUND_HEADER`).
   if (request.passive) {
     const parked = parkedSignIns.get(bootstrap.basePath)
 
@@ -580,7 +580,7 @@ export async function browserApi<T>(
   }
 
   if (/^\s*<(?:!doctype|html)/i.test(text)) {
-    throw new Error(`cecwhermes API returned HTML for ${request.path}`)
+    throw new Error(`cecwagent API returned HTML for ${request.path}`)
   }
 
   return JSON.parse(text) as T
@@ -626,7 +626,7 @@ export async function fileEndpointUrl(
     const ticket = String(result?.ticket || '')
 
     if (!ticket) {
-      throw new Error('cecwhermes did not return a file ticket')
+      throw new Error('Cecwagent did not return a file ticket')
     }
     url.searchParams.set('ticket', ticket)
   }
@@ -682,7 +682,7 @@ export async function ticketedWebsocketUrl(
   const ticket = String(result?.ticket || '').trim()
 
   if (!ticket) {
-    throw new Error(`cecwhermes did not return a ticket for ${path}`)
+    throw new Error(`Cecwagent did not return a ticket for ${path}`)
   }
 
   if (!gateway) {

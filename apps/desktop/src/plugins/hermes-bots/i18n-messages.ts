@@ -349,7 +349,7 @@ export type BotsMessages = {
     portalNotInstalled: string
     portalUnsupported: string
     portalUnavailable: string
-    /** Managed runtimes (cecwhermes Cloud): updates are the platform's job, not the user's. */
+    /** Managed runtimes (cecwagent Cloud): updates are the platform's job, not the user's. */
     portalUnavailableManaged: string
     managedNotIncludedTitle: string
     managedNotIncludedBody: string

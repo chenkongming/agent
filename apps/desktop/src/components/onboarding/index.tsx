@@ -90,7 +90,7 @@ export interface ApiKeyOption {
 }
 
 // Curated order mirrors CANONICAL_PROVIDERS: Fireworks sits #2 overall (after
-// cecwhermes Cloud OAuth), ahead of OpenRouter and the rest of the key catalog.
+// cecwagent Cloud OAuth), ahead of OpenRouter and the rest of the key catalog.
 const API_KEY_OPTIONS: ApiKeyOption[] = [
   {
     id: 'fireworks',
@@ -593,11 +593,11 @@ function Header({ page }: { page: boolean }) {
 
 export const FEATURED_ID = 'nous'
 
-// Brand build (cecwhermes): the upstream Nous account entry is hidden across
+// Brand build (cecwagent): the upstream Nous account entry is hidden across
 // onboarding and provider settings. Flip to false to restore the upstream picker.
 export const HIDE_NOUS_PORTAL = true
 
-// Stand-in for the cecwhermes row when the OAuth provider list could not be read
+// Stand-in for the cecwagent row when the OAuth provider list could not be read
 // (it failed or came back empty, which drops the picker onto the key form).
 // Starting sign-in only needs the id; the backend's start reply decides the flow.
 const NOUS_FALLBACK: OAuthProvider = {
@@ -605,7 +605,7 @@ const NOUS_FALLBACK: OAuthProvider = {
   docs_url: 'https://portal.nousresearch.com',
   flow: 'device_code',
   id: FEATURED_ID,
-  name: 'cecwhermes Cloud',
+  name: 'cecwagent Cloud',
   status: { logged_in: false }
 }
 
@@ -643,8 +643,8 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
   }
 
   const ordered = useMemo(() => (providers ? sortProviders(providers) : []), [providers])
-  // `hasOauth` reflects the real provider list. Filtering cecwhermes out here would
-  // turn a cecwhermes-only list into "no providers" and wrongly drop the user onto
+  // `hasOauth` reflects the real provider list. Filtering cecwagent out here would
+  // turn a cecwagent-only list into "no providers" and wrongly drop the user onto
   // the key form (hiding the local-models path). It is excluded at render time.
   const hasOauth = ordered.length > 0
   const apiKeyOptions = useApiKeyCatalog(ctx.scope)
@@ -675,11 +675,11 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
   }
 
   const nous = HIDE_NOUS_PORTAL ? null : (ordered.find(p => p.id === FEATURED_ID) ?? null)
-  // Keep cecwhermes out of the rendered list in the brand build. In the upstream
+  // Keep cecwagent out of the rendered list in the brand build. In the upstream
   // flow it is lifted out of `rest` only while it anchors the featured row.
   const rest = nous || HIDE_NOUS_PORTAL ? ordered.filter(p => p.id !== FEATURED_ID) : ordered
   // Collapse the secondary providers behind a disclosure whenever the featured
-  // cecwhermes row is present to anchor the choice — otherwise show the full list.
+  // cecwagent row is present to anchor the choice — otherwise show the full list.
   // The Fireworks/OpenRouter key rows always live behind the disclosure, so the
   // toggle is warranted even when there are no other OAuth providers.
   const collapsible = Boolean(nous)
@@ -709,7 +709,7 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
         {showRest ? (
           <>
             {/* Fireworks leads the expanded list, matching CANONICAL_PROVIDERS
-                (cecwhermes → Fireworks), but stays hidden until the user opens it. */}
+                (cecwagent → Fireworks), but stays hidden until the user opens it. */}
             <FireworksProviderRow onClick={() => openKeyForm('FIREWORKS_API_KEY')} />
             {rest.map(p => (
               <ProviderRow key={p.id} onSelect={select} provider={p} />
@@ -743,7 +743,7 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
   )
 }
 
-// The API-key step of the picker. cecwhermes stays reachable from it, including when
+// The API-key step of the picker. cecwagent stays reachable from it, including when
 // the provider list failed to load and there is no picker to go back to; the
 // custom-endpoint form (localEndpoint) is a deliberate destination and skips it.
 function KeyFormStep({

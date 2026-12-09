@@ -171,7 +171,7 @@ function buildBackendVersionItem({
   waitingCount,
   waitingForIdle
 }: BackendVersionItemInput): StatusbarItem | null {
-  // cecwhermes Cloud updates its agents itself: no backend pill, as outside remote mode.
+  // cecwagent Cloud updates its agents itself: no backend pill, as outside remote mode.
   if (connectionMode !== 'remote' || cloudOwnsBackend) {
     return null
   }
@@ -547,7 +547,7 @@ export function useStatusbarItems({
       version: desktopVersion?.appVersion
     })
 
-    // A Webapp served by cecwhermes Cloud: Cloud updates it, so there is no version/update pill to open.
+    // A Webapp served by cecwagent Cloud: Cloud updates it, so there is no version/update pill to open.
     return versionItem('client', status, applying, copy.toggleVersion, cloudOwnsUpdates.client)
   }, [
     cloudOwnsUpdates.client,

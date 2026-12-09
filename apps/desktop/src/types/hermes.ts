@@ -77,13 +77,13 @@ export interface ElevenLabsVoicesResponse {
 
 export interface OAuthProviderStatus {
   account_email?: null | string
-  /** cecwhermes only: the tier name the token resolves to, when the backend knows
+  /** cecwagent only: the tier name the token resolves to, when the backend knows
    *  one. Null for a free-tier identity and for older backends. */
   account_tier?: null | string
   email?: null | string
   error?: string
   expires_at?: null | string
-  /** cecwhermes only: true when the stored token belongs to a free-tier identity
+  /** cecwagent only: true when the stored token belongs to a free-tier identity
    *  rather than a signed-in account. `logged_in` stays true either way — a
    *  token exists — so this is the only way to tell the two apart. */
   free_tier?: boolean
@@ -115,7 +115,7 @@ export interface OAuthProvider {
   disconnect_confirm?: string
   disconnect_label?: string
   /** Shell command that clears an external provider's credentials, run in the
-   *  embedded terminal. Null when cecwhermes doesn't know how to remove it. */
+   *  embedded terminal. Null when cecwagent doesn't know how to remove it. */
   disconnect_command?: null | string
   disconnect_hint?: null | string
   disconnectable?: boolean
@@ -168,7 +168,7 @@ export interface OAuthPollResponse {
   account_email?: null | string
   error_message?: null | string
   expires_at?: null | number
-  /** Approved cecwhermes sign-ins only: the free tier's handoff the sign-in ran
+  /** Approved cecwagent sign-ins only: the free tier's handoff the sign-in ran
    *  (what moved, what to reconnect). Null when it replaced no free tier. */
   handoff_status?: AppHandoffStatus | null
   /** Approved sign-ins only: the default model the backend settled on. Null
@@ -179,10 +179,10 @@ export interface OAuthPollResponse {
    *  the account service's `anon_*` verdicts (status `error`). `error_message`
    *  carries the matching user-facing text. */
   reason?: null | string
-  /** Failed cecwhermes sign-ins: the seconds the account service asked the client
+  /** Failed cecwagent sign-ins: the seconds the account service asked the client
    *  to wait before trying again (0 or absent when none). */
   retry_after?: null | number
-  /** Failed cecwhermes sign-ins: whether a later attempt can succeed. */
+  /** Failed cecwagent sign-ins: whether a later attempt can succeed. */
   retryable?: boolean | null
   session_id: string
   status: 'approved' | 'denied' | 'error' | 'expired' | 'pending'
@@ -212,7 +212,7 @@ export interface FreeTierStatus {
   available: boolean
   enabled: boolean
   has_guest: boolean
-  /** Display name for the route, e.g. "cecwhermes · free tier". */
+  /** Display name for the route, e.g. "cecwagent · free tier". */
   label: string
   model: string
   /** True until the one-time introduction has been acknowledged. */
@@ -425,7 +425,7 @@ export interface RelayLinkedAccount {
 }
 
 export interface RelayLinksResponse {
-  /** "portal" when the cecwhermes Cloud access setting governs this agent: links are made there. */
+  /** "portal" when the cecwagent Cloud access setting governs this agent: links are made there. */
   managed_by?: 'connector' | 'portal'
   portal_url?: string
   platforms: { accounts: RelayLinkedAccount[]; bot_url: null | string; platform: string }[]
@@ -505,7 +505,7 @@ export interface MessagingPlatformTestResponse {
 }
 
 // -- Telegram QR onboarding ---------------------------------------------------
-// The cecwhermes pairing service mints a bot on the user's behalf: the desktop shows
+// The cecwagent pairing service mints a bot on the user's behalf: the desktop shows
 // a QR/deep link, Telegram confirms, the backend receives the token and writes
 // it (plus the allowlist) into the target profile's .env, then restarts the
 // gateway best-effort.
@@ -1173,7 +1173,7 @@ export interface ProfileSetupCommand {
 
 // The desktop appearance/interface overlay bundled into a profile export as
 // `desktop.json`. Everything optional — an archive exported by an older (or
-// non-desktop) cecwhermes simply carries none of it. See store/profile-share.ts.
+// non-desktop) cecwagent simply carries none of it. See store/profile-share.ts.
 export interface ProfileDesktopOverlay {
   /** Overlay schema version (1). */
   version?: number
@@ -1236,7 +1236,7 @@ export interface SkillInfo {
   name: string
   /** Total observed activity (use + view + patch). Absent on older backends. */
   usage?: number
-  /** 'agent' = learned/local (editable), 'bundled' = ships with cecwhermes, 'hub' = installed,
+  /** 'agent' = learned/local (editable), 'bundled' = ships with cecwagent, 'hub' = installed,
    * 'external' = mounted from skills.external_dirs (externally authored, still editable). */
   provenance?: 'agent' | 'bundled' | 'external' | 'hub'
   /** User lock: the AGENT may not change this skill (the user still can). Absent on older backends. */
@@ -1244,7 +1244,7 @@ export interface SkillInfo {
 }
 
 /** One entry of the built-in optional-skills catalog (optional-skills/ in the
- *  repo) — official skills that ship with cecwhermes but install on demand. */
+ *  repo) — official skills that ship with cecwagent but install on demand. */
 export interface OfficialSkillInfo {
   category: string
   description: string
@@ -1285,7 +1285,7 @@ export interface ToolProvider {
   /** True when this is the provider currently written to config (mirrors the
    *  CLI `hermes tools` active-provider detection). */
   is_active: boolean
-  /** Honest readiness computed server-side (keys ∧ cecwhermes entitlement ∧
+  /** Honest readiness computed server-side (keys ∧ cecwagent entitlement ∧
    *  post-setup install state). Optional for older backends. */
   status?: ToolProviderStatus
   /** Web toolset only: the backend key written to web.*backend config
@@ -1299,8 +1299,8 @@ export interface ToolProvider {
   /** Web toolset only: capabilities this backend can serve. Search-only
    *  providers (ddgs, brave-free) report ['search']. */
   capabilities?: WebCapability[]
-  /** Set on the "cecwhermes Subscription" rows (e.g. 'web'): served through the
-   *  cecwhermes Tool Gateway rather than the user's own key. */
+  /** Set on the "cecwagent Subscription" rows (e.g. 'web'): served through the
+   *  cecwagent Tool Gateway rather than the user's own key. */
   managed_nous_feature?: null | string
 }
 
@@ -1319,7 +1319,7 @@ export interface ToolsetConfig {
   active_search_backend?: string | null
   /** Web toolset only: backend the web_extract tool resolves to right now. */
   active_extract_backend?: string | null
-  /** Web toolset only: web_search / web_extract currently go through the cecwhermes
+  /** Web toolset only: web_search / web_extract currently go through the cecwagent
    *  Tool Gateway (billed to the subscription) instead of the user's own key. */
   search_via_nous?: boolean
   extract_via_nous?: boolean
@@ -1374,7 +1374,7 @@ export interface ToolsetModelsResponse {
  *  cua-driver runs on macOS, Windows, and Linux. `ready` is the single OS-aware
  *  readiness signal: on macOS both TCC grants (Accessibility + Screen
  *  Recording, which attach to cua-driver's own `com.trycua.driver` identity,
- *  not cecwhermes); elsewhere, driver health from `cua-driver doctor`. `null`
+ *  not cecwagent); elsewhere, driver health from `cua-driver doctor`. `null`
  *  means unknown (binary missing / probe failed). */
 export interface ComputerUsePermissionSource {
   attribution?: string
@@ -1490,7 +1490,7 @@ export interface StatusResponse {
   gateway_updated_at: string | null
   hermes_home: string
   latest_config_version: number
-  /** Whether `browser.use_real_profile` can work on the machine running Hermes (a supported default
+  /** Whether `browser.use_real_profile` can work on the machine running cecwagent (a supported default
    *  Chromium is installed there). Signed-in callers only; absent on an older backend. */
   real_browser_profile?: boolean
   /** Why `real_browser_profile` is false: no supported default Chromium, or one that has never been
@@ -1947,8 +1947,8 @@ export interface DebugShareResponse {
 export interface ModelAssignmentResponse {
   /** Persisted endpoint URL for custom/local providers (echoed back). */
   base_url?: string
-  /** Toolset keys auto-routed through the cecwhermes Tool Gateway as a result of
-   *  switching the main provider to cecwhermes. Empty unless provider === 'nous'
+  /** Toolset keys auto-routed through the cecwagent Tool Gateway as a result of
+   *  switching the main provider to cecwagent. Empty unless provider === 'nous'
    *  and the user is a paid subscriber with unconfigured tools. */
   gateway_tools?: string[]
   confirm_message?: string

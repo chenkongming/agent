@@ -1,5 +1,5 @@
 /**
- * The rename splash ("cecwhermes got a new look"): shown once to someone who used cecwhermes before the
+ * The rename splash ("cecwagent got a new look"): shown once to someone who used cecwagent before the
  * redesign, reopened from the notifications tray at will.
  *
  * - Shown: the first time the existing-user verdict is `existing` and the guidance ledger has no

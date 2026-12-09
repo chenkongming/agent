@@ -1,6 +1,6 @@
 /**
- * The first-time splash ("Welcome to cecwhermes", Figma Onboarding 18695:17147): shown once to someone new
- * to cecwhermes, reopened from the notifications tray ("Meet cecwhermes") at will.
+ * The first-time splash ("Welcome to cecwagent", Figma Onboarding 18695:17147): shown once to someone new
+ * to cecwagent, reopened from the notifications tray ("Meet cecwagent") at will.
  *
  * - Newcomer: the existing-user verdict said `fresh` on its first settled look. That look is
  *   recorded once by the rename splash (`renameSplash: not_applicable`), so someone who was new

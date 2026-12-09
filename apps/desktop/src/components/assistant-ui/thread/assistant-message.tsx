@@ -944,14 +944,14 @@ const withHaptic = (fn: () => void) => () => {
   fn()
 }
 
-// The profile whose cecwhermes home this chat runs in (a Bot chat owns its own).
+// The profile whose cecwagent home this chat runs in (a Bot chat owns its own).
 function useOwnerProfile(): string | null | undefined {
   const gatewayProfile = useStore($activeGatewayProfile)
 
   return useComposerScope().profile || gatewayProfile
 }
 
-// Open a folder under the profile's cecwhermes home in the OS file manager (via its logs root).
+// Open a folder under the profile's cecwagent home in the OS file manager (via its logs root).
 async function openProfileDir(
   profile: string | null | undefined,
   resolve: (logsRoot: string) => string,
@@ -1056,7 +1056,7 @@ const ErrorDetailsBlock: FC<{ errorText: string; hidden: boolean; id: string; su
 
   return (
     <div className="aui-error-details" data-slot="aui_error-details" hidden={hidden} id={id}>
-      {/* cecwhermes DS Copy (portal /ds/components/copy, CommandBlock): the raw error on
+      {/* cecwagent DS Copy (portal /ds/components/copy, CommandBlock): the raw error on
           the dark code slab with the copy glyph at its end. */}
       {errorText && (
         <div className="aui-error-details-slab">
@@ -1133,8 +1133,8 @@ const textButton = (className: string, onClick: () => void, label: ReactNode) =>
 )
 
 // Out of credits runs the same recovery as the banner and toast: the failing provider's own
-// billing page (cecwhermes → Settings → Billing). A plan limit is cecwhermes billing. Without this chat's
-// billing descriptor cecwhermes doesn't know where a third-party provider bills, so no button.
+// billing page (cecwagent → Settings → Billing). A plan limit is cecwagent billing. Without this chat's
+// billing descriptor cecwagent doesn't know where a third-party provider bills, so no button.
 const sameProvider = (a?: string | null, b?: string | null) =>
   Boolean(a && b && a.trim().toLowerCase() === b.trim().toLowerCase())
 
@@ -1291,7 +1291,7 @@ const ErrorActionControl: FC<{
   const link = variant === 'link'
 
   return ERROR_ACTION_RENDERERS[action]({
-    // cecwhermes DS Button (portal /ds/components/button): the one action is `secondary`,
+    // cecwagent DS Button (portal /ds/components/button): the one action is `secondary`,
     // the optional second one is `ghost`.
     className: link ? 'aui-error-btn aui-error-btn-ghost' : 'aui-error-btn aui-error-btn-secondary',
     copy: t.assistant.thread,

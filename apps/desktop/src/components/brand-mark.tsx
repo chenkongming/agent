@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-/** Square monogram for cecwhermes: a warm field, an open ring, and a small block. */
+/** Square monogram for cecwagent: a warm field, an open ring, and a small block. */
 export function BrandMark({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span

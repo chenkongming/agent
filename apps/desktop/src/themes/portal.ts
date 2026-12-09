@@ -5,8 +5,8 @@ import type { DesktopTheme } from './types'
 // Dark mode's primary is the lighter blue that reads as text on the navy canvas.
 export const portalTheme: DesktopTheme = {
   name: 'portal',
-  label: 'cecwhermes',
-  description: 'Warm paper and copper, the cecwhermes desktop surfaces',
+  label: 'cecwagent',
+  description: 'Warm paper and copper, the cecwagent desktop surfaces',
   colors: {
     background: '#f4efe6',
     foreground: '#241c16',

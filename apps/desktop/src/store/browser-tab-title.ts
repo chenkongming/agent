@@ -5,7 +5,7 @@
  * user is in another tab or app, so the title carries the same signals the
  * sidebar dots and titlebar badge do, ahead of the focused session's name:
  *
- *   (2) ⚠ Fix the flaky test · cecwhermes
+ *   (2) ⚠ Fix the flaky test · cecwagent
  *
  * a count of unread finished sessions, then one mark — `⚠` when anything is
  * blocked on the user, else `●` while a turn runs — then the session.

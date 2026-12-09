@@ -129,7 +129,7 @@ function bridge() {
   const desktop = window.hermesDesktop
 
   if (!desktop) {
-    throw new Error('cecwhermes Desktop bridge is unavailable')
+    throw new Error('cecwagent Desktop bridge is unavailable')
   }
 
   return desktop

@@ -70,7 +70,7 @@ function UnavailableNote({ copy }: { copy: Copy }) {
   return <p className="mt-2 text-xs text-muted-foreground">{copy.unavailableHere}</p>
 }
 
-/** `hermes backup` of the whole cecwhermes home, saved to a file the user picks. Off, with the reason,
+/** `hermes backup` of the whole cecwagent home, saved to a file the user picks. Off, with the reason,
  *  where the backend has no config.yaml to copy (`unavailable`). */
 function BackupCard({
   copy,
@@ -120,7 +120,7 @@ function BackupCard({
   )
 }
 
-/** cecwhermes sign-in and agent discovery, with the team picker a multi-team account needs. */
+/** cecwagent sign-in and agent discovery, with the team picker a multi-team account needs. */
 function useCloudAgents(onSignedOut: () => void, onError: (message: string, retry: () => void) => void) {
   const [agents, setAgents] = useState<DesktopCloudAgent[] | null>(null)
   const [org, setOrg] = useState<string | undefined>()

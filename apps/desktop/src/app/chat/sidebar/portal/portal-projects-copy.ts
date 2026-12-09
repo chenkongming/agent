@@ -69,14 +69,14 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     creating: 'Creating…',
     createAndMove: 'Create and move',
     createProject: 'Create project',
-    importPrompt: count => `Sync ${count} local project filing${count === 1 ? '' : 's'} to this cecwhermes?`,
+    importPrompt: count => `Sync ${count} local project filing${count === 1 ? '' : 's'} to this cecwagent?`,
     importSync: 'Sync',
     importSyncing: 'Syncing…',
     importDismiss: 'Dismiss',
     importRetry: count => `Sync ${count} local project filing${count === 1 ? '' : 's'}…`,
     importPartial: (imported, failed) =>
       `Synced ${imported} chat${imported === 1 ? '' : 's'}; ${failed} failed and can be retried.`,
-    importDone: count => `Synced ${count} local project filing${count === 1 ? '' : 's'} to this cecwhermes.`,
+    importDone: count => `Synced ${count} local project filing${count === 1 ? '' : 's'} to this cecwagent.`,
     importNothing: 'All local project filings were already synced or no longer apply.'
   },
   fr: {
@@ -108,14 +108,14 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     createAndMove: 'Créer et déplacer',
     createProject: 'Créer le projet',
     importPrompt: count =>
-      `Synchroniser avec ce cecwhermes ${count} discussion${count > 1 ? 's' : ''} classée${count > 1 ? 's' : ''} localement ?`,
+      `Synchroniser avec ce cecwagent ${count} discussion${count > 1 ? 's' : ''} classée${count > 1 ? 's' : ''} localement ?`,
     importSync: 'Synchroniser',
     importSyncing: 'Synchronisation…',
     importDismiss: 'Ignorer',
     importRetry: count =>
       `Synchroniser ${count} discussion${count > 1 ? 's' : ''} classée${count > 1 ? 's' : ''} localement…`,
     importPartial: (imported, failed) => `Discussions synchronisées : ${imported} ; échecs à réessayer : ${failed}.`,
-    importDone: count => `Classements locaux synchronisés avec ce cecwhermes : ${count}.`,
+    importDone: count => `Classements locaux synchronisés avec ce cecwagent : ${count}.`,
     importNothing: 'Tous les classements locaux sont déjà synchronisés ou ne s’appliquent plus.'
   },
   de: {
@@ -146,14 +146,14 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     creating: 'Wird erstellt…',
     createAndMove: 'Erstellen & verschieben',
     createProject: 'Projekt erstellen',
-    importPrompt: count => `Lokale Projektzuordnungen von Chats mit diesem cecwhermes synchronisieren (${count})?`,
+    importPrompt: count => `Lokale Projektzuordnungen von Chats mit diesem cecwagent synchronisieren (${count})?`,
     importSync: 'Synchronisieren',
     importSyncing: 'Wird synchronisiert…',
     importDismiss: 'Ausblenden',
     importRetry: count => `Lokale Projektzuordnungen synchronisieren (${count})…`,
     importPartial: (imported, failed) =>
       `Synchronisierte Chats: ${imported}; fehlgeschlagen (erneut versuchbar): ${failed}.`,
-    importDone: count => `Lokale Projektzuordnungen mit diesem cecwhermes synchronisiert: ${count}.`,
+    importDone: count => `Lokale Projektzuordnungen mit diesem cecwagent synchronisiert: ${count}.`,
     importNothing: 'Alle lokalen Projektzuordnungen sind bereits synchronisiert oder gelten nicht mehr.'
   },
   es: {
@@ -184,14 +184,14 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     creating: 'Creando…',
     createAndMove: 'Crear y mover',
     createProject: 'Crear proyecto',
-    importPrompt: count => `¿Sincronizar con este cecwhermes las asignaciones locales de chats a proyectos (${count})?`,
+    importPrompt: count => `¿Sincronizar con este cecwagent las asignaciones locales de chats a proyectos (${count})?`,
     importSync: 'Sincronizar',
     importSyncing: 'Sincronizando…',
     importDismiss: 'Descartar',
     importRetry: count => `Sincronizar asignaciones locales a proyectos (${count})…`,
     importPartial: (imported, failed) =>
       `Chats sincronizados: ${imported}; con error (se pueden reintentar): ${failed}.`,
-    importDone: count => `Asignaciones locales sincronizadas con este cecwhermes: ${count}.`,
+    importDone: count => `Asignaciones locales sincronizadas con este cecwagent: ${count}.`,
     importNothing: 'Todas las asignaciones locales a proyectos ya estaban sincronizadas o ya no aplican.'
   },
   ja: {
@@ -222,14 +222,14 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     creating: '作成中…',
     createAndMove: '作成して移動',
     createProject: 'プロジェクトを作成',
-    importPrompt: count => `ローカルでプロジェクトに整理したチャット ${count} 件をこの cecwhermes に同期しますか？`,
+    importPrompt: count => `ローカルでプロジェクトに整理したチャット ${count} 件をこの cecwagent に同期しますか？`,
     importSync: '同期',
     importSyncing: '同期中…',
     importDismiss: '閉じる',
     importRetry: count => `ローカルで整理したチャット ${count} 件を同期…`,
     importPartial: (imported, failed) =>
       `${imported} 件のチャットを同期しました。${failed} 件は失敗しました（再試行できます）。`,
-    importDone: count => `ローカルで整理したチャット ${count} 件をこの cecwhermes に同期しました。`,
+    importDone: count => `ローカルで整理したチャット ${count} 件をこの cecwagent に同期しました。`,
     importNothing: 'ローカルのプロジェクト整理はすべて同期済みか、もう適用されません。'
   },
   zh: {
@@ -260,13 +260,13 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     creating: '正在创建…',
     createAndMove: '创建并移动',
     createProject: '创建项目',
-    importPrompt: count => `将本地归入项目的 ${count} 个对话同步到此 cecwhermes？`,
+    importPrompt: count => `将本地归入项目的 ${count} 个对话同步到此 cecwagent？`,
     importSync: '同步',
     importSyncing: '正在同步…',
     importDismiss: '忽略',
     importRetry: count => `同步本地归入项目的 ${count} 个对话…`,
     importPartial: (imported, failed) => `已同步 ${imported} 个对话；${failed} 个失败，可重试。`,
-    importDone: count => `已将本地归入项目的 ${count} 个对话同步到此 cecwhermes。`,
+    importDone: count => `已将本地归入项目的 ${count} 个对话同步到此 cecwagent。`,
     importNothing: '所有本地项目归类均已同步，或已不再适用。'
   },
   'zh-hant': {
@@ -297,13 +297,13 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     creating: '正在建立…',
     createAndMove: '建立並移動',
     createProject: '建立專案',
-    importPrompt: count => `要將本機歸入專案的 ${count} 個對話同步到此 cecwhermes 嗎？`,
+    importPrompt: count => `要將本機歸入專案的 ${count} 個對話同步到此 cecwagent 嗎？`,
     importSync: '同步',
     importSyncing: '正在同步…',
     importDismiss: '略過',
     importRetry: count => `同步本機歸入專案的 ${count} 個對話…`,
     importPartial: (imported, failed) => `已同步 ${imported} 個對話；${failed} 個失敗，可重試。`,
-    importDone: count => `已將本機歸入專案的 ${count} 個對話同步到此 cecwhermes。`,
+    importDone: count => `已將本機歸入專案的 ${count} 個對話同步到此 cecwagent。`,
     importNothing: '所有本機專案歸類皆已同步，或已不再適用。'
   },
   ru: {
@@ -334,14 +334,14 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     creating: 'Создание…',
     createAndMove: 'Создать и переместить',
     createProject: 'Создать проект',
-    importPrompt: count => `Синхронизировать с этим cecwhermes локальные привязки чатов к проектам (${count})?`,
+    importPrompt: count => `Синхронизировать с этим cecwagent локальные привязки чатов к проектам (${count})?`,
     importSync: 'Синхронизировать',
     importSyncing: 'Синхронизация…',
     importDismiss: 'Скрыть',
     importRetry: count => `Синхронизировать локальные привязки к проектам (${count})…`,
     importPartial: (imported, failed) =>
       `Синхронизировано чатов: ${imported}; не удалось (можно повторить): ${failed}.`,
-    importDone: count => `Локальные привязки к проектам синхронизированы с этим cecwhermes: ${count}.`,
+    importDone: count => `Локальные привязки к проектам синхронизированы с этим cecwagent: ${count}.`,
     importNothing: 'Все локальные привязки к проектам уже синхронизированы или больше не действуют.'
   },
   ar: {
@@ -372,14 +372,14 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
     creating: 'جارٍ الإنشاء…',
     createAndMove: 'إنشاء ونقل',
     createProject: 'إنشاء مشروع',
-    importPrompt: count => `هل تريد مزامنة الروابط المحلية بين المحادثات والمشاريع (${count}) مع cecwhermes هذا؟`,
+    importPrompt: count => `هل تريد مزامنة الروابط المحلية بين المحادثات والمشاريع (${count}) مع cecwagent هذا؟`,
     importSync: 'مزامنة',
     importSyncing: 'جارٍ المزامنة…',
     importDismiss: 'تجاهل',
     importRetry: count => `مزامنة الروابط المحلية بين المحادثات والمشاريع (${count})…`,
     importPartial: (imported, failed) =>
       `المحادثات التي تمت مزامنتها: ${imported}؛ تعذّرت مزامنة ${failed} ويمكن إعادة المحاولة.`,
-    importDone: count => `تمت مزامنة الروابط المحلية بين المحادثات والمشاريع مع cecwhermes هذا: ${count}.`,
+    importDone: count => `تمت مزامنة الروابط المحلية بين المحادثات والمشاريع مع cecwagent هذا: ${count}.`,
     importNothing: 'كل الروابط المحلية بين المحادثات والمشاريع متزامنة بالفعل أو لم تعد سارية.'
   }
 }

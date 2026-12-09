@@ -51,7 +51,7 @@ function UserDeviceStatus({ state }: { state: UserDeviceState }) {
 }
 
 /**
- * Settings ▸ Machines ▸ Your computer: whether agents on other machines (remote, SSH, Hermes
+ * Settings ▸ Machines ▸ Your computer: whether agents on other machines (remote, SSH, cecwagent
  * Cloud) may act on this computer. Electron only — the Webapp has no bridge and renders nothing.
  */
 export function UserDeviceSection() {

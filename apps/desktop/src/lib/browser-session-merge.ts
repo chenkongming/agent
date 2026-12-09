@@ -563,7 +563,7 @@ async function fetchGatewaySessions(
   options: { passive: boolean; singleGateway?: boolean; timeoutMs?: number }
 ): Promise<unknown> {
   // Secondary reads strip the serving tab's ambient `profile` and always pass
-  // `passive: true` so sleeping Hermes Cloud machines stay asleep (409 ->
+  // `passive: true` so sleeping cecwagent Cloud machines stay asleep (409 ->
   // uncovered_connections). Primary and secondary gateways both fall back on
   // 404 to per-slice `/api/profiles/sessions` and legacy `/api/sessions` (capped
   // at 100 rows per page) so an older primary never discards healthy secondaries.

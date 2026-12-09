@@ -1094,7 +1094,7 @@ function groupChatSyncPayloadEqual(
 /** Every default-profile gateway route this Desktop can currently reach.
  *  The projection fans out to ALL of them, so any single gateway can die or
  *  be removed without losing the shared room state, and gateway-only
- *  clients (cecwhermes Go, headless backends) see rooms regardless of which
+ *  clients (cecwagent Go, headless backends) see rooms regardless of which
  *  gateway a Desktop was foregrounding when the room was used. */
 async function groupChatSyncTargetConnections() {
   const targets = new Set<string>()
@@ -1443,10 +1443,10 @@ export const GROUP_CHAT_MAX_MEMBERS = 6
  *  a Bot Mode title or a core profile display_name (e.g. default renamed to
  *  "Lucy") labels the speaker everywhere this helper feeds — the "X is
  *  thinking…" working line, the activity feed, and transcript lines — so a
- *  renamed bot never shows up as its raw profile id or a stale "cecwhermes"
- *  (community report, Aug 21 2026: renamed default still read "cecwhermes is
+ *  renamed bot never shows up as its raw profile id or a stale "cecwagent"
+ *  (community report, Aug 21 2026: renamed default still read "Cecwagent is
  *  thinking…" in group rooms). The untitled primary profile is literally
- *  named "default" — render it as cecwhermes (matching displayName and the
+ *  named "default" — render it as cecwagent (matching displayName and the
  *  @hermes handle) so the main agent never loses its name in rooms.
  *
  *  Accepts either a member key (`connectionId::profile`, what the activity
@@ -1456,7 +1456,7 @@ export const GROUP_CHAT_MAX_MEMBERS = 6
  *  same pipeline the Bots tab renders — and a raw name resolves the same
  *  way when exactly one roster row carries it. Same-named members that
  *  resolve to the same label get their connection label appended, so two
- *  failing `default`s are never one anonymous "cecwhermes" — judged against the
+ *  failing `default`s are never one anonymous "cecwagent" — judged against the
  *  ROOM's seats when the caller names the room (#94869: a room whose only
  *  `reviewer` is local reads plain "Reviewer" however many other connections
  *  expose one), against the whole roster otherwise. A key with no roster row
@@ -1512,7 +1512,7 @@ export function groupSpeakerLabel(name?: null | string, group?: null | string) {
   // Legacy rungs for names the roster cannot place: a bare-keyed Bot Mode
   // title (single-source rosters only — once rows are connection-scoped the
   // bare key cannot say which machine it named), then the local row's
-  // display_name, then default → cecwhermes.
+  // display_name, then default → cecwagent.
   const scoped = rows.some(bot => bot.sourceScoped || bot.remoteSource)
   const title = scoped ? '' : String(meta?.[trimmed]?.title || '').trim()
 
