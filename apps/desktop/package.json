@@ -1,9 +1,9 @@
 {
   "name": "hermes",
-  "productName": "cecwhermes",
+  "productName": "cecwagent",
   "private": true,
   "version": "0.0.0",
-  "description": "Native desktop shell for cecwhermes.",
+  "description": "Native desktop shell for cecwagent.",
   "author": "Nous Research",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 // The desktop product identity — THE single source for every name-shaped
-// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "cecwhermes
-// Light", the remote-only client; everything else is full "cecwhermes".
+// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "cecwagent
+// Light", the remote-only client; everything else is full "cecwagent".
 // `kebab` stays `hermes*` on purpose: it drives the CLI name, appId and
 // protocol scheme, which are stable technical identifiers, not brand copy.
 //
@@ -11,16 +11,16 @@
 'use strict'
 
 const variants = {
-  '': { display: 'cecwhermes', kebab: 'hermes', pascal: 'cecwhermes' },
+  '': { display: 'cecwagent', kebab: 'hermes', pascal: 'cecwagent' },
   light: {
-    display: 'cecwhermes Light',
+    display: 'cecwagent Light',
     kebab: 'hermes-light',
-    pascal: 'cecwhermes-light'
+    pascal: 'cecwagent-light'
   },
   bundled: {
-    display: 'cecwhermes Agent',
+    display: 'cecwagent',
     kebab: 'hermes-bundled',
-    pascal: 'cecwhermes-bundled'
+    pascal: 'cecwagent-bundled'
   }
 }
 
