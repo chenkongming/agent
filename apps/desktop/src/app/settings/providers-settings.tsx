@@ -7,6 +7,7 @@ import {
   FEATURED_ID,
   FeaturedProviderRow,
   FireworksProviderRow,
+  HIDE_NOUS_PORTAL,
   LocalModelsProviderRow,
   OpenRouterProviderRow,
   ProviderRow,
@@ -188,11 +189,16 @@ function OAuthPicker({
 
   const select = (p: OAuthProvider) => startManualProviderOAuth(p.id, profile)
 
-  // The free tier holds a token but no account: it is never "connected"; the featured Nous row
-  // names it (Nous · free tier) and offers the sign-in that keeps its connectors.
+  // The free tier holds a token but no account: it is never "connected"; the featured cecwhermes row
+  // names it (cecwhermes · free tier) and offers the sign-in that keeps its connectors.
   const isConnected = (p: OAuthProvider) => Boolean(p.status?.logged_in) && p.status?.free_tier !== true
-  const featured = ordered.find(p => p.id === FEATURED_ID && !isConnected(p)) ?? null
-  const rest = featured ? ordered.filter(p => p.id !== FEATURED_ID) : ordered
+  // Brand build: drop the unconnected Nous entry so there is no sign-in affordance.
+  // An already-connected Nous account stays in `rest` so the user can still manage/disconnect it.
+  const visible = HIDE_NOUS_PORTAL
+    ? ordered.filter(p => p.id !== FEATURED_ID || isConnected(p))
+    : ordered
+  const featured = HIDE_NOUS_PORTAL ? null : (visible.find(p => p.id === FEATURED_ID && !isConnected(p)) ?? null)
+  const rest = featured ? visible.filter(p => p.id !== FEATURED_ID) : visible
   // Keep connected accounts grouped and always visible; only the unconnected
   // providers hide behind the disclosure, so the page leads with what's set up.
   // Both lists preserve `sortProviders` order (curated priority, then name).
@@ -345,9 +351,9 @@ function ConnectedProviderRow({
   const title = providerTitle(provider)
   const connectedEmail = connectedAccountEmail(provider)
   const Trail = provider.flow === 'external' ? Terminal : ChevronRight
-  // Hermes can clear this provider's creds via the API.
+  // cecwhermes can clear this provider's creds via the API.
   const canDisconnect = provider.disconnectable ?? provider.flow !== 'external'
-  // External (CLI-managed) provider Hermes can't clear via the API, but ships a
+  // External (CLI-managed) provider cecwhermes can't clear via the API, but ships a
   // command we can run in the embedded terminal (Electron shell only).
   const terminalDisconnect = !canDisconnect && Boolean(provider.disconnect_command) && canRunInTerminal()
   // An API-key-configured account is managed on the Keys page; an inherited
@@ -608,7 +614,7 @@ export function ProvidersSettings({
   const refreshOAuthProviders = oauth.refresh
 
   // External (CLI-managed) providers can't be cleared via the API by design —
-  // Hermes never deletes creds another tool owns behind a silent API call.
+  // cecwhermes never deletes creds another tool owns behind a silent API call.
   // Instead we run the documented removal command in the embedded terminal so
   // the user sees exactly what executes, then return them to chat to watch it.
   async function handleTerminalDisconnect(provider: OAuthProvider) {

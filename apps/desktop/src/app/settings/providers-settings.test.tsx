@@ -57,7 +57,7 @@ function provider(id: string, loggedIn: boolean, patch: Partial<OAuthProvider> =
     docs_url: '',
     flow: 'device_code',
     id,
-    name: id === 'nous' ? 'Nous Portal' : 'MiniMax',
+    name: id === 'nous' ? 'cecwhermes Cloud' : 'MiniMax',
     status: {
       logged_in: loggedIn
     },
@@ -168,14 +168,27 @@ describe('ProvidersSettings', () => {
       await renderProvidersSettings()
       expect(getEnvVars).toHaveBeenCalledWith('beta')
       expect(listOAuthProviders).toHaveBeenCalledWith('beta')
-      fireEvent.click(await screen.findByText('Nous Portal'))
+      fireEvent.click(await screen.findByText('cecwhermes Cloud'))
       expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' }))
       fireEvent.click(await screen.findByRole('button', { name: 'Disconnect' }))
       await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', 'beta'))
     } finally {
       $settingsScopeOverride.set(null)
     }
+  })
+
+  it('hides the Nous sign-in entry when the provider is not connected', async () => {
+    // Brand build: no fresh Nous login affordance anywhere in Settings. The
+    // provider is filtered out of the picker before render, so while the
+    // accounts view still renders (oauthProviders.length > 0) there is no row
+    // to click and no way to start the Nous OAuth flow from here.
+    listOAuthProviders.mockResolvedValue({ providers: [provider('nous', false)] })
+
+    await renderProvidersSettings()
+
+    expect(screen.queryByText('cecwhermes Cloud')).toBeNull()
+    expect(startManualProviderOAuth).not.toHaveBeenCalled()
   })
 
   it('keeps an agent-owned provider read, sign-in and removal on that agent', async () => {
@@ -193,10 +206,10 @@ describe('ProvidersSettings', () => {
     expect(getEnvVars).toHaveBeenCalledWith(owner)
     expect(listOAuthProviders).toHaveBeenCalledWith(owner)
 
-    fireEvent.click(await screen.findByText('Nous Portal'))
+    fireEvent.click(await screen.findByText('cecwhermes Cloud'))
     expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', owner)
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Disconnect' }))
     await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', owner))
   })
@@ -251,9 +264,9 @@ describe('ProvidersSettings', () => {
 
       expect((await screen.findAllByText(hint)).length).toBeGreaterThan(0)
       // The default profile owns that login: no destructive action may be offered here.
-      expect(screen.queryByRole('button', { name: 'Remove Nous Portal' })).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Remove cecwhermes Cloud' })).toBeNull()
 
-      fireEvent.click(screen.getByText('Nous Portal'))
+      fireEvent.click(screen.getByText('cecwhermes Cloud'))
       expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
     } finally {
       $settingsScopeOverride.set(null)
@@ -291,7 +304,7 @@ describe('ProvidersSettings', () => {
   it('disconnects a connected provider account and refreshes the accounts list', async () => {
     await renderProvidersSettings()
 
-    const remove = await screen.findByRole('button', { name: 'Remove Nous Portal' })
+    const remove = await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' })
     await act(async () => {
       fireEvent.click(remove)
     })
@@ -312,7 +325,7 @@ describe('ProvidersSettings', () => {
     await renderProvidersSettings()
 
     await act(async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' }))
     })
 
     await act(async () => {
