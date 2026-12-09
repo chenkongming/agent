@@ -135,6 +135,11 @@ apps/desktop/release/
 # stage-and-swap Desktop rebuild output (#86443); removed after the swap, but
 # a killed build must not leave the checkout dirty
 apps/desktop/.staging-*/
+# The same swap keeps the outgoing dist aside until the new one is live; a
+# killed build leaves that copy behind under a random suffix.
+apps/desktop/.dist-previous-*/
+# Scratch dir for local build diagnosis (logs, throwaway scripts).
+/.work-tmp/
 *.tsbuildinfo
 
 # Web UI assets — synced from @nous-research/ui at build time via
