@@ -192,10 +192,10 @@ export const zhOverrides = {
         `先退出已保存的远程浏览器会话，然后打开${signInLabel}。也可以使用本地网关切换到随应用提供的后端。`,
       signOutAndSignIn: '退出并重新登录',
       remoteFailureHint: '在“网关设置”中检查网关 URL 和登录，或切换到本地网关。',
-      cloudDownTitle: 'Nous Cloud 代理已宕机',
+      cloudDownTitle: 'cecwhermes Cloud 代理已宕机',
       cloudDownDescription:
-        '此网关连接的 Nous 托管云代理正在返回服务器错误。无法在此处重启——请检查其状态、切换到本地网关或获取支持。',
-      cloudDownHint: '使用下方按钮打开 Nous Portal（查看实例状态与操作）或加入 Discord 获取支持。',
+        '此网关连接的 cecwhermes 托管云代理正在返回服务器错误。无法在此处重启——请检查其状态、切换到本地网关或获取支持。',
+      cloudDownHint: '使用下方按钮打开 cecwhermes Cloud（查看实例状态与操作）或加入 Discord 获取支持。',
       cloudDownCheckPortal: '查看 Portal 状态',
       cloudDownDiscord: '在 Discord 获取帮助',
       hideRecentLogs: '隐藏最近日志',
@@ -312,9 +312,9 @@ export const zhOverrides = {
   ...zhNotices,
 
   sendDiagnostics: {
-    title: '向 Nous 发送诊断信息',
+    title: '向 cecwhermes 发送诊断信息',
     privacyNotice:
-      '这会将调试包上传到 Nous 内部存储（并非公开粘贴板）。内容包括系统信息（操作系统、版本、服务商、已配置的 API 密钥种类 — 绝不包含密钥本身）以及完整的 agent、gateway 和桌面端日志（每个最多 512 KB，很可能包含对话内容、工具输出与文件路径）。上传前会先脱敏。仅 Nous 员工与获准的 Discord 版主可查看，14 天后自动删除。',
+      '这会将调试包上传到 cecwhermes 内部存储（并非公开粘贴板）。内容包括系统信息（操作系统、版本、服务商、已配置的 API 密钥种类 — 绝不包含密钥本身）以及完整的 agent、gateway 和桌面端日志（每个最多 512 KB，很可能包含对话内容、工具输出与文件路径）。上传前会先脱敏。仅 cecwhermes 员工与获准的 Discord 版主可查看，14 天后自动删除。',
     upload: '上传',
     uploading: '上传中…',
     cancel: '取消',
@@ -329,7 +329,7 @@ export const zhOverrides = {
     handoffLead: '在以下位置继续讨论:',
     links: {
       github: 'GitHub Issues',
-      portal: 'Nous Portal 支持',
+      portal: 'cecwhermes Cloud 支持',
       discord: 'Discord'
     }
   },
@@ -700,7 +700,7 @@ export const zhOverrides = {
         missingEnv: (_name, vars) => `缺少环境变量：${vars}。请在设置 → 密钥中添加。`,
         verified: '已验证',
         unverified: '未验证',
-        reviewedByNous: '已由 Nous 审核。',
+        reviewedByNous: '已由 cecwhermes 审核。',
         installsAndEnables: profile => `安装到 ${profile}，并立即启用。`,
         installsOnly: profile => `安装到 ${profile}。`,
         advanced: '高级',
@@ -1472,7 +1472,7 @@ export const zhOverrides = {
       cloudLoadingAgents: '正在加载你的智能体…',
       cloudNoAgents: {
         before: '此账户下未找到智能体。请在',
-        linkText: 'Nous 门户',
+        linkText: 'cecwhermes 门户',
         after: '中创建一个，然后刷新。'
       },
       cloudRefresh: '刷新',
@@ -1646,11 +1646,11 @@ export const zhOverrides = {
       usageLabel: label => `${label}用量`,
       freeTier: {
         signIn: '登录',
-        title: '你正在使用 Nous 免费服务',
-        message: '登录 Nous 账户以解锁更多模型和工具。',
+        title: '你正在使用 cecwhermes 免费服务',
+        message: '登录 cecwhermes 账户以解锁更多模型和工具。',
         caption: '使用 nous/welcome，包含连接器。登录后会保留连接器，并增加需要账户的工具和其他所有模型。',
-        name: 'Nous · 免费服务',
-        footnote: '免费服务没有余额，无需支付。登录 Nous 账户后才会显示支付与用量。',
+        name: 'cecwhermes · 免费服务',
+        footnote: '免费服务没有余额，无需支付。登录 cecwhermes 账户后才会显示支付与用量。',
         plan: '免费服务',
         model: '模型',
         connectors: '连接器',
@@ -1758,8 +1758,8 @@ export const zhOverrides = {
       state: {
         notice: {
           loggedOut: {
-            title: '连接你的 Nous 账户',
-            message: '登录你的 Nous 账户，即可在此查看余额、套餐和用量。',
+            title: '连接你的 cecwhermes 账户',
+            message: '登录你的 cecwhermes 账户，即可在此查看余额、套餐和用量。',
             action: '登录'
           },
           openPortal: '打开门户 ↗',
@@ -1977,13 +1977,13 @@ export const zhOverrides = {
       activeBackend: '当前后端',
       activeBackendHint: '这是你当前使用的后端',
       useBackend: '使用此后端',
-      nousIncluded: '包含在 Nous 订阅中；登录 Nous Portal 即可激活。',
-      nousAuthNeededTitle: '登录 Nous Portal',
-      nousAuthNeededMessage: provider => `已保存 ${provider}，但在登录 Nous Portal 之前不会激活。`,
+      nousIncluded: '包含在 cecwhermes 订阅中；登录 cecwhermes Cloud 即可激活。',
+      nousAuthNeededTitle: '登录 cecwhermes Cloud',
+      nousAuthNeededMessage: provider => `已保存 ${provider}，但在登录 cecwhermes Cloud 之前不会激活。`,
       nousAuthSignIn: '登录',
-      nousAuthDoneTitle: '已连接 Nous Portal',
+      nousAuthDoneTitle: '已连接 cecwhermes Cloud',
       nousAuthDoneMessage: '订阅后端现已激活。',
-      nousAuthFailed: 'Nous Portal 登录未完成',
+      nousAuthFailed: 'cecwhermes Cloud 登录未完成',
       noApiKeyRequired: '不需要 API 密钥。',
       postSetupHint: step => `此后端需要一次性安装 (${step})。将在此机器上执行，可能需要几分钟。`,
       postSetupInstalledHint: '已安装。仅在出现问题时才需要重新运行安装。',
@@ -2065,10 +2065,10 @@ export const zhOverrides = {
   skillDeepLink: zhSkillDeepLink,
   skills: {
     inventoryScopeHint:
-      '安装项适用于所选智能体及机器。各智能体的工具启用状态和覆盖设置在智能体设置中管理。使用同一 Nous 账户的智能体会共享托管连接器账户。',
+      '安装项适用于所选智能体及机器。各智能体的工具启用状态和覆盖设置在智能体设置中管理。使用同一 cecwhermes 账户的智能体会共享托管连接器账户。',
     agentScopeHint: '更改仅适用于此智能体。现有对话会保留当前工具。',
     toolSecretsHint:
-      '此智能体使用的 API 密钥、端点和提供商。提供商登录凭据可能在智能体之间共享；使用同一 Nous 账户的智能体会共享托管连接器账户。',
+      '此智能体使用的 API 密钥、端点和提供商。提供商登录凭据可能在智能体之间共享；使用同一 cecwhermes 账户的智能体会共享托管连接器账户。',
     openAgentSettings: '配置档案设置',
     openToolLibrary: '浏览工具库',
     remotePluginHint: '在此配置档案所属的网关上打开它以管理插件。插件安装使用已连接的网关。',
@@ -2612,8 +2612,8 @@ export const zhOverrides = {
       qrAlt: (platform: string) => `共享 ${platform} 机器人的二维码`,
       managed: '由 Team Gateway 管理',
       managedNote: (platform: string) => `此实例的消息由 Team Gateway 承载，因此网关每次启动都会关闭 ${platform} 的直连。若要与中继同时使用，请在网关环境中设置 GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true（直连会使实例无法缩容到零，并可能重复投递消息）。`,
-      managedIntro: '此代理的账号在 Nous Portal 中关联。',
-      openPortal: '在 Nous Portal 中关联账号',
+      managedIntro: '此代理的账号在 cecwhermes Cloud 中关联。',
+      openPortal: '在 cecwhermes Cloud 中关联账号',
       noNewAccount: (platform: string) =>
         `该代码已失效，且没有出现新账号。如果你的 ${platform} 账号不在列表中，请获取新代码后重试。`
     },
@@ -3921,21 +3921,21 @@ export const zhOverrides = {
   // Not yet translated — English fallbacks so the free-tier surfaces stay
   // readable until a zh pass lands.
   freeTier: {
-    providerRowTitle: 'Nous · 免费层',
-    providerRowPitch: '登录 Nous 账户以解锁更多模型和工具。',
+    providerRowTitle: 'cecwhermes · 免费层',
+    providerRowPitch: '登录 cecwhermes 账户以解锁更多模型和工具。',
     readyTitle: 'cecwhermes 已就绪。',
     readyCaption: '免费 · 含连接器',
     begin: '开始',
-    signInInstead: '改为登录 Nous 账户',
+    signInInstead: '改为登录 cecwhermes 账户',
     otherProviders: '其他提供方',
-    stripTitle: '免费的 Nous 推理和连接器现已可用。',
-    stripBody: '打开模型选择器试用，或登录 Nous 账户。',
+    stripTitle: '免费的 cecwhermes 推理和连接器现已可用。',
+    stripBody: '打开模型选择器试用，或登录 cecwhermes 账户。',
     openModelPicker: '打开模型选择器',
     dismiss: '关闭',
-    providerName: 'Nous',
-    statusLabel: model => `Nous · ${model}`,
+    providerName: 'cecwhermes',
+    statusLabel: model => `cecwhermes · ${model}`,
     signIn: '登录',
-    signInHeading: '登录 Nous 账户以解锁更多模型和工具。',
+    signInHeading: '登录 cecwhermes 账户以解锁更多模型和工具。',
     settingUp: '正在设置免费推理…',
     finishInBrowser: '在浏览器中完成',
     doNotShare: '请勿分享此代码。',
@@ -3958,10 +3958,10 @@ export const zhOverrides = {
     timedOutBody: '代码未在有效期内使用。你仍在免费层。',
     errorBody: '登录未完成；请重试。',
     alreadySignedInHeading: '已登录。',
-    alreadySignedInBody: '此 cecwhermes 已登录 Nous 账户。',
+    alreadySignedInBody: '此 cecwhermes 已登录 cecwhermes 账户。',
     offer: {
       heading: '继续使用 cecwhermes',
-      body: '你正在使用免费额度。继续使用 cecwhermes 的话，你会开始遇到限制。登录免费的 Nous 账户，即可获得更多额度。',
+      body: '你正在使用免费额度。继续使用 cecwhermes 的话，你会开始遇到限制。登录免费的 cecwhermes 账户，即可获得更多额度。',
       signIn: '登录',
       notNow: '暂不'
     }
@@ -3980,7 +3980,7 @@ export const zhOverrides = {
     localDownloadsHeading: '本地',
     noAuthenticatedProviders: '没有已认证的提供方。',
     pro: 'Pro',
-    proNeedsSubscription: 'Pro 模型需要付费 Nous 订阅。',
+    proNeedsSubscription: 'Pro 模型需要付费 cecwhermes 订阅。',
     free: '免费',
     freeTier: '免费层',
     priceTitle: '每百万 token 的输入/输出价格',

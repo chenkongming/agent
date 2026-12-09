@@ -18,7 +18,7 @@ export const frGatewayHost: GatewayHostTranslations = {
   webAccess: {
     title: 'Accès web',
     intro:
-      'Ouvrez cecwhermes sur cet ordinateur depuis votre téléphone ou un autre ordinateur, avec votre compte Nous. Toute personne connectée peut exécuter des commandes sur cet ordinateur.',
+      'Ouvrez cecwhermes sur cet ordinateur depuis votre téléphone ou un autre ordinateur, avec votre compte cecwhermes. Toute personne connectée peut exécuter des commandes sur cet ordinateur.',
     failed: "Impossible de modifier l'accès web",
     running: 'En cours',
     stopped: 'Arrêté',
@@ -27,7 +27,7 @@ export const frGatewayHost: GatewayHostTranslations = {
     restartNeeded: 'Redémarrage requis',
     unavailable: 'Indisponible',
     notRunningDetail: 'Démarrez-le pour ouvrir cecwhermes depuis un autre appareil.',
-    needsNous: "Connectez-vous d'abord à votre compte Nous dans Fournisseurs.",
+    needsNous: "Connectez-vous d'abord à votre compte cecwhermes dans Fournisseurs.",
     runningLan: 'Ouvrez cette adresse sur un appareil du même réseau.',
     runningPublic: 'Servi via votre URL.',
     runningLocal:
@@ -44,7 +44,7 @@ export const frGatewayHost: GatewayHostTranslations = {
     startStages: {
       preparing: "Préparation de l'application web. Sa compilation peut prendre quelques minutes.",
       building: "Compilation de l'application web. Cela peut prendre quelques minutes.",
-      registering: 'Configuration de la connexion Nous pour cette adresse.',
+      registering: 'Configuration de la connexion cecwhermes pour cette adresse.',
       restarting: "Redémarrage de la passerelle pour servir l'application web."
     },
     startElapsed: time => `Temps écoulé : ${time}`,
