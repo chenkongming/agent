@@ -36,7 +36,7 @@ export const LAUNCH_EXIT_GRACE_MS = 10_000
 export class LaunchStillOpenError extends Error {
   constructor() {
     super(
-      "Hermes was started, but Setup didn't close by itself. If the desktop app hasn't opened, " +
+      "Cecwagent was started, but Setup didn't close by itself. If the desktop app hasn't opened, " +
         'run `hermes desktop` from a terminal.'
     )
     this.name = 'LaunchStillOpenError'
