@@ -255,11 +255,11 @@ it('marks canonical group timestamps in the hover-swapped meta slot beside the a
   const updatedAt = Date.now() - 29 * 86400 * 1000
   vi.mocked(useGatewayGroupRooms).mockReturnValue([
     {
-      binding: { connectionId: 'local', profile: 'default', roomId: 'r-age', roomName: 'cecwhermes, developer' },
+      binding: { connectionId: 'local', profile: 'default', roomId: 'r-age', roomName: 'cecwagent, developer' },
       key: 'canonical:local:default:r-age',
       members: [],
-      name: 'cecwhermes, developer',
-      room: { room_id: 'r-age', name: 'cecwhermes, developer', members: [] },
+      name: 'cecwagent, developer',
+      room: { room_id: 'r-age', name: 'cecwagent, developer', members: [] },
       updatedAt
     }
   ])

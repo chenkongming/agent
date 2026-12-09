@@ -155,7 +155,7 @@ describe('performScopedFind', () => {
     // fast-path check fails on the first differently-cased match and every
     // Enter re-wraps, losing `data-find-active` and pinning the ordinal to
     // 1 forever. Case-insensitive comparison keeps stepping.
-    const surface = plantSurface('surface', '<p>cecwhermes cecwhermes</p>')
+    const surface = plantSurface('surface', '<p>cecwagent cecwagent</p>')
     performScopedFind(surface, 'hermes', { forward: true, findNext: false })
 
     const before = [...surface.querySelectorAll('mark.find-hit')]
@@ -181,7 +181,7 @@ describe('performScopedFind', () => {
     surface.querySelector('p')!.innerHTML = 'beta'
     // …but a stale mark survives the edit (external write / raced cleanup),
     // and the live content that matches the current query arrives unwrapped.
-    surface.insertAdjacentHTML('beforeend', '<mark class="find-hit">cecwhermes</mark>')
+    surface.insertAdjacentHTML('beforeend', '<mark class="find-hit">cecwagent</mark>')
     surface.insertAdjacentHTML('beforeend', '<p>hermes</p>')
 
     const result = performScopedFind(surface, 'hermes', { forward: true, findNext: true })

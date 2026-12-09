@@ -160,7 +160,7 @@ function oauthExpiredMessage(): ThreadMessage {
           code: 'auth',
           layer: 'auth',
           provider: 'nous',
-          providerLabel: 'cecwhermes Cloud',
+          providerLabel: 'cecwagent Cloud',
           retryable: false
         }
       }
@@ -587,7 +587,7 @@ describe('error card layout (Error System Overhaul)', () => {
     }
   })
 
-  it("never sends a third-party provider's credit failure to cecwhermes billing without its billing link", async () => {
+  it("never sends a third-party provider's credit failure to cecwagent billing without its billing link", async () => {
     render(
       <MemoryRouter>
         <Harness
@@ -853,11 +853,11 @@ describe('expired OAuth grant recovery', () => {
   it('explains the expiry and re-runs that provider sign-in in one click', async () => {
     render(<Harness assistant={oauthExpiredMessage()} />)
 
-    expect(await screen.findByText(/cecwhermes Cloud sign-in expired/)).toBeTruthy()
+    expect(await screen.findByText(/cecwagent Cloud sign-in expired/)).toBeTruthy()
     // Signing in changes the outcome, so Retry stays as the follow-up click.
     expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
 
-    screen.getByRole('button', { name: 'Sign in to cecwhermes Cloud again' }).click()
+    screen.getByRole('button', { name: 'Sign in to cecwagent Cloud again' }).click()
     expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', undefined)
   })
 
@@ -868,7 +868,7 @@ describe('expired OAuth grant recovery', () => {
         <Harness
           assistant={failedMessage(
             { code: 'auth_permanent', layer: 'auth', retryable: false },
-            '⚠️ Hermes is not logged into Nous Portal.'
+            '⚠️ cecwagent is not logged into Nous Portal.'
           )}
         />
       </MemoryRouter>

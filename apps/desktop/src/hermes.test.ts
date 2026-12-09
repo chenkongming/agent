@@ -44,7 +44,7 @@ const emptySessionsResponse = {
   total: 0
 }
 
-describe('cecwhermes REST helpers', () => {
+describe('cecwagent REST helpers', () => {
   let api: ReturnType<typeof vi.fn>
 
   beforeEach(() => {

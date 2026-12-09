@@ -2,11 +2,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import type { DesktopConnectionsRegistry, HermesConnection } from '@/global'
-import type * as cecwhermes from '@/hermes'
+import type * as hermes from '@/hermes'
 
 vi.mock('@/app/contrib/hooks/use-background-sync', () => ({ resetLiveRuntimeTracking: vi.fn() }))
 vi.mock('@/hermes', async importOriginal => {
-  const actual = await importOriginal<typeof cecwhermes>()
+  const actual = await importOriginal<typeof hermes>()
 
   return {
     ...actual,

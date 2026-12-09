@@ -26,7 +26,7 @@ import {
 markOnboardingDecided()
 
 const NOT_CONNECTED =
-  'cecwhermes is not connected to any AI provider yet. Run `hermes model` to pick one, or `hermes auth add <provider>`.'
+  'Cecwagent is not connected to any AI provider yet. Run `hermes model` to pick one, or `hermes auth add <provider>`.'
 
 function baseState(overrides: Partial<DesktopOnboardingState> = {}): DesktopOnboardingState {
   return {
@@ -222,7 +222,7 @@ describe('refreshOnboarding', () => {
       if (method === 'setup.runtime_check') {
         return {
           ok: false,
-          error: 'cecwhermes is not connected to any AI provider yet. Run `hermes model` to pick one.'
+          error: 'Cecwagent is not connected to any AI provider yet. Run `hermes model` to pick one.'
         } as never
       }
 
@@ -550,7 +550,7 @@ describe('OAuth onboarding', () => {
     vi.restoreAllMocks()
   })
 
-  it('a cecwhermes sign-in shows its account and what moved on the confirm screen, not in a dialog after it', async () => {
+  it('a cecwagent sign-in shows its account and what moved on the confirm screen, not in a dialog after it', async () => {
     const { startProviderOAuth } = await import('./onboarding')
     const { $freeTierSignIn } = await import('./free-tier-sign-in')
     const { setOnboardingSurfaceActive } = await import('./onboarding-presence')
@@ -566,7 +566,7 @@ describe('OAuth onboarding', () => {
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ models: ['nous/m'], name: 'cecwhermes Cloud', slug: 'nous' }] }
+        return { providers: [{ models: ['nous/m'], name: 'cecwagent Cloud', slug: 'nous' }] }
       }
 
       return path.startsWith('/api/model/recommended-default') ? { model: 'nous/m' } : { ok: true }
@@ -574,7 +574,7 @@ describe('OAuth onboarding', () => {
     vi.spyOn(window, 'open').mockReturnValue(null)
     setOnboardingSurfaceActive('onboarding', true)
 
-    await startProviderOAuth(makeOAuthProvider('nous', 'cecwhermes Cloud'), {
+    await startProviderOAuth(makeOAuthProvider('nous', 'cecwagent Cloud'), {
       requestGateway: async method =>
         // SAFETY: onboarding reads only `provider_configured` from setup.status and `ok` from the rest.
         (method === 'setup.status' ? { provider_configured: true } : { ok: true }) as never
@@ -601,7 +601,7 @@ describe('OAuth onboarding', () => {
         return {
           providers: [
             {
-              name: 'cecwhermes Cloud',
+              name: 'cecwagent Cloud',
               slug: 'nous',
               models: [model]
             }
@@ -642,7 +642,7 @@ describe('OAuth onboarding', () => {
       baseState({
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('nous', 'cecwhermes Cloud'),
+          provider: makeOAuthProvider('nous', 'cecwagent Cloud'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -652,7 +652,7 @@ describe('OAuth onboarding', () => {
           code: 'fresh-code'
         },
         reason:
-          'No access token found for cecwhermes Cloud login. setup.status reports configured credentials, but runtime resolution still failed.',
+          'No access token found for cecwagent Cloud login. setup.status reports configured credentials, but runtime resolution still failed.',
         requested: true
       })
     )
@@ -664,7 +664,7 @@ describe('OAuth onboarding', () => {
     expect(state.flow.status).toBe('confirming_model')
 
     if (state.flow.status === 'confirming_model') {
-      expect(state.flow.label).toBe('cecwhermes Cloud')
+      expect(state.flow.label).toBe('cecwagent Cloud')
       expect(state.flow.currentModel).toBe(model)
     }
 
@@ -687,7 +687,7 @@ describe('OAuth onboarding', () => {
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ name: 'cecwhermes Cloud', slug: 'nous', models: [model] }] }
+        return { providers: [{ name: 'cecwagent Cloud', slug: 'nous', models: [model] }] }
       }
 
       if (path.startsWith('/api/model/recommended-default?')) {
@@ -720,7 +720,7 @@ describe('OAuth onboarding', () => {
       baseState({
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('nous', 'cecwhermes Cloud'),
+          provider: makeOAuthProvider('nous', 'cecwagent Cloud'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -822,7 +822,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
       }
 
       if (path.startsWith('/api/model/options')) {
-        return { providers: [{ name: 'cecwhermes Cloud', slug: 'nous', models: [model] }] }
+        return { providers: [{ name: 'cecwagent Cloud', slug: 'nous', models: [model] }] }
       }
 
       if (path.startsWith('/api/model/recommended-default?')) {
@@ -858,14 +858,14 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
     }
 
     // The user already has a working, different default configured — the
-    // exact scenario from the bug report (anthropic default, connecting cecwhermes
+    // exact scenario from the bug report (anthropic default, connecting cecwagent
     // Portal as an *additional* provider from Settings).
     $desktopOnboarding.set(
       baseState({
         manual: true,
         flow: {
           status: 'awaiting_user',
-          provider: makeOAuthProvider('nous', 'cecwhermes Cloud'),
+          provider: makeOAuthProvider('nous', 'cecwagent Cloud'),
           start: {
             auth_url: 'https://portal.example/auth',
             expires_in: 600,
@@ -913,7 +913,7 @@ describe('manual onboarding (Settings / Add provider on an already-configured in
           status: 'confirming_model',
           providerSlug: 'nous',
           currentModel: model,
-          label: 'cecwhermes Cloud',
+          label: 'cecwagent Cloud',
           saving: false
         },
         targetScope: { connectionId: null, profile: 'work' }
@@ -1290,7 +1290,7 @@ describe('device-code poll expiry', () => {
   function deviceCodeProvider() {
     // makeOAuthProvider builds a pkce provider; device-code flows need the
     // device_code branch instead.
-    return { ...makeOAuthProvider('nous', 'cecwhermes Cloud'), flow: 'device_code' as const }
+    return { ...makeOAuthProvider('nous', 'cecwagent Cloud'), flow: 'device_code' as const }
   }
 
   function deviceStart(expiresIn: number) {
@@ -1400,7 +1400,7 @@ describe('setOnboardingModel', () => {
     })
     $desktopOnboarding.set(confirmingModelState())
 
-    await setOnboardingModel('deepseek/deepseek-v4-flash-0731', 'nous', 'cecwhermes Cloud')
+    await setOnboardingModel('deepseek/deepseek-v4-flash-0731', 'nous', 'cecwagent Cloud')
 
     const flow = $desktopOnboarding.get().flow
     expect(flow.status).toBe('confirming_model')

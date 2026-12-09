@@ -214,8 +214,8 @@ describe('composer context-menu contribution area', () => {
     await waitFor(() => expect(action).not.toBeNull())
 
     expect(action!.word).toBe('Hermse')
-    expect(action!.replaceWord('cecwhermes')).toBe(true)
-    expect(editor.textContent).toBe('cecwhermes rocks')
+    expect(action!.replaceWord('cecwagent')).toBe(true)
+    expect(editor.textContent).toBe('cecwagent rocks')
   })
 
   it('keeps astral-plane letters inside the word', async () => {

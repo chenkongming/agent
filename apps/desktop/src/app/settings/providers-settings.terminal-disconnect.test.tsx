@@ -102,14 +102,14 @@ describe('connected external provider row', () => {
           docs_url: '',
           flow: 'device_code',
           id: 'nous',
-          name: 'cecwhermes Cloud',
+          name: 'cecwagent Cloud',
           status: { logged_in: true }
         }
       ]
     })
 
     await renderAccounts()
-    fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwagent Cloud' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Disconnect' }))
 
     await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalled())

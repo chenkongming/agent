@@ -13,7 +13,7 @@ function fixture(overrides: Partial<AppImageStrategyDeps> = {}) {
 
   const info = {
     version: '0.99.1',
-    files: [{ url: 'Hermes-0.99.1-linux-arm64.AppImage', sha512: 'x' }],
+    files: [{ url: 'cecwagent-0.99.1-linux-arm64.AppImage', sha512: 'x' }],
     releaseDate: '',
     path: '',
     sha512: ''
@@ -39,7 +39,7 @@ function fixture(overrides: Partial<AppImageStrategyDeps> = {}) {
     },
     channel: 'canary',
     appVersion: '0.99.0',
-    appImage: '/home/u/Applications/Hermes-0.99.0-linux-arm64.AppImage',
+    appImage: '/home/u/Applications/cecwagent-0.99.0-linux-arm64.AppImage',
     feedUrl: 'https://updates.example/releases/linux/canary/',
     canReplace: () => true,
     beforeInstall: vi.fn(async () => {
@@ -80,7 +80,7 @@ describe('AppImage strategy', () => {
     expect(result).toMatchObject({
       ok: false,
       error: 'appimage-not-writable',
-      downloadUrl: 'https://updates.example/releases/linux/canary/Hermes-0.99.1-linux-arm64.AppImage'
+      downloadUrl: 'https://updates.example/releases/linux/canary/cecwagent-0.99.1-linux-arm64.AppImage'
     })
     expect(result.message).toContain('/home/u/Applications is not writable')
     expect(result.message).toContain(String(result.downloadUrl))

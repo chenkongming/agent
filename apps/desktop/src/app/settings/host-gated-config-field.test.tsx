@@ -10,7 +10,7 @@ import { queryClient as sharedQueryClient } from '@/lib/query-client'
 import { $connection } from '@/store/session'
 import type { StatusResponse, TerminalBackendInfo, TerminalBackendsResponse } from '@/types/hermes'
 
-const DETAIL = 'Hermes runs inside a container with no Docker engine attached.'
+const DETAIL = 'Cecwagent runs inside a container with no Docker engine attached.'
 
 const row = (name: string, label: string, status: TerminalBackendInfo['status'], detail = ''): TerminalBackendInfo => ({
   active: name === 'local',

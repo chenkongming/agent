@@ -131,13 +131,13 @@ describe('dispatchNativeNotification focus gating', () => {
       noteDesktopChatSession(bgSession)
       setWindowState({ focused: false, hidden: false })
 
-      expect(dispatchNativeNotification({ kind: 'turnDone', sessionId: bgSession, title: 'Hermes finished' })).toBe(true)
+      expect(dispatchNativeNotification({ kind: 'turnDone', sessionId: bgSession, title: 'cecwagent finished' })).toBe(true)
       expect(notify).toHaveBeenCalledWith(
         expect.objectContaining({
           focusSessionId: 'durable-bg',
           kind: 'turnDone',
           sessionId: bgSession,
-          title: 'Hermes finished — Refactor presence'
+          title: 'cecwagent finished — Refactor presence'
         })
       )
 
@@ -164,8 +164,8 @@ describe('dispatchNativeNotification focus gating', () => {
       noteDesktopChatSession(active)
       setWindowState({ focused: false, hidden: false })
 
-      dispatchNativeNotification({ kind: 'turnDone', sessionId: active, title: 'Hermes finished' })
-      expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Hermes finished' }))
+      dispatchNativeNotification({ kind: 'turnDone', sessionId: active, title: 'cecwagent finished' })
+      expect(notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'cecwagent finished' }))
     } finally {
       dropSessionState(active)
     }
@@ -386,7 +386,7 @@ describe('sendTestNativeNotification', () => {
   it('fires regardless of focus or active session', () => {
     setWindowState({ focused: true, hidden: false })
     setActiveSessionId('on-screen')
-    void sendTestNativeNotification('cecwhermes', 'works')
+    void sendTestNativeNotification('cecwagent', 'works')
     expect(notify).toHaveBeenCalledTimes(1)
   })
 })

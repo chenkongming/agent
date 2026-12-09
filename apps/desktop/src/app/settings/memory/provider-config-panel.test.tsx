@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type * as cecwhermes from '@/hermes'
+import type * as hermes from '@/hermes'
 import type * as Profile from '@/store/profile'
 import type { MemoryProviderConfig } from '@/types/hermes'
 
@@ -9,7 +9,7 @@ const getMemoryProviderConfig = vi.fn()
 const saveMemoryProviderConfig = vi.fn()
 
 vi.mock('@/hermes', async importOriginal => ({
-  ...(await importOriginal<typeof cecwhermes>()),
+  ...(await importOriginal<typeof hermes>()),
   getMemoryProviderConfig: (provider: string) => getMemoryProviderConfig(provider),
   saveMemoryProviderConfig: (provider: string, values: unknown) => saveMemoryProviderConfig(provider, values)
 }))
@@ -179,7 +179,7 @@ describe('ProviderConfigPanel', () => {
   })
 
   it('shows an inline error with retry when the load fails, then recovers', async () => {
-    getMemoryProviderConfig.mockRejectedValueOnce(new Error('Timed out connecting to cecwhermes backend'))
+    getMemoryProviderConfig.mockRejectedValueOnce(new Error('Timed out connecting to cecwagent backend'))
 
     await renderPanel()
 

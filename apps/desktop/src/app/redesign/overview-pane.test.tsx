@@ -415,7 +415,7 @@ describe('OverviewPane', () => {
     expect(view.container.querySelector('[data-section="screen"] img')).toBeNull()
   })
 
-  it('names the default agent and draws its orb as the sidebar does, not as a built-in Hermes', async () => {
+  it('names the default agent and draws its orb as the sidebar does, not as a built-in cecwagent', async () => {
     $profiles.set([{ display_name: 'Atlas', is_default: true, name: 'default' } as ProfileInfo])
     setSessions([row('quiet', 'Small talk')])
     setSelectedStoredSessionId('quiet')
@@ -423,7 +423,7 @@ describe('OverviewPane', () => {
     renderPane()
 
     expect(await screen.findByRole('heading', { name: 'Atlas' })).toBeTruthy()
-    expect(screen.queryByRole('heading', { name: 'Hermes' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'cecwagent' })).toBeNull()
   })
 
   it('reads a remote default agent’s Bot Mode title and stored artwork from its own machine', async () => {
@@ -465,7 +465,7 @@ describe('OverviewPane', () => {
 
     renderPane()
 
-    expect(await screen.findByRole('heading', { name: 'Hermes' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'cecwagent' })).toBeTruthy()
     expect(screen.queryByRole('heading', { name: 'Local Atlas' })).toBeNull()
   })
 

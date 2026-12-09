@@ -33,7 +33,7 @@ it('opens the clicked canonical route without selecting it and saves only that r
   const select = vi.fn()
   const route = { connectionId: 'homelab', profile: 'designer' }
   render(
-    <I18nProvider configClient={null}>
+    <I18nProvider configClient={null} initialLocale="en">
       <ProfileLaunchContextMenu {...route} label="Design studio">
         <button onClick={select} type="button">
           Design studio
@@ -64,7 +64,7 @@ it('distinguishes the same profile on another source and reports a rejected defa
   $defaultProfileRoute.set(original)
   setDefault.mockRejectedValue(new Error('Disk is read-only'))
   render(
-    <I18nProvider configClient={null}>
+    <I18nProvider configClient={null} initialLocale="en">
       <ProfileLaunchContextMenu connectionId="local" label="Local designer" profile="designer">
         <button type="button">Local designer</button>
       </ProfileLaunchContextMenu>
@@ -85,7 +85,7 @@ it("offers a Webapp tab's window and default actions only for its own gateway's 
 
   try {
     render(
-      <I18nProvider configClient={null}>
+      <I18nProvider configClient={null} initialLocale="en">
         <ProfileLaunchContextMenu connectionId="mini" label="Mini research" profile="research">
           <button type="button">Mini research</button>
         </ProfileLaunchContextMenu>

@@ -7,7 +7,7 @@ const NO_IDENTITY: FreeTierStatus = {
   available: false,
   enabled: true,
   has_guest: false,
-  label: 'cecwhermes · free tier',
+  label: 'cecwagent · free tier',
   model: 'nous/welcome',
   notice_pending: false
 }

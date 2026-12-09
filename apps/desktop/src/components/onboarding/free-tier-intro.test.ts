@@ -13,7 +13,7 @@ const READY: FreeTierStatus = {
   available: true,
   enabled: true,
   has_guest: true,
-  label: 'cecwhermes · free tier',
+  label: 'cecwagent · free tier',
   model: 'nous/welcome',
   notice_pending: true
 }

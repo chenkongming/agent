@@ -578,7 +578,7 @@ describe('useStatusSnapshot', () => {
     await flushAsync()
     expect(result.current.inferenceStatus).toMatchObject({ ready: false, source: 'runtime_check' })
 
-    // User leaves cecwhermes for the browser to complete OAuth; no focus event fires.
+    // User leaves cecwagent for the browser to complete OAuth; no focus event fires.
     vi.mocked(document.hasFocus).mockReturnValue(false)
     healthy = true
 
@@ -586,7 +586,7 @@ describe('useStatusSnapshot', () => {
     await act(async () => {
       $desktopOnboarding.set({
         ...$desktopOnboarding.get(),
-        flow: { status: 'success', provider: { id: 'nous', name: 'cecwhermes' } as never }
+        flow: { status: 'success', provider: { id: 'nous', name: 'cecwagent' } as never }
       })
       await vi.advanceTimersByTimeAsync(0)
     })
@@ -611,7 +611,7 @@ describe('useStatusSnapshot', () => {
     await act(async () => {
       $desktopOnboarding.set({
         ...$desktopOnboarding.get(),
-        flow: { status: 'starting', provider: { id: 'nous', name: 'cecwhermes' } as never }
+        flow: { status: 'starting', provider: { id: 'nous', name: 'cecwagent' } as never }
       })
       await vi.advanceTimersByTimeAsync(0)
     })

@@ -99,7 +99,7 @@ describe('Web Access (Portal shell)', () => {
 
     expect(container.querySelector('.global-settings-card')).not.toBeNull()
     const description = container.querySelector('[data-slot="page-description"]')
-    expect(description?.textContent).toContain('Open Hermes on this computer from your phone')
+    expect(description?.textContent).toContain('Open cecwagent on this computer from your phone')
 
     const pill = screen.getByText('Running')
     expect(pill.closest('.global-settings-section-head'), 'status pill sits on the group heading').not.toBeNull()
@@ -108,7 +108,7 @@ describe('Web Access (Portal shell)', () => {
 })
 
 describe('WebAccessSettings', () => {
-  it('offers Start only with a cecwhermes account to sign in with', async () => {
+  it('offers Start only with a cecwagent account to sign in with', async () => {
     const signedOut = renderPane({ ...OFF, nous_signed_in: false })
 
     expect((await screen.findByRole('button', { name: 'Start' })).hasAttribute('disabled')).toBe(true)
@@ -123,7 +123,7 @@ describe('WebAccessSettings', () => {
     renderPane({ ...SERVING, gateway: { ...SERVING.gateway, multi_account_sign_in: ['self-hosted'] } })
 
     expect(await screen.findByText(/Sign-in through self-hosted can let in more than one account/)).toBeTruthy()
-    const link = screen.getByRole('link', { name: /One owner per cecwhermes/ })
+    const link = screen.getByRole('link', { name: /One owner per cecwagent/ })
     expect(link.getAttribute('href')).toContain('#one-owner-per-hermes')
   })
 
@@ -482,7 +482,7 @@ describe('WebAccessSettings while Start runs', () => {
     })
     vi.advanceTimersByTime(1000)
 
-    expect(await screen.findByText('Setting up cecwhermes sign-in for this address.')).toBeTruthy()
+    expect(await screen.findByText('Setting up cecwagent sign-in for this address.')).toBeTruthy()
   })
 
   it('shows a Start already running when the pane opens during it, and its result when it ends', async () => {

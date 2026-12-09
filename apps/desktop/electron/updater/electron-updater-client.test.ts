@@ -13,7 +13,7 @@ import { createElectronUpdaterStrategy, type ElectronUpdaterClientDeps } from '.
 
 const deps = { channel: 'stable', light: false, feedBaseUrl: '' } as ElectronUpdaterClientDeps
 const mount = '/tmp/.mount_HermesAb12'
-const image = '/home/u/Applications/Hermes-0.99.0-linux-arm64.AppImage'
+const image = '/home/u/Applications/cecwagent-0.99.0-linux-arm64.AppImage'
 
 function select(platform: NodeJS.Platform, execPath: string, env: NodeJS.ProcessEnv) {
   const appImage = { mechanism: 'electron-updater' } as AppImageStrategy

@@ -123,13 +123,13 @@ describe('toggleWakeWord', () => {
 
     await toggleWakeWord(
       requester(() => {
-        throw new Error('cecwhermes gateway unavailable')
+        throw new Error('cecwagent gateway unavailable')
       })
     )
 
     expect($wakeWord.get()).toMatchObject({
       listening: false,
-      notice: 'cecwhermes gateway unavailable',
+      notice: 'cecwagent gateway unavailable',
       pending: false
     })
   })

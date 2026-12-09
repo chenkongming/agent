@@ -23,7 +23,7 @@ vi.mock('node:child_process', async importOriginal => {
   return { ...actual, spawn: vi.fn(actual.spawn) }
 })
 
-const argv = ['/opt/Hermes/hermes', '--ozone-platform=x11', 'hermes://session/abc']
+const argv = ['/opt/cecwagent/hermes', '--ozone-platform=x11', 'hermes://session/abc']
 
 function restoreEnv(saved: NodeJS.ProcessEnv) {
   for (const key of Object.keys(process.env)) {
@@ -55,7 +55,7 @@ describe('Linux runtime --no-sandbox relaunch', () => {
       linuxNoSandboxRelaunch({
         platform: 'linux',
         runtimeNoSandbox: true,
-        argv: ['/opt/Hermes/hermes', ...relaunch!.args],
+        argv: ['/opt/cecwagent/hermes', ...relaunch!.args],
         env: {},
         launchedWithoutSandbox: true
       })
@@ -144,7 +144,7 @@ describe('Linux runtime --no-sandbox relaunch', () => {
 
       const launch = () => {
         const decision = decideLinuxGpuLaunch({
-          argv: ['/opt/Hermes/hermes'],
+          argv: ['/opt/cecwagent/hermes'],
           env: {},
           marker: readLinuxGpuMarker(userData),
           appVersion: '2.0.0',
@@ -312,7 +312,7 @@ describe('Linux runtime --no-sandbox relaunch', () => {
   })
 
   // AppImage apps (terminals, IDEs) export APPIMAGE/APPDIR to everything they
-  // start; Hermes launched from one must relaunch itself, not that app.
+  // start; cecwagent launched from one must relaunch itself, not that app.
   it('relaunches this executable when APPIMAGE was inherited from another AppImage', () => {
     for (const env of [
       { APPIMAGE: '/home/u/Apps/Terminal.AppImage' },
@@ -324,13 +324,13 @@ describe('Linux runtime --no-sandbox relaunch', () => {
           platform: 'linux',
           runtimeNoSandbox: true,
           argv,
-          execPath: '/opt/Hermes/hermes',
+          execPath: '/opt/cecwagent/hermes',
           env,
           launchedWithoutSandbox: false
         })
       ).toEqual({
         args: ['--ozone-platform=x11', 'hermes://session/abc', '--no-sandbox'],
-        target: '/opt/Hermes/hermes'
+        target: '/opt/cecwagent/hermes'
       })
     }
   })

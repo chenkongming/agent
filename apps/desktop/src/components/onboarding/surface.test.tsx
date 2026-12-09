@@ -30,7 +30,7 @@ const idle: DesktopOnboardingState = {
   configured: true,
   flow: { status: 'idle' },
   mode: 'oauth',
-  providers: [makeOAuthProvider('nous', 'cecwhermes Cloud')],
+  providers: [makeOAuthProvider('nous', 'cecwagent Cloud')],
   reason: null,
   requested: false,
   firstRunSkipped: false,

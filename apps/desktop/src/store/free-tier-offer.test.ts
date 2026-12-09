@@ -18,7 +18,7 @@ const status = (nudge_due_in: null | number, available = true): FreeTierStatus =
   available,
   enabled: true,
   has_guest: available,
-  label: 'cecwhermes · free tier',
+  label: 'cecwagent · free tier',
   model: 'nous/welcome',
   notice_pending: false,
   nudge_due_in

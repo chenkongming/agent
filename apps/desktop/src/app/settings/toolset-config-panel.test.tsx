@@ -421,7 +421,7 @@ describe('ToolsetConfigPanel', () => {
           {
             name: 'Lightpanda',
             badge: 'local',
-            tag: 'Zig headless browser spawned by cecwhermes, text-only (no screenshots)',
+            tag: 'Zig headless browser spawned by cecwagent, text-only (no screenshots)',
             env_vars: [],
             post_setup: 'lightpanda',
             requires_nous_auth: false,
@@ -469,7 +469,7 @@ describe('ToolsetConfigPanel', () => {
           {
             name: 'Lightpanda',
             badge: 'local',
-            tag: 'Zig headless browser spawned by cecwhermes, text-only (no screenshots)',
+            tag: 'Zig headless browser spawned by cecwagent, text-only (no screenshots)',
             env_vars: [],
             post_setup: 'lightpanda',
             requires_nous_auth: false,
@@ -505,7 +505,7 @@ describe('ToolsetConfigPanel', () => {
 
   describe('readiness pills', () => {
     it('renders the server status instead of assuming keyless rows are Ready', async () => {
-      // The false-Ready bug: a logged-out cecwhermes Subscription row and a
+      // The false-Ready bug: a logged-out cecwagent Subscription row and a
       // never-installed local TTS both have zero env vars — the old client
       // heuristic pilled every such row "Ready". The server now sends an
       // honest per-provider status; the pill must follow it.
@@ -523,7 +523,7 @@ describe('ToolsetConfigPanel', () => {
               status: 'ready'
             },
             {
-              name: 'cecwhermes Subscription',
+              name: 'cecwagent Subscription',
               badge: 'subscription',
               tag: 'Managed OpenAI TTS',
               env_vars: [],
@@ -628,7 +628,7 @@ describe('ToolsetConfigPanel', () => {
             {
               name: 'Lightpanda',
               badge: 'free',
-              tag: 'Zig headless browser spawned by cecwhermes, text-only (no screenshots)',
+              tag: 'Zig headless browser spawned by cecwagent, text-only (no screenshots)',
               env_vars: [],
               post_setup: 'lightpanda',
               requires_nous_auth: false,
@@ -656,7 +656,7 @@ describe('ToolsetConfigPanel', () => {
             {
               name: 'Lightpanda',
               badge: 'free',
-              tag: 'Zig headless browser spawned by cecwhermes, text-only (no screenshots)',
+              tag: 'Zig headless browser spawned by cecwagent, text-only (no screenshots)',
               env_vars: [],
               post_setup: 'lightpanda',
               requires_nous_auth: false,
@@ -683,14 +683,14 @@ describe('ToolsetConfigPanel', () => {
     })
   })
 
-  describe('managed cecwhermes provider activation', () => {
+  describe('managed cecwagent provider activation', () => {
     const nousBrowserConfig = () =>
       config({
         name: 'browser',
         active_provider: null,
         providers: [
           {
-            name: 'cecwhermes Subscription (Browser Use cloud)',
+            name: 'cecwagent Subscription (Browser Use cloud)',
             badge: 'subscription',
             tag: 'Managed Browser Use billed to your subscription',
             env_vars: [],
@@ -714,19 +714,19 @@ describe('ToolsetConfigPanel', () => {
       selectToolsetProvider.mockResolvedValue({
         ok: true,
         name: 'browser',
-        provider: 'cecwhermes Subscription (Browser Use cloud)',
+        provider: 'cecwagent Subscription (Browser Use cloud)',
         needs_nous_auth: true,
         feature: 'browser'
       })
 
       render(<ToolsetConfigPanel onConfiguredChange={vi.fn()} toolset="browser" />)
 
-      // The single cecwhermes row auto-expands; activate via the explicit button.
-      await screen.findByRole('button', { name: /cecwhermes Subscription/ })
+      // The single cecwagent row auto-expands; activate via the explicit button.
+      await screen.findByRole('button', { name: /cecwagent Subscription/ })
       fireEvent.click(await screen.findByRole('button', { name: /Use this backend/ }))
 
       await waitFor(() =>
-        expect(selectToolsetProvider).toHaveBeenCalledWith('browser', 'cecwhermes Subscription (Browser Use cloud)')
+        expect(selectToolsetProvider).toHaveBeenCalledWith('browser', 'cecwagent Subscription (Browser Use cloud)')
       )
       await waitFor(() =>
         expect(notify).toHaveBeenCalledWith(
@@ -740,14 +740,14 @@ describe('ToolsetConfigPanel', () => {
       expect(notify).not.toHaveBeenCalledWith(expect.objectContaining({ kind: 'success' }))
     })
 
-    it('drives the existing cecwhermes OAuth device-code flow from the sign-in action and refetches', async () => {
+    it('drives the existing cecwagent OAuth device-code flow from the sign-in action and refetches', async () => {
       const { notify } = await import('@/store/notifications')
 
       getToolsetConfig.mockResolvedValue(nousBrowserConfig())
       selectToolsetProvider.mockResolvedValue({
         ok: true,
         name: 'browser',
-        provider: 'cecwhermes Subscription (Browser Use cloud)',
+        provider: 'cecwagent Subscription (Browser Use cloud)',
         needs_nous_auth: true,
         feature: 'browser'
       })
@@ -765,7 +765,7 @@ describe('ToolsetConfigPanel', () => {
       try {
         render(<ToolsetConfigPanel onConfiguredChange={vi.fn()} toolset="browser" />)
 
-        await screen.findByRole('button', { name: /cecwhermes Subscription/ })
+        await screen.findByRole('button', { name: /cecwagent Subscription/ })
         fireEvent.click(await screen.findByRole('button', { name: /Use this backend/ }))
 
         // Grab the sign-in action off the warning notification and invoke it —
@@ -802,12 +802,12 @@ describe('ToolsetConfigPanel', () => {
       selectToolsetProvider.mockResolvedValue({
         ok: true,
         name: 'browser',
-        provider: 'cecwhermes Subscription (Browser Use cloud)'
+        provider: 'cecwagent Subscription (Browser Use cloud)'
       })
 
       render(<ToolsetConfigPanel onConfiguredChange={vi.fn()} toolset="browser" />)
 
-      await screen.findByRole('button', { name: /cecwhermes Subscription/ })
+      await screen.findByRole('button', { name: /cecwagent Subscription/ })
       fireEvent.click(await screen.findByRole('button', { name: /Use this backend/ }))
 
       await waitFor(() => expect(notify).toHaveBeenCalledWith(expect.objectContaining({ kind: 'success' })))
@@ -977,9 +977,9 @@ describe('ToolsetConfigPanel', () => {
       await waitFor(() => expect(screen.getByText('Search: firecrawl')).toBeTruthy())
     })
 
-    it('lights the cecwhermes row for a gateway-served capability and the BYOK row for the own-key one', async () => {
+    it('lights the cecwagent row for a gateway-served capability and the BYOK row for the own-key one', async () => {
       const nous = {
-        name: 'cecwhermes Subscription',
+        name: 'cecwagent Subscription',
         badge: 'subscription',
         tag: 'Managed web search and extract billed to your subscription',
         env_vars: [],
@@ -1006,9 +1006,9 @@ describe('ToolsetConfigPanel', () => {
 
       render(<ToolsetConfigPanel onConfiguredChange={vi.fn()} toolset="web" />)
 
-      expect(await screen.findByText('Search: cecwhermes Subscription')).toBeTruthy()
+      expect(await screen.findByText('Search: cecwagent Subscription')).toBeTruthy()
       expect(screen.getByText('Extract: firecrawl')).toBeTruthy()
-      const nousRow = screen.getByRole('button', { name: /cecwhermes Subscription/ })
+      const nousRow = screen.getByRole('button', { name: /cecwagent Subscription/ })
       const byokRow = screen.getByRole('button', { name: /^Firecrawl/ })
       expect(within(nousRow).getByText('Search backend')).toBeTruthy()
       expect(within(nousRow).queryByText('Extract backend')).toBeNull()

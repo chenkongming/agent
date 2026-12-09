@@ -52,7 +52,7 @@ function LocationProbe() {
 /** The header for one listed machine, as the sidebar hands it over. */
 function Header({
   connectionId = null,
-  label = 'cecwhermes host',
+  label = 'cecwagent host',
   selected = true,
   open = true,
   agentCount = 0,
@@ -92,9 +92,9 @@ function mount(props: Mounted = {}) {
   )
 }
 
-const heading = (label = 'cecwhermes host') => screen.getByRole('group', { name: label })
-const statusButton = (label = 'cecwhermes host') => screen.getByRole('button', { name: copy.deviceActions(label) })
-const toggleLabel = (label = 'cecwhermes host', open = true) =>
+const heading = (label = 'cecwagent host') => screen.getByRole('group', { name: label })
+const statusButton = (label = 'cecwagent host') => screen.getByRole('button', { name: copy.deviceActions(label) })
+const toggleLabel = (label = 'cecwagent host', open = true) =>
   open ? copy.collapseAgentsFor(label) : copy.expandAgentsFor(label)
 const popover = () => screen.queryByRole('dialog')
 
@@ -177,7 +177,7 @@ describe('the device row’s resting and folded states', () => {
                 agentCount={1}
                 machine={{
                   connectionId: 'local',
-                  label: 'cecwhermes host',
+                  label: 'cecwagent host',
                   owner: { connectionId: 'local', profile: 'default' },
                   selected: true,
                   state: 'open',
@@ -229,7 +229,7 @@ describe('the device row’s resting and folded states', () => {
     cleanup()
     onToggle.mockReset()
     mount({ open: false })
-    const [collapsedRow, collapsedCaret] = screen.getAllByRole('button', { name: toggleLabel('cecwhermes host', false) })
+    const [collapsedRow, collapsedCaret] = screen.getAllByRole('button', { name: toggleLabel('cecwagent host', false) })
     expect(collapsedRow!.getAttribute('aria-expanded')).toBe('false')
     expect(collapsedCaret!.getAttribute('aria-expanded')).toBe('false')
   })
@@ -244,7 +244,7 @@ describe('the device row’s resting and folded states', () => {
       expect(button.querySelector('button')).toBeNull()
     }
 
-    fireEvent.click(screen.getByRole('button', { name: `${en.profiles.newProfile}: cecwhermes host` }))
+    fireEvent.click(screen.getByRole('button', { name: `${en.profiles.newProfile}: cecwagent host` }))
     expect(onNewAgent).toHaveBeenCalledWith({ connectionId: 'local', profile: 'default' })
     expect(onToggle).not.toHaveBeenCalled()
   })
@@ -367,7 +367,7 @@ describe('the unified device dropdown', () => {
 describe('the dropdown’s mode-appropriate contents', () => {
   beforeEach(() => {
     $connectionsRegistry.set({
-      connections: [{ id: null, kind: 'local', label: 'cecwhermes host', url: 'https://hermes.local' }],
+      connections: [{ id: null, kind: 'local', label: 'cecwagent host', url: 'https://hermes.local' }],
       primary: 'local',
       version: 1
     } as never)

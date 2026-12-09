@@ -64,7 +64,7 @@ function provider(id: string, loggedIn: boolean, patch: Partial<OAuthProvider> =
     docs_url: '',
     flow: 'device_code',
     id,
-    name: id === 'nous' ? 'cecwhermes Cloud' : 'MiniMax',
+    name: id === 'nous' ? 'cecwagent Cloud' : 'MiniMax',
     status: {
       logged_in: loggedIn
     },
@@ -175,9 +175,9 @@ describe('ProvidersSettings', () => {
       await renderProvidersSettings()
       expect(getEnvVars).toHaveBeenCalledWith('beta')
       expect(listOAuthProviders).toHaveBeenCalledWith('beta')
-      fireEvent.click(await screen.findByText('cecwhermes Cloud'))
+      fireEvent.click(await screen.findByText('cecwagent Cloud'))
       expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwagent Cloud' }))
       fireEvent.click(await screen.findByRole('button', { name: 'Disconnect' }))
       await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', 'beta'))
     } finally {
@@ -194,7 +194,7 @@ describe('ProvidersSettings', () => {
 
     await renderProvidersSettings()
 
-    expect(screen.queryByText('cecwhermes Cloud')).toBeNull()
+    expect(screen.queryByText('cecwagent Cloud')).toBeNull()
     expect(startManualProviderOAuth).not.toHaveBeenCalled()
   })
 
@@ -214,12 +214,12 @@ describe('ProvidersSettings', () => {
     expect(getEnvVars).toHaveBeenCalledWith(owner)
     expect(listOAuthProviders).toHaveBeenCalledWith(owner)
 
-    fireEvent.click(await screen.findByText('cecwhermes Cloud'))
+    fireEvent.click(await screen.findByText('cecwagent Cloud'))
     expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', owner)
     // The agent page draws the same account rows on the redesign's card as global Settings.
     expect(screen.getByText('Nous Portal').closest('.global-settings-card')).toBeTruthy()
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwagent Cloud' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Disconnect' }))
     await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', owner))
   })
@@ -274,9 +274,9 @@ describe('ProvidersSettings', () => {
 
       expect((await screen.findAllByText(hint)).length).toBeGreaterThan(0)
       // The default profile owns that login: no destructive action may be offered here.
-      expect(screen.queryByRole('button', { name: 'Remove cecwhermes Cloud' })).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Remove cecwagent Cloud' })).toBeNull()
 
-      fireEvent.click(screen.getByText('cecwhermes Cloud'))
+      fireEvent.click(screen.getByText('cecwagent Cloud'))
       expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
     } finally {
       $settingsScopeOverride.set(null)
@@ -361,7 +361,7 @@ describe('ProvidersSettings', () => {
   it('disconnects a connected provider account and refreshes the accounts list', async () => {
     await renderProvidersSettings()
 
-    const remove = await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' })
+    const remove = await screen.findByRole('button', { name: 'Remove cecwagent Cloud' })
     await act(async () => {
       fireEvent.click(remove)
     })
@@ -382,7 +382,7 @@ describe('ProvidersSettings', () => {
     await renderProvidersSettings()
 
     await act(async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwhermes Cloud' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove cecwagent Cloud' }))
     })
 
     await act(async () => {

@@ -16,11 +16,11 @@ describe('Backup & Transfer entry points', () => {
   it('lists exactly one ⌘K row per task', () => {
     expect(backupPaletteEntries(en).map(entry => [entry.id, entry.label])).toEqual([
       ['backup-agent', 'Back up this agent'],
-      ['transfer-to-cloud', 'Transfer to cecwhermes Cloud']
+      ['transfer-to-cloud', 'Transfer to cecwagent Cloud']
     ])
   })
 
-  it('offers only the backup row on a Webapp cecwhermes Cloud serves', () => {
+  it('offers only the backup row on a Webapp cecwagent Cloud serves', () => {
     host.cloud = true
 
     expect(backupPaletteEntries(en).map(entry => entry.id)).toEqual(['backup-agent'])

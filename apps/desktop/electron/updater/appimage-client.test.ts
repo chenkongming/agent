@@ -43,7 +43,7 @@ afterEach((): void => {
   Reflect.deleteProperty(process, 'resourcesPath')
 })
 
-const IMAGE = '/home/u/Applications/Hermes-0.99.0-linux-arm64.AppImage'
+const IMAGE = '/home/u/Applications/cecwagent-0.99.0-linux-arm64.AppImage'
 
 /** The packaged build's resources: electron-builder writes app-update.yml only when the build had a feed. */
 function packagedResources(feedUrl: string | null): void {
@@ -126,7 +126,7 @@ describe('relaunchUpdatedAppImage', () => {
 
   function launch(env: NodeJS.ProcessEnv) {
     const dir: string = fs.mkdtempSync(path.join(os.tmpdir(), 'appimage-relaunch-'))
-    const target: string = path.join(dir, 'Hermes-0.99.1-linux-arm64.AppImage')
+    const target: string = path.join(dir, 'cecwagent-0.99.1-linux-arm64.AppImage')
     fs.writeFileSync(target, '#!/bin/sh\n', { mode: 0o755 })
     const spawn = vi.fn() as unknown as RelaunchHost['spawn']
 

@@ -1,6 +1,6 @@
 /**
- * A `display.*` method-not-found from a Portal-managed (cecwhermes Cloud) backend must not be
- * rendered as "Update the bot's cecwhermes": the user cannot update a managed release, and the
+ * A `display.*` method-not-found from a Portal-managed (cecwagent Cloud) backend must not be
+ * rendered as "Update the bot's cecwagent": the user cannot update a managed release, and the
  * managed Cloud tab already reports it is on the latest release (#120852). A self-upgradable
  * (git/remote) backend keeps the update instruction.
  *

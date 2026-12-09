@@ -52,20 +52,20 @@ afterEach(() => {
 })
 
 describe('onboarding Picker', () => {
-  it('never shows cecwhermes Cloud and lists the other providers directly', () => {
-    setProviders([makeOAuthProvider('anthropic', 'Anthropic Claude'), makeOAuthProvider('nous', 'cecwhermes Cloud')])
+  it('never shows cecwagent Cloud and lists the other providers directly', () => {
+    setProviders([makeOAuthProvider('anthropic', 'Anthropic Claude'), makeOAuthProvider('nous', 'cecwagent Cloud')])
     render(<Picker ctx={ctx} />)
 
-    // Brand build: cecwhermes Cloud is filtered out before any featured/fold logic,
+    // Brand build: cecwagent Cloud is filtered out before any featured/fold logic,
     // so it cannot return via the feature or the "other providers" disclosure.
-    expect(screen.queryByText('cecwhermes Cloud')).toBeNull()
+    expect(screen.queryByText('cecwagent Cloud')).toBeNull()
     expect(screen.queryByText('Recommended')).toBeNull()
     expect(screen.getByText('Fireworks AI')).toBeTruthy()
     expect(screen.getByText('Anthropic Account')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Other providers' })).toBeNull()
   })
 
-  it('shows every provider directly when cecwhermes Cloud is absent', () => {
+  it('shows every provider directly when cecwagent Cloud is absent', () => {
     setProviders([
       makeOAuthProvider('anthropic', 'Anthropic Claude'),
       makeOAuthProvider('openai-codex', 'OpenAI Codex / ChatGPT')
@@ -80,7 +80,7 @@ describe('onboarding Picker', () => {
   })
 
   it('offers "choose later" on first run and persists the skip', () => {
-    setProviders([makeOAuthProvider('nous', 'cecwhermes Cloud')])
+    setProviders([makeOAuthProvider('nous', 'cecwagent Cloud')])
     render(<Picker ctx={ctx} />)
 
     const skip = screen.getByRole('button', { name: "I'll choose a provider later" })
@@ -91,25 +91,25 @@ describe('onboarding Picker', () => {
     expect(window.localStorage.getItem('hermes-onboarding-skipped-v1')).toBe('1')
   })
 
-  it('never reintroduces cecwhermes Cloud on the key form when the provider list failed to load', () => {
-    // A failed/empty OAuth list drops the picker onto the key form. The cecwhermes
+  it('never reintroduces cecwagent Cloud on the key form when the provider list failed to load', () => {
+    // A failed/empty OAuth list drops the picker onto the key form. The cecwagent
     // fallback row must stay gone in the brand build, with or without a list.
     setProviders([])
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), mode: 'apikey' })
     render(<Picker ctx={ctx} />)
 
-    expect(screen.queryByText('cecwhermes Cloud')).toBeNull()
+    expect(screen.queryByText('cecwagent Cloud')).toBeNull()
     expect(screen.queryByText('Recommended')).toBeNull()
     expect(screen.getByText('Fireworks AI')).toBeTruthy()
     cleanup()
 
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), localEndpoint: true })
     render(<Picker ctx={ctx} />)
-    expect(screen.queryByText('cecwhermes Cloud')).toBeNull()
+    expect(screen.queryByText('cecwagent Cloud')).toBeNull()
   })
 
   it('hides "choose later" in manual (add-provider) mode', () => {
-    setProviders([makeOAuthProvider('nous', 'cecwhermes Cloud')])
+    setProviders([makeOAuthProvider('nous', 'cecwagent Cloud')])
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), manual: true })
     render(<Picker ctx={ctx} />)
 

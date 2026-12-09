@@ -28,7 +28,7 @@ const transport = vi.hoisted(() => ({ request: vi.fn(), ready: false }))
 
 vi.mock('@/hermes', async importOriginal => ({
   ...(await importOriginal<typeof HermesApi>()),
-  listOAuthProviders: vi.fn(async () => ({ providers: [makeOAuthProvider('nous', 'cecwhermes Cloud')] })),
+  listOAuthProviders: vi.fn(async () => ({ providers: [makeOAuthProvider('nous', 'cecwagent Cloud')] })),
   getGlobalModelOptions: vi.fn(async () => ({ providers: [] }))
 }))
 vi.mock('@/store/onboarding-scope', async importOriginal => ({
@@ -69,7 +69,7 @@ beforeEach(() => {
     configured: false,
     flow: { status: 'idle' },
     mode: 'oauth',
-    providers: [makeOAuthProvider('nous', 'cecwhermes Cloud')],
+    providers: [makeOAuthProvider('nous', 'cecwagent Cloud')],
     reason: null,
     requested: false,
     firstRunSkipped: false,

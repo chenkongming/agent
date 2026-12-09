@@ -76,7 +76,7 @@ describe('VaultSettings in the redesign while the gateway is closed', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText('cecwhermes is offline. Saved credentials appear once it reconnects.')).toBeTruthy()
+    expect(screen.getByText('Cecwagent is offline. Saved credentials appear once it reconnects.')).toBeTruthy()
     expect(screen.getByText('Advanced')).toBeTruthy()
     expect(requestGateway).not.toHaveBeenCalled()
   })
@@ -255,7 +255,7 @@ describe('VaultSettings', () => {
     await waitFor(() =>
       expect(
         screen.getByText(
-          'This Hermes version can’t edit saved items yet. Update Hermes, or delete this item and add it again.'
+          'This cecwagent version can’t edit saved items yet. Update cecwagent, or delete this item and add it again.'
         )
       ).toBeTruthy()
     )

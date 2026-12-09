@@ -30,7 +30,7 @@ it.each([
 
   const move = () => window.dispatchEvent(new MouseEvent('pointermove', { clientX: 800 }))
   const { getByRole, unmount } = render(createElement(Component))
-  const wing = getByRole('img', { name: 'cecwhermes' })
+  const wing = getByRole('img', { name: 'cecwagent' })
 
   // Two moves before a frame coalesce into one.
   move()

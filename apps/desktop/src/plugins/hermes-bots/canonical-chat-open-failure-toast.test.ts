@@ -115,7 +115,7 @@ describe('notifyBotOpenFailure', () => {
 
     const failure = await openBotCanonicalChat({ ...BOT, name: 'research' }).catch((error: unknown) => error)
 
-    // The roster calls this profile "cecwhermes" (a cloned title); the row reads "research".
+    // The roster calls this profile "cecwagent" (a cloned title); the row reads "research".
     notifyBotOpenFailure(failure, { ...BOT, name: 'research' }, 'open', { botName: 'research', explain: true })
 
     const toast = lastToast()
@@ -181,7 +181,7 @@ describe('notifyBotOpenFailure', () => {
   it('a redesign agent row refused for version skew says to update, not just "try again"', async () => {
     const { notifyBotOpenFailure } = await load()
     const raw =
-      'invalid params for session.create: request_id: Extra inputs are not permitted — the client and the cecwhermes backend are out of sync (different versions); run `hermes update` and restart both'
+      'invalid params for session.create: request_id: Extra inputs are not permitted — the client and the cecwagent backend are out of sync (different versions); run `hermes update` and restart both'
 
     notifyBotOpenFailure(new Error(raw), BOT, 'open', { botName: 'default', explain: true })
 
@@ -192,9 +192,9 @@ describe('notifyBotOpenFailure', () => {
     })
   })
 
-  it("a Cloud machine's refused cecwhermes login adds no toast: the host's Sign in again prompt is the one notice", async () => {
+  it("a Cloud machine's refused cecwagent login adds no toast: the host's Sign in again prompt is the one notice", async () => {
     const { notifyBotOpenFailure } = await load()
-    const refusal = Object.assign(new Error('This sign-in predates cecwhermes Cloud access.'), {
+    const refusal = Object.assign(new Error('This sign-in predates cecwagent Cloud access.'), {
       name: 'CloudSignInRequiredError'
     })
 

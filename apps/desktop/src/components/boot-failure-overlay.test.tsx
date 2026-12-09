@@ -24,7 +24,7 @@ vi.mock('@/store/notifications', async importOriginal => ({
 
 function failBoot() {
   $desktopBoot.set({
-    error: 'Could not connect to cecwhermes gateway',
+    error: 'Could not connect to cecwagent gateway',
     fakeMode: false,
     message: 'boot failed',
     phase: 'renderer.error',
@@ -100,7 +100,7 @@ describe('BootFailureOverlay', () => {
       </>
     )
 
-    const recoverySurface = screen.getByRole('dialog', { name: /cecwhermes couldn't start/i })
+    const recoverySurface = screen.getByRole('dialog', { name: /cecwagent couldn't start/i })
     const retry = screen.getByRole('button', { name: /retry/i })
     const backgroundAction = screen.getByText(/background action/i)
 
@@ -139,7 +139,7 @@ describe('BootFailureOverlay', () => {
 
     $desktopBoot.set({ ...$desktopBoot.get(), error: 'A different startup failure' })
     rerender(<BootFailureOverlay />)
-    expect(screen.getByRole('dialog', { name: /cecwhermes couldn't start/i })).toBeTruthy()
+    expect(screen.getByRole('dialog', { name: /cecwagent couldn't start/i })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /^close$/i }))
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -149,14 +149,14 @@ describe('BootFailureOverlay', () => {
     $desktopBoot.set({ ...$desktopBoot.get(), error, running: false })
     rerender(<BootFailureOverlay />)
 
-    expect(screen.getByRole('dialog', { name: /cecwhermes couldn't start/i })).toBeTruthy()
+    expect(screen.getByRole('dialog', { name: /cecwagent couldn't start/i })).toBeTruthy()
   })
 
   it('dismisses on Escape and keeps the boot error latched', () => {
     render(<BootFailureOverlay />)
     const error = $desktopBoot.get().error
 
-    fireEvent.keyDown(screen.getByRole('dialog', { name: /cecwhermes couldn't start/i }), { key: 'Escape' })
+    fireEvent.keyDown(screen.getByRole('dialog', { name: /cecwagent couldn't start/i }), { key: 'Escape' })
 
     expect(screen.queryByRole('dialog')).toBeNull()
     expect($desktopBoot.get().error).toBe(error)
@@ -184,7 +184,7 @@ describe('BootFailureOverlay', () => {
     act(() => $desktopBoot.set({ ...$desktopBoot.get(), running: true }))
     act(() => $desktopBoot.set({ ...$desktopBoot.get(), error, running: false }))
 
-    expect(screen.getByRole('dialog', { name: /cecwhermes couldn't start/i })).toBeTruthy()
+    expect(screen.getByRole('dialog', { name: /cecwagent couldn't start/i })).toBeTruthy()
   })
 
   it('drops local-only Repair and Use-local-gateway on a local failure', () => {
@@ -449,10 +449,10 @@ describe('BootFailureOverlay', () => {
     }
   })
 
-  it('shows the cecwhermes Cloud down recovery when the backend flags isCloudBackendDown', async () => {
+  it('shows the cecwagent Cloud down recovery when the backend flags isCloudBackendDown', async () => {
     const restore = stubDesktop(remoteToken)
     $desktopBoot.set({
-      error: 'cecwhermes Cloud agent ares-3009.agents.nousresearch.com is down (HTTP 503: server-side fault).',
+      error: 'cecwagent Cloud agent ares-3009.agents.nousresearch.com is down (HTTP 503: server-side fault).',
       fakeMode: false,
       isCloudBackendDown: true,
       message: 'boot failed',
@@ -468,7 +468,7 @@ describe('BootFailureOverlay', () => {
       render(<BootFailureOverlay />)
       // Cloud-specific title + actionable recovery instead of the generic
       // remote-failure copy.
-      expect(await screen.findByText(/cecwhermes Cloud agent is down/i)).toBeTruthy()
+      expect(await screen.findByText(/cecwagent Cloud agent is down/i)).toBeTruthy()
       // Portal and Discord are dedicated action buttons (localized labels
       // can't drift the URLs, which live in code).
       expect(screen.getByRole('button', { name: /check portal status/i })).toBeTruthy()
@@ -505,7 +505,7 @@ describe('BootFailureOverlay', () => {
     $desktopBoot.set({
       ...$desktopBoot.get(),
       error:
-        'This app bundles its own cecwhermes runtime, but the runtime files are missing or damaged. Reinstall cecwhermes Desktop to restore it.'
+        'This app bundles its own cecwagent runtime, but the runtime files are missing or damaged. Reinstall cecwagent Desktop to restore it.'
     })
 
     try {
@@ -653,14 +653,14 @@ describe('BootFailureOverlay', () => {
     const restoreCloud = stubDesktop({ ...remoteToken, remoteUrl: window.location.origin })
     $desktopBoot.set({
       ...$desktopBoot.get(),
-      error: 'cecwhermes Cloud agent is down (HTTP 503).',
+      error: 'cecwagent Cloud agent is down (HTTP 503).',
       isCloudBackendDown: true,
       statusCode: 503
     })
 
     try {
       render(<BootFailureOverlay />)
-      expect(await screen.findByRole('heading', { name: /cecwhermes Cloud agent is down/i })).toBeTruthy()
+      expect(await screen.findByRole('heading', { name: /cecwagent Cloud agent is down/i })).toBeTruthy()
       expect(screen.getByRole('button', { name: /retry/i })).toBeTruthy()
       expect(screen.queryByRole('button', { name: /gateway settings/i })).toBeNull()
       expect(screen.queryByRole('button', { name: /use local gateway/i })).toBeNull()

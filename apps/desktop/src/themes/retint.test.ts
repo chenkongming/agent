@@ -132,7 +132,7 @@ describe('retintTheme', () => {
     expect(retintTheme(nousTheme, 'nonsense').colors).toEqual(nousTheme.colors)
   })
 
-  // The real motivating case: cecwhermes blue is legible on GitHub's light sidebar
+  // The real motivating case: cecwagent blue is legible on GitHub's light sidebar
   // (5.4:1) but NOT its dark one (3.6:1), so dark has to adapt or ship
   // invisible section headers.
   describe('a seed that only works in one mode', () => {

@@ -80,7 +80,7 @@ function mountedResources(root: string): string {
 
 /** An AppImage runtime stand-in: `--appimage-extract <pattern>` unpacks into ./squashfs-root, then runs `after`. */
 function fakeAppImage(root: string, resources: string, after = ''): string {
-  const appimage: string = path.join(root, `Hermes-${roots.length}-${Math.random().toString(36).slice(2)}.AppImage`)
+  const appimage: string = path.join(root, `cecwagent-${roots.length}-${Math.random().toString(36).slice(2)}.AppImage`)
 
   fs.writeFileSync(
     appimage,
@@ -198,8 +198,8 @@ test('installs that are not a mounted AppImage keep running the artifact payload
   for (const variant of [
     { ...host, platform: 'darwin' as NodeJS.Platform },
     { ...host, env: {} },
-    // A .deb Hermes started from a terminal AppImage inherits that image's APPIMAGE and APPDIR.
-    { ...host, execPath: '/opt/Hermes/hermes', env: { APPIMAGE: '/home/u/Term.AppImage', APPDIR: '/tmp/.mount_Term' } },
+    // A .deb cecwagent started from a terminal AppImage inherits that image's APPIMAGE and APPDIR.
+    { ...host, execPath: '/opt/cecwagent/hermes', env: { APPIMAGE: '/home/u/Term.AppImage', APPDIR: '/tmp/.mount_Term' } },
     { ...host, stamp: stamp({ payload: 'light' }) },
     { ...host, stamp: null }
   ]) {

@@ -509,7 +509,7 @@ describe('checkBackendUpdates', () => {
   })
 })
 
-// The ⌘K "Update cecwhermes" row. It used to call applyBackendUpdate() flat, which
+// The ⌘K "Update cecwagent" row. It used to call applyBackendUpdate() flat, which
 // in local mode aimed at the backend checkout instead of the client and, with
 // no overlay open, showed nothing at all.
 describe('requestActiveUpdate', () => {
@@ -613,7 +613,7 @@ describe('requestActiveUpdate', () => {
       ok: false,
       name: 'hermes-update',
       error: 'dashboard_update_managed_externally',
-      message: 'cecwhermes updates are managed outside this dashboard in containerized environments.',
+      message: 'cecwagent updates are managed outside this dashboard in containerized environments.',
       update_command: ''
     })
 
@@ -1127,7 +1127,7 @@ describe('applyUpdates terminal state', () => {
       guiUpdated: false,
       manualRestart: true,
       sandboxBlocked: true,
-      message: 'Backend updated. Quit and reopen cecwhermes to finish.'
+      message: 'Backend updated. Quit and reopen cecwagent to finish.'
     })
 
     const result = await applyUpdates()
@@ -1345,7 +1345,7 @@ describe('applyBackendUpdate recovery', () => {
   it('proves a pre-action-ID backend reached its requested commit after restart', async () => {
     $backendUpdateStatus.set({
       behind: 2,
-      commits: [{ at: 1, author: 'cecwhermes', sha: 'requested-target', summary: 'target' }],
+      commits: [{ at: 1, author: 'cecwagent', sha: 'requested-target', summary: 'target' }],
       fetchedAt: 1,
       supported: true,
       targetSha: 'backend:0.18.2',
@@ -1373,7 +1373,7 @@ describe('applyBackendUpdate recovery', () => {
       .mockResolvedValueOnce({
         behind: 1,
         can_apply: true,
-        commits: [{ at: 2, author: 'cecwhermes', sha: 'newer-commit', summary: 'newer' }],
+        commits: [{ at: 2, author: 'cecwagent', sha: 'newer-commit', summary: 'newer' }],
         current_version: '0.18.2',
         install_method: 'git',
         message: null,

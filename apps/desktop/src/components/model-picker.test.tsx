@@ -44,8 +44,8 @@ const OPTIONS: ModelOptionsResult = {
     },
     {
       slug: 'nous',
-      name: 'cecwhermes',
-      models: ['cecwhermes-4.5'],
+      name: 'cecwagent',
+      models: ['cecwagent-4.5'],
       authenticated: true
     }
   ]
@@ -133,7 +133,7 @@ describe('ModelPickerDialog download rows', () => {
     })
     renderPicker()
 
-    expect(await screen.findByText('cecwhermes-4.5')).toBeTruthy()
+    expect(await screen.findByText('cecwagent-4.5')).toBeTruthy()
     expect(screen.getByText('Qwen3.8 Flash Next (UD-Q4_K_XL)')).toBeTruthy()
     expect(screen.getByText('41%')).toBeTruthy()
   })
@@ -176,7 +176,7 @@ const WINDOW_USAGE = {
   ]
 }
 
-// The gateway's multipliers and basis, passed through by the backend (cecwhermes never computes them).
+// The gateway's multipliers and basis, passed through by the backend (cecwagent never computes them).
 const WINDOW_CHIPS = {
   usage_basis: 'example/model-d',
   usage_basis_name: 'Model D',
@@ -197,7 +197,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d', 'example/model-b', 'example/model-free:free'],
           authenticated: true,
           plan_usage: WINDOW_USAGE,
@@ -236,7 +236,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d'],
           authenticated: true,
           plan_usage: {
@@ -258,7 +258,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d'],
           authenticated: true,
           plan_usage: {
@@ -283,7 +283,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d', 'example/model-b', 'example/model-free:free'],
           authenticated: true,
           plan_usage: {
@@ -313,7 +313,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d', 'example/model-b', 'example/model-free:free'],
           authenticated: true,
           plan_usage: {
@@ -341,7 +341,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d', 'example/model-b', 'example/model-free:free'],
           authenticated: true,
           plan_usage: {
@@ -366,7 +366,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d', 'example/model-b', 'example/model-free:free'],
           authenticated: true,
           plan_usage: {
@@ -395,7 +395,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d'],
           authenticated: true,
           pricing: {
@@ -417,7 +417,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-b', 'example/model-d', 'example/model-free:free'],
           authenticated: true,
           plan_usage: { ...WINDOW_USAGE, featured_model_ids: ['example/model-b'] },
@@ -436,7 +436,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-d'],
           authenticated: true,
           pricing: { 'example/model-d': { input: '$1.00', output: '$5.00', free: false } },
@@ -459,7 +459,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-b', 'example/model-free:free'],
           authenticated: true,
           plan_usage: WINDOW_USAGE,
@@ -480,7 +480,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-a'],
           authenticated: true,
           plan_usage: WINDOW_USAGE,
@@ -502,7 +502,7 @@ describe('ModelPickerDialog plan usage', () => {
       providers: [
         {
           slug: 'nous',
-          name: 'cecwhermes',
+          name: 'cecwagent',
           models: ['example/model-a', 'example/model-b', 'example/model-c', 'example/model-d'],
           authenticated: true,
           plan_usage: WINDOW_USAGE,
@@ -537,7 +537,7 @@ describe('ModelPickerDialog search ranking', () => {
 
   it('orders model rows exactly as the shared fuzzyRank does', async () => {
     vi.mocked(requestModelOptions).mockResolvedValue({
-      providers: [{ slug: 'nous', name: 'cecwhermes', models: MODELS, authenticated: true }]
+      providers: [{ slug: 'nous', name: 'cecwagent', models: MODELS, authenticated: true }]
     })
     renderPicker({ currentModel: 'gpt-4o', currentProvider: 'nous' })
     await screen.findByText('gpt-4o')
@@ -566,7 +566,7 @@ describe('ModelPickerDialog search ranking', () => {
     const catalog = ['gpt-4o', 'claude-3-opus', 'qwen3.8-flash']
 
     vi.mocked(requestModelOptions).mockResolvedValue({
-      providers: [{ slug: 'nous', name: 'cecwhermes', models: catalog, authenticated: true }]
+      providers: [{ slug: 'nous', name: 'cecwagent', models: catalog, authenticated: true }]
     })
     renderPicker({ currentModel: 'gpt-4o', currentProvider: 'nous' })
     await screen.findByText('gpt-4o')

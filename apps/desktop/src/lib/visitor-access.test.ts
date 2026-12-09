@@ -19,7 +19,7 @@ describe('visitor access', () => {
     })
   })
 
-  it('never asks cecwhermes on your own computer to sign up, whatever the page says', () => {
+  it('never asks cecwagent on your own computer to sign up, whatever the page says', () => {
     expect(visitorAccessFrom({ nativeApp: true, pageUrl: page, signUpUrl: 'https://portal.example/sign-up' })).toEqual({
       kind: 'open'
     })
