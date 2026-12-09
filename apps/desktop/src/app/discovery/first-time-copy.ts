@@ -38,6 +38,9 @@ export interface FirstTimeCopy {
     signUp: string
     lookAround: string
     start: string
+    /** Under the first step's way on, only with a cloud machine connected: that machine's web app,
+     *  opened in the person's own browser. */
+    webApp: { title: string; body: string; open: string; dismiss: string }
   }
   tray: {
     signUp: { title: string; description: string; action: string }
@@ -45,10 +48,10 @@ export interface FirstTimeCopy {
     checkIn: { title: string; description: string; action: string }
   }
   landing: {
-    /** Over a newcomer's empty chat: cecwhermes' name where sign up is required (the hosted Portal), and
-     *  the splash's own eyebrow elsewhere. */
-    eyebrowPortal: string
+    /** Over a newcomer's empty chat: the agent's name in the one-line heading. */
     title: string
+    /** The same heading where sign up is required: it names the hosted Portal instead. */
+    titlePortal: string
     /** In the composer while sign up is required. */
     signUp: string
     /** The composer's resting text before a first task, and after. */
@@ -195,7 +198,13 @@ const en: FirstTimeCopy = {
     footnote: 'Click anywhere in the nav to close. Find this again in notifications.',
     signUp: 'Sign up',
     lookAround: 'Look around',
-    start: 'Let’s get to work'
+    start: 'Let’s get to work',
+    webApp: {
+      title: 'cecwhermes works in your browser too',
+      body: 'Open your cloud machine’s agents from any browser, even your phone.',
+      open: 'Open in browser',
+      dismiss: 'Dismiss'
+    }
   },
   tray: {
     signUp: {
@@ -215,8 +224,8 @@ const en: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: 'Welcome to cecwhermes',
+    titlePortal: 'Welcome to cecwhermes Cloud',
     signUp: 'Sign up to start',
     placeholderIdeas: 'Give cecwhermes a task',
     placeholderRetired: 'Give your agent a task',
@@ -244,7 +253,7 @@ const en: FirstTimeCopy = {
     subtitle: 'The sign-in window closed before we could finish.',
     listLabel: 'Where signing in stands',
     account: 'Your account',
-    accountLine: 'One account for cecwhermes and cecwhermes',
+    accountLine: 'One account for cecwhermes',
     unverified: 'Unverified',
     request: 'Your request',
     saved: 'Saved',
@@ -352,7 +361,13 @@ const fr: FirstTimeCopy = {
     footnote: 'Cliquez n’importe où dans la navigation pour fermer. Retrouvez cette page dans les notifications.',
     signUp: 'S’inscrire',
     lookAround: 'Jeter un œil',
-    start: 'Au travail'
+    start: 'Au travail',
+    webApp: {
+      title: 'cecwhermes fonctionne aussi dans votre navigateur',
+      body: 'Ouvrez les agents de votre machine cloud depuis n’importe quel navigateur, même sur votre téléphone.',
+      open: 'Ouvrir dans le navigateur',
+      dismiss: 'Fermer'
+    }
   },
   tray: {
     signUp: {
@@ -372,8 +387,8 @@ const fr: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: 'Bienvenue dans cecwhermes',
+    titlePortal: 'Bienvenue dans cecwhermes Cloud',
     signUp: 'S’inscrire pour commencer',
     placeholderIdeas: 'Confiez une tâche à cecwhermes',
     placeholderRetired: 'Confiez une tâche à votre agent',
@@ -401,7 +416,7 @@ const fr: FirstTimeCopy = {
     subtitle: 'La fenêtre de connexion s’est fermée avant la fin.',
     listLabel: 'Où en est la connexion',
     account: 'Votre compte',
-    accountLine: 'Un seul compte pour cecwhermes et cecwhermes',
+    accountLine: 'Un seul compte pour cecwhermes',
     unverified: 'Non vérifié',
     request: 'Votre demande',
     saved: 'Enregistrée',
@@ -509,7 +524,13 @@ const de: FirstTimeCopy = {
     footnote: 'Klicke irgendwo in die Navigation, um zu schließen. Du findest das wieder unter Benachrichtigungen.',
     signUp: 'Registrieren',
     lookAround: 'Umschauen',
-    start: 'An die Arbeit'
+    start: 'An die Arbeit',
+    webApp: {
+      title: 'cecwhermes läuft auch in deinem Browser',
+      body: 'Öffne die Agenten deiner Cloud-Maschine in jedem Browser, sogar auf deinem Handy.',
+      open: 'Im Browser öffnen',
+      dismiss: 'Schließen'
+    }
   },
   tray: {
     signUp: {
@@ -529,8 +550,8 @@ const de: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: 'Willkommen bei cecwhermes',
+    titlePortal: 'Willkommen bei cecwhermes Cloud',
     signUp: 'Registrieren und loslegen',
     placeholderIdeas: 'Gib cecwhermes eine Aufgabe',
     placeholderRetired: 'Gib deinem Agenten eine Aufgabe',
@@ -559,7 +580,7 @@ const de: FirstTimeCopy = {
     subtitle: 'Das Anmeldefenster wurde geschlossen, bevor wir fertig waren.',
     listLabel: 'Stand der Anmeldung',
     account: 'Dein Konto',
-    accountLine: 'Ein Konto für cecwhermes und cecwhermes',
+    accountLine: 'Ein Konto für cecwhermes',
     unverified: 'Nicht bestätigt',
     request: 'Deine Anfrage',
     saved: 'Gespeichert',
@@ -667,7 +688,13 @@ const es: FirstTimeCopy = {
     footnote: 'Haz clic en cualquier parte de la navegación para cerrar. Encuéntralo de nuevo en las notificaciones.',
     signUp: 'Regístrate',
     lookAround: 'Echar un vistazo',
-    start: 'Manos a la obra'
+    start: 'Manos a la obra',
+    webApp: {
+      title: 'cecwhermes también funciona en tu navegador',
+      body: 'Abre los agentes de tu máquina en la nube desde cualquier navegador, incluso desde tu teléfono.',
+      open: 'Abrir en el navegador',
+      dismiss: 'Descartar'
+    }
   },
   tray: {
     signUp: {
@@ -687,8 +714,8 @@ const es: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: 'Te damos la bienvenida a cecwhermes',
+    titlePortal: 'Te damos la bienvenida a cecwhermes Cloud',
     signUp: 'Regístrate para empezar',
     placeholderIdeas: 'Dale una tarea a cecwhermes',
     placeholderRetired: 'Dale una tarea a tu agente',
@@ -716,7 +743,7 @@ const es: FirstTimeCopy = {
     subtitle: 'La ventana de inicio de sesión se cerró antes de terminar.',
     listLabel: 'Estado del inicio de sesión',
     account: 'Tu cuenta',
-    accountLine: 'Una cuenta para cecwhermes y cecwhermes',
+    accountLine: 'Una cuenta para cecwhermes',
     unverified: 'Sin verificar',
     request: 'Tu petición',
     saved: 'Guardada',
@@ -824,7 +851,13 @@ const ja: FirstTimeCopy = {
     footnote: 'ナビゲーションのどこかをクリックすると閉じます。通知からもう一度開けます。',
     signUp: '登録',
     lookAround: '見てまわる',
-    start: 'さっそく始める'
+    start: 'さっそく始める',
+    webApp: {
+      title: 'cecwhermes はブラウザでも使えます',
+      body: 'クラウドマシンのエージェントを、スマートフォンを含むどのブラウザからでも開けます。',
+      open: 'ブラウザで開く',
+      dismiss: '閉じる'
+    }
   },
   tray: {
     signUp: {
@@ -844,8 +877,8 @@ const ja: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: 'cecwhermes へようこそ',
+    titlePortal: 'cecwhermes Cloud へようこそ',
     signUp: '登録して始める',
     placeholderIdeas: 'cecwhermes にタスクを任せる',
     placeholderRetired: 'エージェントにタスクを任せる',
@@ -873,7 +906,7 @@ const ja: FirstTimeCopy = {
     subtitle: '完了する前にサインイン画面が閉じました。',
     listLabel: 'サインインの状況',
     account: 'アカウント',
-    accountLine: 'cecwhermes と cecwhermes で共通のアカウント',
+    accountLine: 'cecwhermes の共通アカウント',
     unverified: '未確認',
     request: 'リクエスト',
     saved: '保存済み',
@@ -981,7 +1014,13 @@ const zh: FirstTimeCopy = {
     footnote: '点击导航中的任意位置即可关闭。可在通知中再次找到此页。',
     signUp: '注册',
     lookAround: '先看看',
-    start: '开始工作'
+    start: '开始工作',
+    webApp: {
+      title: 'cecwhermes 也能在浏览器中使用',
+      body: '在任意浏览器中打开你云端机器上的智能体，手机也可以。',
+      open: '在浏览器中打开',
+      dismiss: '关闭'
+    }
   },
   tray: {
     signUp: {
@@ -1001,8 +1040,8 @@ const zh: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: '欢迎使用 cecwhermes',
+    titlePortal: '欢迎使用 cecwhermes Cloud',
     signUp: '注册并开始',
     placeholderIdeas: '给 cecwhermes 布置任务',
     placeholderRetired: '给你的智能体布置任务',
@@ -1030,7 +1069,7 @@ const zh: FirstTimeCopy = {
     subtitle: '登录窗口在完成前关闭了。',
     listLabel: '登录进度',
     account: '你的账户',
-    accountLine: 'cecwhermes 与 cecwhermes 共用一个账户',
+    accountLine: 'cecwhermes 共用一个账户',
     unverified: '未验证',
     request: '你的请求',
     saved: '已保存',
@@ -1138,7 +1177,13 @@ const zhHant: FirstTimeCopy = {
     footnote: '點按導覽中的任何位置即可關閉。可在通知中再次找到此頁。',
     signUp: '註冊',
     lookAround: '先看看',
-    start: '開始工作'
+    start: '開始工作',
+    webApp: {
+      title: 'cecwhermes 也能在瀏覽器中使用',
+      body: '在任何瀏覽器中開啟你雲端機器上的代理，手機也可以。',
+      open: '在瀏覽器中開啟',
+      dismiss: '關閉'
+    }
   },
   tray: {
     signUp: {
@@ -1158,8 +1203,8 @@ const zhHant: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: '歡迎使用 cecwhermes',
+    titlePortal: '歡迎使用 cecwhermes Cloud',
     signUp: '註冊並開始',
     placeholderIdeas: '交辦任務給 cecwhermes',
     placeholderRetired: '交辦任務給你的代理',
@@ -1187,7 +1232,7 @@ const zhHant: FirstTimeCopy = {
     subtitle: '登入視窗在完成前關閉了。',
     listLabel: '登入進度',
     account: '你的帳戶',
-    accountLine: 'cecwhermes 與 cecwhermes 共用一個帳戶',
+    accountLine: 'cecwhermes 共用一個帳戶',
     unverified: '未驗證',
     request: '你的請求',
     saved: '已儲存',
@@ -1295,7 +1340,13 @@ const ru: FirstTimeCopy = {
     footnote: 'Нажмите в любом месте навигации, чтобы закрыть. Эту страницу можно снова найти в уведомлениях.',
     signUp: 'Зарегистрироваться',
     lookAround: 'Осмотреться',
-    start: 'За работу'
+    start: 'За работу',
+    webApp: {
+      title: 'cecwhermes работает и в браузере',
+      body: 'Открывайте агентов своей облачной машины в любом браузере, даже на телефоне.',
+      open: 'Открыть в браузере',
+      dismiss: 'Закрыть'
+    }
   },
   tray: {
     signUp: {
@@ -1315,8 +1366,8 @@ const ru: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: 'Добро пожаловать в cecwhermes',
+    titlePortal: 'Добро пожаловать в cecwhermes Cloud',
     signUp: 'Зарегистрироваться',
     placeholderIdeas: 'Дайте cecwhermes задачу',
     placeholderRetired: 'Дайте агенту задачу',
@@ -1344,7 +1395,7 @@ const ru: FirstTimeCopy = {
     subtitle: 'Окно входа закрылось раньше, чем мы закончили.',
     listLabel: 'Как идёт вход',
     account: 'Ваш аккаунт',
-    accountLine: 'Один аккаунт для cecwhermes и cecwhermes',
+    accountLine: 'Один аккаунт для cecwhermes',
     unverified: 'Не подтверждён',
     request: 'Ваш запрос',
     saved: 'Сохранён',
@@ -1452,7 +1503,13 @@ const ar: FirstTimeCopy = {
     footnote: 'انقر في أي مكان في شريط التنقل للإغلاق. ستجد هذه الصفحة مجددًا في الإشعارات.',
     signUp: 'سجّل',
     lookAround: 'ألقِ نظرة',
-    start: 'لنبدأ العمل'
+    start: 'لنبدأ العمل',
+    webApp: {
+      title: 'يعمل cecwhermes في متصفحك أيضًا',
+      body: 'افتح وكلاء جهازك السحابي من أي متصفح، حتى من هاتفك.',
+      open: 'افتح في المتصفح',
+      dismiss: 'إغلاق'
+    }
   },
   tray: {
     signUp: {
@@ -1472,8 +1529,8 @@ const ar: FirstTimeCopy = {
     }
   },
   landing: {
-    eyebrowPortal: 'cecwhermes',
     title: 'مرحبًا بك في cecwhermes',
+    titlePortal: 'مرحبًا بك في cecwhermes Cloud',
     signUp: 'سجّل للبدء',
     placeholderIdeas: 'أعطِ cecwhermes مهمة',
     placeholderRetired: 'أعطِ وكيلك مهمة',
@@ -1501,7 +1558,7 @@ const ar: FirstTimeCopy = {
     subtitle: 'أُغلقت نافذة تسجيل الدخول قبل أن ننتهي.',
     listLabel: 'حالة تسجيل الدخول',
     account: 'حسابك',
-    accountLine: 'حساب واحد لـ cecwhermes و cecwhermes',
+    accountLine: 'حساب واحد لـ cecwhermes',
     unverified: 'غير مُتحقَّق',
     request: 'طلبك',
     saved: 'محفوظ',
