@@ -279,7 +279,7 @@ function useStatusbarSurfaces(
     [actions, agentsOpen, chatOpen, commandCenterOpen, renderStatusbar]
   )
 }
-// Recovery actions raised by toast buttons (Restart Hermes, Open Billing, cron
+// Recovery actions raised by toast buttons (Restart cecwhermes, Open Billing, cron
 // review) fire from stores with no router context. Each counter is
 // consumed here: the ref skips the initial mount value, and only a fresh
 // request navigates or recycles the backend.

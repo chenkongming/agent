@@ -538,7 +538,7 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged }: Set
             label: t.settings.nav.sessions,
             onSelect: () => setActiveView('sessions')
           },
-          // On a Webapp Hermes Cloud serves, the page is backup only: that tab IS a cloud agent.
+          // On a Webapp cecwhermes Cloud serves, the page is backup only: that tab IS a cloud agent.
           {
             active: activeView === 'backup',
             icon: servedByHermesCloud() ? Archive : CloudUpload,

@@ -401,7 +401,7 @@ export function pollOAuthSession(
   })
 }
 
-/** The free tier's handoff after a Nous sign-in. A long-poll: given `since`
+/** The free tier's handoff after a cecwhermes sign-in. A long-poll: given `since`
  *  (the `updated_at` on screen) the backend answers once the record changes. */
 export function getNousHandoffStatus(since: null | string, profile?: ProfileScope): Promise<AppHandoffStatus> {
   const query = new URLSearchParams({ wait: String(OAUTH_LONG_POLL_SECONDS), ...(since ? { since } : {}) })

@@ -15,7 +15,7 @@ interface LandingProps {
 }
 
 /**
- * What a newcomer's empty chat says above the composer ($landingMoment): "Welcome to Hermes" before a
+ * What a newcomer's empty chat says above the composer ($landingMoment): "Welcome to cecwhermes" before a
  * first task (18695:18388, the eyebrow naming the hosted Portal where sign up is required), "Welcome
  * back." after one (C4, C5), "Good to see you again." after a month away (C8). The check-in takes its
  * place while it is due (C7). The app knows no one's name, so it is never "Welcome back, [name]"

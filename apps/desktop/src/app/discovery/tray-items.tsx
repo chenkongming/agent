@@ -113,7 +113,7 @@ export function TrayCard({ action, clear: ownClear, description, glyph, title, u
 }
 
 /** An update for the target this window would install (the same choice as the palette's Update
- *  row), while it waits and nothing is installing it. Hermes Cloud updates its own agents. */
+ *  row), while it waits and nothing is installing it. cecwhermes Cloud updates its own agents. */
 const $pendingUpdate = computed(
   [$connection, $cloudOwnsUpdates, $updateStatus, $backendUpdateStatus, $updateApply, $backendUpdateApply],
   (connection, cloudOwns, client, backend, clientApply, backendApply) => {

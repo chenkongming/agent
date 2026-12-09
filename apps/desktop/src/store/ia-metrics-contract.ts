@@ -70,7 +70,7 @@ export const IA_ACTIONS = {
     'color_yellow',
     'color_cyan'
   ],
-  // The check-in on a newcomer's landing ("How's Hermes going so far?"): the answer, Dismiss, its
+  // The check-in on a newcomer's landing ("How's cecwhermes going so far?"): the answer, Dismiss, its
   // return from the tray, and which suggestion was taken.
   check_in: ['going_well', 'could_be_better', 'dismissed', 'reopened', 'try_video', 'try_weekly', 'open_tour'],
   // The developer-view offer in a chat about code: offered, previewed (hover or focus), turned on, or

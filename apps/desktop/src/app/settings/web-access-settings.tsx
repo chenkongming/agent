@@ -37,7 +37,7 @@ const RESTART_TIMEOUT_MS = 90_000
 const STATUS_POLL_MS = 10_000
 // While a Start builds and registers, the status names its step: read it often enough to follow.
 const START_PROGRESS_POLL_MS = 1000
-// Hermes has one owner: why a sign-in that admits several accounts warrants a warning, and what to do instead.
+// cecwhermes has one owner: why a sign-in that admits several accounts warrants a warning, and what to do instead.
 /**
  * The config says what the gateway serves from its next start; the gateway says what it serves now.
  * `pendingOn`/`pendingOff`: they disagree until the gateway restarts (a refused restart, or one in flight).

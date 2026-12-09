@@ -374,7 +374,7 @@ function AgentManagementHeader({ gateway, onOpenChat, owner, profile }: AgentMan
 }
 
 /** The agent's machine: the roster's label (what the chat opener records) and the label the chat
- *  sidebar shows ("Hermes host"), never the raw serving address. */
+ *  sidebar shows ("cecwhermes host"), never the raw serving address. */
 function useAgentMachine(owner: AgentRouteOwner) {
   const { t } = useI18n()
   const roster = useStore($fleetRoster)

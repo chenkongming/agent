@@ -13,7 +13,7 @@ export const queryClient = new QueryClient({
   }
 })
 
-// A cache-only `model.options` read can answer for Nous before the backend has re-warmed its catalog /
+// A cache-only `model.options` read can answer for cecwhermes before the backend has re-warmed its catalog /
 // entitlement caches (`pricing_pending` / `free_tier_pending`): no multiplier / Free chips and, while the
 // entitlement is unknown, every model locked. The model menu re-reads every 2s until a warm row lands,
 // so a warm reply followed by a pending one made the chips blink off and on. Keep what the last warm row

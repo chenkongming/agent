@@ -305,7 +305,7 @@ function OverviewPaneContent() {
   const status = useAgentStatus(owner.connectionId, runtimeId, focusedId, needs.length > 0)
   const { pending, toggle } = useRoutineToggle(owner.connectionId, owner.profile)
   const profile = owner.profile ?? ambientProfile
-  const name = !profile || profile === 'default' ? 'Hermes' : agentLabel(profile)
+  const name = !profile || profile === 'default' ? 'cecwhermes' : agentLabel(profile)
   const [itemFilter, setItemFilter] = useState<'all' | 'artifacts' | 'files' | 'links'>('all')
 
   const openRoutine = (job: (typeof routines)[number]) => {

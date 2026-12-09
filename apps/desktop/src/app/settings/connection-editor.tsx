@@ -188,7 +188,7 @@ function ConnectionHeadersField({ headers, onChange }: ConnectionHeadersFieldPro
   )
 }
 
-/** Hermes Cloud drafts sign in through the browser before they are saved. */
+/** cecwhermes Cloud drafts sign in through the browser before they are saved. */
 function CloudSignInRow({ remote, saving }: { remote: ReturnType<typeof useRemoteSetup>; saving: boolean }) {
   const { t } = useI18n()
 

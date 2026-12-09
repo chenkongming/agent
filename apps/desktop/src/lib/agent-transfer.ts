@@ -1,7 +1,7 @@
 /**
- * Transfer this agent into a Hermes Cloud agent: `hermes backup` on the source, stream the archive
+ * Transfer this agent into a cecwhermes Cloud agent: `hermes backup` on the source, stream the archive
  * chunk by chunk to the cloud agent, which restores it with `hermes import --keep-host` (it keeps
- * its own Nous Portal sign-in, model and provider, Hermes Cloud tools and scheduler).
+ * its own cecwhermes Cloud sign-in, model and provider, cecwhermes Cloud tools and scheduler).
  * Pure async over an injected `request`, so it is tested without Electron. Never opens a dialog.
  */
 
@@ -59,7 +59,7 @@ export class TransferRestoreError extends Error {
   }
 }
 
-/** A Hermes Cloud agent hosts one profile. */
+/** A cecwhermes Cloud agent hosts one profile. */
 export const cloudEndpoint = (connectionId: string): TransferEndpoint => ({ connectionId, profile: 'default' })
 
 export const CHUNK_BYTES = 8 * 1024 * 1024
@@ -373,7 +373,7 @@ export async function transferAgent(
   const status = await request<null | { import_keep_host?: number }>(target, { path: '/api/status' })
 
   if (!status?.import_keep_host) {
-    throw new Error('This cloud agent needs a Hermes update before it can receive a transfer.')
+    throw new Error('This cloud agent needs a cecwhermes update before it can receive a transfer.')
   }
 
   onProgress({ phase: 'backup' })
