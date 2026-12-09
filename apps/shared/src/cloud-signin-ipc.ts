@@ -1,5 +1,5 @@
 /**
- * Desktop's refused Hermes Cloud sign-in, carried across Electron's IPC as a value, never as text.
+ * Desktop's refused cecwagent Cloud sign-in, carried across Electron's IPC as a value, never as text.
  *
  * A main handler that can refuse (`withCloudSignInSentinel` in electron/cloud-auth-errors.ts)
  * RESOLVES with a main-owned envelope EVERY time: `ipcOk(value)` for its answer (remote JSON
