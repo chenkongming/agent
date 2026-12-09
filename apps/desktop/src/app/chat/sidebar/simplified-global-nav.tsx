@@ -18,6 +18,7 @@ import figmaRobot from '@/assets/figma-rail-robot.svg'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { Tip, TipKeybindLabel } from '@/components/ui/tooltip'
+import { type MenuKey, menuVisible } from '@/config/menu-visibility'
 import { useContributions } from '@/contrib/react/use-contributions'
 import { useI18n } from '@/i18n'
 import { browserUiScale } from '@/lib/browser-zoom'
@@ -56,6 +57,7 @@ import { useConnectionsCopy } from '../../capabilities/connectors/redesign/conne
 import { $pageHasSidebar, togglePageSidebar } from '../../overlays/page-sidebar'
 import { preloadRailPage } from '../../page-views'
 import { $widthClass } from '../../redesign/breakpoints'
+import { PortalAccountMenu } from '../../redesign/portal-account-menu'
 import { PortalSettingsMenu } from '../../redesign/portal-settings-menu'
 import { PortalUpdateRow } from '../../redesign/portal-update-row'
 import {
@@ -90,6 +92,12 @@ const PANEL_AREAS = new Set(['chat'])
 /** Picking one of these in the rail lands on its top level, even when it is already on screen:
  *  Routines shows its list, not the routine opened last. */
 const RAIL_LANDINGS: Partial<Record<string, () => void>> = { cron: () => selectRoutine(null) }
+
+/** Drops the destinations this build's menu config turns off (config/menu-visibility.ts). */
+function shownMenus<T extends { menu?: MenuKey }>(list: readonly T[]): T[] {
+  return list.filter(item => item.menu === undefined || menuVisible(item.menu))
+}
+
 interface PanelToggle {
   shown: boolean
   toggle: () => void
@@ -222,7 +230,7 @@ function RailButton({
   )
 }
 
-/** Blue cecwhermes wing badge (HADESK-265 §2: 16×28 vertical badge centred on the 16px icon column).
+/** Blue cecwagent wing badge (HADESK-265 §2: 16×28 vertical badge centred on the 16px icon column).
  *  It doubles as the rail's collapse/expand control — except in compact, where the rail is always
  *  the icon strip and the badge is decoration, not a control. */
 function GlobalNavWingBadge({
@@ -892,6 +900,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       route: sessionId ? sessionRoute(sessionId) : NEW_CHAT_ROUTE,
       active: view === 'chat',
       metric: 'ia.rail.chat',
+      menu: undefined,
       spot: undefined
     },
     {
@@ -902,6 +911,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       route: PROFILES_ROUTE,
       active: view === 'profiles',
       metric: 'ia.rail.profiles',
+      menu: 'agents' as MenuKey,
       spot: undefined
     }
   ] as const
@@ -917,17 +927,19 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       route: CONNECTIONS_ROUTE,
       active: view === 'connections',
       metric: 'ia.rail.capabilities',
+      menu: 'connections' as MenuKey,
       spot: 'capabilities'
     },
     {
       id: 'capabilities',
-      label: 'cecwhermes Market',
+      label: 'cecwagent Market',
       icon: 'plug',
       area: 'capabilities',
       route: CAPABILITIES_ROUTE,
       active: view === 'capabilities',
       // One counter covers both halves of the split, so the telemetry schema stays put.
       metric: 'ia.rail.capabilities',
+      menu: 'market' as MenuKey,
       spot: null
     },
     {
@@ -938,6 +950,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       route: ARTIFACTS_ROUTE,
       active: view === 'artifacts',
       metric: 'ia.rail.artifacts',
+      menu: 'library' as MenuKey,
       spot: undefined
     },
     // Figma's Routines glyph is a clock (16292:15264).
@@ -949,6 +962,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       route: CRON_ROUTE,
       active: view === 'cron',
       metric: 'ia.rail.cron',
+      menu: 'routines' as MenuKey,
       spot: undefined
     }
   ] as const
@@ -970,18 +984,22 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
   })
 
   const items = [
-    ...anchored.map(coreItem),
+    ...shownMenus(anchored).map(coreItem),
     ...applySidebarNavPrefs(
       [
-        ...movable.map(coreItem),
-        {
-          ...INBOX_NAV_ITEM,
-          label: t.sidebar.nav.inbox,
-          area: 'inbox',
-          active: view === 'inbox',
-          metric: undefined,
-          spot: undefined
-        },
+        ...shownMenus(movable).map(coreItem),
+        ...(menuVisible('inbox')
+          ? [
+              {
+                ...INBOX_NAV_ITEM,
+                label: t.sidebar.nav.inbox,
+                area: 'inbox' as const,
+                active: view === 'inbox',
+                metric: undefined,
+                spot: undefined
+              }
+            ]
+          : []),
         ...pluginPages.map(page => ({
           ...page,
           area: 'plugin' as const,
@@ -1041,7 +1059,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     >
       <div className="portal-nav-header" data-slot="global-nav-header">
         <GlobalNavWingBadge collapsed={collapsed} compact={compact} navId={navId} onToggle={toggleNav} />
-        <span className="portal-nav-brand">cecwhermes</span>
+        <span className="portal-nav-brand">cecwagent</span>
         <Tip label={t.titlebar.search}>
           <Button
             aria-hidden={progress < 1 ? true : undefined}
@@ -1077,7 +1095,8 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       <div className="portal-rail-group portal-rail-foot">
         {footer}
         <PortalUpdateRow />
-        <PortalSettingsMenu active={view === 'settings'} />
+        {menuVisible('settings') && <PortalSettingsMenu active={view === 'settings'} />}
+        <PortalAccountMenu />
       </div>
       {collapsingPreview && (
         <>

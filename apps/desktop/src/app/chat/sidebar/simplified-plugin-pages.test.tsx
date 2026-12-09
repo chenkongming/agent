@@ -1,10 +1,11 @@
 import { act, cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { group, split } from '@/components/pane-shell/tree/model'
 import { $layoutTree, noteActiveTreeGroup } from '@/components/pane-shell/tree/store'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
+import { overrideMenuVisibility } from '@/config/menu-visibility'
 import { registry } from '@/contrib/registry'
 import { en } from '@/i18n/en'
 import { $interfaceMode, setInterfaceMode } from '@/store/interface-mode'
@@ -16,8 +17,22 @@ import { ROUTES_AREA, SIDEBAR_NAV_AREA } from '../../routes'
 
 import { SimplifiedGlobalNav } from './simplified-global-nav'
 
+beforeEach(() => {
+  overrideMenuVisibility({
+    agents: true,
+    connections: true,
+    market: true,
+    library: true,
+    routines: true,
+    inbox: true,
+    notifications: true,
+    settings: true
+  })
+})
+
 afterEach(() => {
   cleanup()
+  overrideMenuVisibility(null)
   $layoutTree.set(null)
   noteActiveTreeGroup(null)
 })
@@ -26,7 +41,7 @@ afterEach(() => {
 it.each([
   [en.simplifiedAgents.chats, '/', '/artifacts'],
   [en.profiles.title, '/profiles', '/'],
-  ['cecwhermes Market', '/capabilities', '/'],
+  ['cecwagent Market', '/capabilities', '/'],
   [en.simplifiedAgents.library, '/artifacts', '/'],
   [en.cron.title, '/cron', '/']
 ])('navigates from the core %s destination to %s without plugin pages', (label, route, from) => {
@@ -73,7 +88,7 @@ it('keeps plugin pages reachable and respects visibility, preferences, and unloa
         </RootTooltipProvider>
       </MemoryRouter>
     )
-    const capabilities = screen.getByRole('button', { name: 'cecwhermes Market' })
+    const capabilities = screen.getByRole('button', { name: 'cecwagent Market' })
     expect(capabilities.hasAttribute('aria-current')).toBe(false)
     expect(screen.queryByRole('button', { name: 'Advanced page' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Hidden page' })).toBeNull()
@@ -176,20 +191,24 @@ it('applies nav preferences to the rail’s core destinations as classic does to
       en.profiles.title,
       'Board',
       en.simplifiedAgents.library,
-      // Connections and cecwhermes Market both host setup surfaces; cecwhermes Market is never hidden.
+      // Connections and cecwagent Market both host setup surfaces; cecwagent Market is never hidden.
       'Connections',
-      'cecwhermes Market',
-      en.commandCenter.settings
+      'cecwagent Market',
+      en.commandCenter.settings,
+      // The account row is pinned to the foot, outside the reorderable list.
+      '登录'
     ])
     act(dispose)
     expect(railLabels()).toEqual([
       en.simplifiedAgents.chats,
       en.profiles.title,
       'Connections',
-      'cecwhermes Market',
+      'cecwagent Market',
       en.simplifiedAgents.library,
       en.cron.title,
-      en.commandCenter.settings
+      en.commandCenter.settings,
+      // The account row is pinned to the foot, outside the reorderable list.
+      '登录'
     ])
   } finally {
     cleanup()

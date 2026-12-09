@@ -7,6 +7,7 @@ import { connectionsCopy } from '@/app/capabilities/connectors/redesign/connecti
 import { group, split } from '@/components/pane-shell/tree/model'
 import { $layoutTree, noteActiveTreeGroup } from '@/components/pane-shell/tree/store'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
+import { overrideMenuVisibility } from '@/config/menu-visibility'
 import type { CronJob } from '@/hermes'
 import { en } from '@/i18n/en'
 import { $cronJobs } from '@/store/cron'
@@ -41,6 +42,7 @@ const CONNECTIONS = connectionsCopy('en').page.title
 
 afterEach(() => {
   cleanup()
+  overrideMenuVisibility(null)
   document.documentElement.removeAttribute('data-renderer-animations-paused')
   $layoutTree.set(null)
   noteActiveTreeGroup(null)
@@ -65,6 +67,18 @@ function PanelPage() {
 }
 
 function mount(route = '/', page?: ReactNode) {
+  // The shipped config hides every destination; these tests cover the rail's
+  // behaviour once a deployment turns them on.
+  overrideMenuVisibility({
+    agents: true,
+    connections: true,
+    market: true,
+    library: true,
+    routines: true,
+    inbox: true,
+    notifications: true,
+    settings: true
+  })
   const navigate = vi.fn()
   render(
     <MemoryRouter initialEntries={[route]}>
@@ -81,7 +95,7 @@ function mount(route = '/', page?: ReactNode) {
 it.each([
   [en.profiles.title, '/profiles'],
   [CONNECTIONS, '/connections'],
-  ['cecwhermes Market', '/capabilities'],
+  ['cecwagent Market', '/capabilities'],
   [en.simplifiedAgents.library, '/artifacts'],
   [en.cron.title, '/cron']
 ])('opens %s using its existing destination', (label, route) => {
@@ -131,19 +145,19 @@ it('keeps the default destinations in order when Inbox is unavailable', () => {
     en.simplifiedAgents.chats,
     en.profiles.title,
     CONNECTIONS,
-    'cecwhermes Market',
+    'cecwagent Market',
     en.simplifiedAgents.library,
     en.cron.title
   ])
   expect(screen.getByRole('button', { name: CONNECTIONS }).querySelector('.codicon-symbol-misc')).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'cecwhermes Market' }).querySelector('.codicon-plug')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'cecwagent Market' }).querySelector('.codicon-plug')).toBeTruthy()
 })
 
 it.each(['skills', 'plugins'])(
-  'keeps cecwhermes Market active for its %s tab without a dropdown',
+  'keeps cecwagent Market active for its %s tab without a dropdown',
   tab => {
     const navigate = mount(`/capabilities?tab=${tab}`)
-    const button = screen.getByRole('button', { name: 'cecwhermes Market' })
+    const button = screen.getByRole('button', { name: 'cecwagent Market' })
     expect(button.getAttribute('aria-current')).toBe('page')
     expect(screen.queryByRole('button', { name: 'Skills' })).toBeNull()
     fireEvent.click(button)
@@ -156,7 +170,7 @@ it.each(['connectors', 'messaging'])('keeps Connections active for its %s tab', 
   const navigate = mount(`/connections?tab=${tab}`)
   const button = screen.getByRole('button', { name: CONNECTIONS })
   expect(button.getAttribute('aria-current')).toBe('page')
-  expect(screen.getByRole('button', { name: 'cecwhermes Market' }).hasAttribute('aria-current')).toBe(false)
+  expect(screen.getByRole('button', { name: 'cecwagent Market' }).hasAttribute('aria-current')).toBe(false)
   fireEvent.click(button)
   expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ route: '/connections' }))
 })
@@ -247,7 +261,7 @@ it('follows the focused chat tile instead of the workspace page underneath it', 
   )
   noteActiveTreeGroup('workspace-group')
   mount('/capabilities?tab=skills')
-  const capabilities = screen.getByRole('button', { name: 'cecwhermes Market' })
+  const capabilities = screen.getByRole('button', { name: 'cecwagent Market' })
   const chats = screen.getByRole('button', { name: 'Chats' })
   expect(capabilities.getAttribute('aria-current')).toBe('page')
   act(() => noteActiveTreeGroup('chat-group'))
@@ -319,6 +333,17 @@ describe('the open destination folds its own panel (Figma 1054:20985 / 1054:2166
 
   /** The rail with real routing: a pick lands on its route, as in the app. */
   function mountRouted(route = '/') {
+    overrideMenuVisibility({
+      agents: true,
+      connections: true,
+      market: true,
+      library: true,
+      routines: true,
+      inbox: true,
+      notifications: true,
+      settings: true
+    })
+
     function Routed() {
       const go = useNavigate()
 
@@ -338,7 +363,7 @@ describe('the open destination folds its own panel (Figma 1054:20985 / 1054:2166
     en.simplifiedAgents.library,
     en.profiles.title,
     CONNECTIONS,
-    'cecwhermes Market',
+    'cecwagent Market',
     en.cron.title
   ])('keeps a hidden chat list hidden after a trip to %s and back', label => {
     $widthClass.set('wide')
@@ -398,7 +423,7 @@ describe('the open destination folds its own panel (Figma 1054:20985 / 1054:2166
   it('re-picks non-chat destinations directly without a page panel (HADESK-265)', () => {
     $widthClass.set('wide')
     const navigate = mount('/capabilities', <PanelPage />)
-    const capabilities = screen.getByRole('button', { name: 'cecwhermes Market' })
+    const capabilities = screen.getByRole('button', { name: 'cecwagent Market' })
 
     expect(capabilities.hasAttribute('aria-expanded')).toBe(false)
     fireEvent.click(capabilities)
