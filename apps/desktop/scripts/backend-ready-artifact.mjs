@@ -36,7 +36,7 @@ function resolvePackagedAsarPath(context) {
     if (appOutDir.endsWith('.app')) {
       return path.join(appOutDir, 'Contents', 'Resources', 'app.asar')
     }
-    const productName = context.packager?.appInfo?.productFilename || 'cecwhermes'
+    const productName = context.packager?.appInfo?.productFilename || 'cecwagent'
     return path.join(appOutDir, `${productName}.app`, 'Contents', 'Resources', 'app.asar')
   }
 

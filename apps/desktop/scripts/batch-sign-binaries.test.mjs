@@ -92,7 +92,7 @@ test('chunk splits into ~100-file batches with no leftovers', () => {
 test('customSign skips Store- submission packages (Partner Center signs)', async () => {
   const result = await customSign(
     { path: 'C:/out/Store-HermesBundled-0.28.0-win-x64.msix' },
-    { appInfo: { productFilename: 'Hermes' } },
+    { appInfo: { productFilename: 'cecwagent' } },
     { signMsix: async () => { throw new Error('must not be called') } }
   )
   assert.equal(result, true)
@@ -131,7 +131,7 @@ test('customSign delegates only the msix package and root product exe to the Azu
     const exe = path.join(root, exeName)
     delegated.length = 0
     // Same basename is not enough: payload copies wait for the afterPack batch.
-    for (const file of [path.join(root, 'resources', 'agent-payload', 'bin', exeName), path.join(`${root}-other`, exeName), path.join(root, 'resources', 'Hermes-helper.exe')]) {
+    for (const file of [path.join(root, 'resources', 'agent-payload', 'bin', exeName), path.join(`${root}-other`, exeName), path.join(root, 'resources', 'cecwagent-helper.exe')]) {
       assert.equal(await customSign({ path: file }, packager, deps), true)
     }
     assert.deepEqual(delegated, [])

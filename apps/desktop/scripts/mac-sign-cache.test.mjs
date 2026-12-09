@@ -69,7 +69,7 @@ test('loose payload binaries are found; nested bundles, the main executable and 
   try {
     const loose = f.put('Resources/agent-payload/venv/lib/_core.so', machO('a'))
     f.put('Resources/agent-payload/README.txt', 'text')
-    f.put('MacOS/Hermes', machO('main'))
+    f.put('MacOS/cecwagent', machO('main'))
     f.put('Frameworks/Electron Framework.framework/Versions/A/Electron Framework', machO('fw'))
     f.put('Resources/agent-payload/tools/chromium-1/Chromium.app/Contents/MacOS/Chromium', machO('c'))
     expect(looseMachOFiles(f.app, () => false)).toEqual([loose])

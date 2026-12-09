@@ -19,7 +19,7 @@ const digestModule = pathToFileURL(path.join(import.meta.dirname, 'payload-diges
 // provides; a PATH python would fail later with an unrelated ImportError.
 function preparedPython() {
   const configured = process.env.HERMES_PYTHON
-  if (!configured) throw new Error('mac-sign tests need HERMES_PYTHON set to the prepared Hermes runtime interpreter')
+  if (!configured) throw new Error('mac-sign tests need HERMES_PYTHON set to the prepared cecwagent runtime interpreter')
   return configured
 }
 
@@ -30,7 +30,7 @@ function fixture() {
   const payload = path.join(app, 'Contents', 'Resources', 'agent-payload')
   const tools = path.join(payload, 'tools')
   const nested = path.join(tools, 'chromium', 'Browser.app')
-  const binaries = [path.join(app, 'Contents', 'MacOS', 'Hermes'),
+  const binaries = [path.join(app, 'Contents', 'MacOS', 'cecwagent'),
     path.join(tools, 'python', 'bin', 'python3'),
     path.join(nested, 'Contents', 'MacOS', process.platform === 'win32' ? 'chrome.exe' : 'Chromium')]
   for (const binary of binaries) {
