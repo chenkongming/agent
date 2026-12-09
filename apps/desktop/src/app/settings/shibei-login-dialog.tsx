@@ -37,6 +37,11 @@ export function readShibeiSession(): ShibeiSession | null {
   }
 }
 
+/** Drops the stored platform session. The address survives: the next sign-in prefills it. */
+export function clearShibeiSession(): void {
+  localStorage.removeItem(STORAGE_KEY)
+}
+
 function savedBase(): string {
   return localStorage.getItem(BASE_KEY) || DEFAULT_BASE
 }
