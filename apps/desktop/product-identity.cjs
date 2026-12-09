@@ -1,6 +1,8 @@
 // The desktop product identity — THE single source for every name-shaped
-// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "Hermes
-// Light", the remote-only client; everything else is full "Hermes".
+// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "cecwhermes
+// Light", the remote-only client; everything else is full "cecwhermes".
+// `kebab` stays `hermes*` on purpose: it drives the CLI name, appId and
+// protocol scheme, which are stable technical identifiers, not brand copy.
 //
 // Consumed at build time by electron-builder.config.cjs (packaging
 // identity). electron/product-identity.ts is the typed runtime accessor.
@@ -9,16 +11,16 @@
 'use strict'
 
 const variants = {
-  '': { display: 'Hermes', kebab: 'hermes', pascal: 'Hermes' },
+  '': { display: 'cecwhermes', kebab: 'hermes', pascal: 'cecwhermes' },
   light: {
-    display: 'Hermes Light',
+    display: 'cecwhermes Light',
     kebab: 'hermes-light',
-    pascal: 'HermesLight'
+    pascal: 'cecwhermes-light'
   },
   bundled: {
-    display: 'Hermes Agent',
+    display: 'cecwhermes Agent',
     kebab: 'hermes-bundled',
-    pascal: 'HermesBundled'
+    pascal: 'cecwhermes-bundled'
   }
 }
 
