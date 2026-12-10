@@ -1,3 +1,4 @@
+import { useStore } from '@nanostores/react'
 import { useEffect, useState } from 'react'
 
 import { hermesApi } from '@/api/client'
@@ -14,62 +15,17 @@ import {
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
-/** The platforms a user can sign in to. Value is the API base the whole auth flow talks to. */
-export const SHIBEI_ENVIRONMENTS = [
-  { label: '测试环境', value: 'http://192.168.7.43:8084/api' },
-  { label: '生产环境', value: 'http://192.168.8.245:8084/api' }
-] as const
+import {
+  $shibeiSession,
+  clearShibeiSession,
+  readShibeiSession,
+  savedShibeiBase,
+  saveShibeiSession,
+  SHIBEI_ENVIRONMENTS,
+  type ShibeiSession
+} from './shibei-session'
 
-const DEFAULT_BASE = SHIBEI_ENVIRONMENTS[0].value
-const STORAGE_KEY = 'cecw.shibei.session'
-const BASE_KEY = 'cecw.shibei.base'
-
-export interface ShibeiSession {
-  account: string
-  name: string
-  user?: Record<string, unknown>
-  tenants?: Array<Record<string, unknown>>
-  /** Credentials kept for the profile / avatar proxy calls after sign-in. */
-  accessToken?: string
-  refreshToken?: string
-  baseUrl?: string
-  /** Data URL of the user's photo, fetched with the token behind the platform. */
-  avatar?: string
-}
-
-export function readShibeiSession(): ShibeiSession | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) {
-      return null
-    }
-    const parsed = JSON.parse(raw) as ShibeiSession
-    if (!parsed.account) {
-      return null
-    }
-    // Sessions saved before the baseUrl field was added kept the address only in
-    // BASE_KEY. Without it the profile/avatar proxy calls bail out and the dialog
-    // shows the stale login snapshot (opaque app ids instead of tenant names).
-    if (!parsed.baseUrl) {
-      const saved = localStorage.getItem(BASE_KEY)
-      parsed.baseUrl = SHIBEI_ENVIRONMENTS.some(env => env.value === saved) ? saved! : DEFAULT_BASE
-    }
-    return parsed
-  } catch {
-    return null
-  }
-}
-
-/** Drops the stored platform session. The address survives: the next sign-in prefills it. */
-export function clearShibeiSession(): void {
-  localStorage.removeItem(STORAGE_KEY)
-}
-
-function savedBase(): string {
-  const saved = localStorage.getItem(BASE_KEY)
-  // A previously hand-typed address is no longer one of the offered environments.
-  return SHIBEI_ENVIRONMENTS.some(env => env.value === saved) ? saved! : DEFAULT_BASE
-}
+export { clearShibeiSession, readShibeiSession, SHIBEI_ENVIRONMENTS, type ShibeiSession }
 
 interface Challenge {
   captcha: { uid: string; image: string } | null
@@ -82,7 +38,7 @@ export function ShibeiLoginDialog({
   onClose: () => void
   onSignedIn: (session: ShibeiSession) => void
 }) {
-  const [baseUrl, setBaseUrl] = useState(savedBase)
+  const [baseUrl, setBaseUrl] = useState(savedShibeiBase)
   const [account, setAccount] = useState('')
   const [password, setPassword] = useState('')
   const [code, setCode] = useState('')
@@ -126,8 +82,7 @@ export function ShibeiLoginDialog({
           refreshToken: result.refreshToken,
           baseUrl
         }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
-        localStorage.setItem(BASE_KEY, baseUrl)
+        saveShibeiSession(session)
         onSignedIn(session)
         onClose()
       })
@@ -236,7 +191,9 @@ function messageOf(reason: unknown): string {
 
 export function ShibeiLoginRow() {
   const [open, setOpen] = useState(false)
-  const [session, setSession] = useState<ShibeiSession | null>(() => readShibeiSession())
+  // Reads the shared atom, so a 401 that ends the session also flips this row back
+  // to its signed-out copy without the settings page remounting.
+  const session = useStore($shibeiSession)
 
   return (
     <>
@@ -252,8 +209,7 @@ export function ShibeiLoginRow() {
       {open && (
         <ShibeiLoginDialog
           onClose={() => setOpen(false)}
-          onSignedIn={next => {
-            setSession(next)
+          onSignedIn={() => {
             setOpen(false)
           }}
         />

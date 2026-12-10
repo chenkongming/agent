@@ -11,12 +11,15 @@ import { AccountCrisp, AppearanceCrisp, SignOutCrisp } from '@/lib/icons'
 import { $globalNavEffectiveWidth, globalNavProgress } from '@/store/global-nav'
 import { useTheme } from '@/themes/context'
 
+import { ShibeiLoginDialog } from '../settings/shibei-login-dialog'
 import {
+  $shibeiReauthRequired,
+  $shibeiSession,
   clearShibeiSession,
-  readShibeiSession,
-  ShibeiLoginDialog,
-  type ShibeiSession
-} from '../settings/shibei-login-dialog'
+  hydrateShibeiSession,
+  type ShibeiSession,
+  withShibeiAuth
+} from '../settings/shibei-session'
 
 import { $widthClass } from './breakpoints'
 import { useRailMenuCollisionPadding } from './portal-status-menu'
@@ -85,11 +88,13 @@ function useShibeiAvatar(session: ShibeiSession | null): string {
       return
     }
     let alive = true
-    void hermesApi<{ image: string }>({
-      path: '/api/shibei/avatar',
-      method: 'POST',
-      body: { baseUrl: session.baseUrl, accessToken: session.accessToken, fileId }
-    })
+    void withShibeiAuth(current =>
+      hermesApi<{ image: string }>({
+        path: '/api/shibei/avatar',
+        method: 'POST',
+        body: { baseUrl: current.baseUrl, accessToken: current.accessToken, fileId }
+      })
+    )
       .then(result => {
         if (alive) {
           setAvatar(result.image)
@@ -117,11 +122,13 @@ function ProfileDialog({ session, onClose }: { session: ShibeiSession; onClose: 
       return
     }
     let alive = true
-    void hermesApi<{ user: Record<string, unknown>; tenants: unknown }>({
-      path: '/api/shibei/profile',
-      method: 'POST',
-      body: { baseUrl: session.baseUrl, accessToken: session.accessToken }
-    })
+    void withShibeiAuth(current =>
+      hermesApi<{ user: Record<string, unknown>; tenants: unknown }>({
+        path: '/api/shibei/profile',
+        method: 'POST',
+        body: { baseUrl: current.baseUrl, accessToken: current.accessToken }
+      })
+    )
       .then(result => {
         if (!alive) {
           return
@@ -194,7 +201,10 @@ function ProfileDialog({ session, onClose }: { session: ShibeiSession; onClose: 
  */
 export function PortalAccountMenu() {
   const { resolvedMode, setMode } = useTheme()
-  const [session, setSession] = useState<ShibeiSession | null>(() => readShibeiSession())
+  // One shared atom: a 401 that ends the session collapses this row back to
+  // "登录" on its own, from wherever the failing call happened.
+  const session = useStore($shibeiSession)
+  const reauthRequired = useStore($shibeiReauthRequired)
   const [menuOpen, setMenuOpen] = useState(false)
   const [signInOpen, setSignInOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
@@ -204,9 +214,23 @@ export function PortalAccountMenu() {
   const collisionPadding = useRailMenuCollisionPadding()
   const avatar = useShibeiAvatar(session)
 
+  // Pick up a session another window wrote (or one written before this mounted).
+  useEffect(() => {
+    hydrateShibeiSession()
+  }, [])
+
+  // The closed loop: when a refresh is refused the session atom empties and this
+  // flag opens sign-in, so the user is never left on a dead session.
+  useEffect(() => {
+    if (reauthRequired && !session) {
+      setSignInOpen(true)
+      setMenuOpen(false)
+      $shibeiReauthRequired.set(false)
+    }
+  }, [reauthRequired, session])
+
   const signOut = () => {
     clearShibeiSession()
-    setSession(null)
     setMenuOpen(false)
   }
 
@@ -230,8 +254,7 @@ export function PortalAccountMenu() {
         {signInOpen && (
           <ShibeiLoginDialog
             onClose={() => setSignInOpen(false)}
-            onSignedIn={next => {
-              setSession(next)
+            onSignedIn={() => {
               setSignInOpen(false)
             }}
           />

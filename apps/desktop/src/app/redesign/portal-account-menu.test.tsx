@@ -5,6 +5,8 @@ import { RootTooltipProvider } from '@/components/ui/tooltip'
 
 import type * as shibeiLoginDialog from '../settings/shibei-login-dialog'
 
+const sessionStore = await import('../settings/shibei-session')
+
 const setMode = vi.fn()
 const api = vi.fn<(...args: unknown[]) => Promise<unknown>>()
 
@@ -19,11 +21,20 @@ vi.mock('@/themes/context', () => ({
 
 vi.mock('../settings/shibei-login-dialog', async importOriginal => {
   const actual = await importOriginal<typeof shibeiLoginDialog>()
+  const session = await import('../settings/shibei-session')
 
   return {
     ...actual,
     ShibeiLoginDialog: ({ onSignedIn }: { onClose: () => void; onSignedIn: (next: unknown) => void }) => (
-      <button onClick={() => onSignedIn({ account: 'zhangsan', name: '张三丰' })} type="button">
+      <button
+        onClick={() => {
+          // Mirror the real dialog: it persists through the shared session store,
+          // which is what the rail actually reads.
+          session.saveShibeiSession({ account: 'zhangsan', name: '张三丰' })
+          onSignedIn({ account: 'zhangsan', name: '张三丰' })
+        }}
+        type="button"
+      >
         提交登录
       </button>
     )
@@ -42,6 +53,9 @@ function mount() {
 
 beforeEach(() => {
   localStorage.clear()
+  // The session atom outlives a test file's cases; reset it with storage.
+  sessionStore.$shibeiSession.set(null)
+  sessionStore.$shibeiReauthRequired.set(false)
   setMode.mockReset()
   api.mockReset().mockImplementation(async request => {
     const path = (request as { path: string }).path
