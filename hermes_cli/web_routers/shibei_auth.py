@@ -135,6 +135,11 @@ def _read(request: urllib.request.Request) -> Any:
             raw = response.read().decode("utf-8")
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
+        # A 401 is the platform saying the access token lapsed. The desktop treats
+        # it as the signal to refresh once and retry, so it must not be flattened
+        # into the 502 every other platform failure becomes.
+        if exc.code == 401:
+            raise HTTPException(status_code=401, detail=_error_text(detail) or "平台令牌已失效") from exc
         raise HTTPException(status_code=502, detail=_error_text(detail) or f"平台返回 HTTP {exc.code}") from exc
     except urllib.error.URLError as exc:
         raise HTTPException(status_code=502, detail=f"无法连接平台：{exc.reason}") from exc
@@ -309,6 +314,8 @@ def _authorized_bytes(url: str, token: str) -> bytes:
             return response.read()
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
+        if exc.code == 401:
+            raise HTTPException(status_code=401, detail=_error_text(detail) or "平台令牌已失效") from exc
         raise HTTPException(status_code=502, detail=_error_text(detail) or f"平台返回 HTTP {exc.code}") from exc
     except urllib.error.URLError as exc:
         raise HTTPException(status_code=502, detail=f"无法连接平台：{exc.reason}") from exc
