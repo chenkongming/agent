@@ -42,6 +42,15 @@ class ShibeiLogin(BaseModel):
     model_config = {"populate_by_name": True}
 
 
+class ShibeiRefresh(BaseModel):
+    """A lapsed session: the refresh token the platform issued at sign-in."""
+
+    base_url: str = Field(alias="baseUrl")
+    refresh_token: str = Field(alias="refreshToken")
+
+    model_config = {"populate_by_name": True}
+
+
 class ShibeiAuthorized(BaseModel):
     """A signed-in session's credentials, for calls that only the platform token can answer."""
 
@@ -299,6 +308,80 @@ def shibei_login(body: ShibeiLogin) -> dict[str, Any]:
         "name": name,
         "user": record,
         "tenants": tenants if isinstance(tenants, list) else [],
+    }
+
+
+def _post_form_status(url: str, fields: dict[str, str]) -> tuple[int, Any]:
+    """POST a form and hand back the platform's status instead of raising on 4xx.
+
+    The refresh path must tell a rejected refresh token (4xx → sign out) apart from
+    an unreachable platform (transport error → keep the session), and ``_read``
+    flattens both into one exception, so it cannot be reused here.
+    """
+    body = urllib.parse.urlencode(fields).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=body,
+        headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
+            raw = response.read().decode("utf-8", errors="replace")
+            status = int(getattr(response, "status", 200) or 200)
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        status = exc.code
+    except urllib.error.URLError as exc:
+        raise HTTPException(status_code=502, detail=f"无法连接平台：{exc.reason}") from exc
+    if not raw:
+        return status, {}
+    try:
+        return status, json.loads(raw)
+    except json.JSONDecodeError:
+        return status, {}
+
+
+@router.post("/api/shibei/refresh")
+def shibei_refresh(body: ShibeiRefresh) -> dict[str, Any]:
+    """Exchange a refresh token for a fresh pair, the way llmaip-web's interceptor does.
+
+    Mirrors the platform's own refresh call: the same ``client_id``/``client_secret``
+    the sign-in used, with ``grant_type=refresh_token``. A rejected refresh token is a
+    terminal 401 — the desktop drops the session and shows sign-in again.
+    """
+    refresh = body.refresh_token.strip()
+    if not refresh:
+        raise HTTPException(status_code=401, detail="登录已失效，请重新登录")
+    try:
+        config = _sys_config(body.base_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    token_url = api_url(body.base_url, str(_field(config, "oauth2Url", "oauth2_url") or "/oauth/token"))
+    status, token = _post_form_status(
+        token_url,
+        {
+            "client_id": _APP_ID,
+            "client_secret": "password",
+            "grant_type": "refresh_token",
+            "refresh_token": refresh,
+        },
+    )
+    access = str(_field(token, "access_token", "accessToken") or "") if isinstance(token, dict) else ""
+    if status >= 500:
+        # Platform fault, not a dead session: keep the caller signed in and let the
+        # renderer retry rather than kicking it to the login screen.
+        raise HTTPException(status_code=502, detail=_error_text(json.dumps(token)) or f"平台返回 HTTP {status}")
+    if status >= 400 or not access:
+        raise HTTPException(
+            status_code=401,
+            detail=_error_text(json.dumps(token)) or "登录已失效，请重新登录",
+        )
+    next_refresh = str(_field(token, "refresh_token", "refreshToken") or "")
+    return {
+        "accessToken": access,
+        # The platform may keep the same refresh token; fall back to the one we sent.
+        "refreshToken": next_refresh or refresh,
     }
 
 
