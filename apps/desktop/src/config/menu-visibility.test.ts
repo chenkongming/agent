@@ -12,7 +12,8 @@ const KEYS = [
   'notifications',
   'settings',
   'deviceMenuOpenInSettings',
-  'statusbarVersion'
+  'statusbarVersion',
+  'titlebarRightSidebar'
 ] as const
 
 describe('menu visibility config', () => {

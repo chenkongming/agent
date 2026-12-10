@@ -29,6 +29,8 @@ export interface MenuVisibility {
   deviceMenuOpenInSettings: boolean
   /** Statusbar build/branch pill (`# vgit.<sha>`). */
   statusbarVersion: boolean
+  /** Titlebar's right side-panel toggle (layout-sidebar-right + View menu). */
+  titlebarRightSidebar: boolean
 }
 
 export type MenuKey = keyof MenuVisibility
@@ -43,7 +45,8 @@ export const MENU_VISIBILITY: MenuVisibility = {
   notifications: false,
   settings: false,
   deviceMenuOpenInSettings: false,
-  statusbarVersion: false
+  statusbarVersion: false,
+  titlebarRightSidebar: false
 }
 
 /**
