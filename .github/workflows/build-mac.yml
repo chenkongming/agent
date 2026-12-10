@@ -1,0 +1,71 @@
+name: Build macOS (unsigned verification)
+
+# Unsigned DMG/ZIP for local verification only. The app is NOT signed or
+# notarized, so macOS Gatekeeper will block it on other machines unless the
+# installer is manually trusted (right-click > Open). For a distributable
+# build, add the Apple credentials and the sign/notarize jobs.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: macOS arm64 (unsigned)
+    runs-on: macos-14
+    env:
+      # electron-builder falls back to NousResearch/hermes-agent without this.
+      # Setting it keeps publish/update URLs pointed at this repository.
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      # Skip the local git-hook installer during pnpm install; it is irrelevant
+      # on a fresh CI checkout and can fail on minimal runners.
+      LEFTHOOK: '0'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # pm/lock.json pins pnpm 12.15.0 exactly; the root preinstall refuses any
+      # other pnpm version. Install that exact pin, not a floating ^12.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.12.1
+          cache: pnpm
+
+      - name: Show tool versions
+        run: |
+          node --version
+          pnpm --version
+          xcode-select -p
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # dist:mac:dmg = pnpm run build && pnpm run builder --mac dmg.
+      # The notarize/sign hooks are gated on APPLE_* / CSC_* credentials, so
+      # with none set this produces an unsigned DMG and skips notarization.
+      - name: Build unsigned DMG
+        run: pnpm --dir apps/desktop run dist:mac:dmg
+
+      - name: List artifacts
+        run: ls -la apps/desktop/release/
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64-dmg-unsigned
+          path: apps/desktop/release/*.dmg
+          if-no-files-found: error
