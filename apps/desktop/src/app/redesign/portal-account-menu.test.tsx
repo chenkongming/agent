@@ -6,6 +6,12 @@ import { RootTooltipProvider } from '@/components/ui/tooltip'
 import type * as shibeiLoginDialog from '../settings/shibei-login-dialog'
 
 const setMode = vi.fn()
+const api = vi.fn<(...args: unknown[]) => Promise<unknown>>()
+
+vi.mock('@/api/client', async importOriginal => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  hermesApi: (request: unknown) => api(request)
+}))
 
 vi.mock('@/themes/context', () => ({
   useTheme: () => ({ mode: 'dark', resolvedMode: 'dark', setMode })
@@ -37,6 +43,19 @@ function mount() {
 beforeEach(() => {
   localStorage.clear()
   setMode.mockReset()
+  api.mockReset().mockImplementation(async request => {
+    const path = (request as { path: string }).path
+    if (path === '/api/shibei/avatar') {
+      return { image: 'data:image/png;base64,iVBORw0KGgo=' }
+    }
+    if (path === '/api/shibei/profile') {
+      return {
+        user: { userFullName: '张三丰', userAccount: 'zhangsan', orgName: '中能拾贝' },
+        tenants: [{ tenantName: '空间甲' }, { tenantName: '空间乙' }]
+      }
+    }
+    return {}
+  })
 })
 
 afterEach(() => cleanup())
@@ -64,7 +83,7 @@ describe('the rail account row', () => {
     expect(screen.queryByRole('button', { name: '登录' })).toBeNull()
   })
 
-  it('opens a menu with appearance and sign-out', () => {
+  it('opens a menu above the name with personal info, appearance and sign-out', () => {
     localStorage.setItem(
       'cecw.shibei.session',
       JSON.stringify({ account: 'zhangsan', name: '张三丰' })
@@ -72,10 +91,63 @@ describe('the rail account row', () => {
     mount()
     fireEvent.click(screen.getByRole('button', { name: '张三丰' }))
 
+    const menu = window.document.querySelector('[data-slot="account-menu"]')
+    expect(menu).toBeTruthy()
+    expect(menu?.getAttribute('data-side')).toBe('top')
+    expect(screen.getByRole('button', { name: '个人信息' })).toBeTruthy()
     expect(screen.getByText('外观')).toBeTruthy()
     expect(screen.getByRole('button', { name: '浅色' })).toBeTruthy()
     expect(screen.getByRole('button', { name: '深色' })).toBeTruthy()
     expect(screen.getByRole('button', { name: '退出登录' })).toBeTruthy()
+  })
+
+  it('shows live profile data and space permissions from the platform', async () => {
+    localStorage.setItem(
+      'cecw.shibei.session',
+      JSON.stringify({
+        account: 'zhangsan',
+        name: '张三丰',
+        accessToken: 'token',
+        baseUrl: 'http://192.168.7.43:8084/api'
+      })
+    )
+    mount()
+    fireEvent.click(screen.getByRole('button', { name: '张三丰' }))
+    fireEvent.click(screen.getByRole('button', { name: '个人信息' }))
+
+    expect(await screen.findByText('个人信息')).toBeTruthy()
+    expect(screen.getByText('中能拾贝')).toBeTruthy()
+    expect(screen.getByText('空间甲')).toBeTruthy()
+    expect(screen.getByText('空间乙')).toBeTruthy()
+    expect(api).toHaveBeenCalledWith(
+      expect.objectContaining({ path: '/api/shibei/profile', method: 'POST' })
+    )
+  })
+
+  it('renders the platform avatar next to the user name', async () => {
+    localStorage.setItem(
+      'cecw.shibei.session',
+      JSON.stringify({
+        account: 'zhangsan',
+        name: '张三丰',
+        user: { userImageUrl: '4137025669188096' },
+        accessToken: 'token',
+        baseUrl: 'http://192.168.7.43:8084/api'
+      })
+    )
+    mount()
+
+    await vi.waitFor(() => {
+      expect(window.document.querySelector('.portal-account-avatar img')).toBeTruthy()
+    })
+    const image = window.document.querySelector('.portal-account-avatar img') as HTMLImageElement
+    expect(image.src).toContain('data:image/png;base64')
+    expect(api).toHaveBeenCalledWith(
+      expect.objectContaining({
+        path: '/api/shibei/avatar',
+        body: expect.objectContaining({ fileId: '4137025669188096' })
+      })
+    )
   })
 
   it('switches the appearance mode', () => {

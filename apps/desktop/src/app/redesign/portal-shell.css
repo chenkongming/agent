@@ -496,6 +496,14 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   block-size: 1rem;
 }
 
+/* The signed-in platform avatar replaces the account codicon with a photo. */
+:root[data-shell='portal'] .portal-nav-row-icon.portal-account-avatar img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 :root[data-shell='portal'] [data-slot='global-nav'] .portal-nav-row-icon {
   width: var(--nav-glyph-size);
   height: var(--nav-glyph-size);
