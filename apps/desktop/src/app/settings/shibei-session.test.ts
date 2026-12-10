@@ -1,0 +1,178 @@
+// @vitest-environment jsdom
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const api = vi.fn<(request: unknown) => Promise<unknown>>()
+
+vi.mock('@/api/client', async importOriginal => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  hermesApi: (request: unknown) => api(request)
+}))
+
+const {
+  $shibeiReauthRequired,
+  $shibeiSession,
+  clearShibeiSession,
+  isShibeiUnauthorized,
+  refreshShibeiSession,
+  saveShibeiSession,
+  shibeiStatusOf,
+  withShibeiAuth
+} = await import('./shibei-session')
+
+const SESSION = {
+  account: 'zhangsan',
+  name: '张三丰',
+  accessToken: 'access-old',
+  refreshToken: 'refresh-old',
+  baseUrl: 'http://192.168.7.43:8084/api'
+}
+
+/** The `<status>: <body>` shape an IPC rejection keeps after Electron strips statusCode. */
+function httpError(status: number, body = '') {
+  return new Error(`${status}: ${body}`)
+}
+
+beforeEach(() => {
+  localStorage.clear()
+  $shibeiSession.set(null)
+  $shibeiReauthRequired.set(false)
+  api.mockReset()
+})
+
+describe('shibeiStatusOf', () => {
+  it('reads the status prefix the IPC boundary keeps', () => {
+    expect(shibeiStatusOf(httpError(401))).toBe(401)
+    expect(shibeiStatusOf(httpError(502, '平台返回 HTTP 502'))).toBe(502)
+  })
+
+  it('prefers a structured statusCode when one survives', () => {
+    const error = Object.assign(new Error('boom'), { statusCode: 401 })
+    expect(shibeiStatusOf(error)).toBe(401)
+  })
+
+  it('treats anything else as unknown rather than unauthorised', () => {
+    expect(shibeiStatusOf(new Error('网络错误'))).toBe(0)
+    expect(shibeiStatusOf(undefined)).toBe(0)
+  })
+})
+
+describe('isShibeiUnauthorized', () => {
+  it('refreshes only on 401 — a 403 is a real permission denial', () => {
+    expect(isShibeiUnauthorized(httpError(401))).toBe(true)
+    expect(isShibeiUnauthorized(httpError(403))).toBe(false)
+  })
+})
+
+describe('withShibeiAuth', () => {
+  it('passes the call straight through while the token is valid', async () => {
+    saveShibeiSession({ ...SESSION })
+    const run = vi.fn(async () => 'ok')
+
+    await expect(withShibeiAuth(run)).resolves.toBe('ok')
+    expect(run).toHaveBeenCalledTimes(1)
+    expect(api).not.toHaveBeenCalled()
+  })
+
+  it('refreshes once on 401, persists the new pair and retries with it', async () => {
+    saveShibeiSession({ ...SESSION })
+    api.mockResolvedValueOnce({ accessToken: 'access-new', refreshToken: 'refresh-new' })
+
+    const seen: string[] = []
+    const run = vi.fn(async (session: { accessToken?: string }) => {
+      seen.push(String(session.accessToken))
+      if (session.accessToken === 'access-old') {
+        throw httpError(401)
+      }
+      return 'ok'
+    })
+
+    await expect(withShibeiAuth(run)).resolves.toBe('ok')
+
+    expect(api).toHaveBeenCalledWith(
+      expect.objectContaining({
+        path: '/api/shibei/refresh',
+        body: { baseUrl: SESSION.baseUrl, refreshToken: 'refresh-old' }
+      })
+    )
+    expect(seen).toEqual(['access-old', 'access-new'])
+    expect($shibeiSession.get()?.accessToken).toBe('access-new')
+    expect($shibeiSession.get()?.refreshToken).toBe('refresh-new')
+    expect(localStorage.getItem('cecw.shibei.session')).toContain('access-new')
+  })
+
+  it('shares one refresh across concurrent 401s', async () => {
+    saveShibeiSession({ ...SESSION })
+    api.mockResolvedValue({ accessToken: 'access-new', refreshToken: 'refresh-new' })
+
+    const run = vi.fn(async (session: { accessToken?: string }) => {
+      if (session.accessToken === 'access-old') {
+        throw httpError(401)
+      }
+      return 'ok'
+    })
+
+    await expect(Promise.all([withShibeiAuth(run), withShibeiAuth(run)])).resolves.toEqual(['ok', 'ok'])
+
+    const refreshes = api.mock.calls.filter(
+      ([request]) => (request as { path?: string }).path === '/api/shibei/refresh'
+    )
+    expect(refreshes).toHaveLength(1)
+  })
+
+  it('ends the session and asks for sign-in when the refresh is refused', async () => {
+    saveShibeiSession({ ...SESSION })
+    api.mockRejectedValueOnce(httpError(401, '登录已失效'))
+
+    const run = vi.fn(async () => {
+      throw httpError(401)
+    })
+
+    await expect(withShibeiAuth(run)).rejects.toThrow()
+
+    expect($shibeiSession.get()).toBeNull()
+    expect($shibeiReauthRequired.get()).toBe(true)
+    expect(localStorage.getItem('cecw.shibei.session')).toBeNull()
+  })
+
+  it('keeps the session when the refresh fails for a platform fault, not expiry', async () => {
+    saveShibeiSession({ ...SESSION })
+    api.mockRejectedValueOnce(httpError(502, '平台返回 HTTP 502'))
+
+    const run = vi.fn(async () => {
+      throw httpError(401)
+    })
+
+    await expect(withShibeiAuth(run)).rejects.toThrow()
+    expect($shibeiSession.get()?.accessToken).toBe('access-old')
+  })
+
+  it('does not refresh on a non-401 failure', async () => {
+    saveShibeiSession({ ...SESSION })
+    const run = vi.fn(async () => {
+      throw httpError(500)
+    })
+
+    await expect(withShibeiAuth(run)).rejects.toThrow()
+    expect(api).not.toHaveBeenCalled()
+    expect($shibeiSession.get()?.accessToken).toBe('access-old')
+  })
+
+  it('refuses to run without a session', async () => {
+    await expect(withShibeiAuth(async () => 'ok')).rejects.toThrow('登录已失效')
+  })
+})
+
+describe('refreshShibeiSession', () => {
+  it('refuses to refresh without a stored refresh token', async () => {
+    saveShibeiSession({ account: 'zhangsan', name: '张三丰' })
+    await expect(refreshShibeiSession()).rejects.toThrow('登录已失效')
+  })
+
+  it('clears on sign-out so the rail returns to the sign-in row', () => {
+    saveShibeiSession({ ...SESSION })
+    clearShibeiSession()
+
+    expect($shibeiSession.get()).toBeNull()
+    expect(localStorage.getItem('cecw.shibei.session')).toBeNull()
+  })
+})
