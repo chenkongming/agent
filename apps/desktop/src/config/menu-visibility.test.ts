@@ -10,7 +10,9 @@ const KEYS = [
   'routines',
   'inbox',
   'notifications',
-  'settings'
+  'settings',
+  'deviceMenuOpenInSettings',
+  'statusbarVersion'
 ] as const
 
 describe('menu visibility config', () => {

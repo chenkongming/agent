@@ -25,6 +25,10 @@ export interface MenuVisibility {
   notifications: boolean
   /** 设置 — the Settings row at the foot of the rail. */
   settings: boolean
+  /** 在设置中打开 — the device menu group holding View activity / Open system panel. */
+  deviceMenuOpenInSettings: boolean
+  /** Statusbar build/branch pill (`# vgit.<sha>`). */
+  statusbarVersion: boolean
 }
 
 export type MenuKey = keyof MenuVisibility
@@ -37,7 +41,9 @@ export const MENU_VISIBILITY: MenuVisibility = {
   routines: false,
   inbox: false,
   notifications: false,
-  settings: false
+  settings: false,
+  deviceMenuOpenInSettings: false,
+  statusbarVersion: false
 }
 
 /**
