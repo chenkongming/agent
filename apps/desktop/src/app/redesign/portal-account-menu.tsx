@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tip } from '@/components/ui/tooltip'
+import { AccountCrisp, AppearanceCrisp, SignOutCrisp } from '@/lib/icons'
 import { $globalNavEffectiveWidth, globalNavProgress } from '@/store/global-nav'
 import { useTheme } from '@/themes/context'
 
@@ -270,13 +271,13 @@ export function PortalAccountMenu() {
             }}
             type="button"
           >
-            <Codicon name="account" />
+            <AccountCrisp aria-hidden className="size-4" />
             个人信息
           </button>
           <div aria-hidden className="my-1 h-px bg-(--ui-bg-quaternary)" />
           <div className="flex items-center justify-between gap-3 rounded-(--portal-radius-control,0.125rem) px-2 py-1.5">
             <span className="flex items-center gap-2 text-[length:var(--conversation-caption-font-size)] text-(--ui-text-primary)">
-              <Codicon name="symbol-color" />
+              <AppearanceCrisp aria-hidden className="size-4" />
               外观
             </span>
             <SegmentedControl onChange={setMode} options={APPEARANCE_OPTIONS} value={resolvedMode} />
@@ -287,7 +288,7 @@ export function PortalAccountMenu() {
             onClick={signOut}
             type="button"
           >
-            <Codicon name="sign-out" />
+            <SignOutCrisp aria-hidden className="size-4" />
             退出登录
           </button>
         </PopoverContent>
