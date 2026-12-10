@@ -1,0 +1,202 @@
+import { atom } from 'nanostores'
+
+import { hermesApi } from '@/api/client'
+
+/**
+ * 中能拾贝会话：一处存储、一处刷新、一处失效。
+ *
+ * 与 llmaip-web 的 `auth-token-refresh` + 请求拦截器等价，但桌面端没有 axios
+ * 拦截器可挂（请求走 IPC），所以把闭环收敛到 `withShibeiAuth`：
+ * 调用 → 401 → 刷新一次 → 重试；刷新失败即清会话并要求重新登录。
+ */
+
+/** The platforms a user can sign in to. Value is the API base the whole auth flow talks to. */
+export const SHIBEI_ENVIRONMENTS = [
+  { label: '测试环境', value: 'http://192.168.7.43:8084/api' },
+  { label: '生产环境', value: 'http://192.168.8.245:8084/api' }
+] as const
+
+const DEFAULT_BASE = SHIBEI_ENVIRONMENTS[0].value
+const STORAGE_KEY = 'cecw.shibei.session'
+const BASE_KEY = 'cecw.shibei.base'
+
+export interface ShibeiSession {
+  account: string
+  name: string
+  user?: Record<string, unknown>
+  tenants?: Array<Record<string, unknown>>
+  /** Credentials kept for the profile / avatar proxy calls after sign-in. */
+  accessToken?: string
+  refreshToken?: string
+  baseUrl?: string
+  /** Data URL of the user's photo, fetched with the token behind the platform. */
+  avatar?: string
+}
+
+export function readShibeiSession(): ShibeiSession | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) {
+      return null
+    }
+    const parsed = JSON.parse(raw) as ShibeiSession
+    if (!parsed.account) {
+      return null
+    }
+    // Sessions saved before the baseUrl field was added kept the address only in
+    // BASE_KEY. Without it the profile/avatar proxy calls bail out and the dialog
+    // shows the stale login snapshot (opaque app ids instead of tenant names).
+    if (!parsed.baseUrl) {
+      const saved = localStorage.getItem(BASE_KEY)
+      parsed.baseUrl = SHIBEI_ENVIRONMENTS.some(env => env.value === saved) ? saved! : DEFAULT_BASE
+    }
+    return parsed
+  } catch {
+    return null
+  }
+}
+
+export function savedShibeiBase(): string {
+  const saved = localStorage.getItem(BASE_KEY)
+  // A previously hand-typed address is no longer one of the offered environments.
+  return SHIBEI_ENVIRONMENTS.some(env => env.value === saved) ? saved! : DEFAULT_BASE
+}
+
+/** The signed-in session, or null. One atom so a 401 anywhere clears every surface at once. */
+export const $shibeiSession = atom<ShibeiSession | null>(readShibeiSession())
+
+/**
+ * Re-read storage into the atom.
+ *
+ * The atom is seeded at module load, but localStorage is shared across windows and
+ * can change under us (another window signs in or out). Hydrating on mount keeps the
+ * atom honest without making every surface read storage itself. A signed-out state
+ * stays signed out: the sign-out path clears storage too.
+ */
+export function hydrateShibeiSession(): void {
+  const stored = readShibeiSession()
+  if (stored) {
+    $shibeiSession.set(stored)
+  }
+}
+
+/** Set when the session died on us (a refresh the platform refused) so the rail opens sign-in. */
+export const $shibeiReauthRequired = atom(false)
+
+/** Persist a session and publish it. */
+export function saveShibeiSession(session: ShibeiSession): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
+  if (session.baseUrl) {
+    localStorage.setItem(BASE_KEY, session.baseUrl)
+  }
+  $shibeiSession.set(session)
+}
+
+/** Drops the stored platform session. The address survives: the next sign-in prefills it. */
+export function clearShibeiSession(): void {
+  localStorage.removeItem(STORAGE_KEY)
+  $shibeiSession.set(null)
+}
+
+/**
+ * The status an `hermesApi` rejection carries.
+ *
+ * Over IPC Electron keeps only the message, so the structured `statusCode` a main
+ * process error had is gone; `httpStatusError` writes it as a `<status>: <body>`
+ * prefix, which is what every renderer-side classifier reads.
+ */
+export function shibeiStatusOf(error: unknown): number {
+  if (error && typeof error === 'object') {
+    const structured = (error as { statusCode?: unknown; status?: unknown })
+    if (typeof structured.statusCode === 'number') {
+      return structured.statusCode
+    }
+    if (structured.status === 401) {
+      return 401
+    }
+  }
+  const message = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
+  return Number(/^(\d{3}):/.exec(message)?.[1] ?? 0)
+}
+
+/** A lapsed platform token. Only 401 refreshes: a 403 is a real permission denial, not expiry. */
+export function isShibeiUnauthorized(error: unknown): boolean {
+  return shibeiStatusOf(error) === 401
+}
+
+function expireSession(): void {
+  clearShibeiSession()
+  $shibeiReauthRequired.set(true)
+}
+
+let refreshing: Promise<ShibeiSession> | null = null
+
+async function performRefresh(): Promise<ShibeiSession> {
+  const session = $shibeiSession.get()
+  if (!session?.refreshToken || !session.baseUrl) {
+    throw new Error('登录已失效，请重新登录')
+  }
+  const result = await hermesApi<{ accessToken: string; refreshToken: string }>({
+    path: '/api/shibei/refresh',
+    method: 'POST',
+    body: { baseUrl: session.baseUrl, refreshToken: session.refreshToken }
+  })
+  const next: ShibeiSession = {
+    ...session,
+    accessToken: result.accessToken,
+    refreshToken: result.refreshToken || session.refreshToken
+  }
+  saveShibeiSession(next)
+  return next
+}
+
+/** Concurrent 401s share one refresh, exactly like llmaip-web's single `refreshing` flag. */
+export function refreshShibeiSession(): Promise<ShibeiSession> {
+  if (!refreshing) {
+    refreshing = performRefresh().finally(() => {
+      refreshing = null
+    })
+  }
+  return refreshing
+}
+
+/**
+ * Run a platform call under the session: 401 → refresh once → retry.
+ * A refused refresh ends the session and flags sign-in, which is the closed loop.
+ */
+export async function withShibeiAuth<T>(run: (session: ShibeiSession) => Promise<T>): Promise<T> {
+  const session = $shibeiSession.get()
+  if (!session) {
+    throw new Error('登录已失效，请重新登录')
+  }
+
+  try {
+    return await run(session)
+  } catch (error) {
+    if (!isShibeiUnauthorized(error)) {
+      throw error
+    }
+  }
+
+  let next: ShibeiSession
+  try {
+    next = await refreshShibeiSession()
+  } catch (error) {
+    // Only a refused refresh token ends the session. A platform fault (502) or a
+    // transport error leaves the stored session intact so the next call can retry
+    // instead of kicking the user back to sign-in for a transient outage.
+    if (isShibeiUnauthorized(error)) {
+      expireSession()
+    }
+    throw error
+  }
+
+  try {
+    return await run(next)
+  } catch (error) {
+    if (isShibeiUnauthorized(error)) {
+      expireSession()
+    }
+    throw error
+  }
+}
