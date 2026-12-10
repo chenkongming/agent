@@ -17,7 +17,8 @@ permissions:
 jobs:
   mac:
     name: macOS arm64 (unsigned)
-    runs-on: macos-14
+    # macos-14 was retired on 2026-11-02; macos-15 is the current GA arm64 image.
+    runs-on: macos-15
     env:
       # electron-builder falls back to NousResearch/hermes-agent without this.
       # Setting it keeps publish/update URLs pointed at this repository.
