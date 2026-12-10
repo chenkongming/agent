@@ -22,7 +22,7 @@ import { type MenuKey, menuVisible } from '@/config/menu-visibility'
 import { useContributions } from '@/contrib/react/use-contributions'
 import { useI18n } from '@/i18n'
 import { browserUiScale } from '@/lib/browser-zoom'
-import { Search } from '@/lib/icons'
+import { SearchCrisp } from '@/lib/icons'
 import { lastInputModality } from '@/lib/input-modality'
 import { isEditableTarget } from '@/lib/keybinds/combo'
 import { cn } from '@/lib/utils'
@@ -1071,7 +1071,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
             type="button"
             variant="ghost"
           >
-            <Search className="size-4" />
+            <SearchCrisp className="size-4" />
           </Button>
         </Tip>
       </div>
