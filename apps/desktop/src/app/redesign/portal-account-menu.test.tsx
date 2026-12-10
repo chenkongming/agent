@@ -51,7 +51,10 @@ beforeEach(() => {
     if (path === '/api/shibei/profile') {
       return {
         user: { userFullName: '张三丰', userAccount: 'zhangsan', orgName: '中能拾贝' },
-        tenants: [{ tenantName: '空间甲' }, { tenantName: '空间乙' }]
+        tenants: [
+          { tenant_name: '中文空间甲', tenantName: 'tenant-a', appName: 'org' },
+          { tenant_name: '中文空间乙', tenantId: 'tenant-b' }
+        ]
       }
     }
     return {}
@@ -117,8 +120,10 @@ describe('the rail account row', () => {
 
     expect(await screen.findByText('个人信息')).toBeTruthy()
     expect(screen.getByText('中能拾贝')).toBeTruthy()
-    expect(screen.getByText('空间甲')).toBeTruthy()
-    expect(screen.getByText('空间乙')).toBeTruthy()
+    expect(screen.getByText('中文空间甲')).toBeTruthy()
+    expect(screen.getByText('中文空间乙')).toBeTruthy()
+    expect(screen.queryByText('tenant-a')).toBeNull()
+    expect(screen.queryByText('org')).toBeNull()
     expect(api).toHaveBeenCalledWith(
       expect.objectContaining({ path: '/api/shibei/profile', method: 'POST' })
     )

@@ -58,7 +58,10 @@ function tenantNames(tenants: unknown): string[] {
         return ''
       }
       const row = item as Record<string, unknown>
-      const value = row.tenantName || row.appName || row.orgName || row.name || row.tenantId
+      // The platform's tenant list names the space in `tenant_name`; the other keys are
+      // app/folder names or ids and read as opaque codes (org, agents, flow-app, …).
+      const value =
+        row.tenant_name || row.tenantName || row.appName || row.orgName || row.name || row.tenantId
       return typeof value === 'string' || typeof value === 'number' ? String(value) : ''
     })
     .filter(Boolean)
