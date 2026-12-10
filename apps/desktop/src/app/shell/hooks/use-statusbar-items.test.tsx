@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setApiRequestConnection, setApiRequestProfile } from '@/api/client'
 import { group } from '@/components/pane-shell/tree/model'
 import { $layoutTree, noteActiveTreeGroup } from '@/components/pane-shell/tree/store'
+import { overrideMenuVisibility } from '@/config/menu-visibility'
 import { en } from '@/i18n/en'
 import { createClientSessionState } from '@/lib/chat-runtime'
 import type * as DesktopFs from '@/lib/desktop-fs'
@@ -138,6 +139,7 @@ function workspaceMenuIds(): string[] {
 
 afterEach(() => {
   cleanup()
+  overrideMenuVisibility(null)
   setApiRequestConnection(null)
   setApiRequestProfile(null)
   $connection.set(null)
@@ -153,6 +155,27 @@ afterEach(() => {
   $backendUpdateStatus.set(null)
   resetUpdateApplyState()
   resetBackendUpdateWait()
+})
+
+describe('statusbar version visibility', () => {
+  it('hides the client version pill unless the config opts in', () => {
+    act(() => {
+      $desktopVersion.set({
+        appVersion: '0.21.6',
+        electronVersion: '37',
+        hermesRoot: '/h',
+        nodeVersion: '22',
+        platform: 'linux'
+      })
+    })
+
+    const hidden = renderStatusbarItems().statusbarItems.find(item => item.id === 'version-client')
+    expect(hidden?.hidden).toBe(true)
+
+    overrideMenuVisibility({ statusbarVersion: true })
+    const shown = renderStatusbarItems().statusbarItems.find(item => item.id === 'version-client')
+    expect(shown?.hidden).toBe(false)
+  })
 })
 
 describe('statusbar update channel vocabulary', () => {

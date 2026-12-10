@@ -21,6 +21,7 @@ import { $paneVisible } from '@/components/pane-shell/tree/store'
 import { Badge } from '@/components/ui/badge'
 import { Codicon } from '@/components/ui/codicon'
 import { GlyphSpinner } from '@/components/ui/glyph-spinner'
+import { menuVisible } from '@/config/menu-visibility'
 import type { DesktopUpdateStatus } from '@/global'
 import { type Translations, useI18n } from '@/i18n'
 import { statusBarGatewayHealth } from '@/lib/gateway-health-pill'
@@ -548,7 +549,13 @@ export function useStatusbarItems({
     })
 
     // A Webapp served by cecwagent Cloud: Cloud updates it, so there is no version/update pill to open.
-    return versionItem('client', status, applying, copy.toggleVersion, cloudOwnsUpdates.client)
+    return versionItem(
+      'client',
+      status,
+      applying,
+      copy.toggleVersion,
+      cloudOwnsUpdates.client || !menuVisible('statusbarVersion')
+    )
   }, [
     cloudOwnsUpdates.client,
     desktopVersion?.appVersion,
