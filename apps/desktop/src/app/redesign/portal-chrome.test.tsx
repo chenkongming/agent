@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { $apiRequestScope } from '@/api/client'
 import { $workspaceIsPage } from '@/app/routes'
 import { StatusbarControls } from '@/app/shell/statusbar-controls'
+import { overrideMenuVisibility } from '@/config/menu-visibility'
 import { en } from '@/i18n/en'
 import { $primaryGatewayRoute } from '@/store/gateway-primary-route'
 import { $activeGatewayProfile, $profiles } from '@/store/profile'
@@ -47,6 +48,7 @@ afterEach(() => {
   $statusbarHiddenIds.set([])
   $apiRequestScope.set({ connectionId: null, profile: null })
   $primaryGatewayRoute.set({ connectionId: null, mode: null })
+  overrideMenuVisibility(null)
 })
 
 function Location() {
@@ -98,7 +100,20 @@ it('keeps a profile-only primary conversation on its source when another machine
   expect(screen.getByRole('status').textContent).toBe('?agentProfile=research&connection=local')
 })
 
+it('hides the right-sidebar toggle and View menu behind the menu config', () => {
+  $sessions.set([makeSessionInfo({ id: 'main-chat', connection_id: 'local', profile: 'research' })])
+  $selectedStoredSessionId.set('main-chat')
+  render(
+    <MemoryRouter>
+      <PortalConversationHeader paneId="workspace" />
+    </MemoryRouter>
+  )
+  expect(screen.queryByRole('button', { name: 'Show right sidebar' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'View' })).toBeNull()
+})
+
 it('drops the conversation header on a page and keeps PortalBandAgentSettings as a no-op', () => {
+  overrideMenuVisibility({ titlebarRightSidebar: true })
   $sessions.set([makeSessionInfo({ id: 'main-chat', connection_id: 'local', profile: 'research' })])
   $selectedStoredSessionId.set('main-chat')
   render(

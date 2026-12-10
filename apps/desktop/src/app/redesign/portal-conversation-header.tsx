@@ -28,6 +28,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { Tip } from '@/components/ui/tooltip'
+import { menuVisible } from '@/config/menu-visibility'
 import { useI18n } from '@/i18n'
 import { SIMPLE_CHAT_CHIP_HOST_SLOT, simpleChatChipHostId } from '@/lib/simple-chat-chip-host'
 import { canUseHud, toggleHud } from '@/store/hud'
@@ -306,11 +307,17 @@ export function PortalConversationHeader({ paneId }: { paneId: string }) {
     return null
   }
 
+  const showRightControls = menuVisible('titlebarRightSidebar')
+
   return (
     <div className="portal-chat-bar-tools" data-slot="portal-chat-bar-tools">
       <PortalSidebarToggle />
-      <PortalSidePanelToggle />
-      <PortalViewMenu />
+      {showRightControls && (
+        <>
+          <PortalSidePanelToggle />
+          <PortalViewMenu />
+        </>
+      )}
     </div>
   )
 }
