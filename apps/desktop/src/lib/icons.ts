@@ -301,6 +301,15 @@ export type { Icon as IconComponent } from '@tabler/icons-react'
  * (Tailwind `size-*` sets w+h and beats the icon's default 24px); compose with
  * `cn()` for colour/animation classes.
  */
+/**
+ * Small chrome glyphs that must stay smooth at 16px. The portal shell swaps Tabler for
+ * Pixelarticons, whose 2-unit strokes land on fractional pixels at that size and read as
+ * blurry with stair-stepped edges. These bypass `shellIcon` so the chats header's filter and
+ * search controls keep their vector antialiasing in both shells.
+ */
+export const SearchCrisp = IconSearch
+export const FilterCrisp = IconFilter2
+
 export const iconSize = {
   xs: 'size-3', // 12px
   sm: 'size-3.5', // 14px

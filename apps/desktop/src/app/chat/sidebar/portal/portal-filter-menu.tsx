@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
+import { FilterCrisp } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { type DesktopActionVia } from '@/store/desktop-metrics'
 import {
@@ -107,7 +108,7 @@ export function PortalFilterMenu() {
             type="button"
             variant="ghost"
           >
-            <Codicon aria-hidden name="list-filter" size="1rem" />
+            <FilterCrisp aria-hidden className="size-4" />
           </Button>
         </DropdownMenuTrigger>
       </Tip>

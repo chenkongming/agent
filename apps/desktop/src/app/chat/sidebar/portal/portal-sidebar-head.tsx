@@ -7,7 +7,7 @@ import { KbdCombo } from '@/components/ui/kbd'
 import { SearchField } from '@/components/ui/search-field'
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
-import { Search } from '@/lib/icons'
+import { SearchCrisp } from '@/lib/icons'
 import { useStoreSelector } from '@/lib/use-session-slice'
 import { recordIaAction } from '@/store/ia-metrics'
 import { $bindings, bindingsFor } from '@/store/keybinds'
@@ -105,7 +105,7 @@ export function PortalSidebarHead({ search }: { search: PortalSidebarSearch }) {
             size="icon"
             variant="ghost"
           >
-            <Search aria-hidden />
+            <SearchCrisp aria-hidden />
           </Button>
         </Tip>
       </div>
