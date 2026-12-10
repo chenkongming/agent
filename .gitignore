@@ -366,3 +366,4 @@ infografico/
 
 apps/desktop/.dist-build*
 .idea
+apps/desktop/release
