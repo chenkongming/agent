@@ -367,3 +367,5 @@ infografico/
 apps/desktop/.dist-build*
 .idea
 apps/desktop/release
+.workbuddy-ai
+.cache
