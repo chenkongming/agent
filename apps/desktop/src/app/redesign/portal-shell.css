@@ -374,15 +374,16 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 
 :root[data-shell='portal'] .portal-nav-wing-glyph {
   position: absolute;
-  /* The source SVG is 78.1×156.92 (a 1:2 wing) with no viewBox. Sizing it in raw px and
-     scaling/rotating it inside a 20×28 badge sheared the glyph and cropped its edges.
-     `contain` fits the mask to the badge and keeps the 1:2 ratio intact. */
+  /* The source is a full-colour wing illustration (grey/blue/black layers). As a
+     luminance mask those layers collapse into fine greys that mush into a blob at
+     12×24. An alpha mask keeps just the silhouette — a clean, crisp wing. */
   inset: 0;
   background: currentColor;
-  mask-mode: luminance;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
   mask-position: center;
   mask-repeat: no-repeat;
-  mask-size: contain;
+  mask-size: 12.1px 24.3px;
 }
 
 :root[data-shell='portal'] .portal-nav-brand {
