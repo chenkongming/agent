@@ -12,8 +12,15 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
-const DEFAULT_BASE = 'http://192.168.7.43:8084/api'
+/** The platforms a user can sign in to. Value is the API base the whole auth flow talks to. */
+export const SHIBEI_ENVIRONMENTS = [
+  { label: '测试环境', value: 'http://192.168.7.43:8084/api' },
+  { label: '生产环境', value: 'http://192.168.8.245:8084/api' }
+] as const
+
+const DEFAULT_BASE = SHIBEI_ENVIRONMENTS[0].value
 const STORAGE_KEY = 'cecw.shibei.session'
 const BASE_KEY = 'cecw.shibei.base'
 
@@ -22,6 +29,12 @@ export interface ShibeiSession {
   name: string
   user?: Record<string, unknown>
   tenants?: Array<Record<string, unknown>>
+  /** Credentials kept for the profile / avatar proxy calls after sign-in. */
+  accessToken?: string
+  refreshToken?: string
+  baseUrl?: string
+  /** Data URL of the user's photo, fetched with the token behind the platform. */
+  avatar?: string
 }
 
 export function readShibeiSession(): ShibeiSession | null {
@@ -43,7 +56,9 @@ export function clearShibeiSession(): void {
 }
 
 function savedBase(): string {
-  return localStorage.getItem(BASE_KEY) || DEFAULT_BASE
+  const saved = localStorage.getItem(BASE_KEY)
+  // A previously hand-typed address is no longer one of the offered environments.
+  return SHIBEI_ENVIRONMENTS.some(env => env.value === saved) ? saved! : DEFAULT_BASE
 }
 
 interface Challenge {
@@ -92,16 +107,16 @@ export function ShibeiLoginDialog({
       body: { baseUrl, account, password, uid: captcha?.uid ?? '', code }
     })
       .then(result => {
-        const session = {
+        const session: ShibeiSession = {
           account: result.account,
           name: result.name,
           user: result.user,
-          tenants: result.tenants
+          tenants: result.tenants,
+          accessToken: result.accessToken,
+          refreshToken: result.refreshToken,
+          baseUrl
         }
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({ ...session, accessToken: result.accessToken, refreshToken: result.refreshToken })
-        )
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
         localStorage.setItem(BASE_KEY, baseUrl)
         onSignedIn(session)
         onClose()
@@ -130,8 +145,19 @@ export function ShibeiLoginDialog({
           }}
         >
           <label className="grid gap-1 text-sm">
-            平台地址
-            <Input onChange={event => setBaseUrl(event.target.value)} value={baseUrl} />
+            环境
+            <Select onValueChange={setBaseUrl} value={baseUrl}>
+              <SelectTrigger aria-label="环境">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {SHIBEI_ENVIRONMENTS.map(env => (
+                  <SelectItem key={env.value} value={env.value}>
+                    {env.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </label>
           <label className="grid gap-1 text-sm">
             账号
