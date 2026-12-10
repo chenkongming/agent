@@ -25,6 +25,7 @@ import {
   IconChartBar,
   IconChartDots3,
   IconCheck,
+  IconChecks,
   IconChevronDown,
   IconChevronLeft,
   IconChevronRight,
@@ -77,6 +78,7 @@ import {
   IconLock,
   IconLockOpen,
   IconLogin,
+  IconLogout,
   IconMail,
   IconMaximize,
   IconMessage,
@@ -124,6 +126,7 @@ import {
   IconTool,
   IconTrash,
   IconUpload,
+  IconUser,
   IconUsers,
   IconVolume2,
   IconVolumeOff,
@@ -309,6 +312,10 @@ export type { Icon as IconComponent } from '@tabler/icons-react'
  */
 export const SearchCrisp = IconSearch
 export const FilterCrisp = IconFilter2
+export const CheckAllCrisp = IconChecks
+export const AccountCrisp = IconUser
+export const AppearanceCrisp = IconPalette
+export const SignOutCrisp = IconLogout
 
 export const iconSize = {
   xs: 'size-3', // 12px
