@@ -129,6 +129,36 @@ describe('the rail account row', () => {
     )
   })
 
+  it('recovers the base from legacy sessions so live space names still load', async () => {
+    // Sessions saved before baseUrl was part of the record kept only accessToken in
+    // the JSON and the address in the separate BASE_KEY.
+    localStorage.setItem(
+      'cecw.shibei.base',
+      'http://192.168.7.43:8084/api'
+    )
+    localStorage.setItem(
+      'cecw.shibei.session',
+      JSON.stringify({
+        account: 'zhangsan',
+        name: '张三丰',
+        accessToken: 'token',
+        tenants: [{ appName: 'org' }, { appName: 'agents' }]
+      })
+    )
+    mount()
+    fireEvent.click(screen.getByRole('button', { name: '张三丰' }))
+    fireEvent.click(screen.getByRole('button', { name: '个人信息' }))
+
+    expect(await screen.findByText('中文空间甲')).toBeTruthy()
+    expect(screen.queryByText('org')).toBeNull()
+    expect(api).toHaveBeenCalledWith(
+      expect.objectContaining({
+        path: '/api/shibei/profile',
+        body: expect.objectContaining({ baseUrl: 'http://192.168.7.43:8084/api' })
+      })
+    )
+  })
+
   it('renders the platform avatar next to the user name', async () => {
     localStorage.setItem(
       'cecw.shibei.session',
