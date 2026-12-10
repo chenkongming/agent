@@ -295,8 +295,10 @@
   justify-content: flex-start;
   align-items: stretch;
   gap: var(--portal-rail-gap);
-  /* Clears native OS window chrome across every zoom factor and platform (HADESK-303). */
-  padding: max(3.5rem, var(--window-native-top, 0px)) 0.75rem 1rem;
+  /* Clears native OS window chrome across every zoom factor and platform (HADESK-303).
+     The renderer-drawn Windows/Linux cluster reserves 2.125rem (titlebar.ts
+     WINDOW_CONTROLS_TOP_CSS); a 3.5rem floor left a visible empty band above the brand. */
+  padding: max(2.125rem, var(--window-native-top, 0px)) 0.75rem 1rem;
 }
 
 html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='global-nav'].portal-rail {
