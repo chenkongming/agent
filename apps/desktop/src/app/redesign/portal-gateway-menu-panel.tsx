@@ -2,6 +2,7 @@ import { LOCAL_CONNECTION_ID } from '@hermes/shared'
 import { useStore } from '@nanostores/react'
 import { type KeyboardEvent, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 
+import { menuVisible } from '@/config/menu-visibility'
 import { useI18n } from '@/i18n'
 import {
   Activity,
@@ -150,11 +151,15 @@ export function PortalGatewayMenuPanel({
         />
       </div>
       {gatewayOpen && inferenceStatus?.reason && <DeviceNote>{inferenceStatus.reason}</DeviceNote>}
-      <DeviceDivider />
-      <DeviceGroup label={copy.openInSettings}>
-        <ActionRow icon={<Activity />} label={copy.viewActivity} onClick={openLogs} />
-        {advanced && <ActionRow icon={<SlidersHorizontal />} label={copy.openSystem} onClick={openSystem} />}
-      </DeviceGroup>
+      {menuVisible('deviceMenuOpenInSettings') && (
+        <>
+          <DeviceDivider />
+          <DeviceGroup label={copy.openInSettings}>
+            <ActionRow icon={<Activity />} label={copy.viewActivity} onClick={openLogs} />
+            {advanced && <ActionRow icon={<SlidersHorizontal />} label={copy.openSystem} onClick={openSystem} />}
+          </DeviceGroup>
+        </>
+      )}
       <DeviceDivider />
       <DeviceGroup label={copy.troubleshootConnection}>
         <ActionRow

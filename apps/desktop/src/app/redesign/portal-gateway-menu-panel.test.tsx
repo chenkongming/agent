@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { overrideMenuVisibility } from '@/config/menu-visibility'
 import { en } from '@/i18n/en'
 import { $confirmRequest } from '@/store/confirm'
 import { setInterfaceMode } from '@/store/interface-mode'
@@ -44,12 +45,15 @@ beforeEach(() => {
   mocks.notifyError.mockReset()
   mocks.restart.mockReset()
   setInterfaceMode('advanced')
+  // The "Open in settings" group is hidden by default; the action tests below exercise it.
+  overrideMenuVisibility({ deviceMenuOpenInSettings: true })
 })
 
 afterEach(() => {
   cleanup()
   $confirmRequest.set(null)
   setInterfaceMode('advanced')
+  overrideMenuVisibility(null)
 })
 
 describe('GatewayMenuPanel reconnect action', () => {
@@ -80,6 +84,16 @@ describe('GatewayMenuPanel reconnect action', () => {
 })
 
 describe('GatewayMenuPanel mode and actions', () => {
+  it('hides the Open in settings group unless the config opts in', () => {
+    overrideMenuVisibility(null)
+    renderPanel()
+
+    expect(screen.queryByRole('button', { name: copy.viewActivity })).toBeNull()
+    expect(screen.queryByRole('button', { name: copy.openSystem })).toBeNull()
+    expect(screen.queryByText(copy.openInSettings)).toBeNull()
+    expect(screen.getByRole('button', { name: copy.reconnectDevice })).toBeTruthy()
+  })
+
   it('shows View activity in both modes and hides the system panel in Simple', () => {
     const onOpenLogs = vi.fn()
     const onOpenSystem = vi.fn()
