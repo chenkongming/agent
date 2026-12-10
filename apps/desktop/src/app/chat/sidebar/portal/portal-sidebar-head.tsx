@@ -2,12 +2,11 @@ import { useStore } from '@nanostores/react'
 import { type RefObject, useCallback, useEffect, useId, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { Codicon } from '@/components/ui/codicon'
 import { KbdCombo } from '@/components/ui/kbd'
 import { SearchField } from '@/components/ui/search-field'
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
-import { SearchCrisp } from '@/lib/icons'
+import { CheckAllCrisp, SearchCrisp } from '@/lib/icons'
 import { useStoreSelector } from '@/lib/use-session-slice'
 import { recordIaAction } from '@/store/ia-metrics'
 import { $bindings, bindingsFor } from '@/store/keybinds'
@@ -89,7 +88,7 @@ export function PortalSidebarHead({ search }: { search: PortalSidebarSearch }) {
               size="icon"
               variant="ghost"
             >
-              <Codicon aria-hidden name="check-all" size="1rem" />
+              <CheckAllCrisp aria-hidden className="size-4" />
             </Button>
           </Tip>
         ) : null}
