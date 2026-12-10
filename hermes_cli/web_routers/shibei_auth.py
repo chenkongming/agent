@@ -42,6 +42,23 @@ class ShibeiLogin(BaseModel):
     model_config = {"populate_by_name": True}
 
 
+class ShibeiAuthorized(BaseModel):
+    """A signed-in session's credentials, for calls that only the platform token can answer."""
+
+    base_url: str = Field(alias="baseUrl")
+    access_token: str = Field(alias="accessToken")
+
+    model_config = {"populate_by_name": True}
+
+
+class ShibeiAvatar(ShibeiAuthorized):
+    """Photo request. `file_id` is the `userImageUrl` value from `/user`."""
+
+    file_id: str = Field(alias="fileId")
+
+    model_config = {"populate_by_name": True}
+
+
 def api_url(base: str, path: str) -> str:
     """Join a platform API root with a path the sysconfig names."""
     root = base.strip().rstrip("/")
@@ -278,3 +295,72 @@ def shibei_login(body: ShibeiLogin) -> dict[str, Any]:
         "user": record,
         "tenants": tenants if isinstance(tenants, list) else [],
     }
+
+
+def _authorized_bytes(url: str, token: str) -> bytes:
+    """GET a binary platform route with the same headers `_authorized_get` uses."""
+    request = urllib.request.Request(
+        url,
+        headers={"Accept": "*/*", "Authorization": f"bearer {token}", "JxudpAppId": _APP_ID},
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
+            return response.read()
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise HTTPException(status_code=502, detail=_error_text(detail) or f"平台返回 HTTP {exc.code}") from exc
+    except urllib.error.URLError as exc:
+        raise HTTPException(status_code=502, detail=f"无法连接平台：{exc.reason}") from exc
+
+
+@router.post("/api/shibei/profile")
+def shibei_profile(body: ShibeiAuthorized) -> dict[str, Any]:
+    """Live profile for the Personal info dialog: user record + space permissions.
+
+    The login response carries a snapshot of `/user`, but the space list it reads
+    is the older `/org/MicroAppService/queryList`. Personal info answers from the
+    platform's own endpoints so a tenant added after sign-in still shows up.
+    """
+    try:
+        user = _unwrap(_authorized_get(api_url(body.base_url, "/user"), body.access_token))
+        tenants = _unwrap(
+            _authorized_get(
+                api_url(body.base_url, "/api/kbflow/api/v1/kb_tenant/getUserTenantList"),
+                body.access_token,
+            )
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"user": user, "tenants": tenants}
+
+
+_AVATAR_PATH = "/org/FileAttachmentService/downloadFile"
+
+
+@router.post("/api/shibei/avatar")
+def shibei_avatar(body: ShibeiAvatar) -> dict[str, str]:
+    """The signed-in user's photo as a data URL, for the rail's avatar.
+
+    `userImageUrl` is a file id, not a URL. The platform serves the bytes from
+    FileAttachmentService behind the same bearer token, and an `<img>` cannot
+    send that header — so proxy the download and hand back a data URL.
+    """
+    file_id = body.file_id.strip()
+    if not file_id:
+        return {"image": ""}
+    url = api_url(body.base_url, f"{_AVATAR_PATH}?fileId={urllib.parse.quote(file_id, safe='')}")
+    raw = _authorized_bytes(url, body.access_token)
+    if not raw:
+        return {"image": ""}
+    # The service normally returns raw image bytes; tolerate a JSON envelope with
+    # base64 too so either platform shape renders.
+    content_type = "image/png"
+    try:
+        decoded = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        encoded = base64.b64encode(raw).decode("ascii")
+    else:
+        encoded = str(_field(decoded, "data", "image", "fileContent", "content") or "")
+        content_type = str(_field(decoded, "contentType", "type") or content_type)
+    return {"image": f"data:{content_type};base64,{encoded}" if encoded else ""}
