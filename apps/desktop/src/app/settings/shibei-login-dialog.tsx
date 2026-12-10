@@ -44,7 +44,17 @@ export function readShibeiSession(): ShibeiSession | null {
       return null
     }
     const parsed = JSON.parse(raw) as ShibeiSession
-    return parsed.account ? parsed : null
+    if (!parsed.account) {
+      return null
+    }
+    // Sessions saved before the baseUrl field was added kept the address only in
+    // BASE_KEY. Without it the profile/avatar proxy calls bail out and the dialog
+    // shows the stale login snapshot (opaque app ids instead of tenant names).
+    if (!parsed.baseUrl) {
+      const saved = localStorage.getItem(BASE_KEY)
+      parsed.baseUrl = SHIBEI_ENVIRONMENTS.some(env => env.value === saved) ? saved! : DEFAULT_BASE
+    }
+    return parsed
   } catch {
     return null
   }
