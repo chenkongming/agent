@@ -88,6 +88,21 @@ describe('shibeiErrorMessage', () => {
     const error = new Error('502: {"detail":"平台服务暂时不可用"}')
     expect(shibeiErrorMessage(error)).toBe('平台服务暂时不可用')
   })
+
+  it('translates the platform English credential rejection instead of leaking it', () => {
+    // The gateway wraps the platform's 400 "Bad credentials" into a 502, so the
+    // status alone cannot tell a wrong password from an outage. The message must
+    // still come back in Chinese and point at the account/password.
+    const errors = [
+      new Error('502: {"detail":"Bad credentials"}'),
+      new Error('400: {"detail":"access_denied"}'),
+      new Error('502: {"detail":"invalid_grant"}'),
+      new Error('401: {"detail":"Bad credentials"}')
+    ]
+    for (const error of errors) {
+      expect(shibeiErrorMessage(error)).toBe('账号或密码错误，请重新输入')
+    }
+  })
 })
 
 describe('withShibeiAuth', () => {
