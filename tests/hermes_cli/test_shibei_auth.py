@@ -1,5 +1,10 @@
 """中能拾贝登录代理：地址拼接、与平台一致的口令加密、以及刷新闭环。"""
 
+import json
+import threading
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
 import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives import serialization
@@ -101,3 +106,44 @@ def test_refresh_without_an_access_token_is_401(monkeypatch):
         shibei_refresh(ShibeiRefresh(baseUrl=BASE, refreshToken="old-refresh"))
 
     assert caught.value.status_code == 401
+
+
+def test_platform_call_bypasses_a_broken_proxy(monkeypatch):
+    """End-to-end: with a dead proxy in env, a platform POST still reaches its target.
+
+    Regression for Errno 10061: urllib.request.urlopen reads HTTP_PROXY/HTTPS_PROXY/
+    ALL_PROXY. On a machine with a proxy but no NO_PROXY entry for 192.168.*, every
+    platform call went to the proxy and failed, though the account/password were fine.
+    The gateway's dedicated opener (ProxyHandler({})) must ignore those env vars and
+    connect straight to the platform.
+    """
+    received = {}
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", "0"))
+            received["body"] = self.rfile.read(length)
+            payload = b'{"ok": true}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def log_message(self, *_args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        # A proxy pointing at a closed port: any request routed through it fails.
+        for name in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
+            monkeypatch.setenv(name, "http://127.0.0.1:1")
+        url = f"http://127.0.0.1:{server.server_port}/api/getSysConfig"
+        assert shibei_auth._post_json(url, {"appId": "llmaip"}) == {"ok": True}
+        assert json.loads(received["body"]) == {"appId": "llmaip"}
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
