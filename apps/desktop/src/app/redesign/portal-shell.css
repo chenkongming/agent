@@ -313,7 +313,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   min-inline-size: 0;
   padding-block-start: 1.25rem;
 }
-/* Global nav header (HADESK-265 §2 / HADESK-326 §5): the 28px wing badge stays on the icon column
+/* Global nav header (HADESK-265 §2 / HADESK-326 §5): the 28px brand badge stays on the icon column
    (x=40 collapsed, x=28 expanded) while the 20/32 wordmark and 28px Search fade in over progress. */
 :root[data-shell='portal'] .portal-nav-header {
   position: relative;
@@ -341,12 +341,14 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 :root[data-shell='portal'] .portal-nav-wing-badge {
   position: relative;
   display: inline-block;
-  width: 1.25rem;
+  /* The CEC / 中能拾贝 wordmark is landscape (703×302); a square badge gives it
+     enough room to stay legible while the rail is collapsed to its icon column. */
+  width: 1.75rem;
   height: 1.75rem;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: var(--portal-radius-chip);
-  background-color: var(--portal-surface-brand);
+  background-color: white;
   color: var(--portal-text-on-brand);
 }
 
@@ -360,11 +362,11 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 }
 
 :root[data-shell='portal'] button.portal-nav-wing-badge:hover {
-  background-color: var(--portal-surface-brand-hover);
+  background-color: color-mix(in srgb, white 88%, black);
 }
 
 :root[data-shell='portal'] button.portal-nav-wing-badge:active {
-  background-color: var(--portal-surface-brand-pressed);
+  background-color: color-mix(in srgb, white 76%, black);
 }
 
 :root[data-shell='portal'] button.portal-nav-wing-badge:focus-visible {
@@ -374,16 +376,11 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 
 :root[data-shell='portal'] .portal-nav-wing-glyph {
   position: absolute;
-  /* The source is a full-colour wing illustration (grey/blue/black layers). As a
-     luminance mask those layers collapse into fine greys that mush into a blob at
-     12×24. An alpha mask keeps just the silhouette — a clean, crisp wing. */
   inset: 0;
-  background: currentColor;
-  -webkit-mask-mode: alpha;
-  mask-mode: alpha;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: 12.1px 24.3px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 :root[data-shell='portal'] .portal-nav-brand {

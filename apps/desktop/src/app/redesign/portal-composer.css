@@ -1194,6 +1194,13 @@
   display: none;
 }
 
+/* The pill carets are the smallest glyphs in the composer (10–14px). At `opacity-50`
+   their already-thin pixel strokes fade into the dark surface and read as blurry;
+   lift them so the crisp edges stay visible. */
+:root[data-shell='portal'] [data-portal-composer] .portal-composer-pill-caret {
+  opacity: 0.85;
+}
+
 /* ── Primary circles: Send (brand) · Talk / Stop (high contrast) ──────────── */
 :root[data-shell='portal'] [data-portal-composer] .portal-composer-send {
   width: var(--composer-control-size);
