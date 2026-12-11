@@ -163,6 +163,11 @@ export type BotsMessages = {
     openingChat: string
     /** Row context menu: pin/hide toggles, their toasts, and the groups entry. */
     pinToTop: string
+    /** Row context menu: open this bot in a tab / reopen its last session. */
+    openInNewTab: string
+    openRecentSession: string
+    /** Row context menu: toggle activity toasts for this bot. */
+    activityNotifications: string
     unpin: string
     pinnedToast: (name: string) => string
     unpinnedToast: (name: string) => string
