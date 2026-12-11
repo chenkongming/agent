@@ -21,6 +21,7 @@ import {
   readShibeiSession,
   savedShibeiBase,
   saveShibeiSession,
+  shibeiErrorMessage,
   SHIBEI_ENVIRONMENTS,
   type ShibeiSession
 } from './shibei-session'
@@ -46,15 +47,23 @@ export function ShibeiLoginDialog({
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
+  /** The auth proxy lives on this machine's gateway; never follow a remote connection. */
+  const requestChallenge = (nextBase: string) =>
+    hermesApi<Challenge>({
+      connectionId: 'local',
+      path: '/api/shibei/challenge',
+      method: 'POST',
+      body: { baseUrl: nextBase }
+    }).then(result => {
+      setCaptcha(result.captcha)
+      setCode('')
+    })
+
   const loadChallenge = (nextBase = baseUrl) => {
     setError('')
     setBusy(true)
-    void hermesApi<Challenge>({ path: '/api/shibei/challenge', method: 'POST', body: { baseUrl: nextBase } })
-      .then(result => {
-        setCaptcha(result.captcha)
-        setCode('')
-      })
-      .catch(reason => setError(messageOf(reason)))
+    return requestChallenge(nextBase)
+      .catch(reason => setError(shibeiErrorMessage(reason, '获取验证码失败')))
       .finally(() => setBusy(false))
   }
 
@@ -68,6 +77,7 @@ export function ShibeiLoginDialog({
     setBusy(true)
     setError('')
     void hermesApi<ShibeiSession & { accessToken: string; refreshToken: string }>({
+      connectionId: 'local',
       path: '/api/shibei/login',
       method: 'POST',
       body: { baseUrl, account, password, uid: captcha?.uid ?? '', code }
@@ -87,8 +97,12 @@ export function ShibeiLoginDialog({
         onClose()
       })
       .catch(reason => {
-        setError(messageOf(reason))
-        loadChallenge(baseUrl)
+        setError(shibeiErrorMessage(reason))
+        // Rotate the captcha, but keep the failure visible. Calling loadChallenge
+        // here used to clear the error at its top, so a wrong password looked like
+        // a no-op. A captcha-refresh failure is secondary — do not replace the
+        // sign-in error with it.
+        return requestChallenge(baseUrl).catch(() => {})
       })
       .finally(() => setBusy(false))
   }
@@ -180,13 +194,6 @@ function signedInText(session: ShibeiSession): string {
   const tenants = tenantNames(session.tenants)
   const extra = [org, tenants].filter(Boolean).join(' · ')
   return extra ? `已登录 ${who} · ${extra}` : `已登录 ${who}`
-}
-
-function messageOf(reason: unknown): string {
-  if (reason instanceof Error && reason.message) {
-    return reason.message
-  }
-  return '登录失败'
 }
 
 export function ShibeiLoginRow() {

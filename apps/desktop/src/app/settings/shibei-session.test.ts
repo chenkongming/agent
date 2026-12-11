@@ -15,6 +15,7 @@ const {
   isShibeiUnauthorized,
   refreshShibeiSession,
   saveShibeiSession,
+  shibeiErrorMessage,
   shibeiStatusOf,
   withShibeiAuth
 } = await import('./shibei-session')
@@ -60,6 +61,32 @@ describe('isShibeiUnauthorized', () => {
   it('refreshes only on 401 — a 403 is a real permission denial', () => {
     expect(isShibeiUnauthorized(httpError(401))).toBe(true)
     expect(isShibeiUnauthorized(httpError(403))).toBe(false)
+  })
+})
+
+describe('shibeiErrorMessage', () => {
+  it('strips the IPC wrapper and reads the platform detail', () => {
+    const error = new Error(
+      "Error invoking remote method 'hermes:api': Error: 401: {\"detail\":\"账号或密码错误\"}"
+    )
+    expect(shibeiErrorMessage(error)).toBe('账号或密码错误')
+  })
+
+  it('turns a 405 into an actionable gateway hint', () => {
+    const error = new Error('Error invoking remote method \'hermes:api\': Error: 405: {"detail":"Method Not Allowed"}')
+    expect(shibeiErrorMessage(error)).toBe(
+      '当前连接的后端不支持中能拾贝登录，请切换到本机网关或重启 cecwagent 后重试'
+    )
+  })
+
+  it('keeps plain-text details and honours the caller fallback', () => {
+    expect(shibeiErrorMessage(new Error('400: 请填写验证码'), '获取验证码失败')).toBe('请填写验证码')
+    expect(shibeiErrorMessage(undefined, '获取验证码失败')).toBe('获取验证码失败')
+  })
+
+  it('surfaces platform faults rather than raw IPC text', () => {
+    const error = new Error('502: {"detail":"平台服务暂时不可用"}')
+    expect(shibeiErrorMessage(error)).toBe('平台服务暂时不可用')
   })
 })
 

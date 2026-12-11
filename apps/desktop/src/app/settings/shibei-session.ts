@@ -124,6 +124,47 @@ export function isShibeiUnauthorized(error: unknown): boolean {
   return shibeiStatusOf(error) === 401
 }
 
+/**
+ * Turn an `hermes:api` rejection into text a user can act on.
+ *
+ * Electron strips structured fields off IPC errors, so the renderer only sees
+ * `Error invoking remote method 'hermes:api': Error: <status>: <body>`. Showing
+ * that verbatim is useless: a 405 from an older/non-Webapp gateway needs to
+ * say *which gateway* to use, and a wrong password already arrives as the
+ * platform's own message in the body.
+ */
+export function shibeiErrorMessage(reason: unknown, fallback = '登录失败'): string {
+  const raw = reason instanceof Error ? reason.message : typeof reason === 'string' ? reason : ''
+  const cleaned = raw.replace(/^Error invoking remote method '[^']+':\s*(?:Error:\s*)?/, '')
+  const match = /^(\d{3}):\s*([\s\S]*)$/.exec(cleaned)
+  const status = match ? Number(match[1]) : 0
+  const body = (match?.[2] ?? cleaned).trim()
+  let parsed: unknown = body
+
+  try {
+    parsed = JSON.parse(body)
+  } catch {
+    // Plain text detail — already the best message we have.
+  }
+
+  const nested = parsed && typeof parsed === 'object' ? (parsed as { detail?: unknown }).detail : undefined
+  const detail = (typeof nested === 'string' ? nested : body).trim()
+
+  if (status === 405) {
+    return '当前连接的后端不支持中能拾贝登录，请切换到本机网关或重启 cecwagent 后重试'
+  }
+  if (status === 401 || status === 403) {
+    return detail || '账号或密码错误，请重新输入'
+  }
+  if (status === 400) {
+    return detail || '请检查账号、密码和验证码'
+  }
+  if (status >= 500) {
+    return detail || '平台服务暂时不可用，请稍后重试'
+  }
+  return detail || fallback
+}
+
 function expireSession(): void {
   clearShibeiSession()
   $shibeiReauthRequired.set(true)
@@ -137,6 +178,7 @@ async function performRefresh(): Promise<ShibeiSession> {
     throw new Error('登录已失效，请重新登录')
   }
   const result = await hermesApi<{ accessToken: string; refreshToken: string }>({
+    connectionId: 'local',
     path: '/api/shibei/refresh',
     method: 'POST',
     body: { baseUrl: session.baseUrl, refreshToken: session.refreshToken }

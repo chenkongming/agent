@@ -90,6 +90,7 @@ function useShibeiAvatar(session: ShibeiSession | null): string {
     let alive = true
     void withShibeiAuth(current =>
       hermesApi<{ image: string }>({
+        connectionId: 'local',
         path: '/api/shibei/avatar',
         method: 'POST',
         body: { baseUrl: current.baseUrl, accessToken: current.accessToken, fileId }
@@ -124,6 +125,7 @@ function ProfileDialog({ session, onClose }: { session: ShibeiSession; onClose: 
     let alive = true
     void withShibeiAuth(current =>
       hermesApi<{ user: Record<string, unknown>; tenants: unknown }>({
+        connectionId: 'local',
         path: '/api/shibei/profile',
         method: 'POST',
         body: { baseUrl: current.baseUrl, accessToken: current.accessToken }
