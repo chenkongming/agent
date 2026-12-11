@@ -124,7 +124,7 @@ def old_backend_notice(home: Path | None = None) -> str | None:
         chats = ("Phones and browsers connected to it use a second copy "
                  "of Hermes that runs its own chats, apart from the gateway.")
     return (f"Found {noun} for this profile: {what}. {chats} Moving it to the gateway makes its "
-            "address serve the Webapp (the browser version of Hermes Desktop); the Web Dashboard's pages are "
+            "address serve the Webapp (the browser version of cecwagent Desktop); the Web Dashboard's pages are "
             "not served at that address. The dry run lists what changes. To see what moving it to the gateway "
             f"would do (this changes nothing): {plan_command(home)}")
 

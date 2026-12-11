@@ -59,7 +59,7 @@ def _codex_auth(url: str) -> tuple[dict[str, str], str]:
     if not token:
         raise ProviderNotSignedIn(
             f"Not signed in to Codex in Hermes. Run `{oauth_relogin_command('openai-codex')}` "
-            "or sign in to OpenAI Codex under Providers in the Hermes desktop app.")
+            "or sign in to OpenAI Codex under Providers in the cecwagent desktop app.")
     headers = codex_account_headers(token) if url_origin(url)[1] == "chatgpt.com" else {}
     headers["Authorization"] = f"Bearer {token}"
     return headers, str(creds.get("base_url") or "")

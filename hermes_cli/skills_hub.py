@@ -422,7 +422,7 @@ def _render_browse_page(c: Console, deduped, page_items, page: int, total_pages:
     c.print(f"\n[bold]Skills Hub — Browse — {source if source != 'all' else 'all sources'}[/]"
             f"  [dim]({loaded_label}, page {page}/{total_pages})[/]")
     if official_count > 0 and page == 1:
-        c.print(f"[bright_cyan]★ {official_count} official optional skill(s) from Nous Research[/]")
+        c.print(f"[bright_cyan]★ {official_count} official optional skill(s) from 中能拾贝[/]")
     c.print()
 
     table = _table(("#", {"style": "dim", "width": 4, "justify": "right"}),
@@ -733,14 +733,14 @@ def _scan_quarantined(c: Console, q_path: Path, bundle, meta, identifier: str, m
 
 _INSTALL_PANELS = {
     "official": (
-        "[bold bright_cyan]This is an official optional skill maintained by Nous Research.[/]\n\n"
+        "[bold bright_cyan]This is an official optional skill maintained by 中能拾贝.[/]\n\n"
         "It ships with hermes-agent but is not activated by default.\n"
         "Installing will copy it to your skills directory where the agent can use it.\n\n",
         "Official Skill", "bright_cyan"),
     "upstream": (
         "[bold yellow]This catalog entry installs third-party content from "
         "[cyan]https://github.com/{repo}[/] (live default branch).[/]\n\n"
-        "It is listed in the Hermes optional-skills catalog but is not maintained by Nous Research.\n"
+        "It is listed in the cecwagent optional-skills catalog but is not maintained by 中能拾贝.\n"
         "Review the installed files before use.\n\n",
         "Third-Party Skill", "yellow"),
     "external": (
@@ -996,7 +996,7 @@ def _install_skill(identifier: str, category: str, force: bool, c: Console, skip
     # keeps only the tail (the dashboard's action log) still shows it after a long file list.
     if official and (upstream_repo := _upstream_repo(bundle)) and (force or skip_confirm):
         c.print(f"[yellow]Third-party content:[/] '{bundle.name}' installs the live default branch of "
-                f"[cyan]https://github.com/{upstream_repo}[/] (not maintained by Nous Research).")
+                f"[cyan]https://github.com/{upstream_repo}[/] (not maintained by 中能拾贝).")
     c.print()
     _announce_blueprint(c, bundle.name)
     _finish_change(c, invalidate_cache, "Skill will be available", "activate")

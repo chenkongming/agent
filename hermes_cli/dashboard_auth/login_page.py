@@ -23,7 +23,7 @@ _LOGIN_HTML_TEMPLATE = """\
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in — Hermes Agent</title>
+<title>Sign in — cecwagent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@200..900&amp;family=Oswald:wght@200..700&amp;display=swap">
@@ -263,7 +263,7 @@ _LOGIN_HTML_TEMPLATE = """\
   <div class="brand">Nous<span class="dot"></span>Research</div>
   <div class="card">
     <h1>Sign in</h1>
-    <p class="subtitle">Choose a sign-in method to continue to the Hermes Agent dashboard.</p>
+    <p class="subtitle">Choose a sign-in method to continue to the cecwagent dashboard.</p>
     <div class="provider-list">
 {provider_buttons}
     </div>
@@ -356,7 +356,7 @@ def _render_notice_html(*, title: str, heading: str, body: str) -> str:
 
 
 _EMPTY_HTML = _render_notice_html(
-    title="Sign-in unavailable — Hermes Agent",
+    title="Sign-in unavailable — cecwagent",
     heading="Sign-in unavailable",
     body=(
         "<p>This dashboard is bound to a non-loopback host but no authentication\n"
@@ -373,7 +373,7 @@ _EMPTY_HTML = _render_notice_html(
 # there is nothing to click, so the page explains the credential channel instead of
 # rendering an empty options list. {provider_names} / {note} are pre-escaped HTML.
 _TOKEN_MODE_HTML = _render_notice_html(
-    title="Token-gated dashboard — Hermes Agent",
+    title="Token-gated dashboard — cecwagent",
     heading="Token-gated dashboard",
     body=(
         "<p>This deployment authenticates with a provisioned credential\n"
@@ -386,7 +386,7 @@ _TOKEN_MODE_HTML = _render_notice_html(
 # 127.0.0.1 are shared across ports (RFC 6265 §8.5), so the loopback Webapp opens strictly
 # via a ``hermes webapp`` private launch link rather than browser sign-in cookies.
 _PRIVATE_LAUNCH_HTML = _render_notice_html(
-    title="Launch-link sign-in — Hermes Agent",
+    title="Launch-link sign-in — cecwagent",
     heading="Open with hermes webapp",
     body=(
         "<p>This local loopback Webapp opens through a private launch link,\n"
@@ -408,7 +408,7 @@ def render_private_launch_html() -> str:
 # step is done, so the tab points back to the app instead of the provider's invalid_grant error. It
 # claims no sign-in: the app has yet to redeem its one-time code at ``/auth/native/token``.
 _NATIVE_SIGN_IN_DONE_HTML = _render_notice_html(
-    title="Return to the app — Hermes Agent",
+    title="Return to the app — cecwagent",
     heading="You can return to the app",
     body=(
         "<p>This browser step is already done.</p>\n"

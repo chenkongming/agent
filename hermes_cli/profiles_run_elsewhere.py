@@ -106,11 +106,11 @@ class RunElsewhere:
                     "profile on this host until it can read that folder.")
         if self.plugin is None:
             return (f"Profile '{self.profile}' runs elsewhere: a plugin runs its backend (its marker "
-                    f"{self.path} could not be read), so Hermes does not run it on this host. Use the "
-                    "profile from the Hermes desktop app, or turn this off in the plugin (or delete the "
+                    f"{self.path} could not be read), so cecwagent does not run it on this host. Use the "
+                    "profile from the cecwagent desktop app, or turn this off in the plugin (or delete the "
                     "marker) to run it here.")
         return (f"Profile '{self.profile}' runs elsewhere: the '{self.plugin}' plugin runs its backend, "
-                "so Hermes does not run it on this host. Use the profile from the Hermes desktop app, "
+                "so cecwagent does not run it on this host. Use the profile from the cecwagent desktop app, "
                 f"or turn this off in the '{self.plugin}' plugin to run it here. If that plugin is no "
                 f"longer installed or no longer loads, deleting {self.path} lets Hermes run the profile "
                 "on this host again; do not delete it while the plugin still runs the profile.")

@@ -216,7 +216,7 @@ def describe_gateway_holder(holder: GatewayHolder, host: str, port: int, *,
     pid = f" (PID {holder.pid})" if holder.pid else ""
     if _listener_serves_webapp(holder):
         lines = [f"  Port {port} is held by this profile's Hermes gateway{pid}: the gateway serves the "
-                 "Webapp (the browser version of Hermes Desktop) at this address now, not the Web "
+                 "Webapp (the browser version of cecwagent Desktop) at this address now, not the Web "
                  "Dashboard's pages."]
         if holder.webapp_state != "serving":
             lines.append(f"  {holder.webapp_reason}")

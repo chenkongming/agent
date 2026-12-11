@@ -933,7 +933,7 @@ def _resolve_command_entry_point(project_root: Path, f: Finding) -> tuple[Path, 
             entry = _bundled_launcher_target(project_root)
         except (OSError, ValueError, RuntimeError) as exc:
             check_fail("Cannot resolve bundled launcher", str(exc))
-            f.manual_issues.append("Reinstall the Hermes desktop app bundle")
+            f.manual_issues.append("Reinstall the cecwagent desktop app bundle")
             return None
         return entry, entry.name, True, False
     from hermes_cli._launchers import resolve_store_python

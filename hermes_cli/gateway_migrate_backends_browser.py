@@ -50,7 +50,7 @@ def after_move_lines(plan, hermes: str, old: str, new: str) -> list[str]:
         first = (f"{old} stops answering (the old backend is switched off) and the Webapp stays on {new}: "
                  f"{pages} are not served at either address.")
     else:
-        first = (f"{old} serves the Webapp (the browser version of Hermes Desktop); {pages} are not served at "
+        first = (f"{old} serves the Webapp (the browser version of cecwagent Desktop); {pages} are not served at "
                  f"that address.")
     if plan.unsupported:
         keep = "To keep the Web Dashboard at this address, do not carry out the move."
