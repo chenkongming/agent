@@ -118,9 +118,9 @@ test('nonstable runtime pins userData before the app name can change', async ():
 })
 
 test.each([
-  [undefined, 'cecwagent', 'hermes', 'latest', 'canary'],
-  ['bundled', 'cecwagent Agent', 'hermes', 'latest', 'canary'],
-  ['light', 'cecwagent Light', 'hermes-light', 'light', 'light-canary']
+  [undefined, 'cecwagent', 'cecwagent', 'latest', 'canary'],
+  ['bundled', 'cecwagent', 'cecwagent', 'latest', 'canary'],
+  ['light', 'cecwagent Light', 'cecwagent-light', 'light', 'light-canary']
 ] as const)(
   '%s separates stable, canary and independent commits',
   async (
@@ -187,8 +187,13 @@ test('light and bundled retain distinct OS markers from the full client', async 
   for (const variant of ['bundled', 'light']) {
     const other: ProductIdentity = await identityForVariant(variant)
 
-    for (const field of ['displayName', 'appId', 'appNamePascal'] as const) {
+    // Bundled and full share the visible product name but must never share
+    // OS-level installation identity.
+    for (const field of ['appId', 'appNamePascal'] as const) {
       assert.notEqual(other[field], full[field])
+    }
+    if (variant === 'light') {
+      assert.notEqual(other.displayName, full.displayName)
     }
 
     if (variant === 'light') {
@@ -248,7 +253,7 @@ test('packaging isolates boot metadata and executable names without renaming rel
     assert.equal(
       config.artifactName,
       build === 'canary'
-        ? 'HermesBundled-0.28.0_canary.20260818T000000Z-${os}-${arch}.${ext}'
+        ? 'cecwagent-bundled-0.28.0_canary.20260818T000000Z-${os}-${arch}.${ext}'
         : stable.artifactName
     )
     assert.equal(config.msix.customManifestPath, 'build/msix-manifest.xml')
@@ -263,7 +268,7 @@ test('packaging isolates boot metadata and executable names without renaming rel
     const artifact: ReturnType<typeof appIdentity> = appIdentity(fileURLToPath(new URL('../', import.meta.url)))
     assert.equal(artifact.name, identity.artifactNamePascal)
     assert.equal(artifact.identity.msixAppIdWithOrg, config.msix.identityName)
-    assert.deepEqual(config.protocols[0].schemes, ['hermes'])
+    assert.deepEqual(config.protocols[0].schemes, ['cecwagent'])
 
     if (build !== 'canary') {
       assert.equal(config.publish, null)
@@ -275,7 +280,7 @@ test('packaging isolates boot metadata and executable names without renaming rel
   process.env.HERMES_PAYLOAD_TAG = 'commit.20260818T000000Z-v0.28.0'
   process.env.HERMES_BUILD_COMMIT = 'abcdef1234567890abcdef1234567890abcdef12'
   process.env.HERMES_PAYLOAD_VERSION = '0.28.0+commit.20260818T000000Z'
-  assert.equal(load().artifactName, 'HermesBundled-0.28.0_commit.20260818T000000Z-${os}-${arch}.${ext}')
+  assert.equal(load().artifactName, 'cecwagent-bundled-0.28.0_commit.20260818T000000Z-${os}-${arch}.${ext}')
 })
 
 test('store inherits the bundled app identity (shared userData) but swaps the MSIX packaging identity', async (): Promise<void> => {
@@ -302,8 +307,8 @@ test('commit builds cannot claim the official Store package; a canary builds one
   assert.equal(canary.store, true)
   assert.equal(canary.channel, null)
   assert.match(canary.displayName, /Canary$/)
-  assert.equal(canary.storeMsix?.identityName, 'NousResearchInc.HermesAgentCanary')
-  assert.notEqual(canary.storeMsix?.identityName, 'NousResearchInc.HermesAgent')
+  assert.equal(canary.storeMsix?.identityName, 'CECWagentInc.CECWagentAgentCanary')
+  assert.notEqual(canary.storeMsix?.identityName, 'CECWagentInc.CECWagentAgent')
   delete process.env.HERMES_PAYLOAD_TAG
   process.env.HERMES_BUILD_COMMIT = 'abcdef1234567890abcdef1234567890abcdef12'
   await assert.rejects(identityForVariant('store'), /Store.*release tags/)
@@ -312,9 +317,9 @@ test('commit builds cannot claim the official Store package; a canary builds one
 test('store carries the Partner Center MSIX identity and no other variant does', async (): Promise<void> => {
   const store: ProductIdentity = await identityForVariant('store')
   assert.deepEqual(store.storeMsix, {
-    identityName: 'NousResearchInc.HermesAgent',
-    publisher: 'CN=EE6D86E4-606F-4E38-B940-AD7248C9D519',
-    publisherDisplayName: 'Nous Research Inc.'
+    identityName: 'CECWagentInc.CECWagentAgent',
+    publisher: 'CECWAGENT_STORE_PUBLISHER_CERT',
+    publisherDisplayName: '中能拾贝'
   })
 
   for (const v of [undefined, 'bundled', 'light'] as const) {

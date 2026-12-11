@@ -35,9 +35,9 @@ function pythonEnv(home: string, hermesHome: string): NodeJS.ProcessEnv {
 
 const PY_PATH = 'from hermes_cli.ui_preferences import store_path; print(store_path())'
 
-/** The file main's IPC registers for this HERMES_HOME (registerUiPreferencesIpc). */
+/** The file main's IPC registers for this cecwagent home (registerUiPreferencesIpc). */
 const electronStorePath = (home: string, hermesHome: string) =>
-  uiPreferencesPath(uiPreferencesRoot(resolveDesktopHermesHome({ env: { HERMES_HOME: hermesHome }, home })))
+  uiPreferencesPath(uiPreferencesRoot(resolveDesktopHermesHome({ env: { CECWAGENT_HOME: hermesHome }, home })))
 
 test('native Desktop and the Webapp server resolve the same store from a profile home', () => {
   const home = scratchHome()

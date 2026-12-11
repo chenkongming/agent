@@ -1,7 +1,8 @@
 /**
- * `hermes://` deep-link registration. Every launch rewrites the OS handler (on Windows,
- * HKCU\Software\Classes\<protocol>), so a test or dev run of an unpackaged checkout would
- * repoint the user's installed handler at that checkout. `HERMES_DESKTOP_SKIP_PROTOCOL_REGISTRATION=1`
+ * cecwagent deep-link registration (the scheme is passed in by main.ts). Every launch
+ * rewrites the OS handler (on Windows, HKCU\Software\Classes\<protocol>), so a test or dev run
+ * of an unpackaged checkout would repoint the user's installed handler at that checkout.
+ * `HERMES_DESKTOP_SKIP_PROTOCOL_REGISTRATION=1`
  * (set by the E2E harnesses) leaves the OS registration untouched; deep links that arrive
  * through argv / second-instance still route normally.
  */

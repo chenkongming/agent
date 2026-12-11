@@ -1,8 +1,9 @@
 // The desktop product identity — THE single source for every name-shaped
 // value a variant owns. HERMES_DESKTOP_VARIANT=light builds "cecwagent
 // Light", the remote-only client; everything else is full "cecwagent".
-// `kebab` stays `hermes*` on purpose: it drives the CLI name, appId and
-// protocol scheme, which are stable technical identifiers, not brand copy.
+// Every technical identifier (kebab, appId, CLI name, MSIX identity) uses
+// the cecwagent namespace: this product must coexist with, never replace,
+// an installed Hermes client on the same machine.
 //
 // Consumed at build time by electron-builder.config.cjs (packaging
 // identity). electron/product-identity.ts is the typed runtime accessor.
@@ -11,15 +12,15 @@
 'use strict'
 
 const variants = {
-  '': { display: 'cecwagent', kebab: 'hermes', pascal: 'cecwagent' },
+  '': { display: 'cecwagent', kebab: 'cecwagent', pascal: 'cecwagent' },
   light: {
     display: 'cecwagent Light',
-    kebab: 'hermes-light',
+    kebab: 'cecwagent-light',
     pascal: 'cecwagent-light'
   },
   bundled: {
     display: 'cecwagent',
-    kebab: 'hermes-bundled',
+    kebab: 'cecwagent-bundled',
     pascal: 'cecwagent-bundled'
   }
 }
@@ -61,7 +62,7 @@ const displayName = buildCommit
 
 const kebabSuffix = buildCommit ? `-${buildCommit}` : canary ? '-canary' : ''
 const pascalSuffix = buildCommit ? `Commit${buildCommit}` : canary ? 'Canary' : ''
-const cliName = `${light ? 'hermes-light' : 'hermes'}${kebabSuffix}`
+const cliName = `${light ? 'cecwagent-light' : 'cecwagent'}${kebabSuffix}`
 // A canary builds the Store package too (the canary runs every stable lane), but only stable
 // releases ever submit one: canary publication never reaches the Store job.
 if (store && buildCommit) {
@@ -75,14 +76,14 @@ const identity = {
   store,
   light,
   displayName,
-  appId: `com.nousresearch.${name.kebab}${kebabSuffix}`,
+  appId: `com.cecwagent.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   windowsExecutableName: kebabSuffix ? cliName : displayName,
   cliName,
-  msixAppIdWithOrg: `NousResearch.${name.pascal}${pascalSuffix}`,
+  msixAppIdWithOrg: `CECWagent.${name.pascal}${pascalSuffix}`,
   ...(store
     ? {
         storeMsix: {
@@ -90,9 +91,12 @@ const identity = {
           // validated + re-signed by the Store on submission. Canary builds use
           // a distinct non-production identity name so a staged canary bundle
           // can never pass for a stable Partner Center submission.
-          identityName: canary ? 'NousResearchInc.HermesAgentCanary' : 'NousResearchInc.HermesAgent',
-          publisher: 'CN=EE6D86E4-606F-4E38-B940-AD7248C9D519',
-          publisherDisplayName: 'Nous Research Inc.'
+          identityName: canary ? 'CECWagentInc.CECWagentAgentCanary' : 'CECWagentInc.CECWagentAgent',
+          // Replace with the Partner Center publisher GUID of the CEC account
+          // before a Store submission; the upstream Hermes certificate is not
+          // valid for this product.
+          publisher: 'CECWAGENT_STORE_PUBLISHER_CERT',
+          publisherDisplayName: '中能拾贝'
         }
       }
     : {})

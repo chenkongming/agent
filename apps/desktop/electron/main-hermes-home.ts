@@ -4,15 +4,15 @@
 // read can be served.
 
 import { resolveDesktopHermesHome } from './data-paths'
-import { directoryExists } from './fs-probes'
 import { setSensitiveHermesHome } from './hardening'
 import { readWindowsUserEnvVar } from './windows-user-env'
 
 export function resolveMainHermesHome(home: string): string {
   const hermesHome = resolveDesktopHermesHome({
     home,
-    directoryExists,
-    readWindowsHome: (): string | null => readWindowsUserEnvVar('HERMES_HOME')
+    // Only cecwagent's own user env var is consulted. Reading HERMES_HOME
+    // here would adopt a separately installed Hermes client's state.
+    readWindowsHome: (): string | null => readWindowsUserEnvVar('CECWAGENT_HOME')
   })
 
   setSensitiveHermesHome(hermesHome)

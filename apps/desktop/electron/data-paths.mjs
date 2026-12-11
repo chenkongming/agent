@@ -23,44 +23,46 @@ function normalizeHermesHomeRoot(hermesHome, pathModule) {
   return resolved
 }
 
+// The internal runtime still calls this root HERMES_HOME, but the directory
+// belongs to cecwagent. Never fall back to `%LOCALAPPDATA%\hermes` / `~/.hermes`
+// or to a HERMES_HOME inherited from a separately installed Hermes CLI.
+function dataDirSuffix(env) {
+  return env.CECWAGENT_DATA_DIR_SUFFIX || env.HERMES_DATA_DIR_SUFFIX || ''
+}
+
 export function platformDefaultHermesHome(home, env = process.env, platform = process.platform) {
-  const suffix = env.HERMES_DATA_DIR_SUFFIX || ''
+  const suffix = dataDirSuffix(env)
   if (platform === 'win32') {
     const base = (env.LOCALAPPDATA || '').trim() || path.win32.join(home, 'AppData', 'Local')
-    return path.win32.join(base, 'hermes') + suffix
+    return path.win32.join(base, 'cecwagent') + suffix
   }
-  return path.posix.join(home, '.hermes') + suffix
+  return path.posix.join(home, '.cecwagent') + suffix
 }
 
 export function resolveDesktopUserData(defaultPath, env = process.env) {
-  return env.HERMES_DESKTOP_USER_DATA_DIR
-    ? path.resolve(env.HERMES_DESKTOP_USER_DATA_DIR)
-    : defaultPath + (env.HERMES_DATA_DIR_SUFFIX || '')
+  const override = env.CECWAGENT_DESKTOP_USER_DATA_DIR || env.HERMES_DESKTOP_USER_DATA_DIR
+
+  return override ? path.resolve(override) : defaultPath + dataDirSuffix(env)
 }
 
-export function resolveDesktopHermesHome({ home, env = process.env, platform = process.platform, directoryExists = () => false, readWindowsHome = () => null }) {
+export function resolveDesktopHermesHome({ home, env = process.env, platform = process.platform, readWindowsHome = () => null }) {
   const paths = platform === 'win32' ? path.win32 : path.posix
-  if (env.HERMES_HOME) {
-    return normalizeHermesHomeRoot(env.HERMES_HOME, paths)
+  // The only user-facing override is cecwagent's own. HERMES_HOME is ignored
+  // on purpose: a Hermes install must not lend us its state (or take ours).
+  if (env.CECWAGENT_HOME) {
+    return normalizeHermesHomeRoot(env.CECWAGENT_HOME, paths)
   }
   // Fresh-install rehearsals must not touch the real cecwagent home.
-  if (env.HERMES_DESKTOP_USER_DATA_DIR) {
-    return paths.join(paths.resolve(env.HERMES_DESKTOP_USER_DATA_DIR), 'hermes-home')
+  const userDataOverride = env.CECWAGENT_DESKTOP_USER_DATA_DIR || env.HERMES_DESKTOP_USER_DATA_DIR
+  if (userDataOverride) {
+    return paths.join(paths.resolve(userDataOverride), 'cecwagent-home')
   }
-  if (platform === 'win32' && env.HERMES_HOME === undefined) {
-    // Explorer can miss setx changes. An explicit empty value opts out of that fallback.
+  if (platform === 'win32') {
+    // Explorer can miss setx changes; an explicit empty value opts out.
     const registryHome = readWindowsHome()
     if (registryHome) {
       return normalizeHermesHomeRoot(registryHome, paths)
     }
   }
-  const defaultHome = platformDefaultHermesHome(home, env, platform)
-  // Keep the legacy migration for ordinary installs, not isolated suffix runs.
-  if (platform === 'win32' && !env.HERMES_DATA_DIR_SUFFIX) {
-    const legacy = paths.join(home, '.hermes')
-    if (!directoryExists(defaultHome) && directoryExists(legacy)) {
-      return legacy
-    }
-  }
-  return defaultHome
+  return platformDefaultHermesHome(home, env, platform)
 }

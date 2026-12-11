@@ -5,7 +5,7 @@
 // how the two halves drift.
 //
 // A .cjs module (not JSON) so the variant is decided at require time:
-// HERMES_DESKTOP_VARIANT=light builds "Hermes Light". The whole config
+// HERMES_DESKTOP_VARIANT=light builds "cecwagent Light". The whole config
 // derives from that one flag.
 // @ts-check
 'use strict'
@@ -80,7 +80,7 @@ const artifactVersionPattern =
 
 /** @typedef {import("app-builder-lib").Configuration} Configuration */
 
-const [owner, repo] = (process.env.GITHUB_REPOSITORY || 'NousResearch/hermes-agent').split('/')
+const [owner, repo] = (process.env.GITHUB_REPOSITORY || 'chenkongming/agent').split('/')
 if (!owner || !repo) {
   throw new Error(`invalid GITHUB_REPOSITORY ${process.env.GITHUB_REPOSITORY}`)
 }
@@ -91,7 +91,10 @@ if (!/^\d+\.\d+\.\d+$/.test(electronVersion)) {
 
 const feedChannel = channel === 'canary' || channel === 'light-canary' ? 'canary' : 'stable'
 const macFeed = channelRequest ? null : feedContract.darwinFeed(feedChannel, light)
-const publicUrl = feedContract.feedBaseUrl(process.env.CLOUDFLARE_R2_PUBLIC_URL)
+// Only an explicitly configured cecwagent feed is trusted. Inheriting an
+// upstream R2 URL from a CI environment would make installed clients
+// download Hermes artifacts under this product's identity.
+const publicUrl = feedContract.feedBaseUrl(process.env.CECWAGENT_UPDATE_URL)
 const linuxFeed = channelRequest || light ? null : feedContract.linuxFeed(feedChannel, 'x64')
 const autoUpdateFeed = sideloadAutoUpdateFeed({
   tag: process.env.HERMES_PAYLOAD_TAG,
@@ -111,7 +114,9 @@ module.exports = {
   protocols: [
     {
       name: `${displayName} Protocol`,
-      schemes: ['hermes']
+      // Never claim hermes:// — that would steal the installed Hermes
+      // client's OS handler. This product owns its own scheme.
+      schemes: ['cecwagent']
     }
   ],
   // A store build is archived, never served to a feed — prefix its artifact
@@ -119,13 +124,12 @@ module.exports = {
   // the release pipeline can keep the two apart.
   artifactName: `${store ? 'Store-' : ''}${artifactNamePascal}-${artifactVersionPattern}-\${os}-\${arch}.\${ext}`,
   icon: 'assets/icon',
-  // The electron-updater feed. CI builds set CLOUDFLARE_R2_PUBLIC_URL (the R2
-  // public bucket / custom domain) and publish there — the feed yml, blockmaps
-  // and installers all live in the same flat R2 bucket, and electron-updater
-  // resolves the yml's relative artifact paths against it. Builds without the
-  // var (local, or a fork without the R2 vars) keep the github provider, which
-  // is exactly today's behavior. The store build has no feed at all (the Store
-  // owns its distribution and updates).
+  // The electron-updater feed. Set CECWAGENT_UPDATE_URL to the cecwagent R2
+  // public bucket / custom domain to publish there — feed yml, blockmaps and
+  // installers live in the same flat bucket, and electron-updater resolves
+  // the yml's relative artifact paths against it. Without the var the build
+  // keeps the github provider (GITHUB_REPOSITORY), never the Hermes feed.
+  // The store build has no feed at all (the Store owns its updates).
   publish: channelRequest ? null : !channel
     ? null
     : [
@@ -318,7 +322,7 @@ module.exports = {
     applicationId: appNamePascal,
     displayName,
     publisher: store ? mustStoreMsix(storeMsixWhenStore).publisher : OUT_OF_STORE_PUBLISHER,
-    publisherDisplayName: store ? mustStoreMsix(storeMsixWhenStore).publisherDisplayName : 'Nous Research',
+    publisherDisplayName: store ? mustStoreMsix(storeMsixWhenStore).publisherDisplayName : '中能拾贝',
     // The native quad is the build time (scripts/msix-shared.mjs::nativeQuad),
     // baked into the manifest template, so the builder's own build-number
     // override would stamp a second, conflicting version.
@@ -340,18 +344,19 @@ module.exports = {
     customManifestPath: store ? 'build/store-msix-manifest.xml'
       : releaseBuild || channelRequest || appNamePascal !== artifactNamePascal
         ? 'build/msix-manifest.xml' : 'assets/msix-manifest.xml',
-    // Hermes state is deliberately shared with unpackaged CLI/gateway
-    // processes. Pair the manifest's disabled virtualization properties with
-    // the restricted capability that permits unvirtualized AppData/HKCU writes.
+    // cecwagent state is deliberately shared with its own unpackaged
+    // CLI/gateway processes. Pair the manifest's disabled virtualization
+    // properties with the restricted capability that permits unvirtualized
+    // AppData/HKCU writes.
     capabilities: ['unvirtualizedResources'],
     showNameOnTiles: true
   },
   linux: {
     category: 'Development',
-    maintainer: 'Nous Research <support@nousresearch.com>',
+    maintainer: '中能拾贝',
     synopsis: light
-      ? 'Remote-only desktop client for Hermes Agent.'
-      : 'Native desktop shell for Hermes Agent.',
+      ? 'Remote-only desktop client for CECWagent.'
+      : 'Native desktop shell for CECWagent.',
     target: ['AppImage'],
     // The packaged AppImage updater reads the app-update.yml generated from this.
     // Cloudflare R2 rejects multipart Range requests with HTTP 400, which otherwise
