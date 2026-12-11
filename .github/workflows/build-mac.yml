@@ -55,6 +55,35 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The packaging helpers are not plain Node: prepare-packaging-tools.mjs
+      # shells out to prepare_dmgbuild.py through scripts/build/python.mjs, which
+      # refuses to run without HERMES_PYTHON ("Set HERMES_PYTHON to the prepared
+      # build interpreter"). Bootstrap a recent Python for the stdlib-only PM
+      # entrypoint first; the runner's /usr/bin/python3 is too old for it.
+      # This runs after pnpm install so PM's interpreter never shadows the
+      # python a package lifecycle script expects.
+      - name: Setup bootstrap Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # PM's `prepare` phase pins the package set and exports HERMES_HOME /
+      # HERMES_RUNTIME_DIR; `install` then downloads the lock-pinned uv + Python
+      # into that home, builds the stdlib-only command environment and writes
+      # HERMES_PYTHON to GITHUB_ENV. Both phases run in the stdlib-only
+      # bootstrap interpreter, so they must come after setup-python.
+      - name: Setup PM toolchain
+        env:
+          HERMES_PM_HOME: ${{ runner.temp }}/pm-home
+        run: |
+          python3 scripts/ci/setup_toolchain.py prepare --toolchain python --home "$HERMES_PM_HOME"
+          python3 scripts/ci/setup_toolchain.py install --toolchain python --home "$HERMES_PM_HOME"
+
+      - name: Verify prepared interpreter
+        run: |
+          echo "HERMES_PYTHON=$HERMES_PYTHON"
+          "$HERMES_PYTHON" -c "import sys; print(sys.version)"
+
       # dist:mac:dmg = pnpm run build && pnpm run builder --mac dmg.
       # The notarize/sign hooks are gated on APPLE_* / CSC_* credentials, so
       # with none set this produces an unsigned DMG and skips notarization.
