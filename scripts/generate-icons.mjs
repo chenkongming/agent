@@ -2,7 +2,7 @@
 /**
  * Generate the icon assets on demand for the pipeline that needs them.
  *
- * Generated icons are NOT committed (see scripts/generate_icons.py) — every
+ * Generated icons are NOT committed (see scripts/generate_brand_icons.py) — every
  * consuming pipeline regenerates them before building:
  *   - docs:    apps/docs/scripts/prebuild.mjs (site prebuild)
  *   - desktop:  apps/desktop/package.json prebuild + predev
@@ -31,7 +31,7 @@ export function generateIcons(args = [], { root = repoRoot, run = spawnSync, env
   delete childEnv.PYTHONPATH
   delete childEnv.PYTHONHOME
   const result = run(env.HERMES_PYTHON || 'python', [
-    '-I', path.join(root, 'scripts', 'generate_icons.py'), '--source', source, '--out', out,
+    '-I', path.join(root, 'scripts', 'generate_brand_icons.py'), '--source', source, '--out', out,
     ...(values.check ? ['--check'] : [])
   ], { cwd: source, stdio: 'inherit', windowsHide: true, env: childEnv })
   if (result.error) {
