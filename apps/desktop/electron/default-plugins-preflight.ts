@@ -26,7 +26,7 @@ export const DEFAULT_PLUGINS_POOL_PREFLIGHT_TIMEOUT_SECONDS = 5
 export const DEFAULT_PLUGINS_TIMEOUT_SECONDS = DEFAULT_PLUGINS_PREFLIGHT_TIMEOUT_SECONDS
 export const DEFAULT_PLUGINS_LOG_PREFIX = '[default-plugins]'
 export const DEFAULT_PLUGINS_BOOT_PHASE = 'backend.default-plugins'
-export const DEFAULT_PLUGINS_BOOT_MESSAGE = 'Installing default plugins...'
+export const DEFAULT_PLUGINS_BACKGROUND_BOOT_MESSAGE = 'Installing default plugins in the background...'
 
 const DEFAULT_PLUGINS_MODULE = 'hermes_cli.default_plugins'
 const DEFAULT_PLUGINS_MAX_STDOUT_BYTES = 65_536
@@ -541,6 +541,8 @@ export interface PreflightGatewayCallOptions {
   recheck?: boolean
   onBefore?: () => Promise<void> | void
   onAfter?: () => Promise<void> | void
+  /** Start preflight but do not wait for it: the gateway ensure runs alongside it. */
+  background?: boolean
   timeoutSeconds?: number
   ensureOptions?: { timeoutMs?: number; label?: string; execPath?: string }
 }
@@ -572,6 +574,7 @@ const SETTLED_PREFLIGHT_EXIT_CODES = new Set([0])
 export function createPreflightGatewayRunner<TResult>(deps: PreflightGatewayRunnerDeps<TResult>) {
   const preflight = deps.runPreflight ?? runDefaultPluginsPreflight
   let settled = false
+  let backgroundInFlight: Promise<void> | null = null
 
   async function prepare<TBackend extends PreflightBackend>(
     backend: TBackend,
@@ -593,17 +596,39 @@ export function createPreflightGatewayRunner<TResult>(deps: PreflightGatewayRunn
       if (!settled || options.recheck) {
         await options.onBefore?.()
 
-        const result = await preflight(spawnBackend, {
+        const preflightOptions = {
           cwd,
           home: deps.hermesHome,
           parentEnv,
           log: deps.log,
           signal,
           ...(options.timeoutSeconds !== undefined ? { timeoutSeconds: options.timeoutSeconds } : {})
-        })
+        }
+        const noteSettled = (result: DefaultPluginsPreflightResult): void => {
+          settled = !result.timedOut && result.exitCode !== null && SETTLED_PREFLIGHT_EXIT_CODES.has(result.exitCode)
+        }
 
-        throwIfPreflightAborted(signal, result.aborted)
-        settled = !result.timedOut && result.exitCode !== null && SETTLED_PREFLIGHT_EXIT_CODES.has(result.exitCode)
+        if (options.background) {
+          // Cold boot must not wait on the catalog. Reuse one in-flight pass so a
+          // retry during the wait cannot double-install; a failed pass never
+          // blocks the gateway and a later boot retries it.
+          if (!backgroundInFlight) {
+            backgroundInFlight = Promise.resolve()
+              .then(() => preflight(spawnBackend, preflightOptions))
+              .then(noteSettled)
+              .catch(error => {
+                deps.log(`${DEFAULT_PLUGINS_LOG_PREFIX} background preflight failed: ${String(error).replace(/\s+/g, ' ').slice(0, DEFAULT_PLUGINS_MAX_ERROR_CHARS)}`)
+              })
+              .finally(() => {
+                backgroundInFlight = null
+              })
+          }
+        } else {
+          const result = await preflight(spawnBackend, preflightOptions)
+
+          throwIfPreflightAborted(signal, result.aborted)
+          noteSettled(result)
+        }
       }
 
       await options.onAfter?.()

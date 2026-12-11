@@ -847,3 +847,46 @@ test('a preflight skipped by policy is run again by the next start, once install
 
   expect(ran).toEqual([4, 0])
 })
+
+test('background preflight does not delay the gateway ensure', async () => {
+  const order: string[] = []
+  let release!: () => void
+  const gate = new Promise<void>(resolve => {
+    release = resolve
+  })
+
+  const runner = createPreflightGatewayRunner({
+    hermesHome: tmpDir,
+    resolveCwd: () => tmpDir,
+    buildSpawnEnv: env => env,
+    buildParentEnv: () => ({}),
+    runEnsure: async () => {
+      order.push('ensure')
+
+      return 'ok'
+    },
+    log: () => undefined,
+    getSignal: () => new AbortController().signal,
+    runPreflight: async () => {
+      order.push('preflight-start')
+      await gate
+      order.push('preflight-done')
+
+      return { skipped: false, exitCode: 0, timedOut: false, aborted: false, elapsedMs: 1, payload: null, error: null, logLine: null }
+    }
+  })
+
+  const backend = { kind: 'python', command: process.execPath, env: {}, shell: false }
+  const ensure = await runner.prepare(backend, 'default', {
+    background: true,
+    onBefore: () => void order.push('before'),
+    onAfter: () => void order.push('after')
+  })
+
+  expect(order).toEqual(['before', 'after', 'preflight-start'])
+  await ensure()
+  expect(order).toEqual(['before', 'after', 'preflight-start', 'ensure'])
+
+  release()
+  await vi.waitFor(() => expect(order).toContain('preflight-done'))
+})

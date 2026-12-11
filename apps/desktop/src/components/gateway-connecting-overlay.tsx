@@ -67,6 +67,8 @@ interface ConnectingOverlayViewProps {
   decoding: boolean
   onExit: (() => void) | null
   phase: Phase
+  progress?: number
+  stage?: string | null
 }
 
 /** The first-run start outlasted the boot budget: it keeps waiting, and the person may go on without setup. */
@@ -84,7 +86,7 @@ function SlowSetupStart({ onExit }: { onExit: () => void }) {
   )
 }
 
-function ConnectingOverlayView({ decoding, onExit, phase }: ConnectingOverlayViewProps) {
+function ConnectingOverlayView({ decoding, onExit, phase, progress, stage }: ConnectingOverlayViewProps) {
   const leaving = phase !== 'live'
   const overlayHidden = phase === 'overlay-out' || phase === 'gone'
   const waking = wakingMessage(useStore($notifications))
@@ -115,6 +117,11 @@ function ConnectingOverlayView({ decoding, onExit, phase }: ConnectingOverlayVie
             prefix={4}
             text={TEXT}
           />
+          {stage && (
+            <div aria-live="polite" className="text-xs text-muted-foreground">
+              {stage}{typeof progress === 'number' ? ` · ${progress}%` : ''}
+            </div>
+          )}
           {waking && (
             <div className="text-xs text-muted-foreground" role="status">
               {waking}
@@ -259,6 +266,12 @@ export function GatewayConnectingOverlay() {
   }
 
   return (
-    <ConnectingOverlayView decoding={phase === 'live' && (previewing || connecting)} onExit={onExit} phase={phase} />
+    <ConnectingOverlayView
+      decoding={phase === 'live' && (previewing || connecting)}
+      onExit={onExit}
+      phase={phase}
+      progress={boot.progress}
+      stage={boot.message}
+    />
   )
 }

@@ -290,3 +290,24 @@ describe('first-run starting screen', () => {
     expect(isConnectingShown()).toBe(false)
   })
 })
+
+it('shows the current boot stage while connecting', async () => {
+  markOnboardingDecided()
+  $desktopBoot.set({
+    ...$desktopBoot.get(),
+    error: null,
+    message: 'Installing default plugins in the background...',
+    phase: 'backend.default-plugins',
+    progress: 45,
+    running: true,
+    visible: true
+  })
+  setGatewayState('connecting')
+
+  await act(async () => {
+    render(<GatewayConnectingOverlay />)
+  })
+
+  expect(isConnectingShown()).toBe(true)
+  expect(screen.getByText('Installing default plugins in the background... · 45%')).toBeTruthy()
+})
