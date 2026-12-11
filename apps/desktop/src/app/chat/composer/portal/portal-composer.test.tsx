@@ -21,7 +21,7 @@ import { PortalPlaceholder } from './portal-placeholder'
 import { PortalVoiceOptionsMenu } from './portal-voice-options-menu'
 import { PortalVoiceStrip } from './portal-voice-strip'
 
-const WAKE = { available: true, enabled: false, listening: false, notice: '', pending: false, phrase: 'hey hermes' }
+const WAKE = { available: true, enabled: false, listening: false, notice: '', pending: false, phrase: 'hey cecwagent' }
 
 const captured = vi.hoisted(() => ({ props: null as null | Record<string, unknown> }))
 
@@ -177,7 +177,7 @@ describe('simplified composer (HADESK-378)', () => {
     const wake = screen.getByRole('menuitemcheckbox', { name: /Wake word/ })
     expect(wake.getAttribute('aria-checked')).toBe('false')
     expect(wake.querySelector('.sw')).toBeTruthy()
-    expect(screen.getByText('Say "Hey cecwagent" to start')).toBeTruthy()
+    expect(screen.getByText('Say "Hey Cecwagent" to start')).toBeTruthy()
     expect(screen.getByRole('menuitemcheckbox', { name: /Read replies aloud/ })).toBeTruthy()
     expect(screen.getByRole('menuitem', { name: /Voice settings/ })).toBeTruthy()
     expect(screen.queryByText(/GPT-Live/)).toBeNull()
