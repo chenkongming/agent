@@ -153,6 +153,12 @@ export function shibeiErrorMessage(reason: unknown, fallback = '登录失败'): 
   if (status === 405) {
     return '当前连接的后端不支持中能拾贝登录，请切换到本机网关或重启 cecwagent 后重试'
   }
+  // 平台用英文拒绝凭据（400 + "Bad credentials" / "access_denied"），而网关把所有
+  // 平台错误统一包成 502，下面的状态码分支无法把它和真正的平台故障区分开，
+  // 结果把英文原文透传给用户。先按平台文案识别凭据错误，给出可操作的中文提示。
+  if (/bad credentials|access_denied|invalid_grant|invalid_client|用户名或密码错误/i.test(detail)) {
+    return '账号或密码错误，请重新输入'
+  }
   if (status === 401 || status === 403) {
     return detail || '账号或密码错误，请重新输入'
   }
