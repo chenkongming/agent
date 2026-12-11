@@ -25,6 +25,13 @@ _APP_ID = "llmaip"
 _APP_NAME = "智能分析高级应用集成平台"
 _TIMEOUT = 20
 
+# 拾贝平台在内网（192.168.*）。机器若配了系统代理而 NO_PROXY 未覆盖内网网段，
+# urllib 会把请求发给代理，代理连不上内网 → Errno 10061（WSAECONNREFUSED），
+# 表现为 challenge/login 全部 502，但账号密码其实没错。
+# 本模块是本机网关代发到内网平台，必须直连，因此用一个显式禁用代理的 opener，
+# 不受 HTTP_PROXY / HTTPS_PROXY / ALL_PROXY 等环境变量影响，也不污染其他模块。
+_PLATFORM_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
 
 class ShibeiChallenge(BaseModel):
     base_url: str = Field(alias="baseUrl")
@@ -140,7 +147,7 @@ def _post_form(url: str, fields: dict[str, str]) -> Any:
 
 def _read(request: urllib.request.Request) -> Any:
     try:
-        with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
+        with _PLATFORM_OPENER.open(request, timeout=_TIMEOUT) as response:
             raw = response.read().decode("utf-8")
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
@@ -326,7 +333,7 @@ def _post_form_status(url: str, fields: dict[str, str]) -> tuple[int, Any]:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
+        with _PLATFORM_OPENER.open(request, timeout=_TIMEOUT) as response:
             raw = response.read().decode("utf-8", errors="replace")
             status = int(getattr(response, "status", 200) or 200)
     except urllib.error.HTTPError as exc:
@@ -393,7 +400,7 @@ def _authorized_bytes(url: str, token: str) -> bytes:
         method="GET",
     )
     try:
-        with urllib.request.urlopen(request, timeout=_TIMEOUT) as response:
+        with _PLATFORM_OPENER.open(request, timeout=_TIMEOUT) as response:
             return response.read()
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
