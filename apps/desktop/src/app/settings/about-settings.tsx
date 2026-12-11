@@ -14,6 +14,7 @@ import type { DesktopVersionInfo } from '@/global'
 import { useI18n } from '@/i18n'
 import { Loader2, RefreshCw } from '@/lib/icons'
 import { sameVersionLine, shortVersion } from '@/lib/version-label'
+import { $autoUpdatesEnabled } from '@/store/auto-updates-flag'
 import { $backendUpdateWait } from '@/store/backend-update-wait'
 import { $cloudOwnsUpdates } from '@/store/cloud-updates'
 import { notifyError } from '@/store/notifications'
@@ -79,6 +80,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
   const remote = connection?.mode === 'remote'
   // cecwagent Cloud updates its agents itself: no checker, channel or Update button for what it owns.
   const cloudOwned = useStore($cloudOwnsUpdates)
+  const autoUpdates = useStore($autoUpdatesEnabled)
   const showBackend = remote && !cloudOwned.backend
 
   // Refresh the running version when About opens or the active gateway changes.
@@ -86,14 +88,15 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
     void refreshDesktopVersion()
     void refreshPrestagePreference()
 
-    if (showBackend) {
+    if (autoUpdates && showBackend) {
       void checkBackendUpdates()
     }
-  }, [connection, showBackend])
+  }, [autoUpdates, connection, showBackend])
 
   if (redesign) {
     return (
       <RedesignAbout
+        autoUpdates={autoUpdates}
         clientOwned={cloudOwned.client}
         includeUninstall={includeUninstall}
         remote={remote}
@@ -107,7 +110,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
     <SettingsContent>
       <VersionHero version={version} />
       <div className="mx-auto mt-4 w-full max-w-2xl">
-        {!cloudOwned.client && (
+        {autoUpdates && !cloudOwned.client && (
           <>
             <SectionHeading icon={RefreshCw} title={t.settings.about.updates} />
             <div className="grid gap-3" id={settingElementId(SETTING_IDS.about.updates)}>
@@ -127,6 +130,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
 }
 
 interface RedesignAboutProps {
+  autoUpdates: boolean
   clientOwned: boolean
   includeUninstall: boolean
   remote: boolean
@@ -137,7 +141,14 @@ interface RedesignAboutProps {
 /** About & Updates (856:6778): one Version card naming this app, this computer's agent or the
  *  connected machine, and the update channel; build details under Advanced, then uninstall.
  *  Applying an update still runs in the updates overlay. */
-function RedesignAbout({ clientOwned, includeUninstall, remote, showBackend, version }: RedesignAboutProps): ReactElement {
+function RedesignAbout({
+  autoUpdates,
+  clientOwned,
+  includeUninstall,
+  remote,
+  showBackend,
+  version
+}: RedesignAboutProps): ReactElement {
   const { t } = useI18n()
   const pages = useSettingsPagesCopy()
   const track = sourceUpdateTrack(useStore($updateStatus))
@@ -152,11 +163,16 @@ function RedesignAbout({ clientOwned, includeUninstall, remote, showBackend, ver
         <VersionBundleNotice version={version} />
         <SettingsGroup id={settingElementId(SETTING_IDS.about.updates)} title={pages.version}>
           <SettingsCard>
-            <AppVersionRow clientOwned={clientOwned} separateGateway={showBackend} version={version} />
+            <AppVersionRow
+              autoUpdates={autoUpdates}
+              clientOwned={clientOwned}
+              separateGateway={showBackend}
+              version={version}
+            />
             {showBackend && <GatewayVersionRow version={version} />}
             {!remote && <LocalAgentVersionRow version={version} />}
-            {!clientOwned && <UpdateChannelRow />}
-            {!clientOwned && <PrestageUpdatesRow />}
+            {autoUpdates && !clientOwned && <UpdateChannelRow />}
+            {autoUpdates && !clientOwned && <PrestageUpdatesRow />}
           </SettingsCard>
         </SettingsGroup>
         {showDetails && version && (
@@ -182,8 +198,9 @@ function UpdateRowAction({ canCheck, target }: UpdateRowActionProps): ReactEleme
   const { t } = useI18n()
   const { checking, handleCheck, view } = useUpdateStatusView(target)
   const backendWait = useStore($backendUpdateWait)
+  const autoUpdates = useStore($autoUpdatesEnabled)
 
-  if (view.tone === 'unsupported') {
+  if (!autoUpdates || view.tone === 'unsupported') {
     return null
   }
 
@@ -228,12 +245,13 @@ function statusDescription(lead: string, view: UpdateStatusView, lastChecked: st
 }
 
 interface AppVersionRowProps {
+  autoUpdates: boolean
   clientOwned: boolean
   separateGateway: boolean
   version: DesktopVersionInfo | null
 }
 
-function AppVersionRow({ clientOwned, separateGateway, version }: AppVersionRowProps): ReactElement {
+function AppVersionRow({ autoUpdates, clientOwned, separateGateway, version }: AppVersionRowProps): ReactElement {
   const { t } = useI18n()
   const u = t.updates
   const pages = useSettingsPagesCopy()
@@ -244,10 +262,12 @@ function AppVersionRow({ clientOwned, separateGateway, version }: AppVersionRowP
     <ListRow
       action={
         <div className="flex items-center gap-2">
-          {!clientOwned && <UpdateRowAction canCheck={!separateGateway} target="client" />}
-          <Button onClick={() => openUpdateOverlayFor('client')} size="sm" variant="outline">
-            {pages.about.whatsNew}
-          </Button>
+          {autoUpdates && !clientOwned && <UpdateRowAction canCheck={!separateGateway} target="client" />}
+          {autoUpdates && (
+            <Button onClick={() => openUpdateOverlayFor('client')} size="sm" variant="outline">
+              {pages.about.whatsNew}
+            </Button>
+          )}
         </div>
       }
       description={clientOwned ? lead : statusDescription(lead, view, lastChecked)}

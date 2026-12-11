@@ -256,7 +256,7 @@ import {
   tuiResumeArgs
 } from './external-terminal'
 import { f12ShortcutDecision, toF12KeyboardEventPayload } from './f12-shortcut'
-import { resolveLaunchFacts, sshGatewayAttachEnabled } from './feature-flags'
+import { autoUpdatesEnabled, resolveLaunchFacts, sshGatewayAttachEnabled } from './feature-flags'
 import {
   installFindShortcut,
   installFoundInPageForwarder,
@@ -6207,13 +6207,17 @@ function buildApplicationMenu() {
     label: 'Check for Updates…',
     click: () => sendOpenUpdatesRequested()
   }
+  // Rebranded builds hide the whole self-update surface unless they are
+  // explicitly configured with a private feed. Keep the item object here so
+  // the opt-in path remains a one-line change, but never install it by default.
+  const showAutoUpdates = autoUpdatesEnabled({ argv: process.argv, env: process.env })
 
   if (IS_MAC) {
     template.push({
       label: APP_NAME,
       submenu: [
         { label: `About ${APP_NAME}`, click: () => showAboutPanelFresh() },
-        checkForUpdatesItem,
+        ...(showAutoUpdates ? [checkForUpdatesItem] : []),
         { type: 'separator' },
         { role: 'services' },
         { type: 'separator' },
@@ -6329,11 +6333,13 @@ function buildApplicationMenu() {
     ]
   })
   template.push(windowMenuTemplate(IS_MAC))
-  template.push({
-    label: 'Help',
-    role: 'help',
-    submenu: [checkForUpdatesItem]
-  })
+  if (showAutoUpdates) {
+    template.push({
+      label: 'Help',
+      role: 'help',
+      submenu: [checkForUpdatesItem]
+    })
+  }
 
   return Menu.buildFromTemplate(template)
 }
@@ -15899,6 +15905,7 @@ ipcMain.on('hermes:feature-flags', (event: IpcMainEvent): void => {
   event.returnValue = resolveLaunchFacts({
     argv: process.argv,
     canary: resolveUpdaterChannelFromStamp() === 'canary',
+    env: process.env,
     packaged: app.isPackaged
   })
 })

@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { useI18n } from '@/i18n'
 import { rollbackSentence } from '@/lib/update-copy'
 import { resolveVersionStatus } from '@/lib/version-status'
+import { $autoUpdatesEnabled } from '@/store/auto-updates-flag'
 import { $cloudOwnsUpdates, updateTargetFor } from '@/store/cloud-updates'
 import { $connection } from '@/store/session'
 import { $backendUpdateApply, $backendUpdateStatus, $desktopVersion, $updateApply, $updateStatus } from '@/store/updates'
@@ -23,8 +24,10 @@ export function useUpdateRowLabel(): null | string {
   const clientApply = useStore($updateApply)
   const backendStatus = useStore($backendUpdateStatus)
   const backendApply = useStore($backendUpdateApply)
-  // Desktop connected to Cloud: the row names (and updates) this machine's own app.
-  const hidden = useStore($cloudOwnsUpdates).client
+  // Hidden builds own no update surface; Cloud-owned desktops name no local machine here.
+  const autoUpdatesEnabled = useStore($autoUpdatesEnabled)
+  const cloudOwned = useStore($cloudOwnsUpdates).client
+  const hidden = !autoUpdatesEnabled || cloudOwned
   const backend = updateTargetFor(connection) === 'backend'
 
   return useMemo(() => {

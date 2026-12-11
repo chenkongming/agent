@@ -22,6 +22,7 @@ import type {
 import { checkHermesUpdate, getActionStatus, updateHermes } from '@/hermes'
 import { translateNow } from '@/i18n'
 import { persistString, storedString } from '@/lib/storage'
+import { $autoUpdatesEnabled } from '@/store/auto-updates-flag'
 import {
   $backendUpdateWait,
   awaitPendingBackendCancel,
@@ -81,6 +82,9 @@ const IDLE: UpdateApplyState = {
   command: null,
   log: []
 }
+
+const HIDDEN_APPLY_RESULT: DesktopUpdateApplyResult = { ok: false, error: 'hidden' }
+const updatesHidden = (): boolean => !$autoUpdatesEnabled.get()
 
 export const $desktopVersion = atom<DesktopVersionInfo | null>(null)
 export const $desktopVersionScope = atom<string | null>(null)
@@ -152,6 +156,10 @@ export type UpdateTarget = 'client' | 'backend'
 export const $updateOverlayTarget = atom<UpdateTarget>('client')
 
 export const setUpdateOverlayOpen = (open: boolean) => {
+  if (open && updatesHidden()) {
+    return
+  }
+
   if (!open && !backendUpdateInFlight) {
     invalidateBackendInstallIntent()
     pendingEverythingAfterBackend = false
@@ -162,7 +170,7 @@ export const setUpdateOverlayOpen = (open: boolean) => {
 }
 
 export const openUpdateOverlayFor = (target: UpdateTarget): void => {
-  if (cloudOwnsUpdates(target)) {
+  if (updatesHidden() || cloudOwnsUpdates(target)) {
     return
   }
 
@@ -395,7 +403,7 @@ export function reportInstallMethodWarning(message: string | undefined): void {
 export function maybeNotifyUpdateAvailable(status: DesktopUpdateStatus | null, target: UpdateTarget = 'client') {
   // Either signal means "update ready": behind > 0 (git checkout) or
   // updateAvailable (shallow clone, App Installer feed).
-  if (!status || status.supported === false || status.error || cloudOwnsUpdates(target)) {
+  if (updatesHidden() || !status || status.supported === false || status.error || cloudOwnsUpdates(target)) {
     return
   }
 
@@ -622,7 +630,7 @@ export function startActiveUpdate(target?: UpdateTarget): void {
  * triggers the everything-flow.
  */
 export function requestActiveUpdate(): void {
-  if (cloudOwnsUpdates(activeUpdateTarget())) {
+  if (updatesHidden() || cloudOwnsUpdates(activeUpdateTarget())) {
     return
   }
 
@@ -758,7 +766,7 @@ let backendCheckPendingKey: string | undefined
 export async function checkBackendUpdates({
   force = false
 }: UpdateCheckOptions = {}): Promise<DesktopUpdateStatus | null> {
-  if (cloudOwnsUpdates('backend')) {
+  if (updatesHidden() || cloudOwnsUpdates('backend')) {
     return null
   }
 
@@ -821,7 +829,7 @@ export async function checkBackendUpdates({
 export async function checkUpdates({ force = false }: UpdateCheckOptions = {}): Promise<DesktopUpdateStatus | null> {
   const bridge = window.hermesDesktop?.updates
 
-  if (!bridge || $updateChecking.get() || cloudOwnsUpdates('client')) {
+  if (updatesHidden() || !bridge || $updateChecking.get() || cloudOwnsUpdates('client')) {
     return $updateStatus.get()
   }
 
@@ -925,6 +933,10 @@ export async function setUpdateChannel(channel: SourceUpdateChannel): Promise<De
 const CLOUD_OWNED: DesktopUpdateApplyResult = { ok: false, error: 'cloud-managed' }
 
 export async function applyUpdates(opts: DesktopUpdateApplyOptions = {}): Promise<DesktopUpdateApplyResult> {
+  if (updatesHidden()) {
+    return HIDDEN_APPLY_RESULT
+  }
+
   if (cloudOwnsUpdates('client')) {
     return CLOUD_OWNED
   }
@@ -1485,6 +1497,10 @@ async function runBackendUpdate(
 }
 
 export function applyBackendUpdate(options?: ApplyBackendUpdateOptions): Promise<DesktopUpdateApplyResult> {
+  if (updatesHidden()) {
+    return Promise.resolve(HIDDEN_APPLY_RESULT)
+  }
+
   if (cloudOwnsUpdates('backend')) {
     return Promise.resolve(CLOUD_OWNED)
   }
@@ -1911,7 +1927,7 @@ function runPassiveChecks(): void {
 
 /** Wire up background polling + progress streaming. Idempotent. */
 export function startUpdatePoller(): void {
-  if (pollerStarted || typeof window === 'undefined') {
+  if (updatesHidden() || pollerStarted || typeof window === 'undefined') {
     return
   }
 

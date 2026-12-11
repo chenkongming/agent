@@ -6,7 +6,9 @@ const featureFlags = {
     process.platform === 'win32' ||
     process.platform === 'darwin' ||
     (process.platform === 'linux' && (process.arch === 'x64' || process.arch === 'arm64')) ||
-    argv.includes('--local')
+    argv.includes('--local'),
+  /** Desktop self-update UI is hidden by default in this rebranded build. */
+  autoUpdates: input => autoUpdatesEnabled(input)
 } satisfies Record<string, (args: FeatureFlagInput) => boolean>
 
 export type FeatureFlags = { [K in keyof typeof featureFlags]: boolean }
@@ -41,6 +43,20 @@ export interface FeatureFlagInput {
   argv: readonly string[]
   /** Whether this artifact is a canary-channel build. */
   canary: boolean
+  /** Launch environment. Read once at startup; not a runtime preference. */
+  env?: NodeJS.ProcessEnv
+}
+
+/**
+ * Whether the desktop self-update feature may be shown at all.
+ *
+ * Hidden by default: these builds are maintained by an external installer and
+ * must not offer the upstream client's update feed. Explicitly opt in with
+ * `CECWAGENT_DESKTOP_SHOW_UPDATES=1` or `--auto-updates` when a private feed is
+ * configured and signed releases are ready.
+ */
+export function autoUpdatesEnabled({ argv, env }: Pick<FeatureFlagInput, 'argv' | 'env'>): boolean {
+  return env?.CECWAGENT_DESKTOP_SHOW_UPDATES === '1' || argv.includes('--auto-updates')
 }
 
 export function resolveFeatureFlags(input: FeatureFlagInput): FeatureFlags {

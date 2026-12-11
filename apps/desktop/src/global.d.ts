@@ -478,6 +478,8 @@ declare global {
       glassSupported?: boolean
       /** Main-process fact: this OS can do any translucency at all (not Linux). */
       translucencySupported?: boolean
+      /** Feature flag: the desktop self-update UI is enabled. Hidden by default. */
+      autoUpdatesEnabled?: boolean
       /** Feature flag: the local-models UI is enabled. */
       localModelsEnabled?: boolean
       /** Dev-only launch flag (`--fresh-install`, unpackaged builds): onboarding treats this launch as a fresh install. */

@@ -23,6 +23,7 @@ import { writeClipboardText } from '@/lib/clipboard'
 import { AlertCircle, Check, Copy, Terminal } from '@/lib/icons'
 import type { UpdateTarget } from '@/lib/update-copy'
 import { cn } from '@/lib/utils'
+import { $autoUpdatesEnabled } from '@/store/auto-updates-flag'
 import { $backendUpdateWait, refreshBackendUpdatePreflight } from '@/store/backend-update-wait'
 import { usePortalShell } from '@/store/shell-variant'
 import {
@@ -209,6 +210,7 @@ function OverlayBody({
 }
 
 export function UpdatesOverlay() {
+  const autoUpdatesEnabled = useStore($autoUpdatesEnabled)
   const open = useStore($updateOverlayOpen)
   const target = useStore($updateOverlayTarget)
 
@@ -280,6 +282,10 @@ export function UpdatesOverlay() {
 
   const handleCancelWait = () => {
     void cancelBackendUpdate()
+  }
+
+  if (!autoUpdatesEnabled) {
+    return null
   }
 
   return (

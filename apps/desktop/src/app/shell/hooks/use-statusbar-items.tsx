@@ -47,6 +47,7 @@ import { cn } from '@/lib/utils'
 import { resolveVersionStatus } from '@/lib/version-status'
 import { requestGatewayForActiveRoute } from '@/store/active-route-request'
 import type { ApprovalModeRequester } from '@/store/approval-mode'
+import { $autoUpdatesEnabled } from '@/store/auto-updates-flag'
 import { $backendTransitions, backendTransitionLabel, transitionProfileKey } from '@/store/backend-transition'
 import { $backendUpdateWait } from '@/store/backend-update-wait'
 import { $cloudOwnsUpdates } from '@/store/cloud-updates'
@@ -141,6 +142,7 @@ function firstKnownVersion(...candidates: readonly (null | string | undefined)[]
 }
 
 interface BackendVersionItemInput {
+  autoUpdatesEnabled: boolean
   applyApplying: boolean
   applyMessage: string
   applyStage: string
@@ -158,6 +160,7 @@ interface BackendVersionItemInput {
 
 /** Build the remote-mode backend version/update/waiting statusbar item. */
 function buildBackendVersionItem({
+  autoUpdatesEnabled,
   applyApplying,
   applyMessage,
   applyStage,
@@ -172,8 +175,8 @@ function buildBackendVersionItem({
   waitingCount,
   waitingForIdle
 }: BackendVersionItemInput): StatusbarItem | null {
-  // cecwagent Cloud updates its agents itself: no backend pill, as outside remote mode.
-  if (connectionMode !== 'remote' || cloudOwnsBackend) {
+  // Hidden builds and cecwagent Cloud both own no backend update pill here.
+  if (!autoUpdatesEnabled || connectionMode !== 'remote' || cloudOwnsBackend) {
     return null
   }
 
@@ -232,6 +235,7 @@ export function useStatusbarItems({
   const { t } = useI18n()
   const copy = t.shell.statusbar
   const freeTierCopy = t.freeTier
+  const autoUpdatesEnabled = useStore($autoUpdatesEnabled)
   const primaryActiveSessionId = useStore($activeSessionId)
   const activeGatewayProfile = useStore($activeGatewayProfile)
   // What the button paints and flips is whether the terminal is ON SCREEN —
@@ -554,9 +558,10 @@ export function useStatusbarItems({
       status,
       applying,
       copy.toggleVersion,
-      cloudOwnsUpdates.client || !menuVisible('statusbarVersion')
+      !autoUpdatesEnabled || cloudOwnsUpdates.client || !menuVisible('statusbarVersion')
     )
   }, [
+    autoUpdatesEnabled,
     cloudOwnsUpdates.client,
     desktopVersion?.appVersion,
     connection?.mode,
@@ -571,6 +576,7 @@ export function useStatusbarItems({
   const backendVersionItem = useMemo<StatusbarItem | null>(
     () =>
       buildBackendVersionItem({
+        autoUpdatesEnabled,
         applyApplying: backendUpdateApply.applying,
         applyMessage: backendUpdateApply.message,
         applyStage: backendUpdateApply.stage,
@@ -591,6 +597,7 @@ export function useStatusbarItems({
       }),
     [
       apiRequestScope,
+      autoUpdatesEnabled,
       cloudOwnsUpdates.backend,
       connection,
       desktopVersion?.backendVersion,

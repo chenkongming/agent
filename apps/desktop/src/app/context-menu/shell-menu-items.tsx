@@ -21,6 +21,7 @@ import { $workspaceMode, $workspaceOwnerKey, workspaceScopeKey } from '@/compone
 import { type MenuKit, renderActionItem } from '@/components/ui/actions-menu'
 import { $registryVersion, registry } from '@/contrib/registry'
 import { type Translations, useI18n } from '@/i18n'
+import { $autoUpdatesEnabled } from '@/store/auto-updates-flag'
 import { cloudOwnsUpdates } from '@/store/cloud-updates'
 import { openCommandPalette } from '@/store/command-palette'
 import { toggleProfileRailVisible } from '@/store/profile-rail-prefs'
@@ -138,7 +139,7 @@ function shellSections(
 
   // A Webapp served by cecwagent Cloud has nothing to update. Desktop connected to Cloud keeps
   // the row: it updates this machine's app and skips the agent.
-  const updateHidden = cloudOwnsUpdates('client')
+  const updateHidden = !$autoUpdatesEnabled.get() || cloudOwnsUpdates('client')
 
   const update = updateHidden
     ? null

@@ -8,6 +8,7 @@
 import { computed } from 'nanostores'
 
 import type { DesktopUpdateStage } from '@/global'
+import { $autoUpdatesEnabled } from '@/store/auto-updates-flag'
 import { $cloudOwnsUpdates, updateTargetFor } from '@/store/cloud-updates'
 import { $connection } from '@/store/session'
 import { $backendUpdateApply, $backendUpdateStatus, $updateApply, $updateStatus, type UpdateTarget } from '@/store/updates'
@@ -21,12 +22,20 @@ export type UpdateSignal =
   | { phase: 'installing'; target: UpdateTarget; stage: DesktopUpdateStage }
 
 export const $updateSignal = computed(
-  [$connection, $cloudOwnsUpdates, $updateStatus, $backendUpdateStatus, $updateApply, $backendUpdateApply],
-  (connection, cloudOwns, client, backend, clientApply, backendApply): null | UpdateSignal => {
+  [
+    $autoUpdatesEnabled,
+    $connection,
+    $cloudOwnsUpdates,
+    $updateStatus,
+    $backendUpdateStatus,
+    $updateApply,
+    $backendUpdateApply
+  ],
+  (autoUpdatesEnabled, connection, cloudOwns, client, backend, clientApply, backendApply): null | UpdateSignal => {
     const target = updateTargetFor(connection)
     const apply = target === 'backend' ? backendApply : clientApply
 
-    if (cloudOwns[target]) {
+    if (!autoUpdatesEnabled || cloudOwns[target]) {
       return null
     }
 
