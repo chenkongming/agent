@@ -16,7 +16,12 @@ function compilerPreset() {
 
 /** The production renderer build memoizes this pass on disk (scripts/compiler-cache.mjs); the
  *  lockfile and this config (the preset and its filter) pin the toolchain it keys on. The
- *  cache lives under node_modules: ignored, and outside every freshness hash. */
+ *  cache lives under node_modules: ignored, and outside every freshness hash.
+ *
+ *  Dev deliberately skips this pass by default: it has no disk cache (the compiler emits
+ *  HMR cache-reset code in dev), so every one of ~1500 modules is Babel-transformed on
+ *  every cold start and the first paint can take several minutes. Memoization is a
+ *  production concern; set HERMES_DEV_REACT_COMPILER=1 to opt back in. */
 async function cachedCompilerPass(command: string) {
   // Babel resolves the compiler preset's plugin from its cwd. Pin it here: the
   // Webapp build runs Vite from the checkout root, which a fresh clone leaves
@@ -135,9 +140,14 @@ const emojibaseAssets = () => ({
   }
 })
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(async ({ command }) => ({
   base: './',
-  plugins: [react(), cachedCompilerPass(command), tailwindcss(), emojibaseAssets()],
+  plugins: [
+    react(),
+    ...(command === 'build' || process.env.HERMES_DEV_REACT_COMPILER === '1' ? [await cachedCompilerPass(command)] : []),
+    tailwindcss(),
+    emojibaseAssets()
+  ],
   css: {
     // Pin an explicit (empty) PostCSS config. Tailwind is handled entirely by
     // `@tailwindcss/vite`, so the renderer needs no PostCSS plugins — and
