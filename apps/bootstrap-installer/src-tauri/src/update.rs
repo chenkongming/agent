@@ -693,7 +693,13 @@ struct CmdResult {
 
 /// Resolve only a launcher owned by this installation, never PATH.
 async fn resolve_hermes(install_root: &Path) -> Option<PathBuf> {
-    let names: &[&str] = if cfg!(target_os = "windows") { &["hermes.exe", "hermes.cmd"] } else { &["hermes"] };
+    // Prefer this product's renamed launchers; the upstream names are kept
+    // only so an already-installed cecwagent build can still self-update.
+    let names: &[&str] = if cfg!(target_os = "windows") {
+        &["cecwagent.exe", "cecwagent.cmd", "hermes.exe", "hermes.cmd"]
+    } else {
+        &["cecwagent", "hermes"]
+    };
     for name in names {
         let launcher = install_root.join(".hermes").join("bin").join(name);
         if launcher.is_file() { return Some(launcher); }
@@ -704,7 +710,7 @@ async fn resolve_hermes(install_root: &Path) -> Option<PathBuf> {
         let mut directories = vec![crate::paths::hermes_home().join("bin")];
         if let Some(home) = dirs::home_dir() { directories.push(home.join(".local/bin")); }
         if let Some(parent) = install_root.parent() { directories.push(parent.join("bin")); }
-        if let Some(local) = std::env::var_os("LOCALAPPDATA") { directories.push(PathBuf::from(local).join("hermes/bin")); }
+        if let Some(local) = std::env::var_os("LOCALAPPDATA") { directories.push(PathBuf::from(local).join("cecwagent/bin")); }
         for directory in directories {
             for name in names {
                 let candidate = directory.join(name);

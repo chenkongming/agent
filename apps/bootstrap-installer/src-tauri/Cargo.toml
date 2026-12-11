@@ -1,24 +1,23 @@
 [package]
-name = "hermes-bootstrap"
+name = "cecwagent-bootstrap"
 version = "0.0.0"
-description = "Hermes Setup — signed installer that drives scripts/install.ps1"
-authors = ["Nous Research <info@nousresearch.com>"]
+description = "cecwagent Setup — signed installer that drives scripts/install.ps1"
+authors = ["中能拾贝"]
 edition = "2021"
 rust-version = "1.77"
 
 # Rename the output binary so the distributed artifact is literally
-# `Hermes-Setup.exe` on disk — not `hermes-bootstrap.exe`. Grandma sees
-# what we hand her, period. Tauri honors [[bin]] over [package].name
-# for the produced executable name.
+# `cecwagent-Setup.exe` on disk — not `cecwagent-bootstrap.exe`.
+# Tauri honors [[bin]] over [package].name for the produced executable name.
 [[bin]]
-name = "Hermes-Setup"
+name = "cecwagent-Setup"
 path = "src/main.rs"
 
 # The library target name MUST match the `withGlobalTauri` binding name that
 # tauri.conf.json's `app.windows[].label` references. We don't ship a separate
 # lib for now; everything is in src/.
 [lib]
-name = "hermes_bootstrap_lib"
+name = "cecwagent_bootstrap_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

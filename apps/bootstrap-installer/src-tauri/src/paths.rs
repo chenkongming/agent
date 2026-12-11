@@ -21,9 +21,11 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use tracing_appender::non_blocking::WorkerGuard;
 
-/// Returns the canonical Hermes home directory, respecting $HERMES_HOME if set.
+/// Returns the canonical cecwagent home directory, respecting $CECWAGENT_HOME
+/// if set. $HERMES_HOME is deliberately ignored: an installed Hermes client
+/// must not lend this product its state.
 pub fn hermes_home() -> PathBuf {
-    if let Ok(override_path) = std::env::var("HERMES_HOME") {
+    if let Ok(override_path) = std::env::var("CECWAGENT_HOME") {
         if !override_path.trim().is_empty() {
             return PathBuf::from(override_path);
         }
@@ -31,14 +33,13 @@ pub fn hermes_home() -> PathBuf {
     platform_default_home()
 }
 
-/// Root of the profile tree that holds this process's home. Mirrors
-/// `hermes_constants.get_default_hermes_root()`: a HERMES_HOME under the
-/// platform default resolves to the default; otherwise a
-/// `<root>/profiles/<name>` home resolves to `<root>`; any other HERMES_HOME
-/// is its own root; unset means the platform default. Host-wide state (the
-/// update marker) must live here, never in a per-profile home.
+/// Root of the profile tree that holds this process's home. A home under the
+/// platform default resolves to the default; a `<root>/profiles/<name>` home
+/// resolves to `<root>`; any other override is its own root; unset means the
+/// platform default. Host-wide state (the update marker) must live here,
+/// never in a per-profile home.
 pub fn hermes_root() -> PathBuf {
-    let env_home = std::env::var("HERMES_HOME").ok();
+    let env_home = std::env::var("CECWAGENT_HOME").ok();
     hermes_root_from(env_home.as_deref(), &platform_default_home())
 }
 
@@ -62,31 +63,35 @@ fn hermes_root_from(env_home: Option<&str>, native_home: &Path) -> PathBuf {
 }
 
 fn platform_default_home() -> PathBuf {
-    platform_default_home_with(&std::env::var("HERMES_DATA_DIR_SUFFIX").unwrap_or_default())
+    let suffix = std::env::var("CECWAGENT_DATA_DIR_SUFFIX")
+        .ok()
+        .filter(|s| !s.is_empty())
+        .or_else(|| std::env::var("HERMES_DATA_DIR_SUFFIX").ok())
+        .unwrap_or_default();
+    platform_default_home_with(&suffix)
 }
 
-/// `suffix` is HERMES_DATA_DIR_SUFFIX, appended literally to the leaf exactly as
-/// `hermes_constants._get_platform_default_hermes_home()` and the desktop's
-/// `platformDefaultHermesHome()` do: channel builds keep their own data dir,
+/// `suffix` is appended literally to the leaf exactly as the desktop's
+/// `platformDefaultHermesHome()` does: channel builds keep their own data dir,
 /// and with it their own update marker.
 fn platform_default_home_with(suffix: &str) -> PathBuf {
     #[cfg(target_os = "windows")]
     {
-        // %LOCALAPPDATA%\hermes — matches scripts/install.ps1's $HermesHome.
+        // %LOCALAPPDATA%\cecwagent — matches scripts/install.ps1's $CecwagentHome.
         if let Some(local_app_data) = dirs::data_local_dir() {
-            return local_app_data.join(format!("hermes{suffix}"));
+            return local_app_data.join(format!("cecwagent{suffix}"));
         }
     }
 
-    // macOS + Linux + fallback: ~/.hermes (matches Python get_hermes_home(),
-    // install.sh, and the Electron desktop's resolveHermesHome()).
+    // macOS + Linux + fallback: ~/.cecwagent (matches install.sh and the
+    // Electron desktop's resolveHermesHome()).
     if let Some(home) = dirs::home_dir() {
-        return home.join(format!(".hermes{suffix}"));
+        return home.join(format!(".cecwagent{suffix}"));
     }
 
     // Last resort — current dir, almost certainly wrong but at least
     // doesn't panic.
-    PathBuf::from(format!(".hermes{suffix}"))
+    PathBuf::from(format!(".cecwagent{suffix}"))
 }
 
 pub fn log_dir() -> PathBuf {
