@@ -1,5 +1,6 @@
 import { externalUrlTarget } from '@hermes/shared'
 
+import { LOCAL_MODELS_HELP_URL, TLS_HELP_URL } from './endpoints'
 import { providerDisplayName } from './model-status-label'
 
 // Structured turn-error descriptor forwarded by the gateway (see
@@ -504,8 +505,8 @@ export interface ErrorCardActions {
 }
 
 export const ERROR_SETUP_GUIDE_URLS = {
-  tls: 'https://hermes-agent.nousresearch.com/docs/user-guide/security#tls-certificate-trust',
-  local: 'https://hermes-agent.nousresearch.com/docs/user-guide/local-models#using-your-own-llama-server'
+  tls: TLS_HELP_URL,
+  local: LOCAL_MODELS_HELP_URL
 } as const
 
 /** Provider pages where the user fixes an account-level routing/privacy block. */

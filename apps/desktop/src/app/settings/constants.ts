@@ -433,6 +433,10 @@ export const FIELD_LABELS: Record<string, string> = defineFieldCopy({
     repoScanExcludePaths: 'Excluded Repository Paths'
   },
   agent: {
+    identity: {
+      name: 'Agent Name',
+      vendor: 'Built By'
+    },
     maxTurns: 'Max Agent Steps',
     imageInputMode: 'Image Attachments',
     apiMaxRetries: 'API Retries',
@@ -624,6 +628,10 @@ export const FIELD_DESCRIPTIONS: Record<string, string> = defineFieldCopy({
       "Local browsing uses your real logins. cecwagent copies your default browser's profile (cookies, logins, preferences) into a managed snapshot and drives it with its packaged Chromium — your live profile is never opened directly, and the copy is refreshed from it on each run. Also lets the agent open a local real-profile session on request even when a cloud browser backend is configured. Only Chromium browsers (Chrome, Edge, Brave, Brave Origin, Chromium) are supported; a non-Chromium default fails with a clear message. Off by default."
   },
   agent: {
+    identity: {
+      name: 'The name the agent calls itself. Applies to new sessions; blank uses the shipped name.',
+      vendor: 'The company the agent credits as its maker. Applies to new sessions; blank uses the shipped vendor.'
+    },
     imageInputMode: 'Controls how image attachments are sent to the model.',
     maxTurns: 'Upper bound for tool-calling turns before cecwagent stops a run.'
   },

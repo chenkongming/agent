@@ -21,17 +21,20 @@
 import { type ConnectionState, PLUGIN_CATALOG_NAME_RE } from '@hermes/shared'
 import type { ReadableAtom } from 'nanostores'
 
+import { DOCS_URL, REPO_URL } from '@/lib/endpoints'
 import { isMissingRpcMethod } from '@/lib/gateway-rpc'
 import { BACKEND_BOOT_WAIT_TIMEOUT_MS, withTimeout } from '@/lib/with-timeout'
 import { requestGatewayForActiveRoute } from '@/store/active-route-request'
 import { activeGatewayProfileKey } from '@/store/gateway'
 import { $gatewayState } from '@/store/session'
 
+/** The published catalog snapshots are data, not a link users follow, so they stay on the upstream
+ *  origin even though the docs links below point at this build's repository. */
 export const CATALOG_ORIGIN = 'https://hermes-agent.nousresearch.com'
 export const PLUGIN_CATALOG_URL = `${CATALOG_ORIGIN}/docs/api/plugins.json`
-export const PLUGIN_CATALOG_DOCS_URL = `${CATALOG_ORIGIN}/docs/user-guide/features/plugin-catalog`
-export const SKILLS_DOCS_URL = `${CATALOG_ORIGIN}/docs/user-guide/features/skills`
-export const SUBMIT_MOD_URL = 'https://github.com/NousResearch/hermes-agent/compare'
+export const PLUGIN_CATALOG_DOCS_URL = `${DOCS_URL}/user-guide/features/plugins.md`
+export const SKILLS_DOCS_URL = `${DOCS_URL}/user-guide/features/skills.md`
+export const SUBMIT_MOD_URL = `${REPO_URL}/-/issues/new`
 
 const FETCH_TIMEOUT_MS = 15_000
 const LOOKUP_TIMEOUT_MS = 20_000

@@ -968,6 +968,10 @@ export const zhOverrides = {
         repoScanExcludePaths: '排除的代码仓库路径'
       },
       agent: {
+        identity: {
+          name: '智能体名称',
+          vendor: '所属厂商'
+        },
         maxTurns: '最大智能体步数',
         imageInputMode: '图片附件',
         apiMaxRetries: 'API 重试次数',
@@ -1145,6 +1149,10 @@ export const zhOverrides = {
       },
       timezone: '当 cecwagent 需要本地时间上下文时使用。留空则使用系统时区。',
       agent: {
+        identity: {
+          name: '智能体在系统提示里自称的名字，对新会话生效；留空使用内置名称。',
+          vendor: '智能体自我介绍中注明的厂商，对新会话生效；留空使用内置厂商。'
+        },
         imageInputMode: '控制图片附件如何发送给模型。',
         maxTurns: 'cecwagent 停止一次运行前工具调用轮次的上限。'
       },

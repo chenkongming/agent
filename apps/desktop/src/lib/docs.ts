@@ -3,8 +3,7 @@
  * setup surfaces. Single authority so the "reinstall the app" affordance
  * (bundled installs with a damaged payload) and any future doc links point
  * at the same place.
+ *
+ * The URLs live in lib/endpoints so a deployment change is a one-file edit.
  */
-export const DESKTOP_DOCS_URL = 'https://hermes-agent.nousresearch.com/docs/user-guide/desktop'
-
-/** The docs home, for a general "Documentation" link. */
-export const DOCS_URL = 'https://hermes-agent.nousresearch.com/docs/'
+export { DESKTOP_DOCS_URL, DOCS_URL } from './endpoints'

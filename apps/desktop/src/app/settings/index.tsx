@@ -10,6 +10,7 @@ import { KbdCombo } from '@/components/ui/kbd'
 import { Tip } from '@/components/ui/tooltip'
 import { type Translations, useI18n } from '@/i18n'
 import { DOCS_URL } from '@/lib/docs'
+import { CLOUD_SERVICES_ENABLED } from '@/lib/endpoints'
 import { openExternalLink } from '@/lib/external-link'
 import { triggerHaptic } from '@/lib/haptics'
 import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
@@ -533,33 +534,39 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
             label: t.settings.nav.notifications,
             onSelect: () => setActiveView('notifications')
           },
-          {
-            active: activeView === 'billing',
-            children: [
-              {
-                active: activeView === 'billing' && (billingView === 'overview' || !canViewPlans),
-                icon: BarChart3,
-                id: 'bview:overview',
-                label: t.settings.subpages.billingOverview,
-                onSelect: () => openSubView('billing', 'bview', 'overview', 'overview')
-              },
-              ...(canViewPlans
-                ? [
+          // Billing lives on the Nous-hosted portal, which this build does not ship; the row is
+          // dropped rather than linking a page the user cannot reach.
+          ...(CLOUD_SERVICES_ENABLED
+            ? [
+                {
+                  active: activeView === 'billing',
+                  children: [
                     {
-                      active: activeView === 'billing' && billingView === 'plans',
+                      active: activeView === 'billing' && (billingView === 'overview' || !canViewPlans),
                       icon: BarChart3,
-                      id: 'bview:plans',
-                      label: t.settings.subpages.billingPlans,
-                      onSelect: () => openSubView('billing', 'bview', 'plans', 'overview')
-                    }
-                  ]
-                : [])
-            ],
-            icon: BarChart3,
-            id: 'billing',
-            label: t.settings.nav.billing,
-            onSelect: () => setActiveView('billing')
-          },
+                      id: 'bview:overview',
+                      label: t.settings.subpages.billingOverview,
+                      onSelect: () => openSubView('billing', 'bview', 'overview', 'overview')
+                    },
+                    ...(canViewPlans
+                      ? [
+                          {
+                            active: activeView === 'billing' && billingView === 'plans',
+                            icon: BarChart3,
+                            id: 'bview:plans',
+                            label: t.settings.subpages.billingPlans,
+                            onSelect: () => openSubView('billing', 'bview', 'plans', 'overview')
+                          }
+                        ]
+                      : [])
+                  ],
+                  icon: BarChart3,
+                  id: 'billing',
+                  label: t.settings.nav.billing,
+                  onSelect: () => setActiveView('billing')
+                }
+              ]
+            : []),
           // Redesign-only destinations: the Command Center's Usage and System pages, folded into
           // Settings. Classic keeps them where they are.
           ...redesignDestinationGroups(simplified, t, activeView, setActiveView),
