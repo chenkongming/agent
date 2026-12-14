@@ -19,6 +19,49 @@ export const SHIBEI_ENVIRONMENTS = [
 const DEFAULT_BASE = SHIBEI_ENVIRONMENTS[0].value
 const STORAGE_KEY = 'cecw.shibei.session'
 const BASE_KEY = 'cecw.shibei.base'
+const REMEMBERED_KEY = 'cecw.shibei.remembered'
+
+/** Credentials restored into the login form when "remember password" was checked. */
+export interface RememberedCredentials {
+  account: string
+  password: string
+}
+
+type RememberedMap = Record<string, RememberedCredentials>
+
+function readRememberedMap(): RememberedMap {
+  try {
+    const raw = localStorage.getItem(REMEMBERED_KEY)
+    if (!raw) {
+      return {}
+    }
+    const parsed = JSON.parse(raw) as RememberedMap
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch {
+    return {}
+  }
+}
+
+/** Credentials remembered for one environment, or null. Keyed by API base so test
+ * and production accounts never leak into each other. */
+export function readRememberedCredentials(baseUrl: string): RememberedCredentials | null {
+  const entry = readRememberedMap()[baseUrl]
+  return entry && typeof entry.account === 'string' && typeof entry.password === 'string' ? entry : null
+}
+
+/** Persist the credentials for one environment when the user opts in. */
+export function saveRememberedCredentials(baseUrl: string, account: string, password: string): void {
+  const map = readRememberedMap()
+  map[baseUrl] = { account, password }
+  localStorage.setItem(REMEMBERED_KEY, JSON.stringify(map))
+}
+
+/** Forget the credentials for one environment (user unchecked "remember"). */
+export function clearRememberedCredentials(baseUrl: string): void {
+  const map = readRememberedMap()
+  delete map[baseUrl]
+  localStorage.setItem(REMEMBERED_KEY, JSON.stringify(map))
+}
 
 export interface ShibeiSession {
   account: string
