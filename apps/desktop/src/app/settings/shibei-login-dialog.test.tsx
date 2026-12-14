@@ -76,4 +76,65 @@ describe('ShibeiLoginDialog', () => {
 
     expect(await screen.findByText(/当前连接的后端不支持中能拾贝登录/)).toBeTruthy()
   })
+
+  it('toggles the password between hidden and visible', async () => {
+    mount()
+    await waitFor(() => expect(challengeCalls()).toHaveLength(1))
+
+    const field = screen.getByLabelText('密码') as HTMLInputElement
+    fireEvent.change(field, { target: { value: 's3cret' } })
+    expect(field.type).toBe('password')
+
+    fireEvent.click(screen.getByRole('button', { name: '显示密码' }))
+    expect((screen.getByLabelText('密码') as HTMLInputElement).type).toBe('text')
+
+    fireEvent.click(screen.getByRole('button', { name: '隐藏密码' }))
+    expect((screen.getByLabelText('密码') as HTMLInputElement).type).toBe('password')
+  })
+
+  it('restores remembered credentials into the form on open', async () => {
+    localStorage.setItem(
+      'cecw.shibei.remembered',
+      JSON.stringify({ 'http://192.168.7.43:8084/api': { account: 'admin', password: 'saved-pass' } })
+    )
+
+    mount()
+    await waitFor(() => expect(challengeCalls()).toHaveLength(1))
+
+    expect((screen.getByLabelText('账号') as HTMLInputElement).value).toBe('admin')
+    expect((screen.getByLabelText('密码') as HTMLInputElement).value).toBe('saved-pass')
+    expect(screen.getByRole('checkbox').getAttribute('data-state')).toBe('checked')
+  })
+
+  it('saves credentials on sign-in only when remember is checked', async () => {
+    api.mockImplementation(async request => {
+      const path = (request as { path: string }).path
+      if (path === '/api/shibei/challenge') {
+        return { captcha: null }
+      }
+      if (path === '/api/shibei/login') {
+        return {
+          account: 'admin',
+          name: '管理员',
+          accessToken: 'access',
+          refreshToken: 'refresh'
+        }
+      }
+      return {}
+    })
+
+    mount()
+    await waitFor(() => expect(challengeCalls()).toHaveLength(1))
+    fireEvent.change(screen.getByLabelText('账号'), { target: { value: 'admin' } })
+    fireEvent.change(screen.getByLabelText('密码'), { target: { value: 'my-pass' } })
+    fireEvent.click(screen.getByRole('checkbox')) // check "记住密码"
+    fireEvent.click(screen.getByRole('button', { name: '登录' }))
+
+    await waitFor(() => {
+      expect(localStorage.getItem('cecw.shibei.remembered')).toContain('my-pass')
+    })
+    expect(JSON.parse(localStorage.getItem('cecw.shibei.remembered')!)).toMatchObject({
+      'http://192.168.7.43:8084/api': { account: 'admin', password: 'my-pass' }
+    })
+  })
 })
