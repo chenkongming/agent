@@ -1,4 +1,4 @@
-# Hermes Agent - Development Guide
+# cecwagent - Development Guide
 
 This root file is a hub: what applies everywhere, then a routing table. Each area's `AGENTS.md`
 loads automatically when you work in that directory; read it before editing there.
@@ -7,9 +7,9 @@ goes in `apps/docs/content/en/developer-guide/`.
 
 **Never give up on the right solution.**
 
-## What Hermes Is
+## What cecwagent Is
 
-Hermes is a personal AI agent that runs one agent core across a CLI, a TUI, an Electron desktop
+cecwagent is a personal AI agent that runs one agent core across a CLI, a TUI, an Electron desktop
 app, a web dashboard, ACP editors and a messaging gateway (25+ platform plugins). It is extended
 through **plugins and skills**, not by growing the core.
 
@@ -78,7 +78,7 @@ The filesystem is canonical. Load-bearing entry points:
 ```
 hermes-agent/
 ├── run_agent.py          # AIAgent facade; the turn loop lives in agent/turn_*.py
-├── cli.py                # HermesCLI (REPL, slash dispatch) + hermes_cli/cli_*_mixin.py
+├── cli.py                # cecwagent CLI (REPL, slash dispatch) + hermes_cli/cli_*_mixin.py
 ├── persistence/          # storage interface and its sqlite/ backend
 ├── hermes_constants.py   # get_hermes_home(), display_hermes_home() — profile-aware paths
 ├── scripts/              # check, run_tests.sh, code_health/, ci/
@@ -129,7 +129,7 @@ per variant and a name → variant table (`terminal_backends/`, its table still 
   § Profile scope (HX002/HX004/HX005/HX012, PS-P05/P06).
 - **Machine facts and executable lookup go through `hermes_platform`.**
 - **Dependencies carry upper bounds** (`>=floor,<next_major`; git URLs and Actions pinned to a SHA);
-  after editing `pyproject.toml` run `hermes pm lock` and commit `uv.lock`; never mutate a Hermes
+  after editing `pyproject.toml` run `hermes pm lock` and commit `uv.lock`; never mutate a cecwagent
   environment with raw pip/uv.
 - **TypeScript (desktop, TUI):** feature-owned nanostores over threaded state, thin route roots,
   narrow hooks and colocated action modules, `interface` for props and shared shapes, table-driven
