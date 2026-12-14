@@ -19,258 +19,123 @@ from hermes_cli.dashboard_auth import list_interactive_providers, list_session_p
 # Single curly braces are ``str.format`` placeholders; CSS curlies are doubled.
 _LOGIN_HTML_TEMPLATE = """\
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in — cecwagent</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@200..900&amp;family=Oswald:wght@200..700&amp;display=swap">
+<title>中能拾贝登录</title>
 <style>
   :root {{
-    --background-base: #170d02;
-    --background: #170d02;
-    --midground: #ffac02;
-    --foreground: #ffffff;
-    --hairline: color-mix(in srgb, #ffac02 18%, transparent);
-    --hairline-strong: color-mix(in srgb, #ffac02 35%, transparent);
+    --page-bg: #0e0c0b;
+    --card-bg: #2b2522;
+    --input-bg: #312b27;
+    --border: #4b433d;
+    --border-focus: #d9a17b;
+    --text: #f5f1ee;
+    --muted: #a69d96;
+    --accent: #b5533d;
+    --accent-hover: #c46048;
   }}
-
   *, *::before, *::after {{ box-sizing: border-box; }}
-
   html, body {{
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    background: var(--background-base);
-    color: var(--foreground);
-    font-family: 'Mona Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--page-bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 15px; line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }}
-
-  /* Subtle dot-grid backdrop — DS idiom (see `.dither` in globals.css). */
-  body {{
-    background-image:
-      radial-gradient(
-        ellipse at top,
-        color-mix(in srgb, var(--midground) 6%, transparent) 0%,
-        transparent 55%
-      ),
-      repeating-conic-gradient(
-        color-mix(in srgb, var(--midground) 4%, transparent) 0% 25%,
-        transparent 0% 50%
-      );
-    background-size: auto, 3px 3px;
-    background-attachment: fixed;
-  }}
-
-  /* Layout: vertically center on tall screens, top-anchor on short. */
-  body {{
-    display: grid;
-    place-items: center;
-    padding: clamp(1.5rem, 6vh, 6rem) 1.25rem;
-  }}
-
-  main {{
-    width: 100%;
-    max-width: 26rem;
-    position: relative;
-    animation: slide-up 0.6s ease-out both;
-  }}
-
-  @keyframes slide-up {{
-    from {{ opacity: 0; transform: translateY(6px); }}
-    to   {{ opacity: 1; transform: translateY(0); }}
-  }}
-
-  @media (prefers-reduced-motion: reduce) {{
-    main {{ animation: none; }}
-  }}
-
-  /* Brand wordmark above the card — same uppercase + wide-tracking
-     idiom DS Buttons use. */
-  .brand {{
-    text-align: center;
-    margin-bottom: 1.75rem;
-    font-family: 'Oswald', system-ui, sans-serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--midground);
-  }}
-  .brand .dot {{
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: var(--midground);
-    margin: 0 0.55em 0.18em;
-    vertical-align: middle;
-    border-radius: 1px;
-  }}
-
+  body {{ display: grid; place-items: center; padding: 24px; min-height: 100vh; }}
+  main {{ width: 100%; max-width: 520px; }}
   .card {{
-    position: relative;
-    padding: 2.25rem 2rem 2rem;
-    background: color-mix(in srgb, #ffffff 2%, var(--background-base));
-    border: 1px solid var(--hairline);
-    /* Hairline highlight + bevel shadow — matches DS Button SHADOW_DEFAULT
-       (`inset -1px -1px 0 #00000080, inset 1px 1px 0 #ffffff80`) at panel scale. */
-    box-shadow:
-      inset 1px 1px 0 0 color-mix(in srgb, #ffffff 5%, transparent),
-      inset -1px -1px 0 0 rgba(0, 0, 0, 0.4),
-      0 24px 60px -20px rgba(0, 0, 0, 0.6);
+    position: relative; padding: 34px 38px 36px;
+    background: var(--card-bg); border-radius: 16px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
   }}
-
-  h1 {{
-    margin: 0 0 0.4rem;
-    font-family: 'Oswald', system-ui, sans-serif;
-    font-weight: 600;
-    font-size: 1.85rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--foreground);
+  .close {{
+    position: absolute; top: 20px; right: 20px;
+    width: 28px; height: 28px; border: 0; background: transparent;
+    color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer;
   }}
-
-  .subtitle {{
-    margin: 0 0 1.75rem;
-    color: color-mix(in srgb, var(--foreground) 65%, transparent);
-    font-size: 0.95rem;
-  }}
-
-  .provider-list {{
-    display: grid;
-    gap: 0.75rem;
-  }}
-
-  /* Provider button — mirrors DS Button (default variant):
-     amber surface, dark text, uppercase + wide tracking, inset bevel. */
-  .provider-btn {{
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0.95rem 1rem;
-    text-align: center;
-    background: var(--midground);
-    color: var(--background-base);
-    font-family: 'Mona Sans', system-ui, sans-serif;
-    font-weight: 700;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 0;
-    border-radius: 0;  /* DS Button is squared — no rounded corners. */
-    cursor: pointer;
-    box-shadow:
-      inset 1px 1px 0 0 rgba(255, 255, 255, 0.5),
-      inset -1px -1px 0 0 rgba(0, 0, 0, 0.5);
-    transition: filter 0.12s ease-out;
-  }}
-  .provider-btn:hover {{
-    filter: brightness(1.08);
-  }}
-  .provider-btn:active {{
-    /* DS Button uses `active:invert` on the default surface. */
-    filter: invert(1);
-  }}
-  .provider-btn:focus-visible {{
-    outline: 2px solid var(--midground);
-    outline-offset: 3px;
-  }}
-
-  /* Password provider form — same visual language as the OAuth buttons:
-     squared inputs, hairline borders, amber focus ring. */
-  .provider-form {{
-    display: grid;
-    gap: 0.75rem;
-    text-align: left;
-  }}
-  .form-title {{
-    font-family: 'Oswald', system-ui, sans-serif;
-    font-weight: 600;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--foreground) 70%, transparent);
-  }}
-  .field {{
-    display: grid;
-    gap: 0.3rem;
-  }}
-  .field-label {{
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--foreground) 55%, transparent);
-  }}
+  .close:hover {{ color: var(--text); }}
+  h1 {{ margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: 0.01em; color: var(--text); }}
+  .subtitle {{ margin: 0 0 26px; color: var(--muted); font-size: 14px; }}
+  .provider-list {{ display: grid; }}
+  .provider-form {{ display: grid; gap: 18px; text-align: left; }}
+  .form-title {{ display: none; }}
+  .field {{ display: grid; gap: 8px; }}
+  .field-label {{ font-size: 14px; font-weight: 500; color: var(--text); }}
   .field-input {{
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0.7rem 0.8rem;
-    background: color-mix(in srgb, #000000 25%, var(--background-base));
-    color: var(--foreground);
-    border: 1px solid var(--hairline-strong);
-    border-radius: 0;
-    font-family: 'Mona Sans', system-ui, sans-serif;
-    font-size: 0.95rem;
+    width: 100%; height: 48px; padding: 0 14px;
+    background: var(--input-bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    font: inherit; font-size: 15px; outline: none;
+    transition: border-color 0.12s, box-shadow 0.12s;
   }}
-  .field-input:focus-visible {{
-    outline: none;
-    border-color: var(--midground);
-    box-shadow: 0 0 0 1px var(--midground);
+  .field-input:hover {{ border-color: #635a52; }}
+  .field-input:focus {{ border-color: var(--border-focus); box-shadow: 0 0 0 1px rgba(217, 161, 123, 0.28); }}
+  select.field-input {{
+    appearance: none; padding-right: 40px; cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a69d96' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
   }}
-  .form-error {{
-    color: #ff6b6b;
-    font-size: 0.82rem;
-    letter-spacing: 0.02em;
+  select.field-input option {{ background: var(--input-bg); color: var(--text); }}
+  .password-wrap {{ position: relative; display: block; }}
+  .password-wrap .field-input {{ padding-right: 46px; }}
+  .eye {{
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 34px; height: 34px; display: grid; place-items: center;
+    border: 0; background: transparent; color: var(--muted); cursor: pointer;
   }}
-  .provider-form .provider-btn {{
-    margin-top: 0.25rem;
+  .eye:hover {{ color: var(--text); }}
+  .eye svg {{ width: 18px; height: 18px; }}
+  .remember {{
+    display: inline-flex; align-items: center; gap: 9px;
+    margin-top: 2px; font-size: 14px; color: var(--text); cursor: pointer; user-select: none;
   }}
-
-  footer {{
-    margin-top: 1.75rem;
-    text-align: center;
-    color: color-mix(in srgb, var(--foreground) 45%, transparent);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    line-height: 1.7;
+  .remember input {{
+    appearance: none; margin: 0; width: 17px; height: 17px;
+    border: 1px solid #6b6159; border-radius: 50%;
+    background: var(--input-bg); position: relative; cursor: pointer;
   }}
-  footer .sep {{
-    display: inline-block;
-    width: 1.5rem;
-    height: 1px;
-    background: var(--hairline-strong);
-    vertical-align: middle;
-    margin: 0 0.6em 0.2em;
+  .remember input:checked {{ border-color: var(--accent); }}
+  .remember input:checked::after {{
+    content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent);
   }}
-
-  /* Selection — DS uses midground bg + background text. */
-  ::selection {{
-    background: var(--midground);
-    color: var(--background-base);
+  .form-error {{ color: #ff8b7a; font-size: 13px; }}
+  .actions {{ display: flex; justify-content: flex-end; gap: 12px; margin-top: 4px; }}
+  .btn-cancel, .btn-login, .provider-btn {{
+    height: 42px; padding: 0 22px; border-radius: 9px;
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: filter 0.12s, background 0.12s;
+  }}
+  .btn-cancel {{ background: #3a332f; border: 1px solid #5a514a; color: var(--text); }}
+  .btn-cancel:hover {{ background: #453d38; }}
+  .btn-login, .provider-btn {{
+    background: var(--accent); border: 1px solid var(--accent); color: #fff;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }}
+  .btn-login:hover, .provider-btn:hover {{ background: var(--accent-hover); }}
+  .btn-login:disabled {{ opacity: 0.6; cursor: default; }}
+  .provider-btn:focus-visible, .btn-cancel:focus-visible, .btn-login:focus-visible, .field-input:focus-visible {{
+    outline: 2px solid var(--border-focus); outline-offset: 2px;
+  }}
+  ::selection {{ background: var(--accent); color: #fff; }}
+  @media (max-width: 560px) {{
+    .card {{ padding: 28px 22px 30px; }}
+    h1 {{ font-size: 24px; }}
   }}
 </style>
 </head>
 <body>
 <main>
-  <div class="brand">Nous<span class="dot"></span>Research</div>
-  <div class="card">
-    <h1>Sign in</h1>
-    <p class="subtitle">Choose a sign-in method to continue to the cecwagent dashboard.</p>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <button class="close" type="button" aria-label="关闭登录窗口" onclick="if (window.history.length > 1) window.history.back();">&times;</button>
+    <h1 id="login-title">中能拾贝登录</h1>
+    <p class="subtitle">使用中能拾贝平台的账号和密码。</p>
     <div class="provider-list">
 {provider_buttons}
     </div>
   </div>
-  <footer>
-    <span class="sep"></span>Public bind &middot; Auth required<span class="sep"></span>
-  </footer>
 </main>
 {password_script}
 </body>
@@ -422,21 +287,74 @@ def render_native_sign_in_done_html() -> str:
     return _NATIVE_SIGN_IN_DONE_HTML
 
 
-# Emitted ONLY when a ``supports_password`` provider is listed, so OAuth-only
-# login pages stay script-free. Plain string (not ``str.format``): braces are
-# literal. One delegated submit handler covers every form; the provider name
-# comes from the form's ``data-provider`` attribute.
-#
-# Reverse-proxy prefix support: the script reads ``data-prefix`` from the
-# ``<main>`` element (set by :func:`render_login_html`) and prepends it
-# to the POST target and the post-login landing path so the login flow
-# works behind ``X-Forwarded-Prefix`` proxies.
+# Emitted ONLY when a ``supports_password`` provider is listed. Plain string
+# (not ``str.format``): braces are literal. One delegated submit handler covers
+# every form. The environment selector is presentation-only: sign-in still uses
+# the configured local provider; it only scopes remembered credentials.
 _PASSWORD_FORM_SCRIPT = """\
 <script>
 (function () {
   var mainEl = document.querySelector('main');
   var prefix = (mainEl && mainEl.getAttribute('data-prefix')) || '';
+  var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.9 10.9 0 0112 5c7 0 11 7 11 7a18.5 18.5 0 01-2.2 3.2M6.2 6.2C3.5 8 1 12 1 12s4 7 11 7c1.5 0 2.9-.3 4.1-.8"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
+  function key(env) { return 'cecw.shibei.web.' + (env || 'test'); }
+  function val(form, name) {
+    var el = form.querySelector('[name=' + name + ']');
+    return el ? el.value : '';
+  }
+  function restore(form) {
+    var raw = null;
+    try { raw = localStorage.getItem(key(val(form, 'environment'))); } catch (e) {}
+    if (!raw) return;
+    try {
+      var saved = JSON.parse(raw);
+      var u = form.querySelector('[name=username]');
+      var p = form.querySelector('[name=password]');
+      var r = form.querySelector('[name=remember]');
+      if (u) u.value = saved.username || '';
+      if (p) p.value = saved.password || '';
+      if (r) r.checked = true;
+    } catch (e) {}
+  }
+  function persist(form) {
+    var r = form.querySelector('[name=remember]');
+    try {
+      if (r && r.checked) {
+        localStorage.setItem(key(val(form, 'environment')), JSON.stringify({
+          username: val(form, 'username'), password: val(form, 'password')
+        }));
+      } else {
+        localStorage.removeItem(key(val(form, 'environment')));
+      }
+    } catch (e) {}
+  }
   function handle(form) {
+    restore(form);
+    var pwd = form.querySelector('[name=password]');
+    var eye = form.querySelector('.eye');
+    if (pwd && eye) {
+      eye.innerHTML = EYE;
+      eye.addEventListener('click', function () {
+        var show = pwd.type === 'password';
+        pwd.type = show ? 'text' : 'password';
+        eye.innerHTML = show ? EYE_OFF : EYE;
+        eye.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+      });
+    }
+    var envSelect = form.querySelector('[name=environment]');
+    if (envSelect) envSelect.addEventListener('change', function () { restore(form); });
+    var cancel = form.querySelector('.btn-cancel');
+    if (cancel) cancel.addEventListener('click', function () {
+      var u = form.querySelector('[name=username]');
+      if (u) u.value = '';
+      if (pwd) pwd.value = '';
+      var r = form.querySelector('[name=remember]');
+      if (r) r.checked = false;
+      persist(form);
+      var err = form.querySelector('.form-error');
+      if (err) { err.textContent = ''; err.hidden = true; }
+    });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var err = form.querySelector('.form-error');
@@ -445,9 +363,9 @@ _PASSWORD_FORM_SCRIPT = """\
       if (btn) { btn.disabled = true; }
       var body = {
         provider: form.getAttribute('data-provider') || '',
-        username: (form.querySelector('input[name=username]') || {}).value || '',
-        password: (form.querySelector('input[name=password]') || {}).value || '',
-        next: (form.querySelector('input[name=next]') || {}).value || ''
+        username: val(form, 'username'),
+        password: val(form, 'password'),
+        next: val(form, 'next')
       };
       fetch(prefix + '/auth/password-login', {
         method: 'POST',
@@ -456,18 +374,18 @@ _PASSWORD_FORM_SCRIPT = """\
         credentials: 'same-origin'
       }).then(function (resp) {
         if (resp.ok) {
+          persist(form);
           return resp.json().then(function (data) {
             window.location.assign((data && data.next) || (prefix + '/'));
           });
         }
         var msg = resp.status === 429
-          ? 'Too many attempts. Please wait and try again.'
-          : (resp.status === 401 ? 'Invalid username or password.'
-                                 : 'Sign-in failed. Please try again.');
+          ? '尝试次数过多，请稍后再试。'
+          : (resp.status === 401 ? '账号或密码错误，请重新输入。' : '登录失败，请重试。');
         if (err) { err.textContent = msg; err.hidden = false; }
         if (btn) { btn.disabled = false; }
       }).catch(function () {
-        if (err) { err.textContent = 'Network error. Please try again.'; err.hidden = false; }
+        if (err) { err.textContent = '网络异常，请稍后重试。'; err.hidden = false; }
         if (btn) { btn.disabled = false; }
       });
     });
@@ -477,6 +395,7 @@ _PASSWORD_FORM_SCRIPT = """\
 })();
 </script>
 """
+
 
 
 def render_login_html(*, next_path: str = "", prefix: str = "") -> str:
@@ -578,32 +497,46 @@ def _render_password_form(provider, next_path: str, *, prefix: str = "") -> str:
 
     ``next_path`` rides in a hidden field (already validated by the caller,
     HTML-escaped here). The provider name is a ``data-`` attribute so the
-    script does not depend on field ordering.
-
-    ``prefix`` — reverse-proxy path prefix (e.g. ``"/hermes"``); kept for
-    interface parity with the other renderers (the submit handler reads
-    the prefix from ``<main data-prefix>``).
+    script does not depend on field ordering. The environment selector is
+    presentation-only: sign-in still uses the configured provider, and the
+    selected environment only scopes remembered credentials in the browser.
     """
     pname = html.escape(provider.name, quote=True)
     plabel = html.escape(provider.display_name)
     safe_next = html.escape(next_path, quote=True) if next_path else ""
     return (
-        f'      <form class="provider-form" data-provider="{pname}" '
-        f'autocomplete="on">\n'
+        f'      <form class="provider-form" data-provider="{pname}" autocomplete="on">\n'
         f'        <div class="form-title">Sign in with {plabel}</div>\n'
         f'        <input type="hidden" name="next" value="{safe_next}">\n'
         f'        <label class="field">\n'
-        f'          <span class="field-label">Username</span>\n'
+        f'          <span class="field-label">环境</span>\n'
+        f'          <select class="field-input" name="environment">\n'
+        f'            <option value="test" selected>测试环境</option>\n'
+        f'            <option value="prod">生产环境</option>\n'
+        f'          </select>\n'
+        f'        </label>\n'
+        f'        <label class="field">\n'
+        f'          <span class="field-label">账号</span>\n'
         f'          <input class="field-input" type="text" name="username" '
         f'autocomplete="username" autocapitalize="none" '
         f'autocorrect="off" spellcheck="false" required>\n'
         f'        </label>\n'
         f'        <label class="field">\n'
-        f'          <span class="field-label">Password</span>\n'
-        f'          <input class="field-input" type="password" name="password" '
+        f'          <span class="field-label">密码</span>\n'
+        f'          <span class="password-wrap">\n'
+        f'            <input class="field-input" type="password" name="password" '
         f'autocomplete="current-password" required>\n'
+        f'            <button class="eye" type="button" aria-label="显示密码"></button>\n'
+        f'          </span>\n'
+        f'        </label>\n'
+        f'        <label class="remember">\n'
+        f'          <input type="checkbox" name="remember">\n'
+        f'          <span>记住密码</span>\n'
         f'        </label>\n'
         f'        <div class="form-error" role="alert" hidden></div>\n'
-        f'        <button class="provider-btn" type="submit">Sign in</button>\n'
+        f'        <div class="actions">\n'
+        f'          <button class="btn-cancel" type="button">取消</button>\n'
+        f'          <button class="btn-login" type="submit">登录</button>\n'
+        f'        </div>\n'
         f'      </form>'
     )
