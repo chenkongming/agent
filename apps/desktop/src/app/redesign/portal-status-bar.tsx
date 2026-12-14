@@ -191,13 +191,21 @@ export function systemStatusItems(
  *  the menu's content. */
 const PortalStatusBarMenuContext = createContext(false)
 
+/** The browser-hosted workspace is a customer-facing surface: the developer
+ *  status chips (workspace, backend build, approval mode) have no place there.
+ *  Native Desktop keeps them. */
+function isBrowserWebapp(): boolean {
+  return typeof window !== 'undefined'
+    && (window as Window & { __HERMES_UI_SURFACE__?: string }).__HERMES_UI_SURFACE__ === 'webapp'
+}
+
 /** The bar's frame, mounted once by the rail: the chips it is handed while open, and its toggle.
  *  Portalled to the body so it stands in the canvas under the workspace frame on every page. */
 export function PortalStatusBar({ children }: { children?: ReactNode }) {
   const portal = useStore($portalShell)
   const advanced = useStore($showsAdvancedChrome)
   const open = useStore($portalStatusBarOpen)
-  const shown = portal && advanced
+  const shown = portal && advanced && !isBrowserWebapp()
   const effectiveOpen = shown && open
   const copy = usePortalStatusBarCopy()
   const label = open ? copy.collapse : copy.open
