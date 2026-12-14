@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { hermesApi } from '@/api/client'
 import { ListRow } from '@/app/settings/primitives'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import {
   Dialog,
   DialogContent,
@@ -12,13 +13,17 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
+import { Eye, EyeOff } from '@/lib/icons'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 import {
   $shibeiSession,
+  clearRememberedCredentials,
   clearShibeiSession,
+  readRememberedCredentials,
   readShibeiSession,
+  saveRememberedCredentials,
   savedShibeiBase,
   saveShibeiSession,
   shibeiErrorMessage,
@@ -40,8 +45,11 @@ export function ShibeiLoginDialog({
   onSignedIn: (session: ShibeiSession) => void
 }) {
   const [baseUrl, setBaseUrl] = useState(savedShibeiBase)
-  const [account, setAccount] = useState('')
-  const [password, setPassword] = useState('')
+  const initialRemembered = readRememberedCredentials(savedShibeiBase())
+  const [account, setAccount] = useState(initialRemembered?.account ?? '')
+  const [password, setPassword] = useState(initialRemembered?.password ?? '')
+  const [remember, setRemember] = useState(Boolean(initialRemembered))
+  const [showPassword, setShowPassword] = useState(false)
   const [code, setCode] = useState('')
   const [captcha, setCaptcha] = useState<Challenge['captcha']>(null)
   const [error, setError] = useState('')
@@ -65,6 +73,18 @@ export function ShibeiLoginDialog({
     return requestChallenge(nextBase)
       .catch(reason => setError(shibeiErrorMessage(reason, '获取验证码失败')))
       .finally(() => setBusy(false))
+  }
+
+  /** Switching environment reloads that environment's remembered credentials. */
+  const changeBase = (nextBase: string) => {
+    setBaseUrl(nextBase)
+    const remembered = readRememberedCredentials(nextBase)
+    setAccount(remembered?.account ?? '')
+    setPassword(remembered?.password ?? '')
+    setRemember(Boolean(remembered))
+    setShowPassword(false)
+    setError('')
+    void requestChallenge(nextBase).catch(reason => setError(shibeiErrorMessage(reason, '获取验证码失败')))
   }
 
   useEffect(() => {
@@ -93,6 +113,11 @@ export function ShibeiLoginDialog({
           baseUrl
         }
         saveShibeiSession(session)
+        if (remember && account.trim()) {
+          saveRememberedCredentials(baseUrl, account.trim(), password)
+        } else {
+          clearRememberedCredentials(baseUrl)
+        }
         onSignedIn(session)
         onClose()
       })
@@ -125,7 +150,7 @@ export function ShibeiLoginDialog({
         >
           <label className="grid gap-1 text-sm">
             环境
-            <Select onValueChange={setBaseUrl} value={baseUrl}>
+            <Select onValueChange={changeBase} value={baseUrl}>
               <SelectTrigger aria-label="环境">
                 <SelectValue />
               </SelectTrigger>
@@ -144,12 +169,30 @@ export function ShibeiLoginDialog({
           </label>
           <label className="grid gap-1 text-sm">
             密码
-            <Input
-              autoComplete="current-password"
-              onChange={event => setPassword(event.target.value)}
-              type="password"
-              value={password}
-            />
+            <span className="relative block">
+              <Input
+                autoComplete="current-password"
+                className="pr-9"
+                onChange={event => setPassword(event.target.value)}
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+              />
+              <Button
+                aria-label={showPassword ? '隐藏密码' : '显示密码'}
+                aria-pressed={showPassword}
+                className="absolute inset-y-0 right-0 text-muted-foreground"
+                onClick={() => setShowPassword(value => !value)}
+                size="icon-sm"
+                type="button"
+                variant="ghost"
+              >
+                {showPassword ? <EyeOff /> : <Eye />}
+              </Button>
+            </span>
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <Checkbox checked={remember} onCheckedChange={value => setRemember(value === true)} />
+            记住密码
           </label>
           {image && (
             <label className="grid gap-1 text-sm">
