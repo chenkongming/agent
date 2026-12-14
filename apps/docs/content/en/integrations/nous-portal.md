@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "Nous Portal"
-description: "One subscription, 300+ frontier models, and the Tool Gateway — the recommended way to run Hermes Agent"
+title: "cecwagent Cloud"
+description: "One subscription, 300+ frontier models, and the Tool Gateway — the recommended way to run cecwagent"
 ---
 
-# Nous Portal
+# cecwagent Cloud
 
-[Nous Portal](https://portal.nousresearch.com) is Nous Research's unified subscription gateway and **the recommended way to run Hermes Agent**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [Nous Portal vs OpenRouter](https://portal.nousresearch.com/compare/openrouter) covers pricing, free models and plans with sources.
+[cecwagent Cloud](https://portal.nousresearch.com) is 中能拾贝's unified subscription gateway and **the recommended way to run cecwagent**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [cecwagent Cloud vs OpenRouter](https://portal.nousresearch.com/compare/openrouter) covers pricing, free models and plans with sources.
 
 If you only have time to set up one thing, set up this. The fastest path:
 
@@ -50,7 +50,7 @@ Because routing is per-model and not always through OpenRouter, OpenRouter-speci
 
 ### The Nous Tool Gateway
 
-The same subscription unlocks the [Tool Gateway](../user-guide/features/tool-gateway.mdx), which routes Hermes Agent's tool calls through Nous-managed infrastructure. Five backends, one login:
+The same subscription unlocks the [Tool Gateway](../user-guide/features/tool-gateway.mdx), which routes cecwagent's tool calls through Nous-managed infrastructure. Five backends, one login:
 
 | Tool | Partner | What it does |
 |------|---------|--------------|
@@ -74,9 +74,9 @@ Because everything routes through one OAuth-authenticated Portal session, you do
 
 ## A note on Hermes 4
 
-Nous Research's own **Hermes 4** family (Hermes-4-70B, Hermes-4-405B) is available through the Portal at heavily discounted rates. These are **frontier hybrid-reasoning chat models** — strong at math, science, instruction following, schema adherence, roleplay, and long-form writing.
+中能拾贝's own **Hermes 4** family (Hermes-4-70B, Hermes-4-405B) is available through the Portal at heavily discounted rates. These are **frontier hybrid-reasoning chat models** — strong at math, science, instruction following, schema adherence, roleplay, and long-form writing.
 
-They are **not recommended for use inside Hermes Agent**, however. Hermes 4 is tuned for chat and reasoning, not the rapid-fire tool-calling loop the agent relies on. Use them for research workflows or via the [subscription proxy](../user-guide/features/subscription-proxy.md) from other tooling — but for agent work, pick a frontier agentic model from the catalog instead:
+They are **not recommended for use inside cecwagent**, however. Hermes 4 is tuned for chat and reasoning, not the rapid-fire tool-calling loop the agent relies on. Use them for research workflows or via the [subscription proxy](../user-guide/features/subscription-proxy.md) from other tooling — but for agent work, pick a frontier agentic model from the catalog instead:
 
 ```bash
 /model anthropic/claude-sonnet-4.6     # best general-purpose agentic model
@@ -85,7 +85,7 @@ They are **not recommended for use inside Hermes Agent**, however. Hermes 4 is t
 /model deepseek/deepseek-v4-pro        # cost-effective coder
 ```
 
-The Portal's own [model info page](https://portal.nousresearch.com/info) carries the same warning, so this isn't a Hermes-side opinion — it's the official guidance from Nous Research.
+The Portal's own [model info page](https://portal.nousresearch.com/info) carries the same warning, so this isn't a Hermes-side opinion — it's the official guidance from 中能拾贝.
 
 ## Setup
 
@@ -112,7 +112,7 @@ If you already have Hermes configured with OpenRouter, Anthropic, or any other p
 
 ```bash
 hermes model
-# pick "Nous Portal" from the provider list
+# pick "cecwagent Cloud" from the provider list
 # browser opens, sign in, done
 ```
 
@@ -124,14 +124,14 @@ OAuth needs a browser, but the loopback callback runs on the machine where Herme
 
 ### Agent setup [#profile-setup]
 
-If you use [Hermes agents](../user-guide/profiles.md), the Portal refresh token is automatically shared across all agents via a shared token store. Sign in once on any agent, and the rest pick it up automatically — no need to repeat the OAuth flow per agent.
+If you use [cecwagents](../user-guide/profiles.md), the Portal refresh token is automatically shared across all agents via a shared token store. Sign in once on any agent, and the rest pick it up automatically — no need to repeat the OAuth flow per agent.
 
 ## Using the Portal day-to-day
 
 ### Inspecting what's wired up
 
 ```bash
-hermes portal            # log in to Nous Portal + set it up (one-shot onboarding)
+hermes portal            # log in to cecwagent Cloud + set it up (one-shot onboarding)
 hermes portal info       # login status, subscription info, model + gateway routing
 hermes portal status     # alias for `portal info`
 hermes portal tools      # detailed Tool Gateway catalog with per-tool routing
@@ -143,7 +143,7 @@ hermes portal open       # open the subscription management page in your browser
 `hermes portal info` gives you the high-level overview:
 
 ```
-  Nous Portal
+  cecwagent Cloud
   ───────────
   Auth:    ✓ logged in
   Portal:  https://portal.nousresearch.com
@@ -151,10 +151,10 @@ hermes portal open       # open the subscription management page in your browser
 
   Tool Gateway
   ────────────
-  Web search & extract  via Nous Portal
-  Image generation      via Nous Portal
-  Text-to-speech        via Nous Portal
-  Browser automation    via Nous Portal
+  Web search & extract  via cecwagent Cloud
+  Image generation      via cecwagent Cloud
+  Text-to-speech        via cecwagent Cloud
+  Browser automation    via cecwagent Cloud
   Cloud terminal        not configured
 ```
 
@@ -193,7 +193,7 @@ hermes tools
 # → TTS              → "Nous Subscription"
 ```
 
-The Tool Gateway is opt-in per tool, not all-or-nothing. The managed backends show up in `hermes tools` whether or not you're logged into Nous Portal — if you pick "Nous Subscription" before authenticating, Hermes runs the Portal login inline (it won't change your inference provider or touch your other tools). See the [Tool Gateway docs](../user-guide/features/tool-gateway.mdx) for the full per-tool configuration matrix.
+The Tool Gateway is opt-in per tool, not all-or-nothing. The managed backends show up in `hermes tools` whether or not you're logged into cecwagent Cloud — if you pick "Nous Subscription" before authenticating, Hermes runs the Portal login inline (it won't change your inference provider or touch your other tools). See the [Tool Gateway docs](../user-guide/features/tool-gateway.mdx) for the full per-tool configuration matrix.
 
 ### Subscription management
 
@@ -258,7 +258,7 @@ You haven't completed the OAuth flow, or your refresh token was wiped. Run:
 hermes portal
 ```
 
-or use `hermes model` and re-select Nous Portal.
+or use `hermes model` and re-select cecwagent Cloud.
 
 ### Got a "re-authentication required" message mid-session
 
@@ -276,7 +276,7 @@ If a model is genuinely missing, [open an issue](https://github.com/NousResearch
 
 ### Bills not appearing on my Portal account
 
-Check `hermes portal info` first — if it shows you're using a different provider (`Model: currently openrouter` instead of `using Nous as inference provider`), your local config has drifted. Run `hermes model`, pick Nous Portal, and the next request will route through your subscription.
+Check `hermes portal info` first — if it shows you're using a different provider (`Model: currently openrouter` instead of `using Nous as inference provider`), your local config has drifted. Run `hermes model`, pick cecwagent Cloud, and the next request will route through your subscription.
 
 ## See also
 
@@ -285,4 +285,4 @@ Check `hermes portal info` first — if it shows you're using a different provid
 - **[Voice mode](../user-guide/features/voice-mode.md)** — Voice conversations using the Portal's OpenAI TTS
 - **[AI Providers](./providers.md)** — Full provider catalog if you want to compare alternatives
 - **[OAuth over SSH](../guides/oauth-over-ssh.md)** — Login from remote hosts or browser-only environments
-- **[Agents](../user-guide/profiles.md)** — Multiple Hermes agents sharing one Portal login
+- **[Agents](../user-guide/profiles.md)** — Multiple cecwagents sharing one Portal login

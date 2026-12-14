@@ -7,7 +7,7 @@ sidebar_position: 8
 
 # 备用提供商
 
-Hermes Agent 具备三层弹性机制，在提供商出现问题时保持会话正常运行：
+cecwagent 具备三层弹性机制，在提供商出现问题时保持会话正常运行：
 
 1. **[凭据池](./credential-pools.md)** — 在*同一*提供商的多个 API 密钥之间轮换（优先尝试）
 2. **主模型备用** — 当主模型失败时，自动切换到*不同*的提供商:模型
@@ -49,7 +49,7 @@ fallback_model:
 |----------|-------|-------------|
 | AI Gateway | `ai-gateway` | `AI_GATEWAY_API_KEY` |
 | OpenRouter | `openrouter` | `OPENROUTER_API_KEY` |
-| Nous Portal | `nous` | `hermes setup --portal`（全新安装）或 `hermes auth add nous`（OAuth） |
+| cecwagent Cloud | `nous` | `hermes setup --portal`（全新安装）或 `hermes auth add nous`（OAuth） |
 | OpenAI Codex | `openai-codex` | `hermes model` → **ChatGPT or Codex Subscription**（ChatGPT OAuth） |
 | Anthropic | `anthropic` | `ANTHROPIC_API_KEY` 或 Claude Code 凭据 |
 | z.ai / GLM | `zai` | `GLM_API_KEY` |
@@ -132,7 +132,7 @@ fallback_model:
   model: anthropic/claude-sonnet-4
 ```
 
-**以 Nous Portal 作为 OpenRouter 的备用：**
+**以 cecwagent Cloud 作为 OpenRouter 的备用：**
 ```yaml
 model:
   provider: openrouter
@@ -198,14 +198,14 @@ Hermes 为附属任务使用独立的轻量级模型。每个任务都有自己�
 **文本任务（压缩等）：**
 
 ```text
-OpenRouter → Nous Portal → 自定义端点 → Codex OAuth →
+OpenRouter → cecwagent Cloud → 自定义端点 → Codex OAuth →
 API 密钥提供商（z.ai、Kimi、MiniMax、Xiaomi MiMo、Hugging Face、Anthropic）→ 放弃
 ```
 
 **视觉任务：**
 
 ```text
-主提供商（若支持视觉）→ OpenRouter → Nous Portal →
+主提供商（若支持视觉）→ OpenRouter → cecwagent Cloud →
 Codex OAuth → Anthropic → 自定义端点 → 放弃
 ```
 
@@ -261,7 +261,7 @@ fallback_model:
 |----------|-------------|-------------|
 | `"auto"` | 按顺序尝试各提供商直到找到可用的（默认） | 至少配置一个提供商 |
 | `"openrouter"` | 强制使用 OpenRouter | `OPENROUTER_API_KEY` |
-| `"nous"` | 强制使用 Nous Portal | `hermes auth` |
+| `"nous"` | 强制使用 cecwagent Cloud | `hermes auth` |
 | `"codex"` | 强制使用 Codex OAuth | `hermes model` → ChatGPT or Codex Subscription |
 | `"main"` | 使用主 Agent 当前的提供商（仅限辅助任务） | 已配置活跃的主提供商 |
 | `"anthropic"` | 强制使用 Anthropic 原生 | `ANTHROPIC_API_KEY` 或 Claude Code 凭据 |

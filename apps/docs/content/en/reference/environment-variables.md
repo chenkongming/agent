@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: "Environment Variables"
-description: "Complete reference of all environment variables used by Hermes Agent"
+description: "Complete reference of all environment variables used by cecwagent"
 ---
 
 # Environment Variables Reference
@@ -17,7 +17,7 @@ Hermes reads environment variables from the process environment and, for user-ma
 | `FIREWORKS_API_KEY` | Fireworks AI API key ([app.fireworks.ai](https://app.fireworks.ai/settings/users/api-keys)). Configure endpoint overrides with `model.base_url` in `config.yaml`. |
 | `HERMES_OPENROUTER_CACHE` | Enable OpenRouter response caching (`1`/`true`/`yes`/`on`). Overrides `openrouter.response_cache` in config.yaml. See [Response Caching](https://openrouter.ai/docs/guides/features/response-caching). |
 | `HERMES_OPENROUTER_CACHE_TTL` | Cache TTL in seconds (1-86400). Overrides `openrouter.response_cache_ttl` in config.yaml. |
-| `NOUS_BASE_URL` | Override Nous Portal base URL (rarely needed; development/testing only) |
+| `NOUS_BASE_URL` | Override cecwagent Cloud base URL (rarely needed; development/testing only) |
 | `NOUS_INFERENCE_BASE_URL` | Override Nous inference endpoint directly |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway API key ([ai-gateway.vercel.sh](https://ai-gateway.vercel.sh)) |
 | `AI_GATEWAY_BASE_URL` | Override AI Gateway base URL (default: `https://ai-gateway.vercel.sh/v1`) |
@@ -135,7 +135,7 @@ For native Anthropic auth, Hermes prefers Claude Code's own credential files whe
 
 | Variable | Description |
 |----------|-------------|
-| `HERMES_PORTAL_BASE_URL` | Override Nous Portal URL (for development/testing). Per-agent under multiplexing: set it in the served agent's `.env`. |
+| `HERMES_PORTAL_BASE_URL` | Override cecwagent Cloud URL (for development/testing). Per-agent under multiplexing: set it in the served agent's `.env`. |
 | `NOUS_INFERENCE_BASE_URL` | Override Nous inference API URL. Also the only non-production host a Portal response may name: when the Portal's returned inference URL matches this override it is accepted and persisted instead of being healed to production. Per-agent under multiplexing. |
 | `HERMES_NOUS_MIN_KEY_TTL_SECONDS` | Min agent key TTL before re-mint (default: 1800 = 30min) |
 | `HERMES_NOUS_TIMEOUT_SECONDS` | HTTP timeout for Nous credential / token flows |
@@ -563,11 +563,11 @@ These are set automatically by the Docker terminal backend when `proxy.enabled: 
 | `GATEWAY_ALLOWED_USERS` | Comma-separated user IDs allowed across all platforms |
 | `GATEWAY_ALLOW_ALL_USERS` | Allow all users without allowlists (`true`/`false`, default: `false`). Also configurable via `gateway.allow_all_users` in `config.yaml`; the env var wins when both are set. |
 
-### Webapp & Hermes Desktop [#web-dashboard--hermes-desktop]
+### Webapp & cecwagent Desktop [#web-dashboard--hermes-desktop]
 
-Auth for the gateway [Webapp](../user-guide/features/webapp-auth.md) and for connecting [Hermes Desktop to a remote backend](../user-guide/desktop.md#connecting-to-a-remote-backend). For interactive CLI setup, use `hermes webapp register` (Nous Portal OAuth) or `hermes webapp password` (username/password). The `HERMES_DASHBOARD_*` environment variables below remain supported for container, hosted, and declarative provisioning (Portal, Fly, Docker, Nix); env vars win over `config.yaml` when set non-empty.
+Auth for the gateway [Webapp](../user-guide/features/webapp-auth.md) and for connecting [cecwagent Desktop to a remote backend](../user-guide/desktop.md#connecting-to-a-remote-backend). For interactive CLI setup, use `hermes webapp register` (cecwagent Cloud OAuth) or `hermes webapp password` (username/password). The `HERMES_DASHBOARD_*` environment variables below remain supported for container, hosted, and declarative provisioning (Portal, Fly, Docker, Nix); env vars win over `config.yaml` when set non-empty.
 
-Four sign-in providers ship in the box. For a remote Hermes Desktop connection or any internet-facing Webapp, the recommended provider is **OAuth (Nous Portal)** — run `hermes webapp register` (which stores the client in `<gateway_home>/webapp/sign-in-registration.json`) or inject `HERMES_DASHBOARD_OAUTH_CLIENT_ID` for hosted/container deploys. The bundled **username/password** provider (`hermes webapp password` or `HERMES_DASHBOARD_BASIC_AUTH_*`) is the quickest option on a trusted LAN or behind a VPN, but is not suitable for direct public-internet exposure. To authenticate against your own identity provider, use **self-hosted OIDC** (`HERMES_DASHBOARD_OIDC_*`). For token-only secret-managed deploys, use `HERMES_DASHBOARD_SESSION_TOKEN`. Either way, a non-loopback bind (`hermes webapp --host 0.0.0.0`) or non-loopback `webapp.public_url` engages the sign-in gate. See [Webapp Authentication](../user-guide/features/webapp-auth.md) for the full picture.
+Four sign-in providers ship in the box. For a remote cecwagent Desktop connection or any internet-facing Webapp, the recommended provider is **OAuth (cecwagent Cloud)** — run `hermes webapp register` (which stores the client in `<gateway_home>/webapp/sign-in-registration.json`) or inject `HERMES_DASHBOARD_OAUTH_CLIENT_ID` for hosted/container deploys. The bundled **username/password** provider (`hermes webapp password` or `HERMES_DASHBOARD_BASIC_AUTH_*`) is the quickest option on a trusted LAN or behind a VPN, but is not suitable for direct public-internet exposure. To authenticate against your own identity provider, use **self-hosted OIDC** (`HERMES_DASHBOARD_OIDC_*`). For token-only secret-managed deploys, use `HERMES_DASHBOARD_SESSION_TOKEN`. Either way, a non-loopback bind (`hermes webapp --host 0.0.0.0`) or non-loopback `webapp.public_url` engages the sign-in gate. See [Webapp Authentication](../user-guide/features/webapp-auth.md) for the full picture.
 
 | Variable | Description |
 |----------|-------------|

@@ -1,6 +1,6 @@
 ---
 title: "Webapp Authentication"
-description: "Configure remote sign-in for the Hermes gateway Webapp and remote Desktop connections — Nous Portal OAuth, username/password, deployment session tokens, and self-hosted OIDC"
+description: "Configure remote sign-in for the Hermes gateway Webapp and remote Desktop connections — cecwagent Cloud OAuth, username/password, deployment session tokens, and self-hosted OIDC"
 ---
 
 # Webapp Authentication
@@ -11,17 +11,17 @@ The moment you make the Webapp reachable beyond loopback — by setting `webapp.
 
 Four bundled sign-in providers ship out of the box:
 
-- **[Nous Research (OAuth)](#nous-research)** — recommended for internet-facing hosts, tunnels, and remote Hermes Desktop connections. Every sign-in is verified against your Nous account.
+- **[中能拾贝 (OAuth)](#nous-research)** — recommended for internet-facing hosts, tunnels, and remote cecwagent Desktop connections. Every sign-in is verified against your Nous account.
 - **[Username and password](#username-password)** — quickest option for a trusted LAN or VPN (no external identity provider). **Not suitable for direct public-internet exposure.**
 - **[Self-hosted OIDC](#self-hosted-oidc)** — bring your own OpenID Connect identity provider (Keycloak, Authentik, Zitadel, Authelia, Auth0, Okta, Google, etc.). Suitable for public-internet exposure when fronted by a conformant OIDC server.
 - **[Deployment session token](#deployment-session-token)** — for secret-managed, token-only deployments (Nix/agenix, headless remote Desktop connections) using `HERMES_DASHBOARD_SESSION_TOKEN`.
 
 ## Quickstarts
 
-### LAN / Tailscale (`0.0.0.0`) with Nous Portal
+### LAN / Tailscale (`0.0.0.0`) with cecwagent Cloud
 
 ```bash
-hermes auth add nous            # if not already logged into Nous Portal
+hermes auth add nous            # if not already logged into cecwagent Cloud
 hermes webapp register --lan
 hermes webapp --host 0.0.0.0
 ```
@@ -32,7 +32,7 @@ Running `hermes webapp register` without a target flag also auto-detects the cal
 Browsers disable secure-context APIs on plain `http://` origins other than `localhost` / `127.0.0.1`: the Agent Screen viewer, microphone (dictation, live voice, remote wake word), clipboard reads (terminal paste, pasting images), and system notifications will not work over `http://<lan-ip>:9120`. To keep all features, serve the Webapp over HTTPS using a reverse proxy or tunnel (`webapp.public_url`) or reach `127.0.0.1` over an SSH tunnel.
 :::
 
-### Behind an HTTPS reverse proxy or tunnel with Nous Portal
+### Behind an HTTPS reverse proxy or tunnel with cecwagent Cloud
 
 Works with Cloudflare Tunnel, Caddy, nginx, Traefik, or Tailscale Serve:
 
@@ -102,7 +102,7 @@ Which sign-in providers can admit more than one account:
 | Provider | Accounts it admits |
 |----------|--------------------|
 | Username/password (`basic`) | One: the configured username |
-| Nous Portal (`nous`) | One: the Nous account that registered this Webapp |
+| cecwagent Cloud (`nous`) | One: the Nous account that registered this Webapp |
 | Deployment session token (`session-token`) | One provisioned token |
 | Self-hosted OIDC (`self-hosted`) | **Every account your IdP lets into the app**; Hermes cannot tell how many |
 | Third-party provider plugin | Unknown, unless the plugin sets `single_account = True` |
@@ -129,21 +129,21 @@ If the sign-in gate would engage but **no** `DashboardAuthProvider` is configure
   - **`78` (`EX_CONFIG`)** when configuration decided the refusal (missing provider settings). Generated systemd units (`RestartPreventExitStatus=78`) and launchd services stop restarting until you fix the config and run `hermes gateway start`.
   - **`1`** when a restart may register a provider (a non-bundled plugin that could register a provider failed to load, or plugin loading had not finished). Generated units retry automatically.
 
-## Nous Research [#nous-research]
+## 中能拾贝 [#nous-research]
 
-The bundled `plugins/dashboard_auth/nous` plugin is **always installed** and auto-loaded. Because every sign-in is verified against Nous Portal and tied to your Nous account, **the Nous provider is the recommended option for exposing the Webapp over the public internet or a tunnel.**
+The bundled `plugins/dashboard_auth/nous` plugin is **always installed** and auto-loaded. Because every sign-in is verified against cecwagent Cloud and tied to your Nous account, **the Nous provider is the recommended option for exposing the Webapp over the public internet or a tunnel.**
 
 ### Registering the Webapp (`hermes webapp register`)
 
-Run `hermes webapp register` on the host where the gateway runs (make sure you are logged into Nous Portal first with `hermes auth add nous` or `hermes setup --portal`). It creates or updates the Webapp's own OAuth client with Nous Portal and stores the registration in `<gateway_home>/webapp/sign-in-registration.json` — it never touches `HERMES_DASHBOARD_OAUTH_CLIENT_ID` in `.env`.
+Run `hermes webapp register` on the host where the gateway runs (make sure you are logged into cecwagent Cloud first with `hermes auth add nous` or `hermes setup --portal`). It creates or updates the Webapp's own OAuth client with cecwagent Cloud and stores the registration in `<gateway_home>/webapp/sign-in-registration.json` — it never touches `HERMES_DASHBOARD_OAUTH_CLIENT_ID` in `.env`.
 
 | Flag | Description |
 |------|-------------|
 | `--lan` | Register for LAN / Tailscale access (`http://<ip>:<port>/auth/callback`). Sets `webapp.enabled: true` and `webapp.host: 0.0.0.0` (preserving an existing specific IP), and clears `webapp.public_url`. |
 | `--public-url URL` | Register `<public_url>/auth/callback` for a reverse proxy or tunnel. Sets `webapp.enabled: true` and `webapp.public_url`. |
 | `--redirect-uri URI` | Register an explicit `http(s)://.../auth/callback` callback URL. Also sets `webapp.public_url` for non-loopback `https://` callbacks. |
-| `--name NAME` | Optional human-readable label in Nous Portal. |
-| `--portal-url URL` | Optional Nous Portal base URL override. |
+| `--name NAME` | Optional human-readable label in cecwagent Cloud. |
+| `--portal-url URL` | Optional cecwagent Cloud base URL override. |
 | *(no target flag)* | Auto-detects the callback from `webapp.public_url`, else a specific `webapp.host`, else this machine's LAN IPv4 address + `webapp.port`. |
 
 Examples:
@@ -161,11 +161,11 @@ hermes webapp --host 0.0.0.0
 hermes webapp register
 ```
 
-Native Hermes Desktop's **Settings → Web Access** writes the same `<gateway_home>/webapp/sign-in-registration.json` file, so registrations created from the CLI and from Desktop stay in sync.
+Native cecwagent Desktop's **Settings → Web Access** writes the same `<gateway_home>/webapp/sign-in-registration.json` file, so registrations created from the CLI and from Desktop stay in sync.
 
-### Managing registrations in Nous Portal
+### Managing registrations in cecwagent Cloud
 
-Open [`/local-dashboards`](https://portal.nousresearch.com/local-dashboards) in Nous Portal to view, rename, or revoke registered Webapp OAuth clients from your browser. You can also create a client ID (`agent:{instance_id}`) there manually for hosted or container deployments.
+Open [`/local-dashboards`](https://portal.nousresearch.com/local-dashboards) in cecwagent Cloud to view, rename, or revoke registered Webapp OAuth clients from your browser. You can also create a client ID (`agent:{instance_id}`) there manually for hosted or container deployments.
 
 ### Config and environment surface (hosted / container deploys)
 
@@ -193,7 +193,7 @@ For a self-hosted homelab or VPN setup without an external identity provider, th
 Sessions are HMAC-signed tokens minted by the server itself (no database, no external IdP). Password hashing uses stdlib `scrypt`. The signing key is bound to the configured username and password, so changing either immediately ends every existing session. Logging out revokes that session (and its renewals) via `dashboard_auth/basic-revoked-sessions.json` in the Hermes home.
 
 :::warning[Use on trusted networks only — not the public internet]
-Username/password protects a single shared credential with no external identity provider, MFA, or per-user accounts. Use it only on a **trusted LAN** or behind a **VPN** (such as Tailscale). For any internet-facing Webapp, use [Nous Research](#nous-research) or [Self-hosted OIDC](#self-hosted-oidc) instead.
+Username/password protects a single shared credential with no external identity provider, MFA, or per-user accounts. Use it only on a **trusted LAN** or behind a **VPN** (such as Tailscale). For any internet-facing Webapp, use [中能拾贝](#nous-research) or [Self-hosted OIDC](#self-hosted-oidc) instead.
 :::
 
 ### Setting the password (`hermes webapp password`)
@@ -251,12 +251,12 @@ Any plugin can register a custom password provider (for LDAP bind, a credentials
 
 ## Deployment session token [#deployment-session-token]
 
-The bundled `plugins/dashboard_auth/session_token` plugin makes `HERMES_DASHBOARD_SESSION_TOKEN` a first-class gated-mode credential for secret-managed, token-only deployments (such as Nix/agenix provisioning `HERMES_DASHBOARD_SESSION_TOKEN=file:<path>` and Hermes Desktop remote connections configured with **Session token** auth).
+The bundled `plugins/dashboard_auth/session_token` plugin makes `HERMES_DASHBOARD_SESSION_TOKEN` a first-class gated-mode credential for secret-managed, token-only deployments (such as Nix/agenix provisioning `HERMES_DASHBOARD_SESSION_TOKEN=file:<path>` and cecwagent Desktop remote connections configured with **Session token** auth).
 
 When `HERMES_DASHBOARD_SESSION_TOKEN` is provisioned, the provider registers automatically and constant-time-compares presented credentials on both REST (`X-Hermes-Session-Token` or `Authorization: Bearer`, with Bearer winning if both are sent; only this provider accepts `X-Hermes-Session-Token`) and WebSockets (`/api/ws?token=`). There is **no browser login flow**: `/login` displays a note explaining the token channel instead of sign-in buttons, and the provider is excluded from auto-SSO redirects.
 
 :::warning[Treat the token like a password]
-The provisioned token grants full access to whoever holds it. Provision it from a secret manager (never a Nix store path) and rotate by redeploying the secret. There is no per-user identity behind it — for browser access or internet-facing hosts, prefer [Nous Research](#nous-research) or [Self-hosted OIDC](#self-hosted-oidc).
+The provisioned token grants full access to whoever holds it. Provision it from a secret manager (never a Nix store path) and rotate by redeploying the secret. There is no per-user identity behind it — for browser access or internet-facing hosts, prefer [中能拾贝](#nous-research) or [Self-hosted OIDC](#self-hosted-oidc).
 :::
 
 To disable the session-token provider while keeping the env var internal-only (for example when authenticating the gate with OAuth or basic auth instead):
@@ -281,7 +281,7 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 
 ## Self-hosted OIDC [#self-hosted-oidc]
 
-The bundled `plugins/dashboard_auth/self_hosted` plugin authenticates the Webapp against any conformant OpenID Connect identity provider — no per-IdP code and no Nous Portal involved:
+The bundled `plugins/dashboard_auth/self_hosted` plugin authenticates the Webapp against any conformant OpenID Connect identity provider — no per-IdP code and no cecwagent Cloud involved:
 
 > **Authentik · Keycloak · Zitadel · Authelia · Auth0 · Okta · Google · …**
 
@@ -344,7 +344,7 @@ The access token is treated as opaque. Endpoint URLs must be HTTPS (loopback `ht
   "clients": [
     {
       "clientId": "hermes-webapp",
-      "name": "Hermes Agent Webapp",
+      "name": "cecwagent Webapp",
       "enabled": true,
       "publicClient": true,
       "standardFlowEnabled": true,
@@ -449,12 +449,12 @@ Because `webapp.public_url` is a non-loopback HTTPS origin, the sign-in gate eng
 
 ## OAuth flow
 
-The Nous provider implements the [Nous Portal OAuth contract v1](https://github.com/NousResearch/nous-account-service/blob/main/docs/agent-dashboard-oauth-contract.md) — authorization-code grant with PKCE (`S256`):
+The Nous provider implements the [cecwagent Cloud OAuth contract v1](https://github.com/NousResearch/nous-account-service/blob/main/docs/agent-dashboard-oauth-contract.md) — authorization-code grant with PKCE (`S256`):
 
 1. Browser requests `/` without a session cookie → gate redirects to `/login`.
-2. Login page renders **Continue with Nous Research** → `/auth/login?provider=nous`.
+2. Login page renders **Continue with 中能拾贝** → `/auth/login?provider=nous`.
 3. Server stashes PKCE state in a short-lived cookie and redirects to `https://portal.nousresearch.com/oauth/authorize?...`.
-4. User authenticates at Nous Portal and returns to `/auth/callback?code=...&state=...`.
+4. User authenticates at cecwagent Cloud and returns to `/auth/callback?code=...&state=...`.
 5. Server exchanges the code at `POST /api/oauth/token`, verifies the JWT signature against the Portal's JWKS (`/.well-known/jwks.json`), and sets the `hermes_session_at` cookie.
 6. Browser is redirected to `/` (or the original deep-link path via `next=`).
 
@@ -517,7 +517,7 @@ The bundled **drain** provider (`plugins/dashboard_auth/drain`) uses this mechan
 
 ## Peer passes (`/api/peer`)
 
-A provider can accept **peer passes** (`supports_peer_pass = True` + `verify_peer_pass(token=...)`): short-lived tokens minted for one agent that let another Hermes agent call this agent's API server through the gateway listener without holding `API_SERVER_KEY`:
+A provider can accept **peer passes** (`supports_peer_pass = True` + `verify_peer_pass(token=...)`): short-lived tokens minted for one agent that let another cecwagent call this agent's API server through the gateway listener without holding `API_SERVER_KEY`:
 
 - `/api/peer/<path>` forwards to the gateway API server on loopback and attaches the API server key; `/api/peer/p/<profile>/<path>` targets a specific agent (matching the API server's `/p/<profile>/` naming, where `hermes` is the default agent unless an agent has that name).
 - Permissions are scoped per route:

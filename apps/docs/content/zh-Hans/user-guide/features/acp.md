@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: "ACP 宿主集成"
-description: "在兼容 ACP 的编辑器和协作平台中使用 Hermes Agent"
+description: "在兼容 ACP 的编辑器和协作平台中使用 cecwagent"
 ---
 
 # ACP 宿主集成
@@ -9,7 +9,7 @@ description: "在兼容 ACP 的编辑器和协作平台中使用 Hermes Agent"
 本页的 Python 依赖命令使用 [PM 准备的源码环境](../../reference/package-management.md#developer-workflow)。
 依赖变更后，请重新激活该 checkout 并重启 Hermes。
 
-Hermes Agent 可作为 ACP 服务器运行，让兼容 ACP 的编辑器通过 stdio 与 Hermes 通信并渲染：
+cecwagent 可作为 ACP 服务器运行，让兼容 ACP 的编辑器通过 stdio 与 Hermes 通信并渲染：
 
 - 聊天消息
 - 工具活动
@@ -99,7 +99,7 @@ hermes acp --setup-browser --yes     # 非交互式接受下载
 其 `buzz-acp` harness 通过 stdio 将 Buzz 频道连接到任意 ACP agent：
 
 ```text
-Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> Hermes Agent
+Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> cecwagent
 ```
 
 这是一种传输层集成，不是第二个 Hermes 安装。由 `buzz-acp` 启动的子进程使用该主机上
@@ -165,7 +165,7 @@ Desktop 会在该 agent 的 **Activity log** 中实时渲染生命周期、工�
 连接步骤：
 
 1. 从活动栏打开 ACP Client 面板。
-2. 从内置 agent 列表中选择 **Hermes Agent**。
+2. 从内置 agent 列表中选择 **cecwagent**。
 3. 连接并开始聊天。
 
 如需手动定义 Hermes，通过 VS Code 设置在 `acp.agents` 下添加：
@@ -173,7 +173,7 @@ Desktop 会在该 agent 的 **Activity log** 中实时渲染生命周期、工�
 ```json
 {
   "acp.agents": {
-    "Hermes Agent": {
+    "cecwagent": {
       "command": "hermes",
       "args": ["acp"]
     }
@@ -212,7 +212,7 @@ Desktop 会在该 agent 的 **Activity log** 中实时渲染生命周期、工�
 
 ### Buzz Desktop
 
-[Buzz](https://github.com/block/buzz) 将 Hermes Agent 作为预设运行时提供。
+[Buzz](https://github.com/block/buzz) 将 cecwagent 作为预设运行时提供。
 按常规方式安装 Hermes 后，Buzz 会自动发现它 —— 打开 **Settings → Runtimes**，
 Hermes 就会出现在你的运行时列表中。
 
@@ -233,7 +233,7 @@ Buzz 创建的每个 agent 默认都将 **Who can talk to this agent** 设为 `O
 
 这条路径上有两种行为叠加。`hermes-acp` 工具集包含 `terminal` 和 `execute_code`，
 而 Buzz 的 ACP 桥接层会自行以 `allow_once` 回应 Hermes 的权限请求，不会转交给你确认。
-因此 Buzz 中的 Hermes agent 会在不提示的情况下在宿主机上执行 shell 命令。
+因此 Buzz 中的 cecwagent 会在不提示的情况下在宿主机上执行 shell 命令。
 让它对一个临时目录执行 `rm -rf`，该目录会被直接删除，全程没有任何提示。
 
 将该设置改为 `Anyone`，等于把同样的 shell 访问权限交给频道中的每一位发言者。

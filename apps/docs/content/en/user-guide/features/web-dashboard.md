@@ -2,27 +2,27 @@
 sidebar_position: 15
 title: "Hermes Web Dashboard"
 sidebar_label: "Web Dashboard (Deprecated)"
-description: "Deprecated browser-based administration panel — replaced by the gateway Webapp (hermes webapp) and Hermes Desktop"
+description: "Deprecated browser-based administration panel — replaced by the gateway Webapp (hermes webapp) and cecwagent Desktop"
 ---
 
 # Hermes Web Dashboard
 
 :::warning[Deprecated — slated for removal]
 The standalone web dashboard (`hermes dashboard`) is **deprecated and being removed**. Use the gateway's
-[Webapp](../desktop.md#use-the-desktop-workspace-from-a-browser) (`hermes webapp`) or [Hermes Desktop](../desktop.md)
+[Webapp](../desktop.md#use-the-desktop-workspace-from-a-browser) (`hermes webapp`) or [cecwagent Desktop](../desktop.md)
 instead, and configure remote sign-in with [Webapp Authentication](./webapp-auth.md) (`hermes webapp register` /
 `hermes webapp password`).
 
 To migrate an existing dashboard backend to the gateway, preview the move with
 `hermes gateway migrate --backends --apply --dry-run` (see
 [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway)). `hermes serve` is also
-deprecated for hosting chats: the gateway is the supported backend for Hermes Desktop, the Webapp, and the mobile apps.
+deprecated for hosting chats: the gateway is the supported backend for cecwagent Desktop, the Webapp, and the mobile apps.
 :::
 
-The web dashboard is a legacy browser-based UI for managing your Hermes Agent installation.
+The web dashboard is a legacy browser-based UI for managing your cecwagent installation.
 
 :::tip
-For remote sign-in on new setups, use [Webapp Authentication](./webapp-auth.md) (`hermes webapp register`). If you also want Nous Portal to wire up the model and tool gateway, see [Nous Portal](../../integrations/nous-portal.md).
+For remote sign-in on new setups, use [Webapp Authentication](./webapp-auth.md) (`hermes webapp register`). If you also want cecwagent Cloud to wire up the model and tool gateway, see [cecwagent Cloud](../../integrations/nous-portal.md).
 :::
 
 ## Quick Start
@@ -188,11 +188,11 @@ The **Chat** tab embeds the full Hermes TUI (the same interface you get from `he
 
 Close the browser tab and the PTY is reaped cleanly on the server. Re-opening spawns a fresh session.
 
-To point [Hermes Desktop](#connecting-hermes-desktop-to-a-remote-backend) at a dashboard running on another machine instead of its own bundled backend, see the remote-backend section below.
+To point [cecwagent Desktop](#connecting-hermes-desktop-to-a-remote-backend) at a dashboard running on another machine instead of its own bundled backend, see the remote-backend section below.
 
-### Connecting Hermes Desktop to a remote backend
+### Connecting cecwagent Desktop to a remote backend
 
-Hermes Desktop normally launches its own local backend, but it can also attach to a dashboard running on a remote machine (a VM, a homelab box, etc.) via **Settings → Machines → Remote machine**. This is the most common source of "Desktop says the backend is ready but chat never works" reports, because Desktop's readiness check verifies less than the live chat connection actually needs.
+cecwagent Desktop normally launches its own local backend, but it can also attach to a dashboard running on a remote machine (a VM, a homelab box, etc.) via **Settings → Machines → Remote machine**. This is the most common source of "Desktop says the backend is ready but chat never works" reports, because Desktop's readiness check verifies less than the live chat connection actually needs.
 
 :::info[Prerequisite: a `hermes dashboard` must be running on the remote host]
 The "remote backend" Desktop connects to **is** a `hermes dashboard` process running on the remote machine — the same server this page documents. It has to be up and reachable before any of the steps below matter; Desktop attaches to it, it doesn't start it for you. Keep it running under `systemd`/`tmux`/etc. so it survives logout and reboots. The **gateway** (Telegram/Discord/Slack/etc.) is a *separate* long-running process — start it independently if you rely on messaging channels; it is not the thing the desktop app connects to.
@@ -255,7 +255,7 @@ dashboard:
 
 On an agent that Hermes Cloud runs (the Portal sets `HERMES_HOSTING=nous_cloud`) the default is `legacy`: the dashboard keeps running its own chats, as before, unless that agent's config sets `dashboard.sessions: gateway`.
 
-**Starting the dashboard starts a sessions-only gateway.** With the default, starting `hermes dashboard` or `hermes serve` starts this agent's gateway if none is running. A gateway the dashboard starts this way serves chats only: it does not connect the messaging platforms configured for the agent (Telegram, Discord, Slack and the rest) and does not run scheduled (cron) jobs on their schedule. **Run now** on the Cron page still works through it. It exits on its own once idle after the dashboard stops. If a gateway is already running (an installed gateway service, `hermes gateway run`, or the one Hermes Desktop starts), the dashboard uses it as it is, and if a gateway service is installed but stopped, the dashboard starts that service, which is the full gateway. Starting the full gateway later (an installed gateway service, `hermes gateway run`, Hermes Desktop, or `hermes webapp`) replaces the sessions-only one, so your bots and scheduled jobs come up. Set `dashboard.sessions: legacy` to keep the old behavior, where the dashboard runs chats itself and starts no gateway.
+**Starting the dashboard starts a sessions-only gateway.** With the default, starting `hermes dashboard` or `hermes serve` starts this agent's gateway if none is running. A gateway the dashboard starts this way serves chats only: it does not connect the messaging platforms configured for the agent (Telegram, Discord, Slack and the rest) and does not run scheduled (cron) jobs on their schedule. **Run now** on the Cron page still works through it. It exits on its own once idle after the dashboard stops. If a gateway is already running (an installed gateway service, `hermes gateway run`, or the one cecwagent Desktop starts), the dashboard uses it as it is, and if a gateway service is installed but stopped, the dashboard starts that service, which is the full gateway. Starting the full gateway later (an installed gateway service, `hermes gateway run`, cecwagent Desktop, or `hermes webapp`) replaces the sessions-only one, so your bots and scheduled jobs come up. Set `dashboard.sessions: legacy` to keep the old behavior, where the dashboard runs chats itself and starts no gateway.
 
 With `gateway`, each `/api/ws` socket is piped to that agent's gateway, which admits and runs every turn, so a turn keeps going when serve restarts or stops (except with `local_runtime.enabled` when serve started the managed local model server, which stops with serve). Serve starts the gateway when it starts and whenever a chat connects and none runs, and keeps it up while serve runs. A gateway you stop yourself stays stopped until a chat connects again; one serve started exits on its own once idle after serve stops. Hosted Bot rooms ride the same piped socket, so serve does not run its own hosted-room service beside the gateway.
 
@@ -443,7 +443,7 @@ the API server and webhook endpoints) with its live connection status; platforms
 A consolidated administration panel for installation-wide operations:
 
 - **Host** — live system stats: OS / kernel, architecture, hostname, Python and Hermes versions, CPU core count + utilization, memory, disk usage of the Hermes home, uptime, and load average. (CPU/memory/disk come from `psutil` when installed; identity fields are always shown.) The Hermes version shows an **update-status badge** (up to date / N commits behind) and a **Check for updates** button. When an update is available on a git install, an **Update now** button opens a confirmation dialog — showing how many commits you'll pull — before running `hermes update` in the background. On Docker/Nix installs the dashboard can't apply the update in place, so it shows the correct out-of-band command instead.
-- **Nous Portal** — login status, the active inference provider, and the Tool Gateway routing table (which tools run via the Portal vs. locally), with a link to manage your subscription. Read-only mirror of `hermes portal`.
+- **cecwagent Cloud** — login status, the active inference provider, and the Tool Gateway routing table (which tools run via the Portal vs. locally), with a link to manage your subscription. Read-only mirror of `hermes portal`.
 - **Skill curator** — the background skill-maintenance status (active / paused, interval, last run) with pause/resume and a run-now button. Mirrors `hermes curator`.
 - **Gateway** — start, stop, and restart the messaging gateway, with live status (running/stopped, PID, state)
 - **Memory** — pick the external memory provider (or built-in only), and reset the built-in `MEMORY.md` / `USER.md` stores
@@ -453,7 +453,7 @@ A consolidated administration panel for installation-wide operations:
 - **Shell hooks** — list configured hooks with their consent + executable status, **create** a hook (event, command, matcher, timeout, with an opt-in consent grant), and remove one. Hooks run arbitrary commands, so the create form carries a security warning and the hook only fires after consent is granted.
 - **Move to a single Hermes** — shown only when an older Hermes server (`hermes dashboard` or `hermes serve`) still serves the selected agent's home, or when the last move needs reporting. See [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway).
 
-![System admin page — host stats and Nous Portal status](/img/dashboard/admin-system-top.png)
+![System admin page — host stats and cecwagent Cloud status](/img/dashboard/admin-system-top.png)
 
 ![System admin page — skill curator, gateway, memory, and credential pool](/img/dashboard/admin-system-curator.png)
 
@@ -464,7 +464,7 @@ Creating a shell hook (note the consent checkbox and the run-arbitrary-commands 
 ![New shell hook modal](/img/dashboard/admin-hook-create.png)
 
 :::warning[Security]
-The web dashboard reads and writes your `.env` file, which contains API keys and secrets. It binds to `127.0.0.1` by default — only accessible from your local machine, with no login required. Binding to any non-loopback address (including `0.0.0.0`) engages the [sign-in gate](./webapp-auth.md): the server refuses to start until an auth provider (Nous Portal OAuth, username/password, or OIDC) is configured.
+The web dashboard reads and writes your `.env` file, which contains API keys and secrets. It binds to `127.0.0.1` by default — only accessible from your local machine, with no login required. Binding to any non-loopback address (including `0.0.0.0`) engages the [sign-in gate](./webapp-auth.md): the server refuses to start until an auth provider (cecwagent Cloud OAuth, username/password, or OIDC) is configured.
 :::
 
 ## Reporting dashboard background services
@@ -584,7 +584,7 @@ hermes gateway migrate --backends --status [--json]   # state of the last or ong
 #### What changes in the browser [#what-changes-in-the-browser]
 
 After a move, the old backend's address is served by the gateway's **Webapp**, the browser version of
-Hermes Desktop. The Web Dashboard is not served at that address any more, so its pages are not there:
+cecwagent Desktop. The Web Dashboard is not served at that address any more, so its pages are not there:
 Chat, Sessions, Files, Analytics, Models, Logs, Cron, Skills, Plugins, MCP, Channels, Webhooks, Pairing,
 Profiles, Config, Keys and System. The Webapp is a different interface with its own layout.
 
@@ -762,7 +762,7 @@ card shows names the agent. The card asks the server for the plan once per page 
 answers repeated loads for five minutes from one scan of this machine's processes and units, and
 starting a move or an undo always scans again.
 
-The card uses four routes, which other clients (Hermes Desktop's Web Access banner) use too:
+The card uses four routes, which other clients (cecwagent Desktop's Web Access banner) use too:
 `GET /api/gateway/migrate/backends/plan`, `POST .../apply`, `POST .../restore` and `GET .../status`.
 Each takes `?profile=NAME` and acts on that agent's home, or on the server's own home without it. A
 agent this server does not have gets a 404 with `"error": "unknown_profile"` and never falls back to
@@ -1040,7 +1040,7 @@ same auth gate as the rest of `/api/`.
 | `GET /api/system/stats` | Host stats — OS, CPU, memory, disk, uptime |
 | `GET /api/hermes/update/check` | Report update availability (commits behind, install method) without applying. For git installs that are behind, also returns a `commits` list (`sha`, `summary`, `author`, `at`) of what's changed. `?force=1` busts the 24h cache (the check goes through the GitHub API, never `git fetch`) |
 | `GET /api/curator` · `PUT .../paused` · `POST .../run` | Skill-curator status + pause/resume + run |
-| `GET /api/portal` | Nous Portal auth + Tool Gateway routing (read-only) |
+| `GET /api/portal` | cecwagent Cloud auth + Tool Gateway routing (read-only) |
 | `GET /api/cloud/machines` · `POST /api/cloud/machines/refresh` | Hermes Cloud machines of this Hermes's own Nous sign-in (the default agent's: the Nous sign-in is global, so every `/api/cloud/*` route reads it whichever agent the request names): `{portalBaseUrl, canDisconnect: true, accounts: [{account: {id, userId, label, org, canCreate, canConnect, source: install}, machines: [{id, name, status, dashboardUrl, dashboardGatewayState, isSleeping, asleep, health, accountId, connectionId, missing, disconnected, self}], state, error, listedAt}], self: {machineId}}`. The GET reads cached listings and re-lists any older than 60 s in the background; refresh (body `{accountId?}`) re-lists first, joining a re-list already running for the account. A Nous sign-in completed on this gateway lists on its own. The Webapp reaches a saved machine through this gateway's relay for every request (a sleeping one wakes on it); a read marked `X-Hermes-Background: 1` (the Webapp's roster poll) answers `409 {error: "machine_asleep"}` instead of waking it. The header means nothing to this gateway's own routes. Each successful listing saves connectable machines as `cloud` connections (a hand-saved row at the same address is adopted: it keeps its kind and label and gains the machine link; the machine this gateway is, `self`, never; machines listed in `disconnectedCloudMachines` are skipped until reconnected or signed out) |
 | `GET /api/cloud/agents` | Hermes Cloud machines of this Hermes's own Nous sign-in (`?account=`, when given, must name it, else `404 unknown_account`): `{agents, org, account}`, or `{needsOrgSelection, orgs}` (pick with `?org=`). Not signed in → `409 portal_signin_required` |
 | `POST /api/cloud/agents/{id}/start` | Start one machine (`?account=`): `{agent}` with `lastError` / `statusChangedAt`, `200` running or `202` still starting. Portal refusals keep their status and code (`402` carries `minBalanceUsd`) |
@@ -1063,13 +1063,13 @@ Authentication and remote sign-in setup now live on the dedicated **[Webapp Auth
 
 Use `hermes webapp` to configure and serve authenticated remote access — do not use `hermes dashboard` for auth setup:
 
-- **Nous Portal OAuth (LAN / Tailscale or HTTPS reverse proxy / tunnel):** `hermes webapp register` — see [Webapp Authentication → Nous Research](./webapp-auth.md#nous-research).
+- **cecwagent Cloud OAuth (LAN / Tailscale or HTTPS reverse proxy / tunnel):** `hermes webapp register` — see [Webapp Authentication → 中能拾贝](./webapp-auth.md#nous-research).
 - **Username and password (trusted LAN / VPN only):** `hermes webapp password` — see [Webapp Authentication → Username and password](./webapp-auth.md#username-password).
 - **Self-hosted OIDC (Keycloak, Authentik, Okta, etc.):** see [Webapp Authentication → Self-hosted OIDC](./webapp-auth.md#self-hosted-oidc).
 - **Deployment session token (`HERMES_DASHBOARD_SESSION_TOKEN`):** see [Webapp Authentication → Deployment session token](./webapp-auth.md#deployment-session-token).
 - **Public URL (`webapp.public_url`), `dashboard.trusted_proxies`, custom `DashboardAuthProvider` plugins, bearer/drain auth, and `/api/peer` passes:** see [Webapp Authentication](./webapp-auth.md).
 
-For connecting Hermes Desktop to a remote machine, see [Desktop → Connecting to a remote backend](../desktop.md#connecting-to-a-remote-backend) and [Webapp Authentication](./webapp-auth.md).
+For connecting cecwagent Desktop to a remote machine, see [Desktop → Connecting to a remote backend](../desktop.md#connecting-to-a-remote-backend) and [Webapp Authentication](./webapp-auth.md).
 ## CORS
 
 The web server grants CORS, and accepts browser WebSocket upgrades, only for its own origin: a

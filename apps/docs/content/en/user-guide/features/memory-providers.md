@@ -157,15 +157,15 @@ If you previously used `hermes honcho setup`, your config and all server-side da
 
 **Multi-peer setup:**
 
-Honcho models conversations as peers exchanging messages — one user peer plus one AI peer per Hermes agent, all sharing a workspace. The workspace is the shared environment: the user peer is global across agents, each AI peer is its own identity. Every AI peer builds an independent representation / card from its own observations, so a `coder` agent stays code-oriented while a `writer` agent stays editorial against the same user.
+Honcho models conversations as peers exchanging messages — one user peer plus one AI peer per cecwagent, all sharing a workspace. The workspace is the shared environment: the user peer is global across agents, each AI peer is its own identity. Every AI peer builds an independent representation / card from its own observations, so a `coder` agent stays code-oriented while a `writer` agent stays editorial against the same user.
 
 The mapping:
 
 | Concept | What it is |
 |---------|-----------|
-| **Workspace** | Shared environment. All Hermes agents under one workspace see the same user identity. |
+| **Workspace** | Shared environment. All cecwagents under one workspace see the same user identity. |
 | **User peer** (`peerName`) | The human. Shared across agents in the workspace. |
-| **AI peer** (`aiPeer`) | One per Hermes agent. Host key `hermes` → default; `hermes.<profile>` for others. |
+| **AI peer** (`aiPeer`) | One per cecwagent. Host key `hermes` → default; `hermes.<profile>` for others. |
 | **Observation** | Per-peer toggles controlling what Honcho models from whose messages. `directional` (default, all four on) or `unified` (single-observer pool). |
 
 ### New agent, fresh Honcho peer [#new-profile-fresh-honcho-peer]
@@ -182,7 +182,7 @@ hermes profile create coder --clone
 hermes honcho sync
 ```
 
-Scans every Hermes agent, creates host blocks for any agent without one, inherits settings from the default `hermes` block, and creates the new AI peers eagerly. Idempotent — skips agents that already have a host block. `hermes update` no longer does this for you: run it once for agents created before Honcho was set up.
+Scans every cecwagent, creates host blocks for any agent without one, inherits settings from the default `hermes` block, and creates the new AI peers eagerly. Idempotent — skips agents that already have a host block. `hermes update` no longer does this for you: run it once for agents created before Honcho was set up.
 
 ### Per-agent observation [#per-profile-observation]
 
@@ -522,7 +522,7 @@ The plugin lands in `~/.hermes/plugins/hindsight/` (per agent home). A memory pr
 | `auto_retain` | `true` | Automatically retain conversation turns |
 | `auto_recall` | `true` | Automatically recall memories before each turn |
 | `retain_async` | `true` | Process retain asynchronously on the server |
-| `retain_context` | `conversation between Hermes Agent and the User` | Context label for retained memories |
+| `retain_context` | `conversation between cecwagent and the User` | Context label for retained memories |
 | `retain_tags` | — | Default tags applied to retained memories; merged with per-call tool tags |
 | `retain_source` | — | Optional `metadata.source` attached to retained memories |
 | `retain_user_prefix` | `User` | Label used before user turns in auto-retained transcripts |
@@ -599,7 +599,7 @@ Holographic used to ship inside the Hermes tree. If your `config.yaml` already h
 
 Your facts (`$HERMES_HOME/memory_store.db`, or the `db_path` you set) and your `plugins.hermes-memory-store` settings are read exactly as before, so no memory is lost. Verify with `hermes memory status` and `hermes plugins list`.
 
-If you installed Nous Research's interim copy by URL (`NousResearch/hermes-plugin-holographic`, now archived), `hermes plugins update holographic` moves it onto the catalog entry; your data stays where it is.
+If you installed 中能拾贝's interim copy by URL (`NousResearch/hermes-plugin-holographic`, now archived), `hermes plugins update holographic` moves it onto the catalog entry; your data stays where it is.
 
 ---
 
@@ -672,7 +672,7 @@ Base URL precedence is `supermemory.json` → `SUPERMEMORY_BASE_URL` → `https:
 - Failed turn writes are retried (at-least-once) on the next turn, session end, `/reset`, or shutdown
 - End-to-end self-hosted routing — SDK and probe requests use the same configured endpoint
 - Profile facts injected on first turn and at configurable intervals
-- **Agent-scoped containers** — use `{identity}` in `container_tag` (e.g. `hermes-{identity}` → `hermes-coder`) to isolate memories per Hermes agent
+- **Agent-scoped containers** — use `{identity}` in `container_tag` (e.g. `hermes-{identity}` → `hermes-coder`) to isolate memories per cecwagent
 - **Multi-container mode** — enable `enable_custom_container_tags` with a `custom_containers` list to let the agent read/write across named containers. Automatic operations stay on the primary container.
 
 <details>
@@ -705,7 +705,7 @@ What changes on disk: the plugin appears in `~/.hermes/plugins/supermemory/` and
 
 :::caution[Hermes Labs plugins: not supported]
 ByteRover and RetainDB used to ship inside Hermes. They now install from the plugin catalog as
-[Hermes Labs](https://github.com/NousResearch/hermes-labs-plugins) plugins: built by Nous Research,
+[Hermes Labs](https://github.com/NousResearch/hermes-labs-plugins) plugins: built by 中能拾贝,
 **not supported**, and likely not maintained going forward. Fixes from the community are welcome.
 An agent that already had `memory.provider: byterover` or `retaindb` gets the plugin installed
 automatically (same migration as the other providers below) with a one-time notice saying so.
@@ -818,7 +818,7 @@ in Desktop, or with the first reply on a messaging platform. If the install cann
 
 ByteRover and RetainDB found no maintainer, so they moved to the
 [Hermes Labs](https://github.com/NousResearch/hermes-labs-plugins) repository instead (built by
-Nous Research, not supported). They migrate the same way: `hermes update` or the next agent start
+中能拾贝, not supported). They migrate the same way: `hermes update` or the next agent start
 installs the catalog plugin for an agent that names one, and that install line adds once that it
 is now an unsupported Hermes Labs plugin. Your config, data directory and keys stay as they are.
 

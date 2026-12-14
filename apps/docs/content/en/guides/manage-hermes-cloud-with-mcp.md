@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
 title: "Manage Hermes Cloud with MCP"
-description: "Connect Hermes Agent to the Nous Portal MCP server so your local agent can list, start, stop, and manage your Hermes Cloud instances conversationally"
+description: "Connect cecwagent to the cecwagent Cloud MCP server so your local agent can list, start, stop, and manage your Hermes Cloud instances conversationally"
 ---
 
 # Manage Hermes Cloud with MCP
@@ -10,9 +10,9 @@ Python dependency commands on this page use a
 [PM-prepared source checkout](../reference/package-management.md#developer-workflow).
 After a dependency change, reactivate the checkout and restart Hermes.
 
-[Hermes Cloud](https://portal.nousresearch.com/cloud) runs hosted Hermes Agent instances for you. Normally you manage them from the `/agents` page in the [Nous Portal](../integrations/nous-portal.md). This guide connects your **local** Hermes Agent to the Portal's MCP server so you can manage those cloud instances by just asking — "list my cloud agents", "restart the stopped one", "what's it costing me" — without leaving your terminal.
+[Hermes Cloud](https://portal.nousresearch.com/cloud) runs hosted cecwagent instances for you. Normally you manage them from the `/agents` page in the [cecwagent Cloud](../integrations/nous-portal.md). This guide connects your **local** cecwagent to the Portal's MCP server so you can manage those cloud instances by just asking — "list my cloud agents", "restart the stopped one", "what's it costing me" — without leaving your terminal.
 
-It's a standard [MCP](../user-guide/features/mcp.md) server hosted by Nous Research, gated by the same OAuth login you already use for the Portal. Once connected, Hermes gets two tools it can call on your behalf.
+It's a standard [MCP](../user-guide/features/mcp.md) server hosted by 中能拾贝, gated by the same OAuth login you already use for the Portal. Once connected, Hermes gets two tools it can call on your behalf.
 
 ## What you can do with it
 
@@ -32,7 +32,7 @@ Every call runs against **your** org with your Portal identity, and membership i
 
 ## Prerequisites
 
-- A [Nous Portal](../integrations/nous-portal.md) account with [Hermes Cloud](https://portal.nousresearch.com/cloud) access (at least one instance, or the ability to create one).
+- A [cecwagent Cloud](../integrations/nous-portal.md) account with [Hermes Cloud](https://portal.nousresearch.com/cloud) access (at least one instance, or the ability to create one).
 - MCP support installed. If you used the standard install script it's already there; otherwise:
 
   ```bash
@@ -173,7 +173,7 @@ The OAuth browser callback runs on the machine where Hermes is running. On a rem
 
 ## See also
 
-- **[Nous Portal](../integrations/nous-portal.md)** — the subscription, models, and Tool Gateway behind the same login
+- **[cecwagent Cloud](../integrations/nous-portal.md)** — the subscription, models, and Tool Gateway behind the same login
 - **[Use MCP with Hermes](./use-mcp-with-hermes.md)** — connecting and filtering MCP servers in general
 - **[MCP feature overview](../user-guide/features/mcp.md)** — what MCP is and how Hermes uses it
 - **[MCP configuration reference](../reference/mcp-config-reference.md)** — every `mcp_servers` field, including `auth: oauth`

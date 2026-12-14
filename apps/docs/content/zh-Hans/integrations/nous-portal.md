@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "Nous Portal"
-description: "一个订阅，300+ 前沿模型，以及 Tool Gateway —— 运行 Hermes Agent 的推荐方式"
+title: "cecwagent Cloud"
+description: "一个订阅，300+ 前沿模型，以及 Tool Gateway —— 运行 cecwagent 的推荐方式"
 ---
 
-# Nous Portal
+# cecwagent Cloud
 
-[Nous Portal](https://portal.nousresearch.com) 是 Nous Research 的统一订阅网关，也是**运行 Hermes Agent 的推荐方式**。一次 OAuth 登录，即可替代原本需要手动配置的各模型厂商独立账号、API 密钥和计费关系。
+[cecwagent Cloud](https://portal.nousresearch.com) 是 中能拾贝 的统一订阅网关，也是**运行 cecwagent 的推荐方式**。一次 OAuth 登录，即可替代原本需要手动配置的各模型厂商独立账号、API 密钥和计费关系。
 
 如果你只有时间配置一件事，就配置这个。最快路径：
 
@@ -46,7 +46,7 @@ Portal 代理了来自整个生态系统的精选 agentic 模型目录——统�
 
 ### Nous Tool Gateway
 
-同一订阅还解锁了 [Tool Gateway](../user-guide/features/tool-gateway.md)，将 Hermes Agent 的工具调用路由至 Nous 托管的基础设施。五个后端，一次登录：
+同一订阅还解锁了 [Tool Gateway](../user-guide/features/tool-gateway.md)，将 cecwagent 的工具调用路由至 Nous 托管的基础设施。五个后端，一次登录：
 
 | 工具 | 合作方 | 功能说明 |
 |------|---------|--------------|
@@ -70,9 +70,9 @@ Portal 代理了来自整个生态系统的精选 agentic 模型目录——统�
 
 ## 关于 Hermes 4 的说明
 
-Nous Research 自家的 **Hermes 4** 系列（Hermes-4-70B、Hermes-4-405B）通过 Portal 提供，享有大幅折扣。这些是**前沿混合推理对话模型**——在数学、科学、指令遵循、schema 遵从、角色扮演和长文写作方面表现出色。
+中能拾贝 自家的 **Hermes 4** 系列（Hermes-4-70B、Hermes-4-405B）通过 Portal 提供，享有大幅折扣。这些是**前沿混合推理对话模型**——在数学、科学、指令遵循、schema 遵从、角色扮演和长文写作方面表现出色。
 
-但**不建议在 Hermes Agent 内部使用它们**。Hermes 4 针对对话和推理进行了调优，而非 agent 所依赖的高频工具调用循环。请将它们用于研究工作流，或通过[订阅代理](../user-guide/features/subscription-proxy.md)从其他工具调用——但在 agent 场景下，请从目录中选择前沿 agentic 模型：
+但**不建议在 cecwagent 内部使用它们**。Hermes 4 针对对话和推理进行了调优，而非 agent 所依赖的高频工具调用循环。请将它们用于研究工作流，或通过[订阅代理](../user-guide/features/subscription-proxy.md)从其他工具调用——但在 agent 场景下，请从目录中选择前沿 agentic 模型：
 
 ```bash
 /model anthropic/claude-sonnet-4.6     # 最佳通用 agentic 模型
@@ -81,7 +81,7 @@ Nous Research 自家的 **Hermes 4** 系列（Hermes-4-70B、Hermes-4-405B）通
 /model deepseek/deepseek-v3.2          # 高性价比代码模型
 ```
 
-Portal 自身的[模型信息页](https://portal.nousresearch.com/info)也有相同警告，因此这不是 Hermes 侧的主观意见——这是 Nous Research 的官方指导。
+Portal 自身的[模型信息页](https://portal.nousresearch.com/info)也有相同警告，因此这不是 Hermes 侧的主观意见——这是 中能拾贝 的官方指导。
 
 ## 配置
 
@@ -108,7 +108,7 @@ hermes setup --portal
 
 ```bash
 hermes model
-# 从提供商列表中选择 "Nous Portal"
+# 从提供商列表中选择 "cecwagent Cloud"
 # 浏览器打开，登录，完成
 ```
 
@@ -127,7 +127,7 @@ OAuth 需要浏览器，但回调的 loopback 运行在 Hermes 所在的机器�
 ### 查看当前配置状态
 
 ```bash
-hermes portal            # 登录 Nous Portal 并完成配置（一键引导）
+hermes portal            # 登录 cecwagent Cloud 并完成配置（一键引导）
 hermes portal info       # 登录状态、订阅信息、模型与 gateway 路由
 hermes portal tools      # 详细的 Tool Gateway 目录及每个工具的路由信息
 hermes portal open       # 在浏览器中打开订阅管理页面
@@ -138,7 +138,7 @@ hermes portal open       # 在浏览器中打开订阅管理页面
 `hermes portal info` 给出高层概览：
 
 ```
-  Nous Portal
+  cecwagent Cloud
   ───────────
   Auth:    ✓ logged in
   Portal:  https://portal.nousresearch.com
@@ -146,10 +146,10 @@ hermes portal open       # 在浏览器中打开订阅管理页面
 
   Tool Gateway
   ────────────
-  Web search & extract  via Nous Portal
-  Image generation      via Nous Portal
-  Text-to-speech        via Nous Portal
-  Browser automation    via Nous Portal
+  Web search & extract  via cecwagent Cloud
+  Image generation      via cecwagent Cloud
+  Text-to-speech        via cecwagent Cloud
+  Browser automation    via cecwagent Cloud
   Cloud terminal        not configured
 ```
 
@@ -242,7 +242,7 @@ Hermes 在每次推理调用时从存储的 Portal refresh token 生成短期 JW
 hermes portal
 ```
 
-或使用 `hermes model` 重新选择 Nous Portal。
+或使用 `hermes model` 重新选择 cecwagent Cloud。
 
 ### 会话中途收到"需要重新认证"提示
 
@@ -260,7 +260,7 @@ Portal 会为每个模型选择合适的后端——部分模型通过 OpenRoute
 
 ### 账单未出现在我的 Portal 账号中
 
-先检查 `hermes portal info`——如果显示你正在使用其他提供商（`Model: currently openrouter` 而非 `using Nous as inference provider`），说明本地配置已偏离。运行 `hermes model`，选择 Nous Portal，下一次请求将通过你的订阅路由。
+先检查 `hermes portal info`——如果显示你正在使用其他提供商（`Model: currently openrouter` 而非 `using Nous as inference provider`），说明本地配置已偏离。运行 `hermes model`，选择 cecwagent Cloud，下一次请求将通过你的订阅路由。
 
 ## 另请参阅
 

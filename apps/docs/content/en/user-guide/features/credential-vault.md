@@ -209,7 +209,7 @@ refused unless the page origin exactly matches the saved origin, checked again
 inside the page immediately before the write. With the Camofox browser plugin,
 which has no CDP endpoint, the same checks run and the fill goes to the Camofox
 tab through its REST evaluate endpoint, only when `CAMOFOX_URL` is loopback or
-HTTPS. In the Hermes Desktop in-app Browser the fill goes to that exact tab
+HTTPS. In the cecwagent Desktop in-app Browser the fill goes to that exact tab
 through the Desktop's authenticated preview request channel, with the same
 origin checks; saved authenticator codes are bound to the login's origins too.
 A browser with no CDP endpoint Hermes can attach to (a direct Browser Use Cloud

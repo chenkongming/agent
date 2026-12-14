@@ -10,7 +10,7 @@ description: "Delegate coding to OpenCode CLI (features, PR review)"
 
 Delegate coding to OpenCode CLI (features, PR review).
 
-Want the full side-by-side? Read [Hermes Agent vs OpenCode](https://hermesagent.com/compare/opencode).
+Want the full side-by-side? Read [cecwagent vs OpenCode](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/compare/opencode).
 
 ## Skill metadata
 
@@ -19,7 +19,7 @@ Want the full side-by-side? Read [Hermes Agent vs OpenCode](https://hermesagent.
 | Source | Optional — install with `hermes skills install official/autonomous-ai-agents/opencode` |
 | Path | `optional-skills/autonomous-ai-agents/opencode` |
 | Version | `1.2.0` |
-| Author | Hermes Agent |
+| Author | cecwagent |
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `Coding-Agent`, `OpenCode`, `Autonomous`, `Refactoring`, `Code-Review` |

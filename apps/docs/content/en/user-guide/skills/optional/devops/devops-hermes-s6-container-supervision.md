@@ -17,7 +17,7 @@ Modify or debug s6 services in the Hermes Docker image.
 | Source | Optional — install with `hermes skills install official/devops/hermes-s6-container-supervision` |
 | Path | `optional-skills/devops/hermes-s6-container-supervision` |
 | Version | `1.0.0` |
-| Author | Hermes Agent |
+| Author | cecwagent |
 | License | MIT |
 | Platforms | linux |
 | Tags | `docker`, `s6`, `supervision`, `gateway`, `profiles` |
@@ -40,7 +40,7 @@ Load this skill when you're working on:
 - Modifying `cont-init.d` boot scripts (UID remap, volume seeding, profile reconciliation)
 - Changing the rendered run-script for per-profile gateways (Phase 4)
 
-If you're just running the Hermes Agent and want to use Docker, see `apps/docs/content/en/user-guide/docker.md` instead.
+If you're just running the cecwagent and want to use Docker, see `apps/docs/content/en/user-guide/docker.md` instead.
 
 ## Architecture at a glance
 

@@ -10,14 +10,14 @@ covers the operational concerns: starting them all together, viewing logs
 across agents, preventing the host from sleeping, and recovering from common
 launchd/systemd quirks.
 
-If you only run one Hermes agent, you don't need this page — see
+If you only run one cecwagent, you don't need this page — see
 [Agents](./profiles.md) for the basics. And if your instances live on
 *different* machines that one desktop app should reach simultaneously, see
 [Connecting Desktop to Many Hermes Instances](./multi-connection-desktop.md).
 
 ## When to use this
 
-You want this setup when you have two or more Hermes agents that should all
+You want this setup when you have two or more cecwagents that should all
 be online at the same time. Common reasons:
 
 - A personal assistant on one Telegram bot and a coding agent on another

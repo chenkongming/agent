@@ -5,7 +5,7 @@ sidebar_position: 16
 
 # Computer Use
 
-Hermes Agent can drive your desktop — clicking, typing, scrolling,
+cecwagent can drive your desktop — clicking, typing, scrolling,
 dragging — in the **background** on **macOS, Windows, and Linux**. Your
 cursor doesn't move, keyboard focus doesn't change, and your virtual
 desktops / Spaces don't switch on you. You and the agent co-work on the
@@ -42,7 +42,7 @@ no-foreground invariant, click-dispatch internals — see
 ## Which machine it drives
 
 `computer_use` acts on the same machine the agent's screen lives on, never on
-the machine running Hermes Desktop. On a gateway with `terminal.backend:
+the machine running cecwagent Desktop. On a gateway with `terminal.backend:
 local` that is the gateway host. With a sandboxed terminal (`docker`, `ssh`,
 or a plugin backend that declares `supports_streams`, such as `singularity`) the
 driver runs **inside the sandbox** on the sandbox's own
@@ -440,7 +440,7 @@ of screenshot context, not ~600K.
 - **Windows: elevated (admin) windows can't be driven from a normal
   agent.** Windows UIPI (User Interface Privilege Isolation) enforces
   integrity-level boundaries: a Medium-integrity process (the default
-  Hermes agent) cannot enumerate the UIA tree of, or inject mouse input
+  cecwagent) cannot enumerate the UIA tree of, or inject mouse input
   into, a window owned by a High-integrity (Administrator) process.
   Symptom: `capture(mode='som')` returns 0 elements and `click(...)`
   reports success while doing nothing, even though the screenshot
@@ -448,7 +448,7 @@ of screenshot context, not ~600K.
   events partially bypass UIPI, so Tab / Enter can still navigate an
   elevated dialog. This is an OS constraint, not a cua-driver bug — it
   affects every Windows automation stack. To drive elevated windows,
-  run the Hermes agent itself at High integrity (launch from an
+  run the cecwagent itself at High integrity (launch from an
   elevated terminal); otherwise target non-elevated windows.
 - **Windows: `hermes computer-use doctor` fails with "Access is denied"
   while the tool works.** A cua-driver installed under
@@ -469,7 +469,7 @@ of screenshot context, not ~600K.
     has the recipe.
   - **Linux** requires a reachable display server. Headless servers
     get one from [Agent Screen](./bot-screen.md): a per-agent Xfce
-    desktop over TigerVNC, streamed into Hermes Desktop, where you can
+    desktop over TigerVNC, streamed into cecwagent Desktop, where you can
     take over for logins and 2FA. You start it from the Desktop's
     Screen pane or `hermes computer-use screen start`; it starts on
     first use (the first `computer_use` call or headed browser use) only

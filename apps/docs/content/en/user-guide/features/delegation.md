@@ -306,7 +306,7 @@ Note that the pin is global: with the default strategy `delegate_task` has no pe
 
 `delegation.backend` selects how each task becomes a subagent. `default` (the default) is everything above. Strategy plugins can let the model choose per task, from options you define:
 
-- an **agent per subagent** (`profile_routes`): each child runs as one of your Hermes agents, with that agent's model, credentials, skills and persona;
+- an **agent per subagent** (`profile_routes`): each child runs as one of your cecwagents, with that agent's model, credentials, skills and persona;
 - a **named model map** (`model_map`): you list titled options (`fast`, `deep`, ...) with a description and a provider/model each, and the model picks one per task.
 
 Both come from the official `advanced-delegation` plugin, which also adds `hermes delegation config` (create, edit and delete model routes, pick agents) and the `/delegation` slash command. While `model_map` or `profile_routes` is active, `delegation.model` / `delegation.provider` are inactive: the routes decide.

@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Agents: Running Multiple Agents [#profiles-running-multiple-agents]
 
-Run multiple independent Hermes agents on the same machine — each with its own config, API keys, memory, sessions, skills, and gateway state.
+Run multiple independent cecwagents on the same machine — each with its own config, API keys, memory, sessions, skills, and gateway state.
 
 ## What are agents? [#what-are-profiles]
 
@@ -25,7 +25,7 @@ These terms describe different parts of Hermes:
   profiles before, which is why the CLI manages them with `hermes profile`.
 
 - **Running agent** is the Hermes assistant process that uses that configuration
-  and state. "Hermes Agent" also names the product.
+  and state. "cecwagent" also names the product.
 
 - **Roster agent** is an agent presented as a named entry in the Desktop and
   Webapp [Agents](./bot-mode.md) roster, with an avatar and a persistent agent chat.
@@ -50,12 +50,12 @@ hermes profile create coder       # creates profile + "coder" command alias
 coder chat                        # start chatting (keys and model come from the current profile)
 ```
 
-That's it. `coder` is now its own Hermes agent with its own config, memory, and state.
+That's it. `coder` is now its own cecwagent with its own config, memory, and state.
 
 ## Creating an agent [#creating-a-profile]
 
 :::tip
-Quickest setup: run `hermes setup --portal` inside the new agent to wire up models + tools at once. See [Nous Portal](../integrations/nous-portal.md).
+Quickest setup: run `hermes setup --portal` inside the new agent to wire up models + tools at once. See [cecwagent Cloud](../integrations/nous-portal.md).
 :::
 
 ### Blank agent [#blank-profile]

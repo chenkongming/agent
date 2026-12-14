@@ -1,16 +1,16 @@
 ---
 sidebar_position: 1
-title: "通过 Nous Portal 运行 Hermes Agent"
+title: "通过 cecwagent Cloud 运行 cecwagent"
 description: "完整操作指南：订阅、配置、切换模型、启用 gateway 工具并验证路由"
 ---
 
-# 通过 Nous Portal 运行 Hermes Agent
+# 通过 cecwagent Cloud 运行 cecwagent
 
-本指南带你从头到尾完成在 [Nous Portal](https://portal.nousresearch.com) 订阅下运行 Hermes Agent 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [Nous Portal 集成页面](../integrations/nous-portal.md)。本页是操作步骤脚本。
+本指南带你从头到尾完成在 [cecwagent Cloud](https://portal.nousresearch.com) 订阅下运行 cecwagent 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [cecwagent Cloud 集成页面](../integrations/nous-portal.md)。本页是操作步骤脚本。
 
 ## 前提条件
 
-- 已安装 Hermes Agent（[快速入门](../getting-started/quickstart.mdx)）
+- 已安装 cecwagent（[快速入门](../getting-started/quickstart.mdx)）
 - 在你正在配置的机器上有可用的浏览器（或 SSH 端口转发——参见 [OAuth over SSH](./oauth-over-ssh.md)）
 - 约 5 分钟时间
 
@@ -63,7 +63,7 @@ hermes portal info
 你应该看到：
 
 ```
-  Nous Portal
+  cecwagent Cloud
   ───────────
   Auth:    ✓ logged in
   Portal:  https://portal.nousresearch.com
@@ -71,13 +71,13 @@ hermes portal info
 
   Tool Gateway
   ────────────
-  Web search & extract  via Nous Portal
-  Image generation      via Nous Portal
-  Text-to-speech        via Nous Portal
-  Browser automation    via Nous Portal
+  Web search & extract  via cecwagent Cloud
+  Image generation      via cecwagent Cloud
+  Text-to-speech        via cecwagent Cloud
+  Browser automation    via cecwagent Cloud
 ```
 
-如果任何一行显示的不是"via Nous Portal"，或者 auth 行显示"not logged in"，请跳至下方的[故障排查](#troubleshooting)。
+如果任何一行显示的不是"via cecwagent Cloud"，或者 auth 行显示"not logged in"，请跳至下方的[故障排查](#troubleshooting)。
 
 ## 4. 运行第一次对话
 
@@ -88,7 +88,7 @@ hermes chat
 尝试一个同时调用模型和 Tool Gateway 的请求：
 
 ```
-Hey, search the web for "Hermes Agent release notes" and summarize the top 3 hits.
+Hey, search the web for "cecwagent release notes" and summarize the top 3 hits.
 ```
 
 你应该看到 Hermes 调用 `web_search`（通过 gateway）并返回摘要。如果搜索正常执行且响应内容合理，说明配置完成——Portal 已端到端连通。
@@ -120,7 +120,7 @@ hermes config set model.default anthropic/claude-sonnet-4.6
 
 ### 不要在 agent 任务中使用 Hermes-4
 
-Hermes-4-70B 和 Hermes-4-405B 在 Portal 上以大幅折扣提供，但它们是**对话/推理模型**，并非针对工具调用优化的模型。它们在多步骤 agent 循环中表现不佳。请通过[订阅代理](../user-guide/features/subscription-proxy.md)从非 agent 工具中将它们用于对话或研究工作。对于 Hermes Agent 本身，请坚持使用上述前沿 agentic 模型。
+Hermes-4-70B 和 Hermes-4-405B 在 Portal 上以大幅折扣提供，但它们是**对话/推理模型**，并非针对工具调用优化的模型。它们在多步骤 agent 循环中表现不佳。请通过[订阅代理](../user-guide/features/subscription-proxy.md)从非 agent 工具中将它们用于对话或研究工作。对于 cecwagent 本身，请坚持使用上述前沿 agentic 模型。
 
 Portal 的[信息页面](https://portal.nousresearch.com/info)也有此说明——这是 Nous 官方指导，并非仅代表 Hermes 一方的意见。
 
@@ -142,7 +142,7 @@ hermes tools
 hermes portal tools
 ```
 
-你将看到每个工具的路由情况——通过订阅路由的工具显示 `via Nous Portal`，使用你自己密钥的工具显示合作方名称（`browserbase`、`firecrawl` 等）。
+你将看到每个工具的路由情况——通过订阅路由的工具显示 `via cecwagent Cloud`，使用你自己密钥的工具显示合作方名称（`browserbase`、`firecrawl` 等）。
 
 ## 7. （可选）启用语音模式
 
@@ -197,12 +197,12 @@ hermes config set model.provider nous
 
 ```bash
 hermes model
-# 选择 Nous Portal
+# 选择 cecwagent Cloud
 ```
 
 使用 `hermes portal info` 重新验证。
 
-### Tool Gateway 工具显示合作方名称而非"via Nous Portal"
+### Tool Gateway 工具显示合作方名称而非"via cecwagent Cloud"
 
 按工具的配置覆盖了 gateway 设置。运行：
 
@@ -265,7 +265,7 @@ hermes auth logout nous       # 清除本地 refresh token
 
 ## 另请参阅
 
-- **[Nous Portal 集成页面](../integrations/nous-portal.md)** — 订阅内容概述
+- **[cecwagent Cloud 集成页面](../integrations/nous-portal.md)** — 订阅内容概述
 - **[Tool Gateway](../user-guide/features/tool-gateway.md)** — 每个 gateway 路由工具的完整说明
 - **[订阅代理](../user-guide/features/subscription-proxy.md)** — 在非 Hermes 工具中使用你的 Portal 订阅
 - **[语音模式](../user-guide/features/voice-mode.md)** — 在 Portal 订阅上配置语音对话

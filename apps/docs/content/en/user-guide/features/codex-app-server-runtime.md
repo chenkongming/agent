@@ -7,10 +7,10 @@ sidebar_label: Codex App-Server Runtime
 
 Hermes can optionally hand `openai/*`, `openai-codex/*` and [named custom provider](#named-custom-providers) turns to the [Codex CLI app-server](https://github.com/openai/codex) instead of running its own tool loop. When enabled, terminal commands, file edits, sandboxing, and MCP tool calls all execute inside Codex's runtime — Hermes becomes the shell around it (sessions DB, slash commands, gateway, memory and skill review).
 
-This is **opt-in only**. Default Hermes behavior is unchanged unless you flip the flag. Hermes never auto-routes you onto this runtime. Weighing the two? [Hermes Agent vs Codex](https://hermesagent.com/compare/codex) compares model choice, platforms and pricing with sources.
+This is **opt-in only**. Default Hermes behavior is unchanged unless you flip the flag. Hermes never auto-routes you onto this runtime. Weighing the two? [cecwagent vs Codex](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/compare/codex) compares model choice, platforms and pricing with sources.
 
 :::tip
-Not using OpenAI Codex? `hermes setup --portal` configures a non-Codex backend with Claude/Gemini/etc. in one step. See [Nous Portal](../../integrations/nous-portal.md).
+Not using OpenAI Codex? `hermes setup --portal` configures a non-Codex backend with Claude/Gemini/etc. in one step. See [cecwagent Cloud](../../integrations/nous-portal.md).
 :::
 
 ## Why
@@ -371,7 +371,7 @@ This is the same migration `/model --runtime codex_app_server` runs; it is idemp
 
 ## Multi-agent / multi-tenant setups [#multi-profile--multi-tenant-setups]
 
-By default, Hermes points the codex subprocess at `~/.codex/` regardless of which Hermes agent is active. This means `hermes -p work` and `hermes -p personal` share the same Codex auth, plugins, and config. For most users this is the right behavior — it matches what running `codex` CLI directly would do.
+By default, Hermes points the codex subprocess at `~/.codex/` regardless of which cecwagent is active. This means `hermes -p work` and `hermes -p personal` share the same Codex auth, plugins, and config. For most users this is the right behavior — it matches what running `codex` CLI directly would do.
 
 If you want per-agent Codex isolation (separate auth, separate installed plugins, separate config), set `CODEX_HOME` explicitly per agent. The cleanest way is to point at a directory under your `HERMES_HOME`:
 
@@ -453,7 +453,7 @@ Effective on the next session. The Codex managed block stays in `~/.codex/config
 
 ## Limitations
 
-This runtime is **opt-in beta**. Working as of Hermes Agent 2026.5 + Codex CLI 0.130.0:
+This runtime is **opt-in beta**. Working as of cecwagent 2026.5 + Codex CLI 0.130.0:
 
 - Multi-turn conversations
 - `commandExecution` and `fileChange` (apply_patch) approvals via Hermes UI

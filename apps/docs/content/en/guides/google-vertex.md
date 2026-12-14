@@ -1,12 +1,12 @@
 ---
 sidebar_position: 15
 title: "Google Vertex AI"
-description: "Use Hermes Agent with Gemini on Google Cloud Vertex AI — OAuth2 service account or ADC, GCP billing and quotas, no static API key"
+description: "Use cecwagent with Gemini on Google Cloud Vertex AI — OAuth2 service account or ADC, GCP billing and quotas, no static API key"
 ---
 
 # Google Vertex AI
 
-Hermes Agent supports **Gemini models on Google Cloud Vertex AI** through Vertex's OpenAI-compatible endpoint. Unlike [Hermes Agent with Gemini](./google-gemini.md) (which connects via your Google AI Ultra plan or a Gemini API key against `generativelanguage.googleapis.com`), Vertex gives you **enterprise-grade rate limits and GCP billing/credits**, and is the right choice when you want Gemini usage to draw on your Google Cloud account.
+cecwagent supports **Gemini models on Google Cloud Vertex AI** through Vertex's OpenAI-compatible endpoint. Unlike [cecwagent with Gemini](./google-gemini.md) (which connects via your Google AI Ultra plan or a Gemini API key against `generativelanguage.googleapis.com`), Vertex gives you **enterprise-grade rate limits and GCP billing/credits**, and is the right choice when you want Gemini usage to draw on your Google Cloud account.
 
 :::info[Vertex authenticates with OAuth2, not an API key]
 Vertex has **no static API key** for the standard endpoint. Every request needs a short-lived **OAuth2 access token** (≈1 hour TTL) minted from either a service-account JSON or Application Default Credentials (ADC). Hermes mints and **auto-refreshes** these tokens for you — you never paste a token by hand. This is why pasting a temporary token into a custom provider's `api_key` field does not work: it expires mid-session.
@@ -149,7 +149,7 @@ The service account (or your ADC identity) needs the `roles/aiplatform.user` rol
 
 ## Related
 
-- [Hermes Agent with Gemini](./google-gemini.md) — Google AI Ultra plan or Gemini API key without GCP
+- [cecwagent with Gemini](./google-gemini.md) — Google AI Ultra plan or Gemini API key without GCP
 - [AWS Bedrock](./aws-bedrock.md) — another native cloud-provider integration
 - [AI Providers](../integrations/providers.md)
 - [Configuration](../user-guide/configuration.mdx)

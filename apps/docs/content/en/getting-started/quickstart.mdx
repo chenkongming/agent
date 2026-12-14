@@ -1,10 +1,10 @@
 ---
 sidebar_position: 1
-title: "Hermes Agent Quickstart"
-description: "Your first conversation with Hermes Agent — from install to chatting in under 5 minutes"
+title: "cecwagent Quickstart"
+description: "Your first conversation with cecwagent — from install to chatting in under 5 minutes"
 ---
 
-# Hermes Agent Quickstart
+# cecwagent Quickstart
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](../reference/package-management.md#developer-workflow).
@@ -14,13 +14,13 @@ This guide gets you from zero to a working Hermes setup that survives real use. 
 
 ## Prefer to watch?
 
-**Onchain AI Garage** put together a Masterclass walkthrough of installation, setup, and basic commands — a good companion to this page if you'd rather follow along on video. For more, see the full [Hermes Agent Tutorials & Use Cases](https://www.youtube.com/playlist?list=PLmpUb_PWAkDxewld5ZYyKifuHxgIbiq2d) playlist.
+**Onchain AI Garage** put together a Masterclass walkthrough of installation, setup, and basic commands — a good companion to this page if you'd rather follow along on video. For more, see the full [cecwagent Tutorials & Use Cases](https://www.youtube.com/playlist?list=PLmpUb_PWAkDxewld5ZYyKifuHxgIbiq2d) playlist.
 
 <div style={{position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', maxWidth: '100%', marginBottom: '1.5rem'}}>
   <iframe
     style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}
     src="https://www.youtube-nocookie.com/embed/R3YOGfTBcQg"
-    title="Hermes Agent Masterclass: Installation, Setup, Basic Commands"
+    title="cecwagent Masterclass: Installation, Setup, Basic Commands"
     frameBorder="0"
     allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowFullScreen
@@ -50,25 +50,25 @@ Pick the row that matches your goal:
 
 ---
 
-## 1. Install Hermes Agent
-### With the Hermes Desktop installer on macOS or Windows (recommended)
-To easily install the command-line and desktop applications, [download the Hermes Desktop installer](https://hermesagent.com/) from our website and run it.
+## 1. Install cecwagent
+### With the cecwagent Desktop installer on macOS or Windows (recommended)
+To easily install the command-line and desktop applications, [download the cecwagent Desktop installer](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/) from our website and run it.
 
-### Without Hermes Desktop:
-For a command-line only install without Hermes Desktop, run:
+### Without cecwagent Desktop:
+For a command-line only install without cecwagent Desktop, run:
 
 For aarch64 Android devices, use the separate [Termux APT guide](./termux.md).
 
 #### Linux / macOS / WSL2
 ```bash
-curl -fsSL https://hermesagent.com/install.sh | bash
+curl -fsSL https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/scripts/install.sh | bash
 ```
 
 #### Windows (native)
 
 Run in powershell:
 ```powershell
-iex (irm https://hermesagent.com/install.ps1) 
+iex (irm https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/scripts/install.ps1) 
 ```
 
 After it finishes, reload your shell:
@@ -87,7 +87,7 @@ The single most important setup step. Use `hermes model` to walk through the cho
 hermes model
 ```
 
-:::tip[Easiest path: Nous Portal]
+:::tip[Easiest path: cecwagent Cloud]
 One subscription covers 300+ models plus the [Tool Gateway](../user-guide/features/tool-gateway.mdx) (web search, image generation, TTS, cloud browser). On a fresh install:
 
 ```bash
@@ -103,7 +103,7 @@ Coming from OpenClaw, Claude Code, Codex CLI or Cursor? When a fresh `hermes set
 On a fresh install, `hermes setup` asks one question, **How do you want to power Hermes?**, then gives everything else its recommended default and prints where to go next:
 
 - **Free, start now**: no account and no API key. Runs on the free `nous/welcome` model, once per OS user, when you answer setup yourself in a terminal (never in a container, CI or a scripted run). Shown only when it is available.
-- **Sign in to Nous Portal**: OAuth login, 300+ models plus the [Tool Gateway](../user-guide/features/tool-gateway.mdx) tools, billed to your [Nous Portal subscription](../integrations/nous-portal.md).
+- **Sign in to cecwagent Cloud**: OAuth login, 300+ models plus the [Tool Gateway](../user-guide/features/tool-gateway.mdx) tools, billed to your [cecwagent Cloud subscription](../integrations/nous-portal.md).
 - **Use my own API key or a subscription**: the `hermes model` picker, including ChatGPT/Codex and OpenCode Go subscription logins, Claude, OpenRouter, local models and every other provider.
 - **Full Setup**: walk through every provider, tool, and option yourself.
 - **Blank Slate**: everything starts **off** except the bare minimum needed to run an agent: **provider & model, the File Operations toolset, and the Terminal toolset**. No web, browser, code execution, vision, memory, delegation, cron, skills, plugins, or MCP servers — and compression, checkpoints, smart routing, and memory capture are all disabled. After the minimal baseline is applied, you choose one of two paths: **start with everything disabled** (finish now with the minimal agent), or **walk through all configurations** (opt in to tools, skills, plugins, MCP, and messaging). Pick this when you want a minimal, fully-controlled agent and intend to enable only exactly what you need.
@@ -117,7 +117,7 @@ Good defaults:
 
 | Provider | What it is | How to set up |
 |----------|-----------|---------------|
-| **Nous Portal** | Subscription-based, zero-config | OAuth login via `hermes model` |
+| **cecwagent Cloud** | Subscription-based, zero-config | OAuth login via `hermes model` |
 | **OpenAI Codex** | ChatGPT or Codex subscription, uses Codex models | Device code auth via `hermes model` → **ChatGPT or Codex Subscription** |
 | **Anthropic** | Claude models directly — Max plan + extra usage credits (OAuth), or API key for pay-per-token | `hermes model` → OAuth login (requires Max + extra credits), or an Anthropic API key |
 | **OpenRouter** | Multi-provider routing across many models | Enter your API key |
@@ -159,7 +159,7 @@ Good defaults:
 For most first-time users: choose a provider, accept the defaults unless you know why you're changing them. The full provider catalog with env vars and setup steps lives on the [Providers](../integrations/providers.md) page.
 
 :::caution[Minimum context: 64K tokens]
-Hermes Agent requires a model with at least **64,000 tokens** of context. Models with smaller windows cannot maintain enough working memory for multi-step tool-calling workflows and will be rejected at startup. Most hosted models (Claude, GPT, Gemini, Qwen, DeepSeek) meet this easily. If you're running a local model, set its context size to at least 64K (e.g. `--ctx-size 65536` for llama.cpp or `-c 65536` for Ollama).
+cecwagent requires a model with at least **64,000 tokens** of context. Models with smaller windows cannot maintain enough working memory for multi-step tool-calling workflows and will be rejected at startup. Most hosted models (Claude, GPT, Gemini, Qwen, DeepSeek) meet this easily. If you're running a local model, set its context size to at least 64K (e.g. `--ctx-size 65536` for llama.cpp or `-c 65536` for Ollama).
 :::
 
 :::tip

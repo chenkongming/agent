@@ -1,12 +1,12 @@
 ---
 title: Execution on This Computer
 sidebar_position: 17
-description: "Let a remote or Hermes Cloud agent run commands and read and edit files on the computer where the Hermes Desktop app is open."
+description: "Let a remote or Hermes Cloud agent run commands and read and edit files on the computer where the cecwagent Desktop app is open."
 ---
 
 # Execution on This Computer
 
-When the Hermes Desktop app is connected to an agent on **another machine** (a remote gateway, an
+When the cecwagent Desktop app is connected to an agent on **another machine** (a remote gateway, an
 SSH connection or Hermes Cloud; see [Desktop connections](../multi-connection-desktop.md)), that agent's tools normally act on the machine it runs on. With
 **Execution on this computer** turned on, the agent can also act on the computer you are chatting
 from: run commands, read, write, edit and search files, all in the same chat.

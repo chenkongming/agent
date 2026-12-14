@@ -133,7 +133,7 @@ authentication; manage sign-in from the registered connection controls.
          remote machine. When editing, *"Leave blank to keep the saved
          token."*
        - **Sign in** (the OAuth path) — the common browser sign-in path, not
-         limited to Nous Portal. The app probes the entered machine URL and
+         limited to cecwagent Cloud. The app probes the entered machine URL and
          normally labels the action **Sign in with `<provider>`**. If all
          advertised providers are password-based, it keeps the generic
          **Sign in** label, which opens the backend's `/login` page in an app
@@ -414,7 +414,7 @@ plugin's multi-machine roster is the reference consumer.
 - **A remote machine is missing from the roster** — its backend is down or
   unreachable; the roster lists it under machines with the error, and Desktop
   keeps redialing it in the background.
-- **"Update Hermes Desktop to chat with agents on other connections"** — the
+- **"Update cecwagent Desktop to chat with agents on other connections"** — the
   app predates the multi-connection stack; update the desktop app itself.
 - **Duplicate device names** — not possible; names are enforced unique at
   save time. If a migrated name collided, it was suffixed (`Homelab 2`).

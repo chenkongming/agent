@@ -25,7 +25,7 @@ hermes [global-options] <command> [subcommand/options]
 | Option | Description |
 |--------|-------------|
 | `--version`, `-V` | Show version and exit. |
-| `--profile <name>`, `-p <name>` | Select which Hermes agent to use for this invocation. Overrides the sticky default set by `hermes profile use`. |
+| `--profile <name>`, `-p <name>` | Select which cecwagent to use for this invocation. Overrides the sticky default set by `hermes profile use`. |
 | `--resume <session>`, `-r <session>` | Resume a previous session by ID or title. The keyword `latest` resumes the most recent session (workspace-scoped, same lookup as `-c`). |
 | `--continue [name]`, `-c [name]` | Resume the most recent session, or the most recent session matching a title. |
 | `--in <dir>` | Change into `<dir>` before starting or resuming. Scopes `--resume latest` / `-c` lookups to that directory's workspace and keeps the session there (skips the recorded-cwd restore). |
@@ -96,8 +96,8 @@ The install also ships `hermes-agent`, a minimal runner that sends one query and
 | `hermes acp` | Run Hermes as an ACP server for editor integration. |
 | `hermes mcp` | Manage MCP server configurations. Running Hermes as an MCP server is the [mcp-serve plugin](../user-guide/features/mcp.md#running-hermes-as-an-mcp-server). |
 | `hermes connectors` | List, connect, rename and disconnect hosted connector accounts. |
-| `hermes plugins` | Manage Hermes Agent plugins (install, enable, disable, remove). |
-| `hermes portal` | Nous Portal status, subscription link, and Tool Gateway routing. See [Tool Gateway](../user-guide/features/tool-gateway.mdx). |
+| `hermes plugins` | Manage cecwagent plugins (install, enable, disable, remove). |
+| `hermes portal` | cecwagent Cloud status, subscription link, and Tool Gateway routing. See [Tool Gateway](../user-guide/features/tool-gateway.mdx). |
 | `hermes tools` | Configure enabled tools per platform. |
 | `hermes computer-use` | Install or check the Computer Use (cua-driver) backend (macOS/Windows/Linux). |
 | `hermes pets` | Browse, install, and select [petdex](../user-guide/features/pets.md) animated pets shown across the CLI, TUI, and desktop app. Subcommands: `list`, `install`, `select`, `show`, `off`, `scale`, `remove`, `doctor`. |
@@ -106,7 +106,7 @@ The install also ships `hermes-agent`, a minimal runner that sends one query and
 | `hermes insights` | Show token/cost/activity analytics. |
 | `hermes claw` | OpenClaw migration (`migrate`, `cleanup`), from the [`agent-importers`](../user-guide/import-from-other-agents.md) plugin; `hermes claw migrate` is the same as `hermes import-agent openclaw`. |
 | `hermes import-agent` | Import an OpenClaw, Claude Code, Codex CLI or Cursor setup (from the [`agent-importers`](../user-guide/import-from-other-agents.md) plugin). |
-| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. Deprecated: the gateway's Webapp and Hermes Desktop replace it. |
+| `hermes dashboard` | Launch the web dashboard for managing config, API keys, and sessions. Deprecated: the gateway's Webapp and cecwagent Desktop replace it. |
 | `hermes serve` | Start the Hermes backend server (headless; powers the desktop app and remote backends). Deprecated as a way to host chats: the gateway is the supported backend. |
 | `hermes webapp` | Open the Desktop workspace in a browser, served by the gateway. |
 | `hermes desktop` (alias `gui`) | Build and launch the native Electron desktop app. |
@@ -267,7 +267,7 @@ hermes model
 
 Use this when you want to:
 - **add a new provider** (OpenRouter, Anthropic, DeepSeek, custom, etc.)
-- log into OAuth-backed providers (Anthropic, Codex, Nous Portal)
+- log into OAuth-backed providers (Anthropic, Codex, cecwagent Cloud)
 - enter or update API keys
 - pick from provider-specific model lists
 - configure a custom/self-hosted endpoint
@@ -429,7 +429,7 @@ the full guide, supported languages, and configuration knobs.
 hermes setup [model|tts|terminal|gateway|tools|agent] [--non-interactive] [--reset] [--quick] [--reconfigure] [--portal]
 ```
 
-**Easiest path:** `hermes setup --portal` — OAuth into Nous Portal and opt into the [Tool Gateway](../user-guide/features/tool-gateway.mdx) in one shot.
+**Easiest path:** `hermes setup --portal` — OAuth into cecwagent Cloud and opt into the [Tool Gateway](../user-guide/features/tool-gateway.mdx) in one shot.
 
 **First run:** launches the first-time wizard.
 
@@ -455,7 +455,7 @@ Options:
 | `--non-interactive` | Use defaults / environment values without prompts. |
 | `--reset` | Reset configuration to defaults before setup. |
 | `--reconfigure` | Backwards-compat alias — bare `hermes setup` on an existing install now does this by default. |
-| `--portal` | One-shot Nous Portal setup: log in via OAuth, set Nous as the inference provider, and opt into the [Tool Gateway](../user-guide/features/tool-gateway.mdx). Skips the rest of the wizard. |
+| `--portal` | One-shot cecwagent Cloud setup: log in via OAuth, set Nous as the inference provider, and opt into the [Tool Gateway](../user-guide/features/tool-gateway.mdx). Skips the rest of the wizard. |
 
 ## `hermes portal`
 
@@ -463,7 +463,7 @@ Options:
 hermes portal [status|open|tools]
 ```
 
-Inspect Nous Portal auth, Tool Gateway routing, and reach the subscription page. Subcommand-less invocation runs `status`.
+Inspect cecwagent Cloud auth, Tool Gateway routing, and reach the subscription page. Subcommand-less invocation runs `status`.
 
 | Subcommand | Description |
 |------------|-------------|
@@ -672,7 +672,7 @@ Runs the `~/.codex/config.toml` migration that `/model --runtime codex_app_serve
 hermes proxy <subcommand>
 ```
 
-Run a local OpenAI-compatible HTTP server that forwards requests to an OAuth-authenticated upstream provider (e.g. Nous Portal, xAI). External apps can point at the proxy with any bearer token; the proxy attaches your real OAuth credentials on the way out. See [Subscription Proxy](../user-guide/features/subscription-proxy.md) for the full guide.
+Run a local OpenAI-compatible HTTP server that forwards requests to an OAuth-authenticated upstream provider (e.g. cecwagent Cloud, xAI). External apps can point at the proxy with any bearer token; the proxy attaches your real OAuth credentials on the way out. See [Subscription Proxy](../user-guide/features/subscription-proxy.md) for the full guide.
 
 | Subcommand | Description |
 |------------|-------------|
@@ -1233,7 +1233,7 @@ Restore a previously created Hermes backup into your Hermes home directory. All 
 | Option | Description |
 |--------|-------------|
 | `-f`, `--force` | Skip the existing-installation confirmation prompt. |
-| `--keep-host` | Replace this agent with the backup but keep what its host set up (a Hermes Cloud agent's Nous Portal sign-in and platform settings). Takes a full backup of this agent first: the undo point. See below. |
+| `--keep-host` | Replace this agent with the backup but keep what its host set up (a Hermes Cloud agent's cecwagent Cloud sign-in and platform settings). Takes a full backup of this agent first: the undo point. See below. |
 | `--messaging-off` | With `--keep-host`: every messaging bot the backup would run arrives switched off, with its token and settings. See below. |
 | `--routines-paused` | With `--keep-host`: every scheduled job the backup brings arrives paused. See below. |
 
@@ -1245,7 +1245,7 @@ Stop the gateway before importing to avoid conflicts with running processes. `--
 
 This is how Settings ▸ [Backup & Transfer](../user-guide/backup-and-transfer.md) replaces a Hermes Cloud agent with a local one. The backup's memory, persona, skills, conversations, scheduled jobs, settings, `.env` keys and `auth.json` logins all come over. The agent keeps:
 
-- **`auth.json`** (the root's and each agent's): its own Nous Portal sign-in (`providers.nous`, the `nous` credential-pool rows, and `active_provider` when either side uses Nous). The backup's Nous tokens are never written. `shared/nous_auth.json`, `webapp/` (the Webapp's sign-in state), `install_id` and lock files are never taken from the backup.
+- **`auth.json`** (the root's and each agent's): its own cecwagent Cloud sign-in (`providers.nous`, the `nous` credential-pool rows, and `active_provider` when either side uses Nous). The backup's Nous tokens are never written. `shared/nous_auth.json`, `webapp/` (the Webapp's sign-in state), `install_id` and lock files are never taken from the backup.
 - **`config.yaml`** (the root home's): its own top-level `model`, `providers`, `fallback_providers`, `fallback`, `auxiliary`, `nous`, `auth`, `web`, `image_gen`, `video_gen`, `tts`, `stt`, `dashboard`, `webapp`, `cron` (scheduler settings; the jobs come from the backup), `max_concurrent_sessions` and `max_live_sessions`. Every other key comes from the backup, and the file keeps the backup's comments.
 - **`.env`** (the root home's): its own `NOUS_*`, `HERMES_*`, `TOOL_GATEWAY_*` and `API_SERVER_KEY` lines.
 
@@ -1293,7 +1293,7 @@ hermes import ~/hermes-backup-20260423.zip --keep-host --messaging-off --routine
 hermes cloud [list|transfer|undo]
 ```
 
-Moves this Hermes into a Hermes Cloud agent from the command line, the way Settings ▸ [Backup & Transfer](../user-guide/backup-and-transfer.md) does in Desktop. It uses this install's Nous Portal sign-in. That sign-in must carry the Cloud permission: run `hermes auth add nous` and keep **Open, create and start your Hermes Cloud machines** ticked (a sign-in from before that permission existed needs this once).
+Moves this Hermes into a Hermes Cloud agent from the command line, the way Settings ▸ [Backup & Transfer](../user-guide/backup-and-transfer.md) does in Desktop. It uses this install's cecwagent Cloud sign-in. That sign-in must carry the Cloud permission: run `hermes auth add nous` and keep **Open, create and start your Hermes Cloud machines** ticked (a sign-in from before that permission existed needs this once).
 
 | Subcommand | What it does |
 |---|---|
@@ -1304,7 +1304,7 @@ Moves this Hermes into a Hermes Cloud agent from the command line, the way Setti
 | Option | Description |
 |--------|-------------|
 | `transfer --agent <name or id>` | Replace this cloud agent. A stopped or sleeping one is started first. |
-| `transfer --new [name]` | Create a new cloud agent (named after this machine by default) and move into it. Nous Portal checks your team can create one first, and the command waits for it to be running. |
+| `transfer --new [name]` | Create a new cloud agent (named after this machine by default) and move into it. cecwagent Cloud checks your team can create one first, and the command waits for it to be running. |
 | `undo --agent <name or id> --archive <path>` | The cloud agent and the undo point to restore it from. |
 | `--yes`, `-y` | Do not ask for confirmation (`transfer`, `undo`). Required when not in a terminal. |
 
@@ -1737,7 +1737,7 @@ See [MCP Config Reference](./mcp-config-reference.md), [Use MCP with Hermes](../
 hermes connectors <subcommand>
 ```
 
-Manage hosted connector accounts (apps such as Gmail reached through the Nous tool gateway). Needs a Nous Portal sign-in. One app can have several named accounts; see [Multiple connector accounts](../user-guide/features/tool-gateway.mdx#multiple-connector-accounts).
+Manage hosted connector accounts (apps such as Gmail reached through the Nous tool gateway). Needs a cecwagent Cloud sign-in. One app can have several named accounts; see [Multiple connector accounts](../user-guide/features/tool-gateway.mdx#multiple-connector-accounts).
 
 | Subcommand | Description |
 |------------|-------------|
@@ -1747,7 +1747,7 @@ Manage hosted connector accounts (apps such as Gmail reached through the Nous to
 | `rename <app> <name-or-label> --to <new>` | Rename an account. An unnamed account is matched by its app label. |
 | `disconnect <app> [--alias NAME] [--yes]` | Remove an account. Asks to confirm unless you pass `--yes`. |
 
-Rename needs a Nous Portal version that supports it. Until then it reports "This Nous Portal cannot rename connector accounts yet."
+Rename needs a cecwagent Cloud version that supports it. Until then it reports "This cecwagent Cloud cannot rename connector accounts yet."
 
 ## `hermes plugins`
 
@@ -2017,7 +2017,7 @@ hermes import-agent openclaw --source /home/user/old-openclaw
 hermes serve [options]
 ```
 
-**Deprecated as a way to host chats:** the gateway is the supported backend for Hermes Desktop, the Webapp and the mobile apps. Started from a terminal, the command says so once on stderr after its ready line (also in `--help`); the ready and port-in-use sentinels stay the first line, a refusal prints what it always did, and a backend an app starts for itself (`--isolated`, or `HERMES_DESKTOP` set) prints no notice.
+**Deprecated as a way to host chats:** the gateway is the supported backend for cecwagent Desktop, the Webapp and the mobile apps. Started from a terminal, the command says so once on stderr after its ready line (also in `--help`); the ready and port-in-use sentinels stay the first line, a refusal prints what it always did, and a backend an app starts for itself (`--isolated`, or `HERMES_DESKTOP` set) prints no notice.
 
 Start the Hermes **backend server** — the JSON-RPC/WebSocket gateway the [desktop app](../user-guide/desktop.md) and remote clients connect to. It is the same server `hermes dashboard` runs, but **headless**: it never opens a browser UI. The desktop app launches its own `hermes serve` backend; use this command directly when you want a headless backend on a remote host. Accepts the same `--host` / `--port` / `--insecure` / `--skip-build` / `--stop` / `--status` options as `hermes dashboard` below (a non-loopback bind engages the same auth gate). Requires the `[web]` extra; the embedded Chat socket additionally needs `[pty]` on a POSIX host.
 
@@ -2030,7 +2030,7 @@ Chats a client opens over `/api/ws` run in the gateway for the same agent, which
 hermes dashboard [options]
 ```
 
-**Deprecated:** the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it. See what a move would do with `hermes gateway migrate --backends --apply --dry-run`. Started from a terminal, the command says so once on stderr after its ready line (also in `--help`), and the dashboard shows a banner; the ready sentinel stays the first line.
+**Deprecated:** the gateway's Webapp (`hermes webapp`) and cecwagent Desktop replace it. See what a move would do with `hermes gateway migrate --backends --apply --dry-run`. Started from a terminal, the command says so once on stderr after its ready line (also in `--help`), and the dashboard shows a banner; the ready sentinel stays the first line.
 
 Launch the web dashboard to manage configuration, API keys, and sessions. For a headless backend, use [`hermes serve`](#hermes-serve). FastAPI, Uvicorn, and the platform PTY helper are core dependencies. The `web` extra adds exact HTTP-stack constraints and is selected by standard PM setup through `all`. If dependencies are damaged, run `hermes pm repair`. The embedded Chat tab requires a POSIX PTY environment, such as Linux, macOS, or WSL2. See [Web Dashboard](../user-guide/features/web-dashboard.md).
 
@@ -2073,7 +2073,7 @@ hermes webapp register [--lan | --public-url URL | --redirect-uri URI] [--name N
 hermes webapp password [--username USERNAME] [--password-stdin]
 ```
 
-Open the Hermes Desktop workspace in a normal browser. The gateway serves it on its own listener when
+Open the cecwagent Desktop workspace in a normal browser. The gateway serves it on its own listener when
 `webapp.enabled` is `true` in the config ([Configuration → Webapp](../user-guide/configuration.mdx#webapp)).
 This command turns that on when it is off, builds the Webapp bundle when it is out of date, starts the
 gateway if it is not running, and opens a one-use sign-in link. Chats run on that gateway, the same one
@@ -2136,18 +2136,18 @@ exception: this command builds it, and the running gateway serves it at once.
 
 ### `hermes webapp register`
 
-Register the Webapp with Nous Portal for remote sign-in. Stores the Webapp's own OAuth client in
+Register the Webapp with cecwagent Cloud for remote sign-in. Stores the Webapp's own OAuth client in
 `<gateway_home>/webapp/sign-in-registration.json` (never touching `HERMES_DASHBOARD_OAUTH_CLIENT_ID`
-in `.env`). Requires being logged into Nous Portal (`hermes auth add nous` or `hermes setup --portal`).
-See [Webapp Authentication → Nous Research](../user-guide/features/webapp-auth.md#nous-research).
+in `.env`). Requires being logged into cecwagent Cloud (`hermes auth add nous` or `hermes setup --portal`).
+See [Webapp Authentication → 中能拾贝](../user-guide/features/webapp-auth.md#nous-research).
 
 | Option | Description |
 |--------|-------------|
 | `--lan` | Register for LAN / Tailscale access (`http://<ip>:<port>/auth/callback`). Sets `webapp.enabled: true` and `webapp.host: 0.0.0.0` (preserving an existing specific IP), and clears `webapp.public_url`. |
 | `--public-url URL` | Register `<public_url>/auth/callback` for a reverse proxy or tunnel. Sets `webapp.enabled: true` and `webapp.public_url`. |
 | `--redirect-uri URI` | Register an explicit `http(s)://.../auth/callback` callback URL. Also sets `webapp.public_url` for non-loopback `https://` callbacks. |
-| `--name NAME` | Optional human-readable label in Nous Portal. |
-| `--portal-url URL` | Optional Nous Portal base URL override. |
+| `--name NAME` | Optional human-readable label in cecwagent Cloud. |
+| `--portal-url URL` | Optional cecwagent Cloud base URL override. |
 
 Without a target flag (`--lan`, `--public-url`, or `--redirect-uri`), `hermes webapp register`
 auto-detects from `webapp.public_url`, else a specific `webapp.host`, else this machine's LAN IPv4

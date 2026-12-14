@@ -17,7 +17,7 @@ Debug Python: pdb REPL + debugpy remote (DAP).
 | Source | Optional — install with `hermes skills install official/software-development/python-debugpy` |
 | Path | `optional-skills/software-development/python-debugpy` |
 | Version | `1.0.0` |
-| Author | Hermes Agent |
+| Author | cecwagent |
 | License | MIT |
 | Platforms | linux, macos |
 | Tags | `debugging`, `python`, `pdb`, `debugpy`, `breakpoints`, `dap`, `post-mortem` |
@@ -161,7 +161,7 @@ For long-lived processes: Hermes gateway, tui_gateway, a daemon, a process that'
 
 For Hermes, use a separate development checkout and data home, not a live
 production generation. Follow the
-[PM developer workflow](https://hermesagent.com/docs/reference/package-management#developer-workflow)
+[PM developer workflow](/docs/reference/package-management#developer-workflow)
 and activate that checkout — PowerShell: `. .\activate.ps1`. The declared `dev`
 extra includes debugpy, which PM activation does not sync (`all` excludes it).
 Through `terminal`, build a fresh, caller-owned debug/test environment with the

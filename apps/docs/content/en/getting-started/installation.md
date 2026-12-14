@@ -1,13 +1,13 @@
 ---
 sidebar_position: 2
 title: "Installation"
-seo_title: "Install Hermes Agent: Official Guide | Nous Research"
-description: "Install Hermes Agent with desktop bundles, source installers, Docker, Nix, or the Termux APT package"
+seo_title: "Install cecwagent: Official Guide | 中能拾贝"
+description: "Install cecwagent with desktop bundles, source installers, Docker, Nix, or the Termux APT package"
 ---
 
 # Installation
 
-Get Hermes Agent up and running in under two minutes!
+Get cecwagent up and running in under two minutes!
 
 :::tip[Platform Support]
 For the full platform support matrix (which OSes, distribution methods, and
@@ -18,7 +18,7 @@ platform-gated features are supported), see **[Platform Support](./platform-supp
 ### Desktop packages on macOS, Windows, and Linux
 
 Download the macOS or Windows package from the
-[Hermes website](https://hermesagent.com/). Linux AppImages are
+[Hermes website](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/). Linux AppImages are
 built on canary and opt-in `--with linux` stable releases, but no download page
 lists them yet. Until one does, install Hermes on Linux with
 [`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with
@@ -33,7 +33,7 @@ A local build is a one-off commit build: its CLI command is
   register its update source. Microsoft Store packages have separate Store
   ownership.
 - **macOS (macOS 13 Ventura or later, Apple Silicon `arm64`):** open the DMG,
-  then copy `Hermes Agent.app` to Applications. The ZIP artifact carries the
+  then copy `cecwagent.app` to Applications. The ZIP artifact carries the
   signed app used by the in-app updater.
 - **Linux (AppImage, `x86_64` or `arm64`):** make the `.AppImage` executable
   (`chmod +x HermesBundled-*.AppImage`) and run it. Requires **Ubuntu 22.04 /
@@ -59,7 +59,7 @@ optional integrations can still require network access. See
 sizes and expected download versus local install/swap times.
 
 A `Hermes-Setup` bootstrap installer is different: it downloads a source
-installation and builds the desktop app. See [Hermes Desktop](../user-guide/desktop.md).
+installation and builds the desktop app. See [cecwagent Desktop](../user-guide/desktop.md).
 
 There is no separate remote-only Desktop download. To use Desktop with a Hermes
 backend on another machine, install one of the packages above and connect it
@@ -72,22 +72,22 @@ from **Settings → Machines**; see
 - **Linux Desktop AppImage:** requires **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** on `x86_64` (CUDA/ROCm local engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** on `arm64`, with FUSE (`libfuse2` / FUSE 3) or `--appimage-extract-and-run`. Under `--appimage-extract-and-run` the app runs from a temporary extraction that is deleted when it quits (unless `NO_CLEANUP` is set), so CLI links and the background gateway stop working then. Older glibc systems, musl distros, and headless servers use [`install.sh`](#linux--macos--wsl2) below.
 :::
 
-### Without Hermes Desktop:
-For a command-line only install without Hermes Desktop, run:
+### Without cecwagent Desktop:
+For a command-line only install without cecwagent Desktop, run:
 
 #### Linux / macOS / WSL2
 ```bash
-curl -fsSL https://hermesagent.com/install.sh | bash
+curl -fsSL https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/scripts/install.sh | bash
 ```
 
 #### Windows (native)
 
 Run in powershell:
 ```powershell
-iex (irm https://hermesagent.com/install.ps1) 
+iex (irm https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/scripts/install.ps1) 
 ```
 
-If you want to install & run Hermes Desktop after a command-line only install, simply run
+If you want to install & run cecwagent Desktop after a command-line only install, simply run
 ```bash
 hermes desktop
 ```
@@ -175,7 +175,7 @@ hermes config get     # Inspect individual config values
 hermes setup          # Or run the full setup wizard to configure everything at once
 ```
 
-:::tip[Fastest path: Nous Portal]
+:::tip[Fastest path: cecwagent Cloud]
 One subscription covers 300+ models plus the [Tool Gateway](../user-guide/features/tool-gateway.mdx) (web search, image generation, TTS, cloud browser). Skip the per-tool key juggling:
 
 ```bash
@@ -244,7 +244,7 @@ configuration, and launcher must belong to that user.
 2. As the service user, run the regular installer:
 
    ```bash
-   curl -fsSL https://hermesagent.com/install.sh | bash
+   curl -fsSL https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/scripts/install.sh | bash
    ```
 
 3. Add the actual launcher directory to the service user's shell environment:

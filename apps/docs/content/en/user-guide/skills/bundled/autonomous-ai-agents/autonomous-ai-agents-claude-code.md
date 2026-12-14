@@ -10,7 +10,7 @@ description: "Delegate coding to Claude Code CLI (features, PRs)"
 
 Delegate coding to Claude Code CLI (features, PRs).
 
-Want the full side-by-side? Read [Hermes Agent vs Claude Code](https://hermesagent.com/compare/claude-code).
+Want the full side-by-side? Read [cecwagent vs Claude Code](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/compare/claude-code).
 
 ## Skill metadata
 
@@ -19,7 +19,7 @@ Want the full side-by-side? Read [Hermes Agent vs Claude Code](https://hermesage
 | Source | Bundled (installed by default) |
 | Path | `skills/autonomous-ai-agents/claude-code` |
 | Version | `2.2.1` |
-| Author | Hermes Agent + Teknium |
+| Author | cecwagent + Teknium |
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `Coding-Agent`, `Claude`, `Anthropic`, `Code-Review`, `Refactoring`, `PTY`, `Automation` |
@@ -760,7 +760,7 @@ Use `/context` in interactive mode to see a colored grid of context usage. Key t
 11. **`--bare` skips OAuth** — requires `ANTHROPIC_API_KEY` env var or an `apiKeyHelper` in settings.
 12. **Context degradation is real** — AI output quality measurably degrades above 70% context window usage. Monitor with `/context` and proactively `/compact`.
 
-## Rules for Hermes Agents
+## Rules for cecwagents
 
 1. **Prefer print mode (`-p`) for single tasks** — cleaner, no dialog handling, structured output
 2. **Use tmux for multi-turn interactive work** — the only reliable way to orchestrate the TUI

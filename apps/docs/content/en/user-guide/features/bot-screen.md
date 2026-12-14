@@ -7,7 +7,7 @@ sidebar_position: 17
 
 On a headless Linux machine (a server, a cloud VM, Hermes Cloud) each agent
 gets its **own desktop**: an Xfce screen the agent's `computer_use` and headed
-browser act on, streamed live into Hermes Desktop. Watch what the agent does,
+browser act on, streamed live into cecwagent Desktop. Watch what the agent does,
 **take over** when it hits a login, 2FA prompt, CAPTCHA or payment step, then
 **hand control back** and let it continue with the session you just signed in
 to. The agent keeps working after you close the app or turn off your laptop; the
@@ -17,7 +17,7 @@ the screen lives **inside that sandbox** instead, alongside the shell, so the
 agent's `computer_use` and browser never act outside the boundary you drew (see
 [Where the screen runs](#where-the-screen-runs)).
 
-Every Hermes agent has its own screen, its own browser profile and
+Every cecwagent has its own screen, its own browser profile and
 its own cookies. Screens are work surfaces, not security boundaries: the agents
 share the host's user account, files and network (the same model as other
 hosted-agent products).
@@ -47,7 +47,7 @@ reverse proxy's access log may record an already-spent ticket.
   display; the pane is not offered there.
 - TigerVNC's `Xvnc` and the Xfce core components are installed on the host.
   Nothing installs them silently: `hermes update` and fresh installs leave every
-  machine as it is. When they are missing the Screen pane in Hermes Desktop shows
+  machine as it is. When they are missing the Screen pane in cecwagent Desktop shows
   **Install on host** — one click runs the package manager on the machine
   (it asks for that host's sudo password in a masked card; the password goes to
   that host only and is never stored) and streams the log. When Hermes itself
@@ -127,7 +127,7 @@ screen is started.
 
 ## Using it
 
-Every agent's computer is one click away in three places of Hermes Desktop:
+Every agent's computer is one click away in three places of cecwagent Desktop:
 
 - **Agents → an agent → Scheduled Jobs**: the agent's screen is the hero at the very
   top of the pane, above the title and the routines: a live preview of the
@@ -365,7 +365,7 @@ Xauthority, launcher log, per-agent xfconf).
 - **Xfce** starts component-wise (`xfsettingsd`, `xfwm4 --compositor=off`,
   `xfdesktop`, `xfce4-panel`) under a private D-Bus session, without
   `xfce4-session`, so nothing tries to lock the screen or reach `logind`.
-- **Hermes Desktop** bundles noVNC. It asks the gateway for a single-use ticket
+- **cecwagent Desktop** bundles noVNC. It asks the gateway for a single-use ticket
   (`display.observe`) over its normal authenticated connection and opens a
   sibling WebSocket to `/api/display/ws`; the gateway splices the RFB stream
   through. Nothing new is exposed; the pane works over local, SSH, URL+token
@@ -387,7 +387,7 @@ Xauthority, launcher log, per-agent xfconf).
 
 - **"Screen packages missing"** — click **Install on host** in the pane, or run
   the printed install line on the agent's machine (not on the computer running
-  Hermes Desktop). The pane refuses a second install while one is running.
+  cecwagent Desktop). The pane refuses a second install while one is running.
 - **Screen starts then stops** — read `<HERMES_HOME>/bot-desktop/launcher.log`.
 - **Typing produces wrong characters during a takeover** — the screen runs a
   US keymap so RFB keysyms and cua-driver agree, and noVNC sends raw keycodes

@@ -8,7 +8,7 @@ description: "Weixin (personal WeChat) moved out of Hermes core into the officia
 
 Hermes connects to [WeChat](https://weixin.qq.com/) (微信) personal accounts through Tencent's **iLink Bot API**. This is not WeCom (Enterprise WeChat); for that, see the [WeCom adapter](./wecom.md).
 
-The Weixin gateway platform is no longer part of Hermes core. It ships as the official `weixin` plugin in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/weixin), maintained by Nous Research. The plugin repository has the full guide: access policies, media, context tokens and troubleshooting.
+The Weixin gateway platform is no longer part of Hermes core. It ships as the official `weixin` plugin in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/weixin), maintained by 中能拾贝. The plugin repository has the full guide: access policies, media, context tokens and troubleshooting.
 
 ## Install
 

@@ -14,7 +14,7 @@ can install by name with a single command:
 hermes plugins install <name>
 ```
 
-Browse it on the **[Hermes Marketplace](https://hermesagent.com/marketplace)**, with search, categories,
+Browse it on the **[Hermes Marketplace](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/marketplace)**, with search, categories,
 tier labels (Official / Verified / Community) and an install button or CLI command
 for every entry. Each entry has its own page at `/marketplace/<name>` with the
 description, the pinned commit, optional screenshots, the README from the
@@ -227,7 +227,7 @@ unreviewed name index. Install such plugins by `owner/repo` or Git URL instead
 ### Live refresh
 
 The docs build publishes the catalog as one JSON document
-(`https://hermes-agent.nousresearch.com/docs/api/plugin-catalog.json`).
+(`/docs/api/plugin-catalog.json`).
 `search`/`install`/`update` fetch it at most every six hours and cache it under
 `~/.hermes/cache/`, so new entries and removals reach installed clients without
 updating Hermes. Offline, the cached copy is used for up to 24 hours, then the
@@ -274,5 +274,5 @@ code or Desktop UI at runtime.
   configuration
 - [Built-in Plugins](built-in-plugins.md) — plugins that ship with Hermes
 - [Build a Hermes Plugin](../../developer-guide/plugins/index.md) — write your own
-- [Hermes Marketplace](https://hermesagent.com/marketplace) — browse the catalog
+- [Hermes Marketplace](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/marketplace) — browse the catalog
 - [Submitting to the plugin catalog](../../developer-guide/plugins/catalog-submission.md) — admission rules and the submission guide

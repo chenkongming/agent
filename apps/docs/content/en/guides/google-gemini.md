@@ -1,12 +1,12 @@
 ---
 sidebar_position: 16
-title: "Hermes Agent with Gemini"
-description: "Run Gemini models from Google in Hermes Agent using your Google AI Ultra plan or a Gemini API key — setup, models, thinking levels, monthly allowance, remote SSH sign-in, and data terms"
+title: "cecwagent with Gemini"
+description: "Run Gemini models from Google in cecwagent using your Google AI Ultra plan or a Gemini API key — setup, models, thinking levels, monthly allowance, remote SSH sign-in, and data terms"
 ---
 
-# Hermes Agent with Gemini
+# cecwagent with Gemini
 
-Hermes Agent lets you run **Gemini models from Google** in two ways:
+cecwagent lets you run **Gemini models from Google** in two ways:
 
 1. **Google AI Ultra plan** — sign in with your personal Google Account to run eligible Gemini models against your plan quota. No Google Cloud project or API key is required.
 2. **Gemini API key** — connect an API key from Google AI Studio (or a Vertex AI express-mode key) for pay-as-you-go billing, Paid Services data governance, and the full Gemini and Gemma model catalog.
@@ -28,7 +28,7 @@ For enterprise Google Cloud billing using service accounts or Application Defaul
 
 ## Option 1: Google AI Ultra plan
 
-Use your personal Google Account to run Gemini models in Hermes Agent against your **Google AI Ultra plan**. All sign-in exchanges and model requests run directly between your machine and Google.
+Use your personal Google Account to run Gemini models in cecwagent against your **Google AI Ultra plan**. All sign-in exchanges and model requests run directly between your machine and Google.
 
 :::caution[Unpaid Services Terms & Data Governance]
 Requests made using your **Google AI Ultra plan** are governed by the [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services) ([full Gemini API Terms](https://ai.google.dev/gemini-api/terms)). Under Unpaid Services Terms, Google logs prompts, code context, tool calls, and outputs for model improvement and human review.
@@ -39,7 +39,7 @@ Requests made using your **Google AI Ultra plan** are governed by the [Gemini AP
 ### Prerequisites
 
 - An active **Google AI Ultra** subscription on a personal Google Account ([view Google AI plans](https://ai.dev/ultra)). Non-Ultra subscriptions (such as Google AI Pro) are not eligible for plan sign-in.
-- Hermes Agent installed (CLI, TUI, or Hermes Desktop).
+- cecwagent installed (CLI, TUI, or cecwagent Desktop).
 
 ### Sign In Locally (CLI and Desktop)
 
@@ -59,7 +59,7 @@ Then start chatting:
 hermes chat
 ```
 
-**Hermes Desktop:**
+**cecwagent Desktop:**
 
 Open **Settings → Providers → Accounts** (or expand **Other providers** during onboarding) and select **Sign in with Google (AI Ultra)**. Your system browser opens Google's consent screen; after you approve access, Hermes displays your connected email under **Google AI Ultra plan** and shows **Using your Google AI Ultra plan** while active.
 
@@ -119,7 +119,7 @@ Key details for these models:
 
 ### Monthly Allowance, Reset, and Fallbacks
 
-- **Pooled monthly allowance:** Your Google AI Ultra plan includes a separate monthly bonus allowance to try Gemini 4 models in Hermes Agent and other participating third-party apps. All supported Gemini release models draw from this single shared monthly pool, which is separate from the limits you receive in Google AI Studio or Antigravity.
+- **Pooled monthly allowance:** Your Google AI Ultra plan includes a separate monthly bonus allowance to try Gemini 4 models in cecwagent and other participating third-party apps. All supported Gemini release models draw from this single shared monthly pool, which is separate from the limits you receive in Google AI Studio or Antigravity.
 - **What counts toward your allowance:** Usage counts input tokens, cached input tokens (at a discounted rate), output tokens, and thought tokens. Larger reasoning models consume the allowance faster than smaller models. Remaining allowance cannot be queried ahead of time (there is no quota fuel gauge); limits surface when the shared monthly pool returns HTTP `429`.
 - **Rolling monthly reset:** Your monthly allowance refreshes automatically on a rolling monthly window per account rather than at midnight Pacific Time.
 - **When your monthly allowance is reached (`429`):**
@@ -146,7 +146,7 @@ Signing out or disconnecting your Google Account only removes authentication cre
 
 ### Forks and Redistributions
 
-Google sign-in in official Hermes builds uses a client registered by Nous Research. Open-source forks and redistributions of Hermes Agent need their own Google Cloud client registration and must not reuse Nous Research's Client ID. A fork's own client will not receive Google AI Ultra plan access unless Google approves it; until then, users of that build can still use a [Gemini API key](#option-2-gemini-api-key).
+Google sign-in in official Hermes builds uses a client registered by 中能拾贝. Open-source forks and redistributions of cecwagent need their own Google Cloud client registration and must not reuse 中能拾贝's Client ID. A fork's own client will not receive Google AI Ultra plan access unless Google approves it; until then, users of that build can still use a [Gemini API key](#option-2-gemini-api-key).
 
 ---
 
@@ -225,7 +225,7 @@ Google also exposes an OpenAI-compatible endpoint:
 https://generativelanguage.googleapis.com/v1beta/openai/
 ```
 
-For Hermes agent sessions, prefer the native Gemini endpoint above. The OpenAI-compatible endpoint is still useful when you specifically need OpenAI API compatibility.
+For cecwagent sessions, prefer the native Gemini endpoint above. The OpenAI-compatible endpoint is still useful when you specifically need OpenAI API compatibility.
 
 If you previously set `GEMINI_BASE_URL` to the `/openai` URL, remove it or change it:
 
@@ -340,7 +340,7 @@ Useful evaluation IDs include:
 | Gemma 4 31B IT | `gemma-4-31b-it` | Larger Gemma model; useful for compatibility and quality evaluation |
 | Gemma 4 26B A4B IT | `gemma-4-26b-a4b-it` | Smaller active-parameter variant when available |
 
-These models are best treated as evaluation options on Gemini API keys. Google's Gemma API pricing is free-tier-only and the usage caps are low compared with production Gemini models, so sustained Hermes agent use should normally move to a paid Gemini model, a self-hosted deployment, or another provider with appropriate quota.
+These models are best treated as evaluation options on Gemini API keys. Google's Gemma API pricing is free-tier-only and the usage caps are low compared with production Gemini models, so sustained cecwagent use should normally move to a paid Gemini model, a self-hosted deployment, or another provider with appropriate quota.
 
 To use a Gemma model that is hidden from the picker, set it directly:
 
@@ -402,7 +402,7 @@ Google AI Ultra plan sign-in requires an active **Google AI Ultra** subscription
 
 ### Session expired after 7 days
 
-Google AI Ultra plan grants expire 7 days after sign-in with no silent renewal. Re-run `hermes model` → **Google (Google AI Ultra plan or Gemini API key)** → **Sign in with Google (AI Ultra)** (or re-sign in from Hermes Desktop Settings) to renew access for another 7 days.
+Google AI Ultra plan grants expire 7 days after sign-in with no silent renewal. Re-run `hermes model` → **Google (Google AI Ultra plan or Gemini API key)** → **Sign in with Google (AI Ultra)** (or re-sign in from cecwagent Desktop Settings) to renew access for another 7 days.
 
 ### Sign-in fails after copying credentials to a remote VM
 

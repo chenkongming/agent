@@ -1,12 +1,12 @@
 ---
 sidebar_position: 7
 title: "Hermes Docker Setup"
-description: "Running Hermes Agent in Docker and using Docker as a terminal backend"
+description: "Running cecwagent in Docker and using Docker as a terminal backend"
 ---
 
 # Hermes Docker Setup
 
-There are two distinct ways Docker intersects with Hermes Agent:
+There are two distinct ways Docker intersects with cecwagent:
 
 1. **Running Hermes IN Docker** — the agent itself runs inside a container (this page's primary focus)
 2. **Docker as a terminal backend** — the agent runs on your host but executes every command inside a single, persistent Docker sandbox container that survives across tool calls, `/new`, and subagents for the life of the Hermes process (see [Configuration → Docker Backend](./configuration.mdx#docker-backend))
@@ -31,7 +31,7 @@ Python 3.14). Its curated extras are not the native desktop bundle's
 
 ## Quick start
 
-If this is your first time running Hermes Agent, create a data directory on the host and start the container interactively to run the setup wizard:
+If this is your first time running cecwagent, create a data directory on the host and start the container interactively to run the setup wizard:
 
 :::caution[Avoid browser-based VPS consoles for the install commands]
 Some VPS providers (Hetzner Cloud, and several others) offer a browser-based
@@ -56,7 +56,7 @@ docker run -it --rm \
 This drops you into the setup wizard, which will prompt you for your API keys and write them to `~/.hermes/.env`. You only need to do this once. It is highly recommended to set up a chat system for the gateway to work with at this point.
 
 :::tip
-Inside the container, run `hermes setup --portal` once — the refresh token persists in the mounted `~/.hermes` volume. See [Nous Portal](../integrations/nous-portal.md).
+Inside the container, run `hermes setup --portal` once — the refresh token persists in the mounted `~/.hermes` volume. See [cecwagent Cloud](../integrations/nous-portal.md).
 :::
 
 ## Running in gateway mode
@@ -116,7 +116,7 @@ Opening any port on an internet facing machine is a security risk. You should no
 
 ## Running the Webapp [#running-the-webapp]
 
-The container image ships the [Webapp](./desktop.md#use-the-desktop-workspace-from-a-browser) (Hermes Desktop in a browser) prebuilt. The gateway serves it on port `9120` when the mounted `config.yaml` enables it (see [Configuration → Webapp](./configuration.mdx#webapp)):
+The container image ships the [Webapp](./desktop.md#use-the-desktop-workspace-from-a-browser) (cecwagent Desktop in a browser) prebuilt. The gateway serves it on port `9120` when the mounted `config.yaml` enables it (see [Configuration → Webapp](./configuration.mdx#webapp)):
 
 ```yaml
 webapp:
@@ -144,7 +144,7 @@ docker run -d \
 
 You can also configure sign-in interactively inside the running container and then restart the gateway:
 
-- **Nous Portal OAuth (recommended for tunnels and public hosts):** `docker exec hermes hermes webapp register --public-url https://hermes.example.com`
+- **cecwagent Cloud OAuth (recommended for tunnels and public hosts):** `docker exec hermes hermes webapp register --public-url https://hermes.example.com`
 - **Username and password (trusted LAN / VPN only):** `docker exec -i hermes hermes webapp password --username admin --password-stdin < /run/secrets/webapp_password`
 
 Without `public_url`, links printed by `hermes webapp` inside the container point at the container's own address rather than the published host URL.
@@ -199,7 +199,7 @@ Point the tunnel's public hostname at `http://hermes:9120`.
 
 The deprecated dashboard (`HERMES_DASHBOARD=1`, port `9119`) and the gateway Webapp (port `9120`) can run in the same container on separate hostnames: `dashboard.public_url` applies only to the dashboard and `webapp.public_url` applies only to the Webapp. Username/password and OIDC settings are shared between them.
 
-For Nous Portal sign-in on the Webapp, run `docker exec hermes hermes webapp register --public-url https://<webapp-host>`. It saves a dedicated OAuth client in `/opt/data/webapp/sign-in-registration.json` without changing `HERMES_DASHBOARD_OAUTH_CLIENT_ID` in `.env`, so an existing legacy dashboard keeps its own client. See [Webapp Authentication → Nous Research](features/webapp-auth.md#nous-research).
+For cecwagent Cloud sign-in on the Webapp, run `docker exec hermes hermes webapp register --public-url https://<webapp-host>`. It saves a dedicated OAuth client in `/opt/data/webapp/sign-in-registration.json` without changing `HERMES_DASHBOARD_OAUTH_CLIENT_ID` in `.env`, so an existing legacy dashboard keeps its own client. See [Webapp Authentication → 中能拾贝](features/webapp-auth.md#nous-research).
 
 ## Running the dashboard (deprecated) [#running-the-dashboard]
 
@@ -439,7 +439,7 @@ Under the hood, `hermes gateway start/stop/restart` inside the container is inte
 
 Two different surfaces reach an agent's gateway from outside, and they behave differently — don't conflate them:
 
-**Hermes Desktop (and the web dashboard).** The Desktop app's **Remote machine** connection talks to a `hermes dashboard` backend (default **port 9119**, enabled by `HERMES_DASHBOARD=1`) — *not* the OpenAI API server. One dashboard backend serves **every** co-located agent: the app's agent switcher sends the target agent with each request and the backend opens that agent's `HERMES_HOME` on disk. So you do **not** need a second port — or a second connection — per agent for Desktop; one `:9119` connection covers them all through the switcher.
+**cecwagent Desktop (and the web dashboard).** The Desktop app's **Remote machine** connection talks to a `hermes dashboard` backend (default **port 9119**, enabled by `HERMES_DASHBOARD=1`) — *not* the OpenAI API server. One dashboard backend serves **every** co-located agent: the app's agent switcher sends the target agent with each request and the backend opens that agent's `HERMES_HOME` on disk. So you do **not** need a second port — or a second connection — per agent for Desktop; one `:9119` connection covers them all through the switcher.
 
 **OpenAI-compatible API clients (Open WebUI, LobeChat, `/v1/...`).** These talk to each agent's **API server**, which binds **port 8642 for every agent** (resolved from `API_SERVER_PORT` / `platforms.api_server.extra.port` — there is no auto-allocation and no `config.yaml`/`gateway.port` key). If you want a client to reach a *specific* second agent, give that agent a distinct `API_SERVER_PORT` in **its own** `.env`, otherwise its gateway tries to bind 8642 too and conflicts with the default agent:
 
@@ -918,7 +918,7 @@ From inside the Hermes container, the sidecar is reachable at `http://my-tool:<p
 
 ### Broadly useful tools — open an issue or pull request
 
-If a tool is likely to be useful to most Hermes Agent users, consider contributing it upstream rather than carrying it in a private derived image. Open an issue or pull request on the [hermes-agent repository](https://github.com/NousResearch/hermes-agent) describing the tool and its use case. Tools that get bundled into the official image benefit every user and avoid the maintenance overhead of a downstream fork.
+If a tool is likely to be useful to most cecwagent users, consider contributing it upstream rather than carrying it in a private derived image. Open an issue or pull request on the [hermes-agent repository](https://github.com/NousResearch/hermes-agent) describing the tool and its use case. Tools that get bundled into the official image benefit every user and avoid the maintenance overhead of a downstream fork.
 
 ## Connecting to local inference servers (vLLM, Ollama, etc.)
 

@@ -1,13 +1,13 @@
 ---
 title: Home Assistant
-description: 通过插件目录中的 Home Assistant 插件，使用 Hermes Agent 控制您的智能家居。
+description: 通过插件目录中的 Home Assistant 插件，使用 cecwagent 控制您的智能家居。
 sidebar_label: Home Assistant
 sidebar_position: 5
 ---
 
 # Home Assistant 集成
 
-Hermes Agent 通过[插件目录](../features/plugins.md)中的官方 **`homeassistant` 插件**与 [Home Assistant](https://www.home-assistant.io/) 集成。该插件由 Nous Research 在 [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) 中维护，不再属于 Hermes 核心。它提供两部分功能：
+cecwagent 通过[插件目录](../features/plugins.md)中的官方 **`homeassistant` 插件**与 [Home Assistant](https://www.home-assistant.io/) 集成。该插件由 中能拾贝 在 [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) 中维护，不再属于 Hermes 核心。它提供两部分功能：
 
 1. **Gateway 平台** — 通过 WebSocket 订阅实时状态变更并响应事件
 2. **智能家居工具** — 四个可供 LLM 调用的工具（`homeassistant` 工具集），通过 REST API 查询和控制设备
@@ -39,7 +39,7 @@ hermes -p <profile> plugins install homeassistant
 1. 打开您的 Home Assistant 实例
 2. 进入**个人资料**（点击侧边栏中的用户名）
 3. 滚动至**长期访问令牌**
-4. 点击**创建令牌**，命名为"Hermes Agent"
+4. 点击**创建令牌**，命名为"cecwagent"
 5. 复制令牌
 
 ### 2. 配置环境变量
@@ -203,7 +203,7 @@ platforms:
 
 ### Agent 响应
 
-Agent 发出的消息将以 **Home Assistant 持久通知**的形式推送（通过 `persistent_notification.create`），标题为"Hermes Agent"，显示在 HA 通知面板中。
+Agent 发出的消息将以 **Home Assistant 持久通知**的形式推送（通过 `persistent_notification.create`），标题为"cecwagent"，显示在 HA 通知面板中。
 
 该平台使用 `minimal` 显示默认值（通知中不包含工具进度或流式输出）。如需更多输出，可在 `config.yaml` 的 `display.platforms.homeassistant` 下覆盖。
 

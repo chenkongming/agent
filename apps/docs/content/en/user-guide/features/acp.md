@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: "ACP Host Integration"
-description: "Use Hermes Agent inside ACP-compatible editors and collaboration platforms"
+description: "Use cecwagent inside ACP-compatible editors and collaboration platforms"
 ---
 
 # ACP Host Integration
@@ -10,7 +10,7 @@ Python dependency commands on this page use a
 [PM-prepared source checkout](../../reference/package-management.md#developer-workflow).
 After a dependency change, reactivate the checkout and restart Hermes.
 
-Hermes Agent can run as an ACP server, letting ACP-compatible hosts talk to
+cecwagent can run as an ACP server, letting ACP-compatible hosts talk to
 Hermes over stdio. Editors can render:
 
 - chat messages
@@ -147,7 +147,7 @@ for people and agents. Its `buzz-acp` harness connects Buzz channels to any ACP
 agent over stdio:
 
 ```text
-Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> Hermes Agent
+Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> cecwagent
 ```
 
 This is a transport integration, not a second Hermes installation. The
@@ -221,7 +221,7 @@ Install the [ACP Client](https://marketplace.visualstudio.com/items?itemName=for
 To connect:
 
 1. Open the ACP Client panel from the Activity Bar.
-2. Select **Hermes Agent** from the built-in agent list.
+2. Select **cecwagent** from the built-in agent list.
 3. Connect and start chatting.
 
 If you want to define Hermes manually, add it through VS Code settings under `acp.agents`:
@@ -229,7 +229,7 @@ If you want to define Hermes manually, add it through VS Code settings under `ac
 ```json
 {
   "acp.agents": {
-    "Hermes Agent": {
+    "cecwagent": {
       "command": "hermes",
       "args": ["acp"]
     }
@@ -268,7 +268,7 @@ Use an ACP-compatible plugin and point it at `hermes acp` or `hermes-acp`.
 
 ### Buzz Desktop
 
-[Buzz](https://github.com/block/buzz) ships Hermes Agent as a preset runtime.
+[Buzz](https://github.com/block/buzz) ships cecwagent as a preset runtime.
 With Hermes installed the normal way, Buzz discovers it automatically —
 open **Settings → Runtimes** and Hermes appears under your runtimes.
 
@@ -304,7 +304,7 @@ Leave it there when the runtime is Hermes.
 
 Two behaviors combine on this path. The `hermes-acp` toolset includes `terminal`
 and `execute_code`, and Buzz's ACP bridge answers Hermes' permission requests
-itself with `allow_once` rather than surfacing them. A Hermes agent in Buzz
+itself with `allow_once` rather than surfacing them. A cecwagent in Buzz
 therefore runs shell commands on the host without prompting. I asked one to run
 `rm -rf` against a scratch directory and it deleted it, no prompt anywhere.
 

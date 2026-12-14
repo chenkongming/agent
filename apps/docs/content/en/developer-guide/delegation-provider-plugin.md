@@ -6,7 +6,7 @@ sidebar_label: Delegation provider plugins
 # Delegation Provider Plugins
 
 A delegation provider decides **how each `delegate_task` task becomes a child run**: which model,
-provider, endpoint and reasoning effort the subagent uses, or which Hermes agent it runs as. It can
+provider, endpoint and reasoning effort the subagent uses, or which cecwagent it runs as. It can
 also add per-task parameters to the `delegate_task` schema, such as an enum of agent names or of
 titled model options, so the model picks a route per task.
 
@@ -112,7 +112,7 @@ A route is a dict with any of:
   same gates as `/fast` (and, for `ultrafast`, the signed-in Codex account's catalog). A tier the
   route does not offer refuses the task; otherwise it applies to that child only and is re-applied
   after the child is built, so a custom provider's `extra_body` cannot restore another tier.
-- `profile`: the name of a Hermes agent. The child runs **as that agent**: its `config.yaml`,
+- `profile`: the name of a cecwagent. The child runs **as that agent**: its `config.yaml`,
   primary model and credentials (a `model.default` alias or named provider resolves exactly as at
   CLI startup), credential pool, fallback chain, reasoning (`agent.reasoning_effort` and
   `agent.reasoning_overrides`), skills, `SOUL.md` and terminal policy. Core binds that agent's

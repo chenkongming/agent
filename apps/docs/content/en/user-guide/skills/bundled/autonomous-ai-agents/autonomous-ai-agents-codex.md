@@ -10,7 +10,7 @@ description: "Delegate coding to OpenAI Codex CLI (features, PRs)"
 
 Delegate coding to OpenAI Codex CLI (features, PRs).
 
-Want the full side-by-side? Read [Hermes Agent vs Codex](https://hermesagent.com/compare/codex).
+Want the full side-by-side? Read [cecwagent vs Codex](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/compare/codex).
 
 ## Skill metadata
 
@@ -19,7 +19,7 @@ Want the full side-by-side? Read [Hermes Agent vs Codex](https://hermesagent.com
 | Source | Bundled (installed by default) |
 | Path | `skills/autonomous-ai-agents/codex` |
 | Version | `1.0.1` |
-| Author | Hermes Agent |
+| Author | cecwagent |
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `Coding-Agent`, `Codex`, `OpenAI`, `Code-Review`, `Refactoring` |

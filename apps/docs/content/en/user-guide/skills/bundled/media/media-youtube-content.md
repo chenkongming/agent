@@ -17,7 +17,7 @@ YouTube transcripts to summaries, threads, blogs.
 | Source | Bundled (installed by default) |
 | Path | `skills/media/youtube-content` |
 | Version | `1.0.0` |
-| Author | Teknium (teknium1), Hermes Agent |
+| Author | Teknium (teknium1), cecwagent |
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `YouTube`, `Video`, `Transcripts`, `Media` |
@@ -43,7 +43,7 @@ Use `terminal` with the Python from a PM-prepared Hermes source checkout. The
 Hermes with raw pip or project-discovering `uv run`.
 
 From that checkout, first follow the isolated development-home setup in
-[Package Management](https://hermesagent.com/docs/reference/package-management#developer-workflow),
+[Package Management](/docs/reference/package-management#developer-workflow),
 then prepare the extra and reactivate before running the helper:
 
 ```bash

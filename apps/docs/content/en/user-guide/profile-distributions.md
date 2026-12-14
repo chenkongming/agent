@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Agent Distributions: Share a Whole Agent [#profile-distributions-share-a-whole-agent]
 
-An **agent distribution** packages a complete Hermes agent — personality, skills, cron jobs, MCP connections, config — as a git repository. Anyone with access to the repo can install the whole agent with one command, update it in place, and keep their own memories, sessions, and API keys untouched.
+An **agent distribution** packages a complete cecwagent — personality, skills, cron jobs, MCP connections, config — as a git repository. Anyone with access to the repo can install the whole agent with one command, update it in place, and keep their own memories, sessions, and API keys untouched.
 
 If an [agent](./profiles.md) lives on one machine, a distribution is that agent made shareable.
 
@@ -30,7 +30,7 @@ The two aren't exclusive. Plenty of authors dogfood an agent, `/export` it to a 
 
 ## What this means
 
-Before distributions, sharing a Hermes agent meant sending someone:
+Before distributions, sharing a cecwagent meant sending someone:
 
 1. Your SOUL.md
 2. A list of skills to install

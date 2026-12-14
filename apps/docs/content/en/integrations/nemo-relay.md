@@ -42,7 +42,7 @@ Suppose you ask Hermes to investigate a failing test. In the trace, look for:
 1. **`hermes.session`** for the conversation and **`hermes.turn`** for your request.
 2. **`hermes.logical_llm_call`** for a model call, with a child for each provider attempt, such as `openai.chat_completions`.
 3. **`terminal`** or other tool scopes for the commands Hermes ran, their arguments, results, and duration.
-4. Further model calls and tools under the turn as Hermes works toward its answer. Delegated Hermes agents can have their own child sessions.
+4. Further model calls and tools under the turn as Hermes works toward its answer. Delegated cecwagents can have their own child sessions.
 
 This lets you distinguish a slow provider request from a slow tool, or a successful tool run from a model request that needed several attempts.
 
@@ -208,7 +208,7 @@ To write completed trajectories, add:
 ```toml
 [components.config.atif]
 enabled = true
-agent_name = "Hermes Agent"
+agent_name = "cecwagent"
 model_name = "unknown"
 output_directory = "./hermes-relay"
 filename_template = "trajectory-{session_id}.json"

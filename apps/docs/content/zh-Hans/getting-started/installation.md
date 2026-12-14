@@ -1,12 +1,12 @@
 ---
 sidebar_position: 2
 title: "安装"
-description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 Hermes Agent"
+description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 cecwagent"
 ---
 
 # 安装
 
-使用一行安装命令，两分钟内即可启动并运行 Hermes Agent。
+使用一行安装命令，两分钟内即可启动并运行 cecwagent。
 
 ## 快速安装
 
@@ -17,7 +17,7 @@ description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 Hermes Agent"
 基于 git 的安装方式，跟踪 `main` 分支，可立即获取最新变更：
 
 ```bash
-curl -fsSL https://hermesagent.com/install.sh | bash
+curl -fsSL https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/scripts/install.sh | bash
 ```
 
 <a id="windows原生powershell"></a>
@@ -29,7 +29,7 @@ curl -fsSL https://hermesagent.com/install.sh | bash
 打开 PowerShell 并运行：
 
 ```powershell
-iex (irm https://hermesagent.com/install.ps1)
+iex (irm https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/scripts/install.ps1)
 ```
 
 源码安装脚本克隆仓库，再由 PM 准备 Python 3.14、Node.js、npm、pnpm、ripgrep、FFmpeg 和 Python 依赖。
@@ -40,7 +40,7 @@ iex (irm https://hermesagent.com/install.ps1)
 **桌面软件包：** 自包含桌面软件包与源码脚本不同，首次启动无需克隆源码或编译基础运行时：
 
 - **Windows（Windows 11 22H2 / `10.0.22621.0` 及以上，x64 或 ARM64）：** 可从 Microsoft Store 安装，或打开 `.appinstaller` 文件通过 Windows App Installer 安装签名 MSIX 包并登记更新源。Microsoft Store 版本由商店更新。Windows 10 和低于 22H2 的 Windows 11 不支持 MSIX / 商店包，请使用上方的源码安装脚本（`install.ps1`）或 [WSL2](../user-guide/windows-wsl-quickstart.md)。`Hermes-Setup.exe` 则是下载并配置源码的引导安装程序。
-- **macOS（macOS 13 Ventura 及以上，仅支持 Apple Silicon `arm64`）：** 打开 DMG，将 `Hermes Agent.app` 复制到 Applications 后启动。应用内更新使用包含已签名应用的 ZIP。Intel Mac 和 macOS 12 及更早版本不支持桌面软件包，请使用上方的 CLI / 源码安装脚本（`install.sh`）。
+- **macOS（macOS 13 Ventura 及以上，仅支持 Apple Silicon `arm64`）：** 打开 DMG，将 `cecwagent.app` 复制到 Applications 后启动。应用内更新使用包含已签名应用的 ZIP。Intel Mac 和 macOS 12 及更早版本不支持桌面软件包，请使用上方的 CLI / 源码安装脚本（`install.sh`）。
 
 关于软件包下载体积及本地校验替换耗时，请参阅 [捆绑桌面应用更新](./updating.md#bundled-desktop-updates)。详情见 [桌面指南](../user-guide/desktop.md)。
 
@@ -86,7 +86,7 @@ hermes config set     # 设置单个配置项
 hermes setup          # 或运行完整的设置向导一次性配置所有内容
 ```
 
-:::tip[最快路径：Nous Portal]
+:::tip[最快路径：cecwagent Cloud]
 一个订阅涵盖 300+ 个模型以及 [Tool Gateway](../user-guide/features/tool-gateway.md)（网络搜索、图像生成、TTS、云端浏览器）。无需逐一管理各工具的密钥：
 
 ```bash

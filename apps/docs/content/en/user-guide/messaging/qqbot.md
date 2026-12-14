@@ -5,7 +5,7 @@ description: "QQ Bot moved out of Hermes core into the official qqbot plugin, in
 
 # QQ Bot
 
-The [QQ Bot](https://q.qq.com) gateway platform (Official QQ Bot API v2: C2C, group @-mentions, guild and direct messages, voice transcription) is no longer part of Hermes core. It ships as the official `qqbot` plugin in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/qqbot), maintained by Nous Research, which carries the full setup guide.
+The [QQ Bot](https://q.qq.com) gateway platform (Official QQ Bot API v2: C2C, group @-mentions, guild and direct messages, voice transcription) is no longer part of Hermes core. It ships as the official `qqbot` plugin in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/qqbot), maintained by 中能拾贝, which carries the full setup guide.
 
 ## Install
 
