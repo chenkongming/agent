@@ -14,7 +14,7 @@ from types import SimpleNamespace
 from typing import Any, Callable, Dict, Iterator, List, NamedTuple, Optional, TypeGuard
 
 from agent.message_sanitization import coerce_tool_name, deterministic_call_id
-from agent.prompt_builder import DEFAULT_AGENT_IDENTITY
+from agent.prompt_builder import resolve_agent_identity
 from hermes_cli.route_identity import normalize_route_base_url
 from session_rules.turns import _SUMMARY_END_MARKER, is_compaction_summary_message
 
@@ -1163,7 +1163,7 @@ def _preflight_codex_api_kwargs(
     normalized: dict[str, Any] = {"model": model.strip()}
     raw_instructions = _str_or_empty(api_kwargs.get("instructions")).strip()
     if raw_instructions or not has_developer_message:
-        instructions = raw_instructions or DEFAULT_AGENT_IDENTITY
+        instructions = raw_instructions or resolve_agent_identity()
         if sanitize_harmony_tokens:
             instructions = _neutralize_harmony_tokens(instructions)
         normalized["instructions"] = instructions

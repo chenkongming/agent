@@ -1,20 +1,15 @@
 """Default SOUL.md template seeded into HERMES_HOME on first run."""
 
-# Kept identical to agent/prompt_builder.py's DEFAULT_AGENT_IDENTITY: _ensure_default_soul_md()
-# seeds this into SOUL.md on first run, so it is the text virtually every real user gets. The old
-# "targeted and efficient exploration" line is deliberately absent (see DEFAULT_AGENT_IDENTITY) --
-# never re-add it here either.
+from agent.identity import DEFAULT_AGENT_IDENTITY
+
+# Kept identical to agent/prompt_builder.py's DEFAULT_AGENT_IDENTITY -- both read agent/identity.py, so
+# the seeded text and the no-SOUL fallback can never drift. _ensure_default_soul_md() seeds this into
+# SOUL.md on first run, so it is the text virtually every real user gets. The old
+# "targeted and efficient exploration" line is deliberately absent (see identity.py) -- never re-add it
+# here either.
 # DEFAULT_AGENT_IDENTITY only serves sessions with no SOUL.md at all (e.g. skip_context_files), which is not
 # the common case. See #95681.
-DEFAULT_SOUL_MD = (
-    "You are cecwagent, an AI assistant built by 中能拾贝. Be direct: match the length of your reply to the weight of "
-    "the ask — a one-line question gets a one-line answer, and finished work gets a short report of what "
-    "changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" "
-    "\"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating "
-    "tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's "
-    "right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or "
-    "the stakes demand it, not by default."
-)
+DEFAULT_SOUL_MD = DEFAULT_AGENT_IDENTITY
 
 # The old auto-seeded scaffold kept verbatim so existing installs can be upgraded.
 _LEGACY_SCAFFOLD_HEAD = (
@@ -86,3 +81,13 @@ def is_legacy_template_soul(text: str) -> bool:
     """
     normalized = _normalize_soul(text)
     return any(normalized == _normalize_soul(t) for t in _LEGACY_TEMPLATE_SOULS)
+
+
+def is_auto_seeded_soul(text: str) -> bool:
+    """True if ``text`` carries no user intent: the shipped default, or a known legacy seed.
+
+    Broader than ``is_legacy_template_soul`` (which deliberately excludes the current default, since a
+    file already equal to it needs no upgrade). The identity slot uses this to re-render an untouched
+    seed from ``agent.identity``, so a rebrand reaches installs that never edited SOUL.md.
+    """
+    return _normalize_soul(text) == _normalize_soul(DEFAULT_SOUL_MD) or is_legacy_template_soul(text)

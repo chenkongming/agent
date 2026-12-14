@@ -62,6 +62,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "storage": "hermes-home",
     },
     "agent": {
+        # Who the agent says it is: the name it calls itself and the vendor it credits, in the
+        # identity line at the top of the system prompt. Local configuration, so an install can be
+        # rebranded without a rebuild; a blank value falls back to the shipped cecwagent / 中能拾贝.
+        "identity": {"name": "cecwagent", "vendor": "中能拾贝"},
         # Turn cap. null = unlimited (default; caps caused silent mid-task truncation). Positive int
         # caps; "none"/"unlimited"/"inf"/0/-1 also mean unlimited (resolve_turn_limit).
         "max_turns": None,
