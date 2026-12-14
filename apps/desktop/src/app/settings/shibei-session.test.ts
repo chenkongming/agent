@@ -11,9 +11,12 @@ vi.mock('@/api/client', async importOriginal => ({
 const {
   $shibeiReauthRequired,
   $shibeiSession,
+  clearRememberedCredentials,
   clearShibeiSession,
   isShibeiUnauthorized,
+  readRememberedCredentials,
   refreshShibeiSession,
+  saveRememberedCredentials,
   saveShibeiSession,
   shibeiErrorMessage,
   shibeiStatusOf,
@@ -54,6 +57,30 @@ describe('shibeiStatusOf', () => {
   it('treats anything else as unknown rather than unauthorised', () => {
     expect(shibeiStatusOf(new Error('网络错误'))).toBe(0)
     expect(shibeiStatusOf(undefined)).toBe(0)
+  })
+})
+
+describe('remembered credentials', () => {
+  const testBase = 'http://192.168.7.43:8084/api'
+  const prodBase = 'http://192.168.8.245:8084/api'
+
+  it('stores and reads credentials per environment', () => {
+    expect(readRememberedCredentials(testBase)).toBeNull()
+    saveRememberedCredentials(testBase, 'admin', 'secret')
+
+    expect(readRememberedCredentials(testBase)).toEqual({ account: 'admin', password: 'secret' })
+    // A different environment must not inherit the credentials.
+    expect(readRememberedCredentials(prodBase)).toBeNull()
+  })
+
+  it('clears only the requested environment', () => {
+    saveRememberedCredentials(testBase, 'admin', 'test-secret')
+    saveRememberedCredentials(prodBase, 'admin', 'prod-secret')
+
+    clearRememberedCredentials(testBase)
+
+    expect(readRememberedCredentials(testBase)).toBeNull()
+    expect(readRememberedCredentials(prodBase)).toEqual({ account: 'admin', password: 'prod-secret' })
   })
 })
 
