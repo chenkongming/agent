@@ -97,7 +97,7 @@ export function renderActionItem(
       onSelect={onSelect}
       variant={variant}
     >
-      {iconNode ?? (icon ? <Codicon name={icon} size="0.875rem" /> : null)}
+      {iconNode ?? (icon ? <Codicon name={icon} size="1rem" vector /> : null)}
       {typeof label === 'string' ? <span className={hint ? 'whitespace-nowrap' : undefined}>{label}</span> : label}
       {hint ? (
         <span className="ms-auto shrink-0 ps-4 whitespace-nowrap text-(--ui-text-tertiary)">{hint}</span>
