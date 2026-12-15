@@ -42,7 +42,7 @@ LEGACY_INDEX_CACHE_DIR = os.path.join(REPO_ROOT, "skills", "index-cache")
 OUTPUT = os.path.join(REPO_ROOT, "apps", "docs", "public", "api", "skills.json")
 # Curated artwork ships in apps/docs/public/img/catalog/, which the docs site serves
 # from its own host under the /docs base path; one place to change if it moves.
-CATALOG_ART_URL = "https://hermes-agent.nousresearch.com/docs/img/catalog/"
+CATALOG_ART_URL = "https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/apps/docs/public/img/catalog/"
 META_OUTPUT = os.path.join(REPO_ROOT, "apps", "docs", "public", "api", "skills-meta.json")
 
 CATEGORY_LABELS = {

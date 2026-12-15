@@ -15,7 +15,7 @@ import { checkExportLinks } from './check-export-links.mjs';
 import { readDocumentMetadata, documentSlugs } from '../src/lib/content.mjs';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OAUTH_CLIENT_ID = 'https://nousresearch.github.io/hermes-agent/docs/oauth/client-metadata.json';
+const OAUTH_CLIENT_ID = 'https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/apps/docs/public/oauth/client-metadata.json';
 const PLACEHOLDER_HOSTS = /^example\.(?:com|org|net)$/;
 const SITE_ORIGIN = new URL(SITE_URL).origin;
 

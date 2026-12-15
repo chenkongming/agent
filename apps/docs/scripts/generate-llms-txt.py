@@ -22,8 +22,8 @@ use, web search, and 22 messaging platforms were absent from the index every
 LLM reads to learn what Hermes does.
 
 Both publish at:
-  https://hermesagent.com/docs/llms.txt
-  https://hermesagent.com/docs/llms-full.txt
+  https://gitlab.cyberwing.cn/docs/llms.txt
+  https://gitlab.cyberwing.cn/docs/llms-full.txt
 
 The `/docs/` prefix is not a mistake — the Next app is exported with
 `basePath: '/docs'`, so everything in `apps/docs/public/` is served under the
@@ -46,7 +46,7 @@ DOCS_APP = SCRIPT_DIR.parent
 DOCS = DOCS_APP / "content" / "en"
 STATIC = DOCS_APP / "public"
 
-SITE_BASE = "https://hermesagent.com/docs"
+SITE_BASE = "https://gitlab.cyberwing.cn/docs"
 
 # The product story: which pages lead, and in what order. Everything not named
 # here is still indexed — ABSORB decides where it lands — so this list is safe
@@ -314,10 +314,10 @@ def emit_llms_index() -> str:
             absorbed.setdefault(section_for(slug), []).append(slug)
 
     lines: list[str] = []
-    lines.append("# Hermes Agent")
+    lines.append("# cecwagent")
     lines.append("")
     lines.append(
-        "> The self-improving AI agent built by Nous Research. A terminal-native "
+        "> The self-improving AI agent built by 中能拾贝. A terminal-native "
         "autonomous coding and task agent with persistent memory, agent-created skills, "
         "and a messaging gateway that lives on 21+ messaging platforms — 19 native to "
         "the gateway plus IRC and Microsoft Teams via plugins (Telegram, Discord, Slack, "
@@ -332,7 +332,7 @@ def emit_llms_index() -> str:
         "(Linux, macOS, WSL2)"
     )
     lines.append("")
-    lines.append("Repo: https://github.com/NousResearch/hermes-agent")
+    lines.append("Repo: https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes")
     lines.append("")
 
     for section, items in SECTIONS:
@@ -680,15 +680,15 @@ def emit_llms_full() -> str:
     """
     seen: set[Path] = set()
     chunks: list[str] = [
-        "# Hermes Agent — Full Documentation\n",
+        "# cecwagent — Full Documentation\n",
         (
-            "This file is the entire Hermes Agent documentation concatenated for LLM "
+            "This file is the entire cecwagent documentation concatenated for LLM "
             "context ingestion. Section order reflects docs-site navigation: Getting "
             "Started, Using Hermes, Features, Messaging, Integrations, Guides, "
             "Developer Guide, Reference, then everything else.\n"
         ),
-        "Canonical site: https://hermesagent.com/docs\n",
-        "Short index: https://hermesagent.com/docs/llms.txt\n",
+        "Canonical site: https://gitlab.cyberwing.cn/docs\n",
+        "Short index: https://gitlab.cyberwing.cn/docs/llms.txt\n",
         "\n---\n\n",
     ]
 

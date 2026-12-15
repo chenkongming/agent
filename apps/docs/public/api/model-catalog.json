@@ -3,7 +3,7 @@
   "updated_at": "2026-12-03T09:08:46Z",
   "metadata": {
     "source": "hermes-agent repo",
-    "docs": "https://hermes-agent.nousresearch.com/docs/reference/model-catalog"
+    "docs": "https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/tree/main/apps/docs/en/reference/model-catalog"
   },
   "providers": {
     "openrouter": {

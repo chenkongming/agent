@@ -248,7 +248,7 @@ def rewrite_relative_links(body: str, meta: dict[str, Any]) -> str:
     pointing to the file in the repo.
     """
     source_dir = "skills" if meta["source_kind"] == "bundled" else "optional-skills"
-    base = f"https://github.com/NousResearch/hermes-agent/blob/main/{source_dir}/{meta['rel_path']}"
+    base = f"https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/blob/main/{source_dir}/{meta['rel_path']}"
 
     def sub_link(m: re.Match) -> str:
         text = m.group(1)
@@ -441,8 +441,8 @@ def render_skill_page(
     if compare_target:
         compare_line = (
             f"Want the full side-by-side? Read "
-            f"[Hermes Agent vs {compare_target}]"
-            f"(https://hermesagent.com/compare/{meta['slug']}).\n\n"
+            f"[cecwagent vs {compare_target}]"
+            f"(https://gitlab.cyberwing.cn/docs/en/compare/{meta['slug']}).\n\n"
         )
 
     # Frontmatter for Docusaurus
@@ -516,7 +516,7 @@ def build_catalog_md_bundled(entries: list[tuple[dict[str, Any], dict[str, Any]]
         "---",
         "sidebar_position: 5",
         'title: "Bundled Skills Catalog"',
-        'description: "Catalog of bundled skills that ship with Hermes Agent"',
+        'description: "Catalog of bundled skills that ship with cecwagent"',
         "---",
         "",
         "# Bundled Skills Catalog",
