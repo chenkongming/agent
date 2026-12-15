@@ -1,4 +1,4 @@
-# Hermes Agent CLI Configuration
+# cecwagent CLI Configuration
 # Copy settings from this example into ~/.hermes/config.yaml, or use
 # `hermes config set <section.key> <value>` to update the active profile.
 # This file configures CLI behavior; only documented secret environment
@@ -2420,7 +2420,7 @@ updates:
 #     are skipped with a startup warning (never a silent clobber)
 #   - a source's override_existing lets it beat .env/shell values, but
 #     never another secret source's claim
-# Docs: https://hermes-agent.nousresearch.com/docs/user-guide/secrets/
+# Docs: https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/tree/main/apps/docs/content/en/user-guide/secrets/
 #
 # secrets:
 #   # Optional explicit ordering of enabled sources.
