@@ -125,16 +125,16 @@ function buildExport(t) {
     appId: "A1B2C3D4E5", apiKey: "0123456789abcdef0123456789abcdef", indexName: "hermes docs",
   }));
   writeFileSync(writePublic("oauth", "client-metadata.json"), JSON.stringify({
-    client_id: "https://nousresearch.github.io/hermes-agent/docs/oauth/client-metadata.json",
-    client_name: "Hermes Agent",
+    client_id: "https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/apps/docs/public/oauth/client-metadata.json",
+    client_name: "cecwagent",
     application_type: "native",
     grant_types: ["authorization_code", "refresh_token"],
     response_types: ["code"],
     token_endpoint_auth_method: "none",
     redirect_uris: ["http://127.0.0.1:27890/callback", "http://localhost:27890/callback"],
   }));
-  writeFileSync(writePublic("llms.txt"), "# Hermes Agent docs\n");
-  writeFileSync(writePublic("llms-full.txt"), "# Hermes Agent docs (full)\n");
+  writeFileSync(writePublic("llms.txt"), "# cecwagent docs\n");
+  writeFileSync(writePublic("llms-full.txt"), "# cecwagent docs (full)\n");
   writeFileSync(writePublic("api", "skills.json"), JSON.stringify([
     { name: "skill-one", category: "productivity", source: "built-in", overview: "One." },
     { name: "skill-two", category: "devops", source: "optional", overview: "Two." },
@@ -463,7 +463,7 @@ test("rejects a missing absolute same-origin asset URL", (t) => {
   const { appDir, outDir } = buildExport(t);
   const page = path.join(outDir, "index.html");
   writeFileSync(page, readFileSync(page, "utf8").replace(
-    "/docs/_next/static/app.js", "https://hermesagent.com/docs/missing.js"));
+    "/docs/_next/static/app.js", "https://gitlab.cyberwing.cn/docs/missing.js"));
   const result = runValidator(appDir);
   assert.notEqual(result.status, 0);
   assert.ok(result.stderr.includes("missing.js"), result.stderr);
@@ -691,7 +691,7 @@ test("rejects an oauth client_id that is not the published metadata URL", (t) =>
 test("rejects a placeholder redirect URI in the OAuth metadata", (t) => {
   const { appDir } = buildExport(t);
   rewriteArtifact(appDir, path.join("oauth", "client-metadata.json"), JSON.stringify({
-    client_id: "https://nousresearch.github.io/hermes-agent/docs/oauth/client-metadata.json",
+    client_id: "https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/main/apps/docs/public/oauth/client-metadata.json",
     redirect_uris: ["https://example.com/callback"],
   }));
   const result = runValidator(appDir);

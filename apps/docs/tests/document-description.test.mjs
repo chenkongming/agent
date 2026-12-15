@@ -13,8 +13,8 @@ test('falls back to the first prose paragraph after frontmatter, imports, headin
     'export const version = 2',
     '',
     '<head>',
-    '  <title>Install Hermes Agent: Official Guide | Nous Research</title>',
-    '  <meta property="og:title" content="Install Hermes Agent: Official Guide | Nous Research" />',
+    '  <title>Install cecwagent: Official Guide | 中能拾贝</title>',
+    '  <meta property="og:title" content="Install cecwagent: Official Guide | 中能拾贝" />',
     '</head>',
     '',
     '# Setup',
@@ -67,8 +67,8 @@ test('admonitions are not lead prose, CJK soft breaks stay seamless, and prose-f
     ':::',
     '',
     '使用一行安装命令，',
-    '两分钟内即可启动并运行 Hermes Agent。',
+    '两分钟内即可启动并运行 cecwagent。',
   ].join('\n');
-  assert.equal(documentDescription(zh), '使用一行安装命令，两分钟内即可启动并运行 Hermes Agent。');
+  assert.equal(documentDescription(zh), '使用一行安装命令，两分钟内即可启动并运行 cecwagent。');
   assert.equal(documentDescription('---\ntitle: Empty\n---\n\n# Empty\n\n```js\nonly code\n```\n'), undefined);
 });
