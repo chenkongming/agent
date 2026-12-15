@@ -3,7 +3,7 @@ import { publicHref, SITE_URL, type Locale } from './urls.ts';
 
 // Next replaces OpenGraph per route segment rather than merging its fields.
 const SITE_OPEN_GRAPH = {
-  siteName: 'Hermes Agent',
+  siteName: 'cecwagent',
   images: [publicHref('/img/hermes-agent-banner.png')],
 };
 
@@ -22,8 +22,8 @@ export function pageOpenGraph(fields: OpenGraphFields = {}) {
 export function siteMetadata(locale: Locale): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: 'Hermes Agent Documentation', template: '%s | Hermes Agent' },
-    description: 'The self-improving AI agent built by Nous Research.',
+    title: { default: 'cecwagent Documentation', template: '%s | cecwagent' },
+    description: 'The self-improving AI agent built by 中能拾贝.',
     icons: { icon: publicHref('/img/favicon.ico'), apple: publicHref('/img/apple-touch-icon.png') },
     openGraph: SITE_OPEN_GRAPH,
     twitter: SITE_TWITTER,

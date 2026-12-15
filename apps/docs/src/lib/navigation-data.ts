@@ -5,7 +5,7 @@ const navigation: NavigationConfig = {
     'user-stories',
     // The Skills and Plugins catalogs live on the marketplace (MARKETPLACE_URL in urls.ts). The
     // navbar links there too, but a phone opens the doc sidebar first, so the sidebar repeats it.
-    {type: 'link', label: 'Browse the Marketplace', href: 'https://hermesagent.com/marketplace'},
+    {type: 'link', label: 'Browse the Marketplace', href: 'https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/marketplace'},
     {
       type: 'category',
       label: 'Getting Started',
@@ -897,8 +897,8 @@ const navigation: NavigationConfig = {
     },
     {
       type: 'link',
-      label: 'Compare Hermes Agent',
-      href: 'https://hermesagent.com/compare',
+      label: 'Compare cecwagent',
+      href: 'https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/compare',
     },
   ],
 };
