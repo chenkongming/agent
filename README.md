@@ -41,7 +41,7 @@ curl -fsSL https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/raw/
 
 ### Windows (native, PowerShell)
 
-> **Heads up:** Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/NousResearch/hermes-agent/issues).
+> **Heads up:** Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/issues).
 
 Run this in PowerShell:
 
@@ -123,7 +123,7 @@ hermes doctor       # Diagnose any issues
 
 ## Skip the API-key collection — cecwagent Cloud
 
-Hermes works with whatever provider you want — that's not changing. But if you'd rather not collect five separate API keys for the model, web search, image generation, TTS, and a cloud browser, **[cecwagent Cloud](https://portal.nousresearch.com)** covers all of them under one subscription:
+Hermes works with whatever provider you want — that's not changing. But if you'd rather not collect five separate API keys for the model, web search, image generation, TTS, and a cloud browser, **[cecwagent Cloud](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/issues)** covers all of them under one subscription:
 
 - **300+ models** — pick any of them with `/model <name>`
 - **Tool Gateway** — web search, image generation (FAL), text-to-speech (OpenAI), cloud browser (Browser Use), all routed through your sub. No extra accounts.
@@ -162,7 +162,7 @@ For the full command lists, see the [CLI guide](https://gitlab.cyberwing.cn/iia/
 
 ## Documentation
 
-All documentation lives at **[hermes-agent.nousresearch.com/docs](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/tree/main/apps/docs/content/en/)**:
+All documentation lives at **[内部文档库（GitLab）](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/tree/main/apps/docs/content/en/)**:
 
 | Section                                                                                             | What's Covered                                             |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -227,9 +227,9 @@ for activation, daily use, dependency changes, and leaving the environment.
 
 ## Community
 
-- 💬 [Discord](https://discord.gg/NousResearch)
+- 💬 [Discord](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes)
 - 📚 [Skills Hub](https://agentskills.io)
-- 🐛 [Issues](https://github.com/NousResearch/hermes-agent/issues)
+- 🐛 [Issues](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/issues)
 - 🔌 [computer-use-linux](https://github.com/avifenesh/computer-use-linux) — Linux desktop-control MCP server for Hermes and other MCP hosts, with AT-SPI accessibility trees, Wayland/X11 input, screenshots, and compositor window targeting.
 - 🔌 [HermesClaw](https://github.com/AaronWong1999/hermesclaw) — Community WeChat bridge: Run cecwagent and OpenClaw on the same WeChat account.
 
@@ -241,4 +241,4 @@ MIT — see [LICENSE](LICENSE).
 
 **Forks & third-party credentials:** Open-source forks and redistributions of cecwagent need their own Google Cloud OAuth client and must not reuse 中能拾贝's Client ID. A fork's own client will not get Connect with Gemini access unless Google approves it.
 
-Built by [中能拾贝](https://nousresearch.com).
+Built by [中能拾贝](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes).
