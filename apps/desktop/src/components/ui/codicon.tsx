@@ -11,18 +11,22 @@ export interface CodiconProps extends React.HTMLAttributes<HTMLElement> {
   name: string
   size?: number | string
   spinning?: boolean
+  /** Keep the crisp vector codicon font glyph even under the portal shell. Pixelarticons are a
+   *  24-unit grid scaled down to menu sizes, where `crispEdges` aliases into blur + jaggies; dense
+   *  chrome such as action/context menus opts out so their icons stay sharp. */
+  vector?: boolean
 }
 
 /** A codicon font glyph — or, under the portal shell, its Pixelarticons twin. The pixel SVG keeps
  *  the `codicon codicon-<name>` classes and a 1em box, so every rule that sizes, colours or spins a
- *  codicon by font-size and class applies to it unchanged. */
-export function Codicon({ className, name, size, spinning, style, ...props }: CodiconProps) {
+ *  codicon by font-size and class applies to it unchanged. Pass `vector` to keep the font glyph. */
+export function Codicon({ className, name, size, spinning, vector, style, ...props }: CodiconProps) {
   const pixel = pixelForCodicon(name)
   const portal = usePortalPresentation()
   const classes = cn('codicon', `codicon-${name}`, spinning && 'codicon-modifier-spin', className)
   const sized = { ...(size != null && size !== '' ? { fontSize: size } : {}), ...style }
 
-  if (portal && pixel) {
+  if (portal && pixel && !vector) {
     return (
       <PixelIcon
         height="1em"
