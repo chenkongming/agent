@@ -1,13 +1,17 @@
-export const SITE_URL = 'https://hermesagent.com';
-/** The pre-cutover host, which 301s to SITE_URL. The search index still holds its URLs until the next crawl. */
-export const LEGACY_SITE_URL = 'https://hermes-agent.nousresearch.com';
+/** Internal GitLab origin. The hosted docs site is not deployed for this build; canonical URLs use
+ *  this origin with the /docs mount so every URL helper keeps its deployment-path semantics. */
+export const SITE_URL = 'https://gitlab.cyberwing.cn';
+/** Kept for the search-index cutover test: a hit indexed under the old origin still opens. */
+export const LEGACY_SITE_URL = 'https://gitlab.cyberwing.cn';
 export const DOCS_BASE_PATH = '/docs';
 export const LOCALES = ['en', 'zh-Hans'] as const;
 
-/** The skills and plugins catalogs moved off /docs; the edge 308s the old hubs here. */
+/** The skills and plugins catalogs live in the source repository (the hosted marketplace is not
+ *  deployed for this build). */
+const REPO_URL = 'https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes';
 export const MARKETPLACE_URL = {
-  skills: `${SITE_URL}/marketplace?kind=skills`,
-  plugins: `${SITE_URL}/marketplace?kind=plugins`,
+  skills: `${REPO_URL}/-/tree/main/apps/docs/content/en/skills`,
+  plugins: `${REPO_URL}/-/tree/main/apps/docs/content/en/plugins`,
 } as const;
 export type Locale = (typeof LOCALES)[number];
 
