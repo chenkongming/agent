@@ -30,7 +30,7 @@ export function SidebarFooter({ status }: SidebarFooterProps) {
         name="footer-right"
         fallback={
           <a
-            href="https://nousresearch.com"
+            href="https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes"
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
