@@ -91,7 +91,7 @@ The `default` package adds ~700 MB to the closure. If you only need messaging pl
 <summary><strong>Running from a local clone</strong></summary>
 
 ```bash
-git clone https://github.com/NousResearch/hermes-agent.git
+git clone https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes.git
 cd hermes-agent
 nix develop
 hermes-checkout setup
@@ -916,7 +916,7 @@ requirements can still fail that resolution. The table lists common groups;
 
 Memory providers that live in the [plugin catalog](../user-guide/features/plugins.md) rather than in the Hermes tree (e.g. Hindsight) are not extras. Install them like any catalog plugin with `hermes plugins install hindsight`, or declaratively via [`extraPlugins`](#directory-plugins-extraplugins) pointing at the plugin's source tree.
 
-The same goes for Google Meet: the `google-meet` extra no longer exists, so drop it from `extraDependencyGroups`. Meet support is the [`google-meet`](https://github.com/NousResearch/hermes-official-plugins/tree/main/google-meet) catalog plugin, which brings its own Python dependencies (Playwright, `websockets`). On Nix the plugin source alone does not bring them: add the plugin through [`extraPlugins`](#directory-plugins-extraplugins) and Playwright through `extraPythonPackages` (`websockets` already ships with Hermes), e.g. `extraPythonPackages = with config.services.hermes-agent.package.python.pkgs; [ playwright ];`.
+The same goes for Google Meet: the `google-meet` extra no longer exists, so drop it from `extraDependencyGroups`. Meet support is the [`google-meet`](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/tree/main/google-meet) catalog plugin, which brings its own Python dependencies (Playwright, `websockets`). On Nix the plugin source alone does not bring them: add the plugin through [`extraPlugins`](#directory-plugins-extraplugins) and Playwright through `extraPythonPackages` (`websockets` already ships with Hermes), e.g. `extraPythonPackages = with config.services.hermes-agent.package.python.pkgs; [ playwright ];`.
 
 Or use the pre-built `#messaging` or `#full` flake packages instead of per-extra configuration (see [Quick Start](#quick-start-any-nix-user)).
 

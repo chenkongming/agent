@@ -145,7 +145,7 @@ tail -f ~/.hermes/logs/update.log
 hermes --version
 ```
 
-与 [GitHub releases 页面](https://github.com/NousResearch/hermes-agent/releases) 上的最新版本进行比较。
+与 [GitHub releases 页面](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/releases) 上的最新版本进行比较。
 
 ### 从消息平台更新
 

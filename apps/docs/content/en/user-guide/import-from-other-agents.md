@@ -8,7 +8,7 @@ description: "One-command import of an OpenClaw (~/.openclaw), Claude Code (~/.c
 
 `hermes import-agent` imports your existing **OpenClaw**, **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Grok Bot** or **OpenBot** setup into Hermes with one command. You always see a per-item plan before anything is written, and `--dry-run` never touches disk.
 
-The command comes from the official **`agent-importers` plugin** from the [plugin catalog](./features/plugins.md), maintained by 中能拾贝 in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/agent-importers).
+The command comes from the official **`agent-importers` plugin** from the [plugin catalog](./features/plugins.md), maintained by 中能拾贝 in [NousResearch/hermes-official-plugins](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/tree/main/agent-importers).
 
 ## The easy way: `hermes setup`
 

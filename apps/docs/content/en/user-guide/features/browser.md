@@ -183,7 +183,7 @@ unaffected.
 ## Cloud browsers
 
 :::tip[Nous Subscribers]
-If you have a paid [cecwagent Cloud](https://portal.nousresearch.com) subscription, you can use a cloud browser through the **[Tool Gateway](tool-gateway.mdx)** without any separate API keys. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** as the browser provider via `hermes model` or `hermes tools`.
+If you have a paid [cecwagent Cloud](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes) subscription, you can use a cloud browser through the **[Tool Gateway](tool-gateway.mdx)** without any separate API keys. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** as the browser provider via `hermes model` or `hermes tools`.
 :::
 
 Pick a provider in `hermes tools` → Browser Automation. `browser_exec` then
@@ -513,7 +513,7 @@ google-chrome \
   --no-default-browser-check &
 ```
 
-Then launch the Hermes CLI and run `/browser connect`.
+Then launch the cecwagent CLI and run `/browser connect`.
 
 **Why `--user-data-dir`?** Without it, launching a Chromium-family browser while a regular instance is already running typically opens a new window on the existing process — and that existing process was not started with `--remote-debugging-port`, so port 9222 never opens. A dedicated user-data-dir forces a fresh browser process where the debug port actually listens. `--no-first-run --no-default-browser-check` skips the first-launch wizard for the fresh profile.
 

@@ -37,7 +37,7 @@ High-level categories:
 For the authoritative code-derived registry, see [Built-in Tools Reference](../../reference/tools-reference.md) and [Toolsets Reference](../../reference/toolsets-reference.md).
 
 :::tip[Nous Tool Gateway]
-Paid [cecwagent Cloud](https://portal.nousresearch.com) subscribers can use web search, image generation, TTS, and browser automation through the **[Tool Gateway](tool-gateway.mdx)** — no separate API keys needed. Run `hermes model` to enable it, or configure individual tools with `hermes tools`.
+Paid [cecwagent Cloud](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes) subscribers can use web search, image generation, TTS, and browser automation through the **[Tool Gateway](tool-gateway.mdx)** — no separate API keys needed. Run `hermes model` to enable it, or configure individual tools with `hermes tools`.
 :::
 
 ## Using Toolsets
@@ -144,7 +144,7 @@ TERMINAL_SSH_KEY=~/.ssh/id_rsa
 
 ### Singularity/Apptainer
 
-An official plugin ([`singularity`](https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity)), formerly built in; `hermes update` installs it for agents that already use it.
+An official plugin ([`singularity`](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/tree/main/singularity)), formerly built in; `hermes update` installs it for agents that already use it.
 
 ```bash
 hermes plugins install singularity
@@ -159,7 +159,7 @@ hermes config set terminal.singularity_image ~/python.sif
 
 ### Sprites
 
-A plugin ([`sprites`](https://github.com/NousResearch/hermes-plugin-sprites)) that runs commands in a stateful [Sprite](https://fly.io/sprites) on Fly.io. See [Sprites Backend](../configuration.mdx#sprites-backend).
+A plugin ([`sprites`](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-plugin-sprites)) that runs commands in a stateful [Sprite](https://fly.io/sprites) on Fly.io. See [Sprites Backend](../configuration.mdx#sprites-backend).
 
 ```bash
 hermes plugins install NousResearch/hermes-plugin-sprites --enable

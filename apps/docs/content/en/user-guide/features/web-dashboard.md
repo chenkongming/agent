@@ -95,7 +95,7 @@ the agent's own terminal and file tools can still reach sibling agents
 (`~/.hermes/profiles/*`). Different auth per agent's server
 does not change that. To keep people's data apart (family members,
 customers, teams), run each tenant's Hermes as a **separate OS user** or in
-a **separate container**. See [SECURITY.md](https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md) §2.2.
+a **separate container**. See [SECURITY.md](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/blob/main/SECURITY.md) §2.2.
 :::
 
 The **Chat** tab follows the switcher too: a scoped chat spawns its PTY

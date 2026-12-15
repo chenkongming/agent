@@ -7,7 +7,7 @@ sidebar_position: 5
 
 # Home Assistant Integration
 
-cecwagent integrates with [Home Assistant](https://www.home-assistant.io/) through the official **`homeassistant` plugin** from the [plugin catalog](../features/plugins.md). The plugin is maintained by 中能拾贝 in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) and is not part of Hermes core. It provides two things:
+cecwagent integrates with [Home Assistant](https://www.home-assistant.io/) through the official **`homeassistant` plugin** from the [plugin catalog](../features/plugins.md). The plugin is maintained by 中能拾贝 in [NousResearch/hermes-official-plugins](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/tree/main/homeassistant) and is not part of Hermes core. It provides two things:
 
 1. **Gateway platform** — subscribes to real-time state changes via WebSocket and responds to events
 2. **Smart home tools** — four LLM-callable tools (the `homeassistant` toolset) for querying and controlling devices via the REST API

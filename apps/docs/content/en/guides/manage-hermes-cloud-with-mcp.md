@@ -10,7 +10,7 @@ Python dependency commands on this page use a
 [PM-prepared source checkout](../reference/package-management.md#developer-workflow).
 After a dependency change, reactivate the checkout and restart Hermes.
 
-[Hermes Cloud](https://portal.nousresearch.com/cloud) runs hosted cecwagent instances for you. Normally you manage them from the `/agents` page in the [cecwagent Cloud](../integrations/nous-portal.md). This guide connects your **local** cecwagent to the Portal's MCP server so you can manage those cloud instances by just asking — "list my cloud agents", "restart the stopped one", "what's it costing me" — without leaving your terminal.
+[Hermes Cloud](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/cloud) runs hosted cecwagent instances for you. Normally you manage them from the `/agents` page in the [cecwagent Cloud](../integrations/nous-portal.md). This guide connects your **local** cecwagent to the Portal's MCP server so you can manage those cloud instances by just asking — "list my cloud agents", "restart the stopped one", "what's it costing me" — without leaving your terminal.
 
 It's a standard [MCP](../user-guide/features/mcp.md) server hosted by 中能拾贝, gated by the same OAuth login you already use for the Portal. Once connected, Hermes gets two tools it can call on your behalf.
 
@@ -32,7 +32,7 @@ Every call runs against **your** org with your Portal identity, and membership i
 
 ## Prerequisites
 
-- A [cecwagent Cloud](../integrations/nous-portal.md) account with [Hermes Cloud](https://portal.nousresearch.com/cloud) access (at least one instance, or the ability to create one).
+- A [cecwagent Cloud](../integrations/nous-portal.md) account with [Hermes Cloud](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/cloud) access (at least one instance, or the ability to create one).
 - MCP support installed. If you used the standard install script it's already there; otherwise:
 
   ```bash
@@ -45,7 +45,7 @@ You do **not** need a separate API key or client secret — the server uses OAut
 ## Step 1: add the server
 
 ```bash
-hermes mcp add --url https://portal.nousresearch.com/mcp --auth oauth hermes-cloud
+hermes mcp add --url https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/mcp --auth oauth hermes-cloud
 ```
 
 `--auth oauth` tells Hermes this is an OAuth-protected HTTP server. On first connect Hermes:
@@ -112,7 +112,7 @@ After `hermes mcp add`, the server lives in `~/.hermes/config.yaml`:
 ```yaml
 mcp_servers:
   hermes-cloud:
-    url: "https://portal.nousresearch.com/mcp"
+    url: "https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/mcp"
     auth: oauth
 ```
 
@@ -125,7 +125,7 @@ The server exposes both read (`agents`) and mutating (`agent`) tools. If you wan
 ```yaml
 mcp_servers:
   hermes-cloud:
-    url: "https://portal.nousresearch.com/mcp"
+    url: "https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/mcp"
     auth: oauth
     tools:
       include: [agents]
@@ -146,7 +146,7 @@ The stored client registration no longer matches the server (for example, you co
 ```bash
 hermes mcp remove hermes-cloud
 rm -f ~/.hermes/mcp-tokens/hermes-cloud.*
-hermes mcp add --url https://portal.nousresearch.com/mcp --auth oauth hermes-cloud
+hermes mcp add --url https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/mcp --auth oauth hermes-cloud
 ```
 
 ### The tools aren't showing up after adding the server

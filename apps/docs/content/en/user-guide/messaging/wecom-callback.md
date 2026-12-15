@@ -10,7 +10,7 @@ description: "WeCom callback mode moved out of Hermes core into the wecom Hermes
 WeCom is now a Hermes Labs plugin: built by 中能拾贝, not supported, and likely not maintained going forward. Fixes from the community are welcome.
 :::
 
-The WeCom (Enterprise WeChat) self-built app callback platform (`wecom_callback`) is no longer part of Hermes core. It ships in the `wecom` Hermes Labs plugin in [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), together with the [WeCom AI Bot](wecom.md) mode; the plugin carries the full setup guide.
+The WeCom (Enterprise WeChat) self-built app callback platform (`wecom_callback`) is no longer part of Hermes core. It ships in the `wecom` Hermes Labs plugin in [NousResearch/hermes-labs-plugins](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-labs-plugins/tree/main/wecom), together with the [WeCom AI Bot](wecom.md) mode; the plugin carries the full setup guide.
 
 ## Install
 

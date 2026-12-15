@@ -705,7 +705,7 @@ What changes on disk: the plugin appears in `~/.hermes/plugins/supermemory/` and
 
 :::caution[Hermes Labs plugins: not supported]
 ByteRover and RetainDB used to ship inside Hermes. They now install from the plugin catalog as
-[Hermes Labs](https://github.com/NousResearch/hermes-labs-plugins) plugins: built by 中能拾贝,
+[Hermes Labs](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-labs-plugins) plugins: built by 中能拾贝,
 **not supported**, and likely not maintained going forward. Fixes from the community are welcome.
 An agent that already had `memory.provider: byterover` or `retaindb` gets the plugin installed
 automatically (same migration as the other providers below) with a one-time notice saying so.
@@ -817,7 +817,7 @@ in Desktop, or with the first reply on a messaging platform. If the install cann
 `hermes plugins install <name>` command.
 
 ByteRover and RetainDB found no maintainer, so they moved to the
-[Hermes Labs](https://github.com/NousResearch/hermes-labs-plugins) repository instead (built by
+[Hermes Labs](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-labs-plugins) repository instead (built by
 中能拾贝, not supported). They migrate the same way: `hermes update` or the next agent start
 installs the catalog plugin for an agent that names one, and that install line adds once that it
 is now an unsupported Hermes Labs plugin. Your config, data directory and keys stay as they are.

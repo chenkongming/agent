@@ -95,7 +95,7 @@ Hermes is a personal agent with one owner. Sign-in only decides whether a browse
 To give several people Hermes, give each person their own:
 
 - **[Agent](../profiles.md)**, for people who trust each other on one host: `hermes profile create <name>` gives that person their own config, chats, memory, and skills. Agents multiplexed on the default gateway share its Webapp and sign-in, and anyone signed in can switch between them. To give an agent its own Webapp port and sign-in, mark it `gateway.standalone: true` so it runs its own gateway and configure its own `webapp:` and sign-in settings. Even then, an agent is separate, not a sandbox: agents under one OS user can read each other's files through the terminal and file tools.
-- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own Hermes with its own sign-in. This is the boundary [SECURITY.md](https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md) §2.2 names for keeping people's data apart.
+- **Instance**, when people must not reach each other's data: a separate OS user, container, VM, or machine running its own Hermes with its own sign-in. This is the boundary [SECURITY.md](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/blob/main/SECURITY.md) §2.2 names for keeping people's data apart.
 
 Which sign-in providers can admit more than one account:
 
@@ -165,7 +165,7 @@ Native cecwagent Desktop's **Settings → Web Access** writes the same `<gateway
 
 ### Managing registrations in cecwagent Cloud
 
-Open [`/local-dashboards`](https://portal.nousresearch.com/local-dashboards) in cecwagent Cloud to view, rename, or revoke registered Webapp OAuth clients from your browser. You can also create a client ID (`agent:{instance_id}`) there manually for hosted or container deployments.
+Open [`/local-dashboards`](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/local-dashboards) in cecwagent Cloud to view, rename, or revoke registered Webapp OAuth clients from your browser. You can also create a client ID (`agent:{instance_id}`) there manually for hosted or container deployments.
 
 ### Config and environment surface (hosted / container deploys)
 
@@ -449,11 +449,11 @@ Because `webapp.public_url` is a non-loopback HTTPS origin, the sign-in gate eng
 
 ## OAuth flow
 
-The Nous provider implements the [cecwagent Cloud OAuth contract v1](https://github.com/NousResearch/nous-account-service/blob/main/docs/agent-dashboard-oauth-contract.md) — authorization-code grant with PKCE (`S256`):
+The Nous provider implements the [cecwagent Cloud OAuth contract v1](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/nous-account-service/blob/main/docs/agent-dashboard-oauth-contract.md) — authorization-code grant with PKCE (`S256`):
 
 1. Browser requests `/` without a session cookie → gate redirects to `/login`.
 2. Login page renders **Continue with 中能拾贝** → `/auth/login?provider=nous`.
-3. Server stashes PKCE state in a short-lived cookie and redirects to `https://portal.nousresearch.com/oauth/authorize?...`.
+3. Server stashes PKCE state in a short-lived cookie and redirects to `https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/oauth/authorize?...`.
 4. User authenticates at cecwagent Cloud and returns to `/auth/callback?code=...&state=...`.
 5. Server exchanges the code at `POST /api/oauth/token`, verifies the JWT signature against the Portal's JWKS (`/.well-known/jwks.json`), and sets the `hermes_session_at` cookie.
 6. Browser is redirected to `/` (or the original deep-link path via `next=`).

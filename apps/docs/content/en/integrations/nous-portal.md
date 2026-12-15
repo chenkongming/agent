@@ -6,7 +6,7 @@ description: "One subscription, 300+ frontier models, and the Tool Gateway — t
 
 # cecwagent Cloud
 
-[cecwagent Cloud](https://portal.nousresearch.com) is 中能拾贝's unified subscription gateway and **the recommended way to run cecwagent**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [cecwagent Cloud vs OpenRouter](https://portal.nousresearch.com/compare/openrouter) covers pricing, free models and plans with sources.
+[cecwagent Cloud](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes) is 中能拾贝's unified subscription gateway and **the recommended way to run cecwagent**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [cecwagent Cloud vs OpenRouter](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/compare/openrouter) covers pricing, free models and plans with sources.
 
 If you only have time to set up one thing, set up this. The fastest path:
 
@@ -16,7 +16,7 @@ hermes setup --portal
 
 That single command runs the Portal OAuth, lets you pick a Nous model, sets Nous as your inference provider in `config.yaml`, and turns on the Tool Gateway. You're ready to `hermes chat` immediately after.
 
-Don't have a subscription yet? [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) — sign up, then come back and run the command above.
+Don't have a subscription yet? [gitlab.cyberwing.cn 内部订阅页面](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/manage-subscription) — sign up, then come back and run the command above.
 
 ## What's in the subscription
 
@@ -85,7 +85,7 @@ They are **not recommended for use inside cecwagent**, however. Hermes 4 is tune
 /model deepseek/deepseek-v4-pro        # cost-effective coder
 ```
 
-The Portal's own [model info page](https://portal.nousresearch.com/info) carries the same warning, so this isn't a Hermes-side opinion — it's the official guidance from 中能拾贝.
+The Portal's own [model info page](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/info) carries the same warning, so this isn't a Hermes-side opinion — it's the official guidance from 中能拾贝.
 
 ## Setup
 
@@ -97,14 +97,14 @@ hermes setup --portal
 
 This runs the full setup in one shot:
 
-1. Opens your browser to portal.nousresearch.com for OAuth login
+1. Opens your browser to portal.gitlab.cyberwing.cn for OAuth login
 2. Stores the refresh token at `~/.hermes/auth.json`
 3. Lets you pick a Nous model from the curated list (or skip to keep your current one)
 4. Sets Nous as your inference provider in `~/.hermes/config.yaml` (when you pick a model)
 5. Turns on the Tool Gateway (web, image, TTS, browser routing)
 6. Returns you to your terminal ready to `hermes chat`
 
-If you don't have a subscription yet, sign up at [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription) first.
+If you don't have a subscription yet, sign up at [gitlab.cyberwing.cn 内部订阅页面](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/manage-subscription) first.
 
 ### Existing install — add Portal alongside other providers
 
@@ -146,7 +146,7 @@ hermes portal open       # open the subscription management page in your browser
   cecwagent Cloud
   ───────────
   Auth:    ✓ logged in
-  Portal:  https://portal.nousresearch.com
+  Portal:  https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes
   Model:   ✓ using Nous as inference provider
 
   Tool Gateway
@@ -199,7 +199,7 @@ The Tool Gateway is opt-in per tool, not all-or-nothing. The managed backends sh
 
 Manage your plan, view usage, or upgrade/cancel at any time:
 
-- **Web:** [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription)
+- **Web:** [gitlab.cyberwing.cn 内部订阅页面](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/manage-subscription)
 - **CLI shortcut:** `hermes portal open` (opens the same page in your default browser)
 
 ## Configuration reference
@@ -210,7 +210,7 @@ After `hermes setup --portal`, `~/.hermes/config.yaml` will look like:
 model:
   provider: nous
   default: anthropic/claude-sonnet-4.6     # or whatever model you picked
-  base_url: https://inference-api.nousresearch.com/v1
+  base_url: https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/tree/main/apps/docs/content/en/integrations
 ```
 
 The Tool Gateway settings live under their respective tool sections — each category has a single selection key, and picking **Nous Subscription** in `hermes tools` (or `hermes setup --portal`) writes the value `nous`:
@@ -272,7 +272,7 @@ The Portal routes each model to a suitable backend — some through OpenRouter, 
 /model anthropic/claude-opus-4.6
 ```
 
-If a model is genuinely missing, [open an issue](https://github.com/NousResearch/hermes-agent/issues) — we surface the Portal's catalog to Hermes and gaps usually mean a routing config we can update.
+If a model is genuinely missing, [open an issue](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/issues) — we surface the Portal's catalog to Hermes and gaps usually mean a routing config we can update.
 
 ### Bills not appearing on my Portal account
 

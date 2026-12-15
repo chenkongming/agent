@@ -13,7 +13,7 @@ After a dependency change, reactivate the checkout and restart Hermes.
 cecwagent supports both text-to-speech output and voice message transcription across all messaging platforms.
 
 :::tip[Nous Subscribers]
-If you have a paid [cecwagent Cloud](https://portal.nousresearch.com) subscription, OpenAI TTS is available through the **[Tool Gateway](tool-gateway.mdx)** without a separate OpenAI API key. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** for just TTS via `hermes model` or `hermes tools`.
+If you have a paid [cecwagent Cloud](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes) subscription, OpenAI TTS is available through the **[Tool Gateway](tool-gateway.mdx)** without a separate OpenAI API key. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** for just TTS via `hermes model` or `hermes tools`.
 :::
 
 ## Text-to-Speech

@@ -110,11 +110,11 @@ page is for built-in Hermes core development, not the usual user/custom-tool pat
 
 ### "I want to train models"
 
-Use reinforcement learning to fine-tune model behavior with cecwagent's RL training pipeline (powered by [Atropos](https://github.com/NousResearch/atropos)).
+Use reinforcement learning to fine-tune model behavior with cecwagent's RL training pipeline (powered by [Atropos](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/atropos)).
 
 1. [Quickstart](./quickstart.mdx)
 2. [Configuration](../user-guide/configuration.mdx)
-3. [Atropos RL Environments](https://github.com/NousResearch/atropos) (external)
+3. [Atropos RL Environments](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/atropos) (external)
 4. [Provider Routing](../user-guide/features/provider-routing.md)
 5. [Architecture](../developer-guide/architecture.md)
 

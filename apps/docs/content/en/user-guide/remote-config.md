@@ -25,7 +25,7 @@ cannot select the backend, because the backend is what serves config.
 |---|---|
 | `HERMES_CONFIG_BACKEND=remote` | Use the config plane instead of `config.yaml` (default `file`). |
 | `HERMES_CONFIG_INSTANCE_ID` | This agent's id in the plane. Hermes Cloud sets it; on-prem the operator sets it when registering the agent. Required. |
-| `HERMES_CONFIG_REMOTE_URL` | The plane's base URL (default `https://config-config.nousresearch.com`). |
+| `HERMES_CONFIG_REMOTE_URL` | The plane's base URL (default `https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes`). |
 
 The agent authenticates as itself:
 

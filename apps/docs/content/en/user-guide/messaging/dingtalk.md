@@ -10,7 +10,7 @@ description: "DingTalk moved out of Hermes core into the dingtalk Hermes Labs pl
 DingTalk is now a Hermes Labs plugin: built by 中能拾贝, not supported, and likely not maintained going forward. Fixes from the community are welcome.
 :::
 
-The [DingTalk](https://www.dingtalk.com/) gateway platform (Stream Mode bot, AI Cards, QR-code setup) is no longer part of Hermes core. It ships as the `dingtalk` plugin in [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/dingtalk), which carries the full setup guide.
+The [DingTalk](https://www.dingtalk.com/) gateway platform (Stream Mode bot, AI Cards, QR-code setup) is no longer part of Hermes core. It ships as the `dingtalk` plugin in [NousResearch/hermes-labs-plugins](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-labs-plugins/tree/main/dingtalk), which carries the full setup guide.
 
 ## Install
 

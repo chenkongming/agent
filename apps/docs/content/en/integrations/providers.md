@@ -71,7 +71,7 @@ In the `model:` config section, you can use either `default:` or `model:` as the
 
 ### cecwagent Cloud
 
-[cecwagent Cloud](https://portal.nousresearch.com) is 中能拾贝's unified subscription gateway and **the recommended way to run cecwagent**. One OAuth login covers 300+ frontier agentic models (Claude, GPT, Gemini, DeepSeek, Qwen, Kimi, GLM, MiniMax, Grok, ...) plus the [Tool Gateway](../user-guide/features/tool-gateway.mdx) (web search, image generation, TTS, browser automation) — billed against your Nous subscription instead of separate per-provider accounts.
+[cecwagent Cloud](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes) is 中能拾贝's unified subscription gateway and **the recommended way to run cecwagent**. One OAuth login covers 300+ frontier agentic models (Claude, GPT, Gemini, DeepSeek, Qwen, Kimi, GLM, MiniMax, Grok, ...) plus the [Tool Gateway](../user-guide/features/tool-gateway.mdx) (web search, image generation, TTS, browser automation) — billed against your Nous subscription instead of separate per-provider accounts.
 
 ```bash
 hermes setup --portal     # fresh install — OAuth + provider + gateway in one command
@@ -79,7 +79,7 @@ hermes model              # existing install — pick "cecwagent Cloud" from the
 hermes portal info        # inspect login + routing at any time
 ```
 
-Don't have a subscription yet? Get one at [portal.nousresearch.com/manage-subscription](https://portal.nousresearch.com/manage-subscription).
+Don't have a subscription yet? Get one at [gitlab.cyberwing.cn 内部订阅页面](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/manage-subscription).
 
 **For full details:** see the dedicated [cecwagent Cloud integration page](./nous-portal.md) (what's in the subscription, model catalog, troubleshooting) and the step-by-step [Run cecwagent with cecwagent Cloud guide](../guides/run-hermes-with-nous-portal.md).
 
@@ -217,7 +217,7 @@ Agents that already use `copilot` or `copilot-acp` (main model, fallback, auxili
 
 Sign in with `hermes auth add copilot` (device-code login), or set `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN`. Logins made with the `gh` CLI or the Copilot CLI are no longer read: if you relied on them, run `hermes auth add copilot`.
 
-Setup, models and environment variables: [github-copilot plugin docs](https://github.com/NousResearch/hermes-labs-plugins/tree/main/github-copilot).
+Setup, models and environment variables: [github-copilot plugin docs](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-labs-plugins/tree/main/github-copilot).
 
 ### First-Class API-Key Providers
 
@@ -477,7 +477,7 @@ vertex:
 ### Qwen Portal (OAuth)
 
 :::warning[Discontinued]
-Qwen ended the Qwen OAuth free tier on 2026-04-15, and current Qwen CLI no longer offers the login or writes `~/.qwen/oauth_creds.json`. New logins cannot complete. To keep using Qwen models, pick an API-key provider in `hermes model`: **Alibaba Cloud (Token Plan)** (`alibaba-token-plan`), **Alibaba Cloud (Coding Plan)** (`alibaba-coding-plan`) or **Qwen Cloud** (`alibaba`, `DASHSCOPE_API_KEY`). Qwen Plus subscription logins (`~/.qwen/subscription_credentials.json`) are not supported yet ([#156945](https://github.com/NousResearch/hermes-agent/issues/156945)).
+Qwen ended the Qwen OAuth free tier on 2026-04-15, and current Qwen CLI no longer offers the login or writes `~/.qwen/oauth_creds.json`. New logins cannot complete. To keep using Qwen models, pick an API-key provider in `hermes model`: **Alibaba Cloud (Token Plan)** (`alibaba-token-plan`), **Alibaba Cloud (Coding Plan)** (`alibaba-coding-plan`) or **Qwen Cloud** (`alibaba`, `DASHSCOPE_API_KEY`). Qwen Plus subscription logins (`~/.qwen/subscription_credentials.json`) are not supported yet ([#156945](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/-/issues/156945)).
 :::
 
 `qwen-oauth` reads the token file the old Qwen CLI free-tier login wrote (`~/.qwen/oauth_creds.json`) and keeps working only while an existing token from that login is still accepted. Hermes refreshes that token in place but cannot create a new login.

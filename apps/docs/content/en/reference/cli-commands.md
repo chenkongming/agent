@@ -468,7 +468,7 @@ Inspect cecwagent Cloud auth, Tool Gateway routing, and reach the subscription p
 | Subcommand | Description |
 |------------|-------------|
 | `status` (default) | Portal auth state + per-tool Tool Gateway routing summary. Also shown when no subcommand is given. |
-| `open` | Open `portal.nousresearch.com/manage-subscription` in your default browser. |
+| `open` | Open `gitlab.cyberwing.cn 内部订阅页面` in your default browser. |
 | `tools` | List every Tool Gateway partner (Firecrawl, FAL, OpenAI TTS, Browser Use, Modal) and which are routed via Nous. |
 
 For configuration of the gateway itself, see [Tool Gateway](../user-guide/features/tool-gateway.mdx). For the one-shot setup path, see `hermes setup --portal` above.

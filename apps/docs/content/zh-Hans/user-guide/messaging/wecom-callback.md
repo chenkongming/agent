@@ -12,7 +12,7 @@ WeCom is now a Hermes Labs plugin: built by 中能拾贝, not supported, and lik
 企业微信（WeCom）现在是 Hermes Labs 插件：由 中能拾贝 构建，不提供支持，今后很可能不再维护。欢迎社区提交修复。
 :::
 
-企业微信（WeCom）自建应用回调平台（`wecom_callback`）已不再是 Hermes 核心的一部分，现与 [WeCom AI Bot](wecom.md) 模式一起由 [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom) 中的 `wecom` Hermes Labs 插件提供，完整的配置指南也在该插件中。
+企业微信（WeCom）自建应用回调平台（`wecom_callback`）已不再是 Hermes 核心的一部分，现与 [WeCom AI Bot](wecom.md) 模式一起由 [NousResearch/hermes-labs-plugins](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-labs-plugins/tree/main/wecom) 中的 `wecom` Hermes Labs 插件提供，完整的配置指南也在该插件中。
 
 ## 安装
 

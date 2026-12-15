@@ -15,7 +15,7 @@ use the `canary` channel; the `stable` URLs return 404.
 
 The Termux package runs Hermes on **aarch64 (arm64-v8a)** Android devices.
 APT packages are published under
-`https://hermes-assets.nousresearch.com/releases/termux/<channel>`.
+`https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/releases/termux/<channel>`.
 Only the `canary` channel is published right now:
 
 | Channel | APT suite | Contents |
@@ -53,7 +53,7 @@ Do not use the desktop/server `install.sh` or a glibc Linux archive on this targ
    ```bash
    mkdir -p "$PREFIX/etc/apt/keyrings"
    curl -fsSL \
-     https://hermes-assets.nousresearch.com/releases/termux/canary/key.asc \
+     https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/releases/termux/canary/key.asc \
      -o "$PREFIX/etc/apt/keyrings/hermes-agent.asc"
    ```
 
@@ -75,7 +75,7 @@ Do not use the desktop/server `install.sh` or a glibc Linux archive on this targ
 
    ```bash
    printf '%s\n' \
-     "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] https://hermes-assets.nousresearch.com/releases/termux/canary hermes-canary main" \
+     "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/releases/termux/canary hermes-canary main" \
      > "$PREFIX/etc/apt/sources.list.d/hermes-agent.list"
    ```
 

@@ -139,7 +139,7 @@ The file is still written. The model reads the warning in the next turn's tool m
 ### Langfuse (moved to the plugin catalog)
 
 Langfuse tracing is no longer bundled with Hermes. It ships as the official
-[`langfuse`](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) catalog plugin, with the same hooks, `HERMES_LANGFUSE_*`
+[`langfuse`](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/tree/main/langfuse) catalog plugin, with the same hooks, `HERMES_LANGFUSE_*`
 environment variables and capture modes:
 
 ```bash
@@ -149,14 +149,14 @@ hermes plugins install langfuse
 Agents that had `observability/langfuse` enabled get the plugin installed and
 enabled automatically by `hermes update` (or on the first start after updating),
 and keep tracing to the same Langfuse project. Setup, tuning and capture modes
-are documented in the [plugin's README](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse).
+are documented in the [plugin's README](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/tree/main/langfuse).
 
 ### Google Meet and Teams meeting pipeline (moved to the plugin catalog)
 
 The Google Meet participant and the Microsoft Teams meeting pipeline are no
 longer bundled with Hermes. They ship as the official
-[`google-meet`](https://github.com/NousResearch/hermes-official-plugins/tree/main/google-meet)
-and [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline)
+[`google-meet`](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/tree/main/google-meet)
+and [`teams-pipeline`](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/tree/main/teams-pipeline)
 catalog plugins. Both stay opt-in — install only the one you want:
 
 ```bash
@@ -186,7 +186,7 @@ shared token. The plugin's README has the full list with code references.
 Known limitation: Hermes runs `on_session_end` after every agent turn, and the
 plugin's hook stops a running bot, so a meeting joined with `meet_join` is left
 when that turn ends
-([hermes-official-plugins#518](https://github.com/NousResearch/hermes-official-plugins/issues/518)).
+([hermes-official-plugins#518](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/hermes-official-plugins/issues/518)).
 Remote nodes run transcribe mode only.
 
 The `hermes-agent[google-meet]` extra is gone: `hermes plugins install

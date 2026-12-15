@@ -28,7 +28,7 @@ Hermes 的 Termux 软件包适用于 aarch64（arm64-v8a）设备，目前处于
    ```bash
    mkdir -p "$PREFIX/etc/apt/keyrings"
    curl -fsSL \
-     https://hermes-assets.nousresearch.com/releases/termux/canary/key.asc \
+     https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/releases/termux/canary/key.asc \
      -o "$PREFIX/etc/apt/keyrings/hermes-agent.asc"
    ```
 
@@ -50,7 +50,7 @@ Hermes 的 Termux 软件包适用于 aarch64（arm64-v8a）设备，目前处于
 
    ```bash
    printf '%s\n' \
-     "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] https://hermes-assets.nousresearch.com/releases/termux/canary hermes-canary main" \
+     "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/releases/termux/canary hermes-canary main" \
      > "$PREFIX/etc/apt/sources.list.d/hermes-agent.list"
    ```
 

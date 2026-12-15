@@ -607,7 +607,7 @@ A few situations stop with a message rather than carry on, because carrying on c
 hermes --version
 ```
 
-Compare against the latest release at the [GitHub releases page](https://github.com/NousResearch/hermes-agent/releases).
+Compare against the latest release at the [GitHub releases page](https://gitlab.cyberwing.cn/iia/llmaip/superagent/super-hermes/releases).
 
 ### Updating from Messaging Platforms
 
