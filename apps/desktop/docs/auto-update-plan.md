@@ -56,6 +56,8 @@ releases/darwin/canary/canary-mac.yml
 - `electron/preload.ts`
 - `electron/updater/*`
 - `electron/app-updater.ts`
+- `hermes_cli/desktop_update_feed.py`（服务端决策纯逻辑）
+- `hermes_cli/web_routers/desktop_update.py`（`/api/update/check`）
 
 渲染层不直接访问更新源，而是通过 IPC：
 
@@ -80,7 +82,8 @@ updates: {
 | --- | --- | --- |
 | `electron-updater` | macOS | `MacUpdater` / Squirrel.Mac |
 | `electron-updater` | Linux AppImage | AppImage strategy |
-| `app-installer` | Windows | App Installer |
+| `electron-updater` | Windows NSIS | NSIS strategy（`NsisUpdater`） |
+| `app-installer` | Windows MSIX | App Installer（构建时 `CECWAGENT_WIN_UPDATE_MECHANISM=app-installer`） |
 | `microsoft-store` | Windows | Microsoft Store |
 | `self` | 源码安装 | git checkout 更新 |
 | `external` | commit build / 外部管理安装 | 应用内不更新 |
@@ -89,6 +92,27 @@ macOS 更新策略位于：
 
 - `electron/updater/mac.ts`
 - `electron/updater/mac-client.ts`
+
+Windows NSIS 更新策略位于：
+
+- `electron/updater/nsis.ts` — 纯逻辑：版本检测、下载、安装、失败提示、配置保留不变量
+- `electron/updater/nsis-client.ts` — 构造 `NsisUpdater`、配置 feed、警告 userData 与安装目录重叠
+
+NSIS 链路：
+
+1. `check()` 读取 feed 的 `latest.yml`（stable channel）或 `<channel>.yml`；
+2. `prepare()` 后台下载 Setup.exe，electron-updater 校验签名、sha512 与 blockmap；
+3. `apply()` 先停后端，再 `quitAndInstall()` 静默替换安装目录文件并重启；
+4. 下载或安装失败时发出 `stage: 'error'` 进度，渲染层显示中文“更新未完成”浮层（配置数据不丢失）。
+
+配置（二选一）：
+
+- 构建期：`CECWAGENT_UPDATE_URL=https://更新域名/cecwagent`，electron-builder 把 feed 地址写进 `app-update.yml`；
+- 运行期：`config.yaml` 的 `updates.desktop_feed_base_url`，由 `resolveDesktopFeedBaseUrl()` 读取并覆盖。
+
+feed 地址必须是规范 HTTPS base（或 loopback HTTP 用于本地验证），不能带 query/hash/凭据。发布目录需放 `latest.yml`、`cecwagent-<版本>-win-x64.exe` 及对应 `.exe.blockmap`，三者 hash/size 必须一致，版本号严格递增。
+
+**配置保留**：NSIS 只替换安装目录文件；`config.yaml`、`.env`、`SOUL.md`、`state.db` 位于 Electron userData（`%APPDATA%\cecwagent` 或 `CECWAGENT_DESKTOP_USER_DATA_DIR`），默认不在安装目录内，因此升级不会删除配置。`nsisConfigSurvivesUpdate()` 在运行期校验两者不重叠；若重叠会写警告日志并拒绝声称配置安全。
 
 应用流程：
 
@@ -100,7 +124,91 @@ macOS 更新策略位于：
 6. 调用 `quitAndInstall()`；
 7. 由系统替换安装包并重启。
 
-检查不会自动下载；下载只发生在用户点击更新或后台 prestage 时。
+打开自动更新后，检查发现新版本会触发后台 prestage 预下载；下载与提示行为见 §1.2.2。
+
+#### 1.2.1 服务端决策模式
+
+bundled Windows 客户端可以使用 Webapp 服务决定版本，而不再读取静态 `latest.yml`。链路为：
+
+```text
+桌面端 POST /api/update/check
+  → Webapp 读取 updates.desktop_update_releases
+  → 按版本/渠道/平台/架构返回决策
+  → electron-updater 按 downloadUrl + sha512 下载并校验
+  → NSIS 静默安装
+```
+
+服务端（例如 `192.168.7.43` 上的 Webapp）配置：
+
+```yaml
+updates:
+  desktop_update_releases:
+    - version: 1.0.1
+      channel: stable          # stable / canary / beta
+      platform: win32
+      arch: x64
+      download_url: http://192.168.7.43:9119/releases/cecwagent-1.0.1-win-x64.exe
+      sha512: <安装包的 base64 sha512>
+      size: 12345678
+      release_notes: 修复更新提示
+      mandatory: false
+      enabled: true
+```
+
+桌面端本机 `config.yaml` 配置：
+
+```yaml
+updates:
+  desktop_update_check_url: http://192.168.7.43:9119/api/update/check
+```
+
+请求体：
+
+```json
+{
+  "currentVersion": "1.0.0",
+  "channel": "stable",
+  "platform": "win32",
+  "arch": "x64"
+}
+```
+
+响应体：
+
+```json
+{
+  "updateAvailable": true,
+  "targetVersion": "1.0.1",
+  "downloadUrl": "http://192.168.7.43:9119/releases/cecwagent-1.0.1-win-x64.exe",
+  "sha512": "<base64>",
+  "size": 12345678,
+  "releaseNotes": "修复更新提示",
+  "mandatory": false,
+  "reason": "newer_release"
+}
+```
+
+接口是只读 public 接口，只返回管理员配置的发布元数据，不需要登录态；桌面端可在登录前完成检查。非 HTTPS 地址仅允许回环或 RFC1918 内网 IP，避免公网明文下发安装包。服务端决策模式下关闭 differential download，不依赖旧版本 blockmap；仍需 `sha512` 校验。`blockmap_url` 可配置但客户端当前不使用。
+
+Channel build（`.msixbundle` + `.appinstaller`）继续走原有 pinned feed；`desktop_update_check_url` 只影响 bundled 的 electron-updater 路径。
+
+#### 1.2.2 后台预下载与“立即更新”提示
+
+打开自动更新开关后，体验与 Hermes / Workbuddy 一致：检查到新版本后不等待用户点击，立即由 `PrestageController` 在后台调用 `strategy.prepare()` 下载安装包。
+
+- `prestageStatus: 'staging'`：下载进行中，不弹 toast，不打断用户当前工作；
+- `prestageStatus: 'ready'`：渲染层收到 `hermes:updates:status` 补丁，弹出“新版本已下载 / 立即更新”；点击后调用 `startActiveUpdate('client')` 直接安装；
+- `prestageSupported: false` 或预下载失败：回退到原有的“有可用更新 / 查看更新内容”提示，仍可打开更新浮层手动处理；
+- 关闭自动更新开关时，后台检查、预下载和上述 toast 全部不启动。
+
+关键文件：
+
+- `electron/updater/prestage-controller.ts` — 后台预下载状态机；
+- `src/store/update-signal.ts` — 把 `ready` 映射为更新信号的 `ready` 阶段；
+- `src/store/updates.ts` — `ingestUpdateStatusPatch()` 在预下载落地后触发提示，`maybeNotifyUpdateAvailable()` 选择“立即更新”或“查看更新内容”；
+- `src/i18n/zh.ts` / `src/i18n/en.ts` — “新版本已下载”文案。
+
+当前实现是“自动下载 + 明确提示 + 用户点击更新”，不是完全无人值守的静默安装。
 
 ### 1.3 渲染层状态
 
@@ -196,16 +304,16 @@ releases/tag/vX.Y.Z/<artifact>-mac-arm64.dmg.blockmap
 target: ['nsis']
 ```
 
-但 `scripts/write-build-stamp.mjs` 对 `bundled` 构建的 Windows 平台写入的是：
+`scripts/write-build-stamp.mjs` 对 `bundled` 构建的 Windows 平台默认写入 `electron-updater`（与当前 NSIS target 一致）。Channel build 发布的是 `.msixbundle`，保持 `app-installer`；独立 MSIX 构建需在构建时显式设置：
 
-```js
-updateMechanism: 'app-installer'
+```bash
+CECWAGENT_WIN_UPDATE_MECHANISM=app-installer
 ```
 
-这里必须在正式启用更新前统一：
+两条路径的发布要求：
 
-- 走 App Installer / MSIX：产出 `.appinstaller` / `.msixbundle`，stamp 保持 `app-installer`；
-- 走 NSIS：发布 `latest.yml` 和 `.exe.blockmap`，stamp 改为 `electron-updater`。
+- App Installer / MSIX：产出 `.appinstaller` / `.msixbundle`，stamp 为 `app-installer`；
+- NSIS：发布 `latest.yml`、`.exe` 和 `.exe.blockmap`，stamp 为 `electron-updater`。
 
 ### 2.4 Linux
 
@@ -294,9 +402,10 @@ CECWAGENT_DESKTOP_SHOW_UPDATES=1
 
 带 `CECWAGENT_DESKTOP_SHOW_UPDATES=1` 或 `--auto-updates` 启动：
 
-- feed 有新版本时显示入口；
-- 点击后进入更新浮层；
-- 下载、校验、停止后端、重启链路正常；
+- feed 有新版本时后台预下载，下载中不弹通知；
+- 下载完成后自动显示“新版本已下载”，按钮为“立即更新”；
+- 点击后立即进入安装链路：校验、停止后端、静默安装与自动重启；
+- 预下载不可用时仍显示“有可用更新”，可从浮层手动更新；
 - 重启后不再重复提示同一版本。
 
 ### 4.3 自动化测试
@@ -307,5 +416,27 @@ CECWAGENT_DESKTOP_SHOW_UPDATES=1
 - `e2e/update/app-update.spec.ts`
 - `e2e/update/update-concurrency.spec.ts`
 - `electron/updater/*.test.ts`
+- `electron/updater/nsis.test.ts` — NSIS 版本检测、下载、安装、失败提示、配置保留不变量
+- `electron/updater/nsis-client.test.ts` — win32 构造 NSIS updater、服务端决策接入、pinned channel feed 保持
+- `electron/updater/server-decision.test.ts` — 决策响应解析、地址校验、electron-updater 信息转换
+- `electron/updater/electron-updater-client.test.ts` — win32 路由到 NSIS 而非 macOS
+- `hermes_cli/test_desktop_update_server_decision.py` — 服务端版本比较、配置校验与 `/api/update/check` 路由
+- `src/store/updates.test.ts` — 后台预下载 `staging` 静默、`ready` 后显示“已下载”提示、点击后进入更新流程
+- `scripts/write-build-stamp.test.mjs` — win32 stamp 默认为 NSIS，channel/MSIX 保持 App Installer
 
 单元测试只能验证策略逻辑；真实签名包的替换仍需用旧版本 → 新版本的实际安装升级来验收。
+
+### 4.4 Windows NSIS 验收步骤（旧版本升级 / 配置保留 / 失败提示）
+
+1. **准备 feed**：在 HTTPS 静态源放 `latest.yml`、旧版与新版 Setup.exe 及 `.exe.blockmap`。
+2. **安装旧版**：用 NSIS 安装包安装旧版本，设置账号、模型、主题等配置，记录 `%APPDATA%\cecwagent\config.yaml` 的 hash。
+3. **配置开关与源**：设置 `updates.desktop_feed_base_url`，并以 `CECWAGENT_DESKTOP_SHOW_UPDATES=1` 启动。
+4. **版本检测与后台下载**：启动后自动检查到新版本，后台开始下载；此时不弹通知，About 页/浮层可看到新版本号与更新说明。
+5. **提示与安装**：下载完成后自动弹出“新版本已下载”，点“立即更新”，观察后端停止、静默安装与自动重启。
+6. **配置保留**：重启后比对 `config.yaml` hash 不变，账号/会话/模型配置仍在。
+7. **失败提示**：把 feed 的 `.exe` 改名或改坏 blockmap 再检查一次，浮层应显示“更新未完成”，且旧版本仍可用、配置未丢失。
+8. **不重复提示**：升级完成后再次检查，不应再提示同一版本。
+
+服务端决策模式可把第 1 步改成：在 Webapp 的 `updates.desktop_update_releases` 配置新版与 `sha512`，并在桌面端配置 `updates.desktop_update_check_url`；先直接请求 `/api/update/check` 确认返回 `updateAvailable: true`，再执行第 2、4、5、6、7、8 步。若服务端返回 `updateAvailable: false` 或下载文件的 sha512 与配置不一致，应看到明确的失败提示且旧版配置保持不变。
+
+自动化无法覆盖真实 NSIS 静默替换（需签名与安装权限），以上 2/5/6/7 步需在有签名产物的 Windows 机器上人工执行。
