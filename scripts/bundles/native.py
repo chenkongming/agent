@@ -396,7 +396,10 @@ def stage_native(args) -> int:
                "UV_CACHE_DIR": str(cache),
                "PYTHONPATH": os.pathsep.join([str(root), *filter(None, sys.path)])}
         command = [sys.executable, "-B", "-m", "scripts.bundles.native", "--out", str(out),
-                   "--ref", args.ref or "HEAD", "--source", str(root)]
+                   "--ref", args.ref or "HEAD", "--source", str(root),
+                   "--cache", str(cache)]
+        if getattr(args, "tools", None) is not None:
+            command += ["--tools", str(Path(args.tools).resolve())]
         for name, product in getattr(args, "frontends", {}).items():
             command += [f"--{name}", str(product)]
         return subprocess.run(command, cwd=root, env=env, check=False).returncode
@@ -648,6 +651,8 @@ def main() -> int:
     parser.add_argument("--out", required=True)
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--cache", type=Path)
+    parser.add_argument("--tools", type=Path)
     parser.add_argument("--tui", type=Path)
     parser.add_argument("--web", type=Path)
     parser.add_argument("--webapp", type=Path)
