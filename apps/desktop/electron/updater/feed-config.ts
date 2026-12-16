@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { load } from 'js-yaml'
 
 import { channelPublicBase } from './channel-protocol'
+import { assertUpdateUrl } from './server-decision'
 
 /**
  * The feed base a bundled install downloads its update descriptor from:
@@ -27,6 +28,13 @@ export function resolveFeedBaseUrl(configured: string): string {
   return value
 }
 
+/** Validate the webapp endpoint that decides bundled desktop updates. */
+export function resolveDesktopUpdateCheckUrl(configured: string): string {
+  const value: string = configured.trim()
+
+  return value ? assertUpdateUrl(value) : ''
+}
+
 export function readUpdatesFeedBaseFromConfig(configPath: string): string {
   try {
     // YAML permits scalar and sequence roots; validate the nested string at this I/O boundary.
@@ -47,6 +55,28 @@ export function readUpdatesFeedBaseFromConfig(configPath: string): string {
     return typeof value === 'string' ? value.trim() : ''
   } catch {
     // An absent/unreadable override leaves the registered feed eligible.
+    return ''
+  }
+}
+
+export function readDesktopUpdateCheckUrlFromConfig(configPath: string): string {
+  try {
+    const config: unknown = load(readFileSync(configPath, 'utf8'))
+
+    if (!config || typeof config !== 'object' || !('updates' in config)) {
+      return ''
+    }
+
+    const updates: unknown = config.updates
+
+    if (!updates || typeof updates !== 'object' || !('desktop_update_check_url' in updates)) {
+      return ''
+    }
+
+    const value: unknown = updates.desktop_update_check_url
+
+    return typeof value === 'string' ? value.trim() : ''
+  } catch {
     return ''
   }
 }
