@@ -423,6 +423,8 @@ export const en: Translations = {
     installMethodUnsupportedTitle: 'Unsupported install method',
     updateHermes: 'Update cecwagent',
     updateReadyTitle: 'Update ready',
+    updateDownloadedTitle: 'Update downloaded',
+    updateDownloadedMessage: 'The new version is ready. Update now to install it and restart.',
     updateReadyMessage: count => `${count} new change${count === 1 ? '' : 's'} available.`,
     updateReadyMessageUnknown: 'A new update is available.',
     updateReadyMessageAppInstaller: 'A new version of cecwagent is ready. Update now and Windows will finish it for you.',

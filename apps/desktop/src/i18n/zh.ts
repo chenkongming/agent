@@ -262,6 +262,8 @@ export const zhOverrides = {
     installMethodUnsupportedTitle: '不受支持的安装方式',
     updateHermes: '更新 cecwagent',
     updateReadyTitle: '有可用更新',
+    updateDownloadedTitle: '新版本已下载',
+    updateDownloadedMessage: '新版本已下载完成，点击后立即安装并重启。',
     updateReadyMessage: count => `有 ${count} 项新更改可用。`,
     updateReadyMessageUnknown: '有新更新可用。',
     updateReadyMessageAppInstaller: 'cecwagent 新版本已就绪。现在更新，Windows 会自动完成。',

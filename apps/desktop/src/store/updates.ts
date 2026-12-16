@@ -132,12 +132,20 @@ export function ingestUpdateStatusPatch(patch: DesktopUpdateStatusPatch): void {
     return
   }
 
-  $updateStatus.set({
+  const next: DesktopUpdateStatus = {
     ...current,
     preparedVersion: patch.preparedVersion ?? (patch.prestageStatus === 'ready' ? current.preparedVersion : undefined),
     prestageStatus: patch.prestageStatus,
     prestageSupported: patch.prestageSupported
-  })
+  }
+
+  $updateStatus.set(next)
+
+  // A packaged update is downloaded in the background after the check. Show
+  // the "ready to install" toast when staging settles, not while it is running.
+  if (patch.prestageStatus === 'ready' || patch.prestageStatus === 'failed') {
+    maybeNotifyUpdateAvailable(next, 'client')
+  }
 }
 
 // Client and backend are independently updatable; each keeps its own state.
@@ -434,6 +442,14 @@ export function maybeNotifyUpdateAvailable(status: DesktopUpdateStatus | null, t
     return
   }
 
+  // Packaged updaters prestage the installer silently. Wait for that download
+  // to settle so the toast says "ready", not "available while still fetching".
+  if (status.prestageSupported && status.prestageStatus === 'staging') {
+    return
+  }
+
+  const readyToInstall = status.prestageStatus === 'ready' || Boolean(status.preparedVersion)
+
   // A re-check while the toast is still up refreshes it; only a new showing is an offer.
   if (!$notifications.get().some(notification => notification.id === UPDATE_TOAST_ID)) {
     recordIaAction('ia.update.offered', 'state')
@@ -441,25 +457,32 @@ export function maybeNotifyUpdateAvailable(status: DesktopUpdateStatus | null, t
 
   notify({
     action: {
-      label: translateNow('notifications.seeWhatsNew'),
+      label: readyToInstall ? translateNow('updates.updateNow') : translateNow('notifications.seeWhatsNew'),
       onClick: () => {
         recordIaAction('ia.update.opened')
         snoozeUpdateToast()
-        openUpdateOverlayFor(target)
+        if (readyToInstall) {
+          startActiveUpdate(target)
+        } else {
+          openUpdateOverlayFor(target)
+        }
       }
     },
     durationMs: 0,
     icon: 'gift',
     id: UPDATE_TOAST_ID,
     kind: 'info',
-    message:
-      status.mechanism === 'app-installer'
+    message: readyToInstall
+      ? translateNow('notifications.updateDownloadedMessage')
+      : status.mechanism === 'app-installer'
         ? translateNow('notifications.updateReadyMessageAppInstaller')
         : behind !== null && behind > 0
           ? translateNow('notifications.updateReadyMessage', behind)
           : translateNow('notifications.updateReadyMessageUnknown'),
     onDismiss: () => snoozeUpdateToast(),
-    title: translateNow('notifications.updateReadyTitle')
+    title: readyToInstall
+      ? translateNow('notifications.updateDownloadedTitle')
+      : translateNow('notifications.updateReadyTitle')
   })
 }
 

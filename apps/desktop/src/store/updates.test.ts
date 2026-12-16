@@ -140,7 +140,13 @@ const status = (over: Partial<DesktopUpdateStatus> = {}): DesktopUpdateStatus =>
   ...over
 })
 
-const lastToast = () => notifySpy.mock.calls.at(-1)?.[0] as { action: { onClick: () => void }; onDismiss: () => void }
+const lastToast = () =>
+  notifySpy.mock.calls.at(-1)?.[0] as {
+    title?: string
+    message?: string
+    action: { label?: string; onClick: () => void }
+    onDismiss: () => void
+  }
 
 const setRemote = (on: boolean) =>
   setConnection({
@@ -211,6 +217,53 @@ describe('maybeNotifyUpdateAvailable', () => {
   it('shows when an update is available and not snoozed', () => {
     maybeNotifyUpdateAvailable(status())
     expect(notifySpy).toHaveBeenCalledTimes(1)
+  })
+
+  it('waits for background pre-stage before showing a packaged update toast', () => {
+    maybeNotifyUpdateAvailable(
+      status({
+        mechanism: 'electron-updater',
+        latestTag: 'v0.24.0',
+        targetSha: undefined,
+        behind: null,
+        updateAvailable: true,
+        prestageSupported: true,
+        prestageStatus: 'staging'
+      })
+    )
+
+    expect(notifySpy).not.toHaveBeenCalled()
+  })
+
+  it('shows a downloaded toast after pre-stage and installs from its action', () => {
+    shownToasts.length = 0
+    $updateStatus.set(
+      status({
+        mechanism: 'electron-updater',
+        latestTag: 'v0.24.0',
+        targetSha: undefined,
+        behind: null,
+        updateAvailable: true
+      })
+    )
+
+    ingestUpdateStatusPatch({ prestageStatus: 'ready', prestageSupported: true, preparedVersion: '0.24.0' })
+
+    expect(notifySpy).toHaveBeenCalledTimes(1)
+    expect(notifySpy.mock.calls[0]?.[0]).toMatchObject({
+      title: en.notifications.updateDownloadedTitle,
+      message: en.notifications.updateDownloadedMessage
+    })
+    expect(lastToast().action.label).toBe(en.updates.updateNow)
+
+    try {
+      lastToast().action.onClick()
+      expect($updateOverlayOpen.get()).toBe(true)
+    } finally {
+      $updateOverlayOpen.set(false)
+      resetUpdateApplyState('client')
+      $updateStatus.set(null)
+    }
   })
 
   it('counts a new showing as an offer and See what’s new as opened, not a re-check of a shown toast', () => {

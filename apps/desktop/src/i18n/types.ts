@@ -460,6 +460,8 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     installMethodUnsupportedTitle: string
     updateHermes: string
     updateReadyTitle: string
+    updateDownloadedTitle?: string
+    updateDownloadedMessage?: string
     updateReadyMessage: (count: number) => string
     updateReadyMessageUnknown: string
     updateReadyMessageAppInstaller: string
