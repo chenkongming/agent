@@ -1,17 +1,29 @@
 import { describe, expect, it, vi } from 'vitest'
 
-const { mac } = vi.hoisted(() => ({ mac: { mechanism: 'electron-updater', check: vi.fn(), apply: vi.fn() } }))
+const { mac, nsis } = vi.hoisted(() => ({
+  mac: { mechanism: 'electron-updater', check: vi.fn(), apply: vi.fn() },
+  nsis: { mechanism: 'electron-updater', check: vi.fn(), apply: vi.fn() }
+}))
 
 vi.mock('./mac-client', () => ({
   createMacStrategy: vi.fn(() => mac),
   createChannelMacStrategy: vi.fn(() => mac)
+}))
+vi.mock('./nsis-client', () => ({
+  createNsisStrategy: vi.fn(() => nsis),
+  createChannelNsisStrategy: vi.fn(() => nsis)
 }))
 vi.mock('./appimage-client', () => ({ createAppImageStrategy: vi.fn() }))
 
 import type { AppImageStrategy } from './appimage'
 import { createElectronUpdaterStrategy, type ElectronUpdaterClientDeps } from './electron-updater-client'
 
-const deps = { channel: 'stable', light: false, feedBaseUrl: '' } as ElectronUpdaterClientDeps
+const deps = {
+  channel: 'stable',
+  light: false,
+  feedBaseUrl: '',
+  userDataDir: 'C:\\Users\\u\\AppData\\Roaming\\cecwagent'
+} as ElectronUpdaterClientDeps
 const mount = '/tmp/.mount_HermesAb12'
 const image = '/home/u/Applications/cecwagent-0.99.0-linux-arm64.AppImage'
 
@@ -47,6 +59,12 @@ describe('electron-updater strategy selection', () => {
   it('keeps macOS on its own updater', () => {
     const { strategy, createAppImage } = select('darwin', '/Applications/Hermes.app/Contents/MacOS/Hermes', {})
     expect(strategy).toBe(mac)
+    expect(createAppImage).not.toHaveBeenCalled()
+  })
+
+  it('routes a Windows NSIS install to the NSIS updater, never the macOS one', () => {
+    const { strategy, createAppImage } = select('win32', 'C:\\Users\\u\\AppData\\Local\\cecwagent\\cecwagent.exe', {})
+    expect(strategy).toBe(nsis)
     expect(createAppImage).not.toHaveBeenCalled()
   })
 })

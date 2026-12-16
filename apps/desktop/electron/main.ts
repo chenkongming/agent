@@ -659,7 +659,12 @@ import type { CheckoutStrategy } from './updater/checkout'
 import type { SourceUpdate } from './updater/checkout-source'
 import type { ElectronUpdaterClientDeps } from './updater/electron-updater-client'
 import { ExternalStrategy } from './updater/external'
-import { readUpdatesFeedBaseFromConfig, resolveFeedBaseUrl } from './updater/feed-config'
+import {
+  readDesktopUpdateCheckUrlFromConfig,
+  readUpdatesFeedBaseFromConfig,
+  resolveDesktopUpdateCheckUrl,
+  resolveFeedBaseUrl
+} from './updater/feed-config'
 import { UpdateOperation } from './updater/operation'
 import { createDesktopPrestageController, registerPrestageIpc } from './updater/prestage-controller'
 import {
@@ -3437,6 +3442,10 @@ async function createPackagedUpdateStrategy(): Promise<UpdaterStrategy | null> {
         {
           channel: resolveUpdaterChannelFromStamp(), light: isLightVariant(),
           feedBaseUrl: resolveDesktopFeedBaseUrl(), appVersion: app.getVersion(),
+          decisionUrl: desktopUpdateCheckUrl(),
+          // NSIS swaps install-dir files only; userData holds config.yaml/.env
+          // and must stay outside that directory. The client warns if it isn't.
+          userDataDir: app.getPath('userData'),
           log: rememberLog, emitProgress: emitUpdateProgress,
           beforeInstall: teardownBundledBackend, onInstallFailure: restoreBundledBackend
         } satisfies ElectronUpdaterClientDeps,
@@ -3590,6 +3599,11 @@ async function resolveCheckoutUpdateStrategy(): Promise<CheckoutStrategy> {
  */
 function resolveDesktopFeedBaseUrl(): string {
   return resolveFeedBaseUrl(readUpdatesFeedBaseFromConfig(path.join(HERMES_HOME, 'config.yaml')))
+}
+
+/** Optional webapp endpoint that decides the desktop update, instead of latest.yml. */
+function desktopUpdateCheckUrl(): string {
+  return resolveDesktopUpdateCheckUrl(readDesktopUpdateCheckUrlFromConfig(path.join(HERMES_HOME, 'config.yaml')))
 }
 
 /** The updater channel from the baked install stamp ('canary' vs 'stable'). */
