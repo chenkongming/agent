@@ -125,6 +125,50 @@ test('buildStampPayload keeps schemaVersion + provenance in the staged shape', (
   assert.equal(payload.tag, null)
 })
 
+test('win32 bundled builds use the NSIS self-updater unless an MSIX build opts into App Installer', () => {
+  const env = { HERMES_DESKTOP_VARIANT: 'bundled' }
+  const nsis = buildStampPayload(baseStamp, env, 'win32', { runtime })
+  const msix = buildStampPayload(baseStamp, { ...env, CECWAGENT_WIN_UPDATE_MECHANISM: 'app-installer' }, 'win32', { runtime })
+
+  assert.equal(nsis.updateMechanism, 'electron-updater')
+  assert.equal(msix.updateMechanism, 'app-installer')
+})
+
+test('win32 channel builds keep the MSIX App Installer owner (they publish .msixbundle, not NSIS)', () => {
+  const channelBuild = {
+    schema: 1,
+    buildId: 'a'.repeat(32),
+    channel: 'canary',
+    sequence: 7,
+    repository: 'fixture/project',
+    commit: baseStamp.commit,
+    sourceVersion: '1.2.3',
+    version: '0.0.7',
+    windowsVersion: '0.0.7.0',
+    identity: {
+      token: 'ab12cd34ef56ab78',
+      displayName: 'cecwagent',
+      appId: 'com.cecwagent.channel',
+      appNamePascal: 'CecwagentChannel',
+      artifactNamePascal: 'CecwagentChannel',
+      cliName: 'cecwagent',
+      windowsExecutableName: 'cecwagent',
+      msixAppIdWithOrg: 'CECWagent.Channel'
+    },
+    bundleEnv: {},
+    publicBase: 'https://builds.example.test'
+  }
+  const env = {
+    HERMES_DESKTOP_VARIANT: 'bundled',
+    _HERMES_CHANNEL_REQUEST_JSON: JSON.stringify(channelBuild),
+    HERMES_PYTHON: process.env.HERMES_PYTHON || 'python'
+  }
+  const stamp = { ...baseStamp, source: 'channel-build', channelBuild }
+
+  const payload = buildStampPayload(stamp, env, 'win32', { runtime })
+  assert.equal(payload.updateMechanism, 'app-installer')
+})
+
 test('commit builds retain exact provenance without entering an update channel', () => {
   for (const platform of ['win32', 'darwin', 'linux']) {
     const env = { HERMES_DESKTOP_VARIANT: 'bundled', HERMES_BUILD_COMMIT: baseStamp.commit }

@@ -259,7 +259,17 @@ export function buildStampPayload(stamp, env = process.env, platform = process.p
     bootstrap: 'self',
     store: 'microsoft-store',
     // Linux bundles ship only an AppImage; the app falls back to external when it runs as anything else.
-    bundled: { win32: 'app-installer', darwin: 'electron-updater', linux: 'electron-updater' }[platform] || 'external',
+    // Windows ships an NSIS installer that self-updates via electron-updater (generic feed).
+    // Channel builds publish .msixbundle via .appinstaller, and an explicit MSIX build
+    // opts into the OS-owned path with CECWAGENT_WIN_UPDATE_MECHANISM=app-installer.
+    bundled: {
+      win32:
+        channelBuild || env.CECWAGENT_WIN_UPDATE_MECHANISM === 'app-installer'
+          ? 'app-installer'
+          : 'electron-updater',
+      darwin: 'electron-updater',
+      linux: 'electron-updater'
+    }[platform] || 'external',
     light: platform === 'darwin' ? 'electron-updater' : 'external'
   }[variant]
   if (!updateMechanism) throw new Error(`Unknown desktop variant: ${variant}`)
