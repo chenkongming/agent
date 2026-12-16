@@ -2295,6 +2295,13 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "updates": {
         # Passive version/banner checks only; explicit `hermes update --check` remains enabled.
         "check": True,
+        # Optional server-side decision for bundled desktop apps. When set on a desktop, the
+        # NSIS updater POSTs its version/channel/platform here instead of reading latest.yml.
+        # The same webapp serves the endpoint at /api/update/check.
+        "desktop_update_check_url": "",
+        # Releases published by that webapp. Each entry: version, channel, platform, arch,
+        # download_url, sha512, optional size/blockmap_url/release_notes/mandatory/enabled.
+        "desktop_update_releases": [],
         # Pre-update backup. quick = snapshot small critical state (pairing JSONs, cron jobs,
         # config.yaml, .env, auth.json, profile DBs) into <HERMES_HOME>/state-snapshots/, skipping
         # files >1 GiB; restore via ``/snapshot``. full = quick PLUS a ``hermes backup`` zip in
