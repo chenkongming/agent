@@ -114,6 +114,7 @@ import {
   type OpenSessionNavigate,
   promoteSessionToMain
 } from '../open-session'
+import { OptionalToolsPrompt } from '../optional-tools-prompt'
 import { AgentsFrameFallback, PageFrameFallback, SettingsFrameFallback } from '../overlays/page-frame-fallback'
 import {
   AgentsView,
@@ -1389,6 +1390,7 @@ export function ContribWiring({ children }: { children: ReactNode }) {
           profile={activeGatewayProfile}
         />
         <UpdatesOverlay />
+        <OptionalToolsPrompt />
         <GatewayConnectingOverlay />
         <StartupOverlay />
         <UpdateHoldOverlay />

@@ -34,6 +34,20 @@ import { zhUpdateChannel } from './zh_update_channel'
 import { zhUpdateWait } from './zh_update_wait'
 
 export const zhOverrides = {
+  optionalTools: {
+    title: '安装可选组件',
+    description: '安装包没有带上这些组件，这样体积会小一些。需要的话现在可以安装，也可以稍后再说。',
+    later: '稍后',
+    install: '安装',
+    installing: '正在安装…',
+    installFailed: '安装没有完成。',
+    ffmpegTitle: 'FFmpeg',
+    ffmpegText: '语音、视频和部分消息附件会用到。',
+    chromiumTitle: 'Chromium',
+    chromiumText: '智能体浏览网页时会用到。',
+    runtimeTitle: '本地模型引擎',
+    runtimeText: '在这台电脑上运行模型。下载体积较大。'
+  },
   githubPrLink: {
     stateMerged: '已合并',
     stateOpen: '开放',

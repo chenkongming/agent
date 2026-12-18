@@ -4509,6 +4509,21 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     }
   }
 
+  optionalTools: {
+    title: string
+    description: string
+    later: string
+    install: string
+    installing: string
+    installFailed: string
+    ffmpegTitle: string
+    ffmpegText: string
+    chromiumTitle: string
+    chromiumText: string
+    runtimeTitle: string
+    runtimeText: string
+  }
+
   tips: {
     close: string
     /** Keyed by `TipId`, so a new tip without copy is a type error. Plus the

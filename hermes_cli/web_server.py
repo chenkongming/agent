@@ -831,6 +831,7 @@ from hermes_cli.web_routers import (
     webapp_relay_proxy as _webapp_relay_proxy_routes,
     peer as _peer_routes,
     desktop_update as _desktop_update_routes,
+    optional_tools as _optional_tools_routes,
 )
 
 import hermes_cli.web_routers.desktop_plugins as _desktop_plugin_routes
@@ -885,6 +886,7 @@ app.include_router(_webapp_access_routes.router, dependencies=[_Depends(_route_o
 app.include_router(_ui_preferences_routes.router, dependencies=[_Depends(_route_on("ui_preferences"))])
 app.include_router(_shibei_auth_routes.router)
 app.include_router(_desktop_update_routes.router)
+app.include_router(_optional_tools_routes.router)
 app.include_router(_gateway_connections_routes.router, dependencies=[_Depends(_route_on("gateway_connections"))])
 app.include_router(_gateway_connections_reach_routes.router, dependencies=[_Depends(_route_on("gateway_connections"))])
 

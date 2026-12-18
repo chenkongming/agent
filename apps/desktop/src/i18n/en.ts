@@ -5107,6 +5107,22 @@ export const en: Translations = {
     }
   },
 
+  optionalTools: {
+    title: 'Install optional components',
+    description:
+      'These were left out of the installer so it stays smaller. Install the ones you need now, or skip and do it later.',
+    later: 'Not now',
+    install: 'Install',
+    installing: 'Installing…',
+    installFailed: 'Install did not finish.',
+    ffmpegTitle: 'FFmpeg',
+    ffmpegText: 'Used for voice, video, and some messaging attachments.',
+    chromiumTitle: 'Chromium',
+    chromiumText: 'Used when the agent browses the web.',
+    runtimeTitle: 'Local model engine',
+    runtimeText: 'Runs models on this computer. The download is large.'
+  },
+
   tips: {
     close: "Don't show this tip again",
     items: {
