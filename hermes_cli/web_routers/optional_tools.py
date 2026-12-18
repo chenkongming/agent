@@ -8,6 +8,7 @@ loop on the download. Anything else is 404 — this is not a general
 from __future__ import annotations
 
 import logging
+import threading
 from typing import Callable
 
 from fastapi import APIRouter, HTTPException
