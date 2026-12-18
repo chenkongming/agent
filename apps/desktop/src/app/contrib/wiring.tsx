@@ -1361,7 +1361,6 @@ export function ContribWiring({ children }: { children: ReactNode }) {
             />
           )}
         </div>
-
         {/* The full real overlay set (mirrors DesktopController's `overlays`). */}
         <RemoteDisplayBanner />
         <MainWindowOverlays

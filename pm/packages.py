@@ -1383,9 +1383,8 @@ class Gh(BinaryPackage):
 @register
 class Ffmpeg(_BionicDebArm, BinaryPackage, DebPackage):
     """FFmpeg builds for supported targets; BtbN Linux archives require glibc.
-    optional and a default: source installs and `hermes update` still fetch it,
-    and a failed download warns instead of failing the install. Desktop payloads
-    leave the build out (`scripts/bundles/native.py`); a sealed app does not
+    optional and a default: source installs and `hermes update` still fetch it.
+    Desktop payloads leave the build out (`scripts/bundles/native.py`); a sealed app does not
     fetch it on update. Voice, video and Telegram voice bubbles need
     `hermes pm install ffmpeg` there. Windows + Linux:
     BtbN/FFmpeg-Builds (month-end autobuild tag, kept two years; ships ffprobe too).

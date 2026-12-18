@@ -7,11 +7,13 @@ loop on the download. Anything else is 404 — this is not a general
 """
 from __future__ import annotations
 
-import threading
+import logging
 from typing import Callable
 
 from fastapi import APIRouter, HTTPException
 from starlette.concurrency import run_in_threadpool
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -88,7 +90,8 @@ def _ensure(name: str) -> None:
 def _run_install(name: str) -> None:
     try:
         _ensure(name)
-    except Exception as exc:
+    except Exception as exc:  # health: allow BLE001 -- the worker records the failure for the dialog instead of dying
+        logger.exception("optional tool %s failed", name)
         _installs.finish(name, str(exc))
         return
     _installs.finish(name)
@@ -101,9 +104,9 @@ def _start(name: str) -> dict:
     if decision == "busy":
         raise HTTPException(status_code=409, detail="another optional tool is already installing")
     if decision == "started":
-        threading.Thread(
-            target=_run_install, args=(name,), name=f"optional-tool-{name}", daemon=True
-        ).start()
+        from agent.memory_provider import spawn_context_thread
+
+        spawn_context_thread(_run_install, name=f"optional-tool-{name}", args=(name,)).start()
     return _installs.snapshot(_installed)
 
 
