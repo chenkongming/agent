@@ -2587,6 +2587,8 @@
     "optionalTools.description",
     "optionalTools.ffmpegText",
     "optionalTools.ffmpegTitle",
+    "optionalTools.gitText",
+    "optionalTools.gitTitle",
     "optionalTools.install",
     "optionalTools.installFailed",
     "optionalTools.installing",

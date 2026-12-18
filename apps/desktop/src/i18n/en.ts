@@ -5119,6 +5119,8 @@ export const en: Translations = {
     ffmpegText: 'Used for voice, video, and some messaging attachments.',
     chromiumTitle: 'Chromium',
     chromiumText: 'Used when the agent browses the web.',
+    gitTitle: 'Git',
+    gitText: 'Needed for projects, worktrees, and many agent workflows. Skipped if Git is already on PATH.',
     runtimeTitle: 'Local model engine',
     runtimeText: 'Runs models on this computer. The download is large.'
   },

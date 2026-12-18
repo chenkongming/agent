@@ -1,4 +1,4 @@
-export type OfferId = 'ffmpeg' | 'chromium' | 'local-runtime'
+export type OfferId = 'ffmpeg' | 'chromium' | 'git' | 'local-runtime'
 
 export interface OfferInput {
   local: boolean
@@ -6,6 +6,7 @@ export interface OfferInput {
   snoozed: boolean
   ffmpegInstalled: boolean
   chromiumInstalled: boolean
+  gitInstalled: boolean
   /** null while the local-models status has not answered. */
   runtimeInstalled: boolean | null
   localModelsEnabled: boolean
@@ -25,6 +26,10 @@ export function offersToShow(input: OfferInput): OfferId[] {
 
   if (!input.chromiumInstalled) {
     offers.push('chromium')
+  }
+
+  if (!input.gitInstalled) {
+    offers.push('git')
   }
 
   if (input.localModelsEnabled && input.runtimeInstalled === false) {

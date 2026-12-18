@@ -4520,6 +4520,8 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     ffmpegText: string
     chromiumTitle: string
     chromiumText: string
+    gitTitle: string
+    gitText: string
     runtimeTitle: string
     runtimeText: string
   }

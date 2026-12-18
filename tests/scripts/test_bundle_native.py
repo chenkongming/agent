@@ -500,18 +500,34 @@ def test_desktop_bundles_leave_chromium_to_the_first_use_install(target):
     "linux-arm64",
 ])
 def test_desktop_bundles_leave_on_demand_tools_to_their_feature(target):
-    """llama.cpp engines, cua-driver, bws, gh, pnpm and ffmpeg install on demand; the runtime core ships."""
+    """llama.cpp engines, cua-driver, bws, gh, pnpm, ffmpeg and git install on demand; the runtime core ships."""
     from pm.registry import get_package
 
     bundled = set(native._bundle_package_names(target))
     assert {
         "chromium",
         "llamacpp-cuda", "llamacpp-hip", "llamacpp-vulkan", "llamacpp-cpu",
-        "cua-driver", "bws", "gh", "pnpm", "ffmpeg",
+        "cua-driver", "bws", "gh", "pnpm", "ffmpeg", "git",
     }.isdisjoint(bundled)
     assert {"python", "uv", "node", "npm", "ripgrep"} <= bundled
     ffmpeg = get_package("ffmpeg")
     assert ffmpeg.optional and ffmpeg.default
+
+
+def test_desktop_payload_extras_defer_voice_and_sandbox_stacks(tmp_path):
+    """Sealed desktop venvs skip voice/wake/sandbox extras so the installer stays lean."""
+    (tmp_path / "pyproject.toml").write_text(
+        "[project]\nname='probe'\nversion='0'\n"
+        "[project.optional-dependencies]\n"
+        "mcp=['x']\nweb=['y']\nvoice=['z']\npiper=['z']\ndaytona=['z']\n"
+        "kittentts=['z']\nall=['probe[mcp]']\n"
+        "[tool.hermes]\nopt-in-extras=['kittentts']\n",
+        encoding="utf-8",
+    )
+    extras = native.desktop_payload_extras(tmp_path)
+    assert "mcp" in extras and "web" in extras
+    assert "voice" not in extras and "piper" not in extras and "daytona" not in extras
+    assert "all" not in extras and "kittentts" not in extras
 
 
 @pytest.mark.platforms("posix")

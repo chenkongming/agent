@@ -25,6 +25,7 @@ const SNOOZE_KEY = 'cecwagent.optional-tools.snooze'
 const OFFER_COPY: Record<OfferId, (copy: OfferCopy) => { title: string; text: string }> = {
   ffmpeg: copy => ({ title: copy.ffmpegTitle, text: copy.ffmpegText }),
   chromium: copy => ({ title: copy.chromiumTitle, text: copy.chromiumText }),
+  git: copy => ({ title: copy.gitTitle, text: copy.gitText }),
   'local-runtime': copy => ({ title: copy.runtimeTitle, text: copy.runtimeText })
 }
 
@@ -33,6 +34,8 @@ interface OfferCopy {
   ffmpegText: string
   chromiumTitle: string
   chromiumText: string
+  gitTitle: string
+  gitText: string
   runtimeTitle: string
   runtimeText: string
 }
@@ -40,8 +43,9 @@ interface OfferCopy {
 interface OfferSnapshot {
   ffmpegInstalled: boolean
   chromiumInstalled: boolean
+  gitInstalled: boolean
   runtimeInstalled: boolean | null
-  rows: Partial<Record<'ffmpeg' | 'chromium', OptionalToolRow>>
+  rows: Partial<Record<'ffmpeg' | 'chromium' | 'git', OptionalToolRow>>
 }
 
 function readSnooze(): boolean {
@@ -86,6 +90,7 @@ async function loadOfferState(localModelsEnabled: boolean): Promise<OfferSnapsho
     return {
       ffmpegInstalled: rows.ffmpeg?.installed === true,
       chromiumInstalled: rows.chromium?.installed === true,
+      gitInstalled: rows.git?.installed === true,
       runtimeInstalled,
       rows
     }
@@ -117,6 +122,7 @@ export function OptionalToolsPrompt() {
         localModelsEnabled: localModels,
         ffmpegInstalled: snapshot.ffmpegInstalled,
         chromiumInstalled: snapshot.chromiumInstalled,
+        gitInstalled: snapshot.gitInstalled,
         runtimeInstalled: snapshot.runtimeInstalled
       })
     : []

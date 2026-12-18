@@ -261,14 +261,17 @@ into the writable store on first use; the llama.cpp engines (`llamacpp-cuda`,
 installs the build matching the machine when local models are first used;
 `cua-driver` so enabling the computer-use toolset installs it; `bws` for the
 Bitwarden secret source; `gh` for the webhook PR-comment delivery; `pnpm`,
-which is build-only (the runtime ships prebuilt UIs); and `ffmpeg`, so voice,
-video and Telegram voice bubbles fetch it with `hermes pm install ffmpeg`.
-Omitting Chromium trims
+which is build-only (the runtime ships prebuilt UIs); `ffmpeg`, so voice,
+video and Telegram voice bubbles fetch it with `hermes pm install ffmpeg`;
+and Windows `git` (PortableGit), so the desktop uses system Git when present
+or installs via the open-time optional-tools prompt. Omitting Chromium trims
 every desktop payload by ~200 MiB per architecture (~420 MiB on the Windows
 universal `.msixbundle`) and keeps the macOS update ZIP below Squirrel.Mac's
 pre-Electron 44.7 1 GiB limit (v0.22.0 ships Electron 40); the GPU engines
 alone were ~2.3 GiB on Windows (`llamacpp-hip` ~1.4 GiB), and the remaining
-on-demand tools trim another ~250 MiB.
+on-demand tools trim another ~580 MiB (including PortableGit). The sealed
+desktop venv also skips voice/wake/sandbox/document extras so NSIS extracts
+fewer files; source `--all-extras` builds are unchanged.
 
 Docker keeps its existing TUI product at `/opt/hermes/ui-tui` and web output
 at `/opt/hermes/hermes_cli/web_dist`. The assembler also plants its shared TUI

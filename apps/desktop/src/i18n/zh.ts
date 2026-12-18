@@ -45,6 +45,8 @@ export const zhOverrides = {
     ffmpegText: '语音、视频和部分消息附件会用到。',
     chromiumTitle: 'Chromium',
     chromiumText: '智能体浏览网页时会用到。',
+    gitTitle: 'Git',
+    gitText: '项目、工作树和不少智能体流程会用到。系统里已有 Git 时不会提示。',
     runtimeTitle: '本地模型引擎',
     runtimeText: '在这台电脑上运行模型。下载体积较大。'
   },

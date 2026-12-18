@@ -1276,7 +1276,7 @@ class Git(BinaryPackage):
     PortableGit self-extracting 7z: it carries its own extractor (stock
     Windows 10 tar.exe has no bzip2), shows a progress window (-y only drops
     prompts), and runs the vendor post-install, so the staged tree is
-    post-install output."""
+    post-install output. Desktop payloads leave it out (open-time install)."""
 
     name = "git"
     optional = True

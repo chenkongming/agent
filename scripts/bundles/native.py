@@ -34,6 +34,8 @@ from pm.testenv import DEVELOPER_TOOLS
 #   - pnpm: build-only — the runtime ships prebuilt UIs; source builds ensure it themselves.
 #   - ffmpeg: voice, video and Telegram bubbles. Source installs still fetch it
 #     (it is an optional default); the desktop payload leaves the ~400 MiB build out.
+#   - git: Windows PortableGit (~330 MiB). Desktop uses system Git when present,
+#     otherwise the open-time optional-tools prompt installs it.
 _ON_DEMAND_TOOLS = frozenset({
     "chromium",
     "llamacpp-cuda",
@@ -45,7 +47,34 @@ _ON_DEMAND_TOOLS = frozenset({
     "gh",
     "pnpm",
     "ffmpeg",
+    "git",
 })
+# Optional-dependency extras left out of the sealed desktop venv so the
+# installer stays smaller and faster. Source ``--all-extras`` builds are
+# unchanged. A sealed app can still add these later when lazy installs are on.
+_DESKTOP_DEFERRED_EXTRAS = frozenset({
+    "audio-io",
+    "bedrock",
+    "computer-use",
+    "daytona",
+    "doc-extract",
+    "documents",
+    "documents-pdf",
+    "edge-tts",
+    "modal",
+    "nemo-relay",
+    "piper",
+    "silk",
+    "stt-whisper",
+    "tts-premium",
+    "vercel",
+    "voice",
+    "wake",
+    "wake-openwakeword",
+    "wake-porcupine",
+    "wake-sherpa",
+})
+_META_EXTRAS = frozenset({"all", "termux", "termux-all"})
 # Non-excluded extension (MakeAppx skips DEFLATE on .zip/.tar/.gz/.cab): storing
 # members uncompressed inside .hpkg lets MakeAppx compress 64 KiB blocks natively
 # while collapsing ~33k loose Windows uv-cache entries into one MSIX entry.
@@ -111,6 +140,7 @@ from pm.uv_cache_prune import lock_package_names, prune_uv_cache_to_lock
 __all__ = [
     "PORTABLE_GIT_TRIM_SUBDIRS",
     "UV_CACHE_ARCHIVE_NAME",
+    "desktop_payload_extras",
     "lock_package_names",
     "pack_uv_cache_archive",
     "pin_portable_git_credential_helper",
@@ -118,6 +148,14 @@ __all__ = [
     "stage_uv_cache",
     "trim_portable_git",
 ]
+
+
+def desktop_payload_extras(repo_dir: Path) -> list[str]:
+    """Extras the sealed desktop venv installs: declared extras minus deferred and opt-in."""
+    from pm.features import declared_extras, opt_in_extras
+
+    skip = _DESKTOP_DEFERRED_EXTRAS | _META_EXTRAS | set(opt_in_extras(repo_dir))
+    return [name for name in declared_extras(repo_dir) if name not in skip]
 
 
 def _raise_walk_error(error: OSError) -> None:
@@ -607,10 +645,12 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
     from pm import build_environment
 
     # Cold native wheels need a larger budget than interactive installs.
+    # Skip voice/wake/sandbox/document stacks so NSIS extracts fewer files.
+    extras = desktop_payload_extras(repo_dir)
     build_environment(source=repo_dir, python=python_bin, out=venv_dir,
-                      env=env, cache=cache, all_extras=True, sealed=True, explicit=True,
+                      env=env, cache=cache, extras=extras, sealed=True, explicit=True,
                       timeout=2 * 60 * 60, offline=True)
-    print("✓ venv (all extras, on the staged interpreter)")
+    print(f"✓ venv ({len(extras)} extras, on the staged interpreter)")
 
     # Inventory the staged interpreter before publishing the bundle contract.
     from pm.features import installed_extras, write_features

@@ -1,13 +1,14 @@
 """Optional tools the desktop installer leaves out, offered once the app is open.
 
-ffmpeg and Chromium stay out of the sealed payload. This route lets the
-desktop install just those two, one at a time, without blocking the event
-loop on the download. Anything else is 404 — this is not a general
+ffmpeg, Chromium and Windows PortableGit stay out of the sealed payload. This
+route lets the desktop install just those, one at a time, without blocking the
+event loop on the download. Anything else is 404 — this is not a general
 ``hermes pm install`` endpoint.
 """
 from __future__ import annotations
 
 import logging
+import shutil
 import threading
 from typing import Callable
 
@@ -18,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-PROMPT_TOOLS = ("ffmpeg", "chromium")
+PROMPT_TOOLS = ("ffmpeg", "chromium", "git")
 
 
 def prompt_rows(installed: dict[str, bool], jobs: dict[str, dict]) -> list[dict]:
@@ -79,7 +80,10 @@ _installs = PromptInstalls()
 def _installed(name: str) -> bool:
     from pm.install import is_installed
 
-    return is_installed(name)
+    if is_installed(name):
+        return True
+    # Desktop leaves PortableGit out; a system Git on PATH is enough.
+    return name == "git" and shutil.which("git") is not None
 
 
 def _ensure(name: str) -> None:

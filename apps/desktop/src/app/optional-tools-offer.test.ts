@@ -8,13 +8,14 @@ const ready: OfferInput = {
   snoozed: false,
   ffmpegInstalled: false,
   chromiumInstalled: false,
+  gitInstalled: false,
   runtimeInstalled: false,
   localModelsEnabled: true
 }
 
 describe('offersToShow', () => {
-  it('offers ffmpeg, chromium, and the local engine on a local connection', () => {
-    expect(offersToShow(ready)).toEqual(['ffmpeg', 'chromium', 'local-runtime'])
+  it('offers ffmpeg, chromium, git, and the local engine on a local connection', () => {
+    expect(offersToShow(ready)).toEqual(['ffmpeg', 'chromium', 'git', 'local-runtime'])
   })
 
   it('stays quiet for a remote connection, during onboarding, or after Not now', () => {
@@ -29,12 +30,19 @@ describe('offersToShow', () => {
         ...ready,
         ffmpegInstalled: true,
         chromiumInstalled: true,
+        gitInstalled: true,
         localModelsEnabled: false,
         runtimeInstalled: false
       })
     ).toEqual([])
-    expect(offersToShow({ ...ready, runtimeInstalled: null, ffmpegInstalled: true, chromiumInstalled: true })).toEqual(
-      []
-    )
+    expect(
+      offersToShow({
+        ...ready,
+        runtimeInstalled: null,
+        ffmpegInstalled: true,
+        chromiumInstalled: true,
+        gitInstalled: true
+      })
+    ).toEqual([])
   })
 })

@@ -4,10 +4,11 @@ from hermes_cli.web_routers.optional_tools import PromptInstalls, prompt_rows
 
 def test_prompt_rows_mark_an_installed_tool_done():
     rows = {row["id"]: row for row in prompt_rows(
-        {"ffmpeg": True, "chromium": False},
+        {"ffmpeg": True, "chromium": False, "git": True},
         {"chromium": {"status": "error", "error": "disk full"}},
     )}
     assert rows["ffmpeg"] == {"id": "ffmpeg", "installed": True, "status": "done", "error": ""}
+    assert rows["git"]["installed"] is True
     assert rows["chromium"]["installed"] is False
     assert rows["chromium"]["status"] == "error"
     assert rows["chromium"]["error"] == "disk full"

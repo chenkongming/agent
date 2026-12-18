@@ -45,15 +45,16 @@ The bundled payload contains:
   wheel cache is not copied into the payload; a later extra or plugin sync
   downloads what it needs.
 - Node.js, npm, supported managed tools, and prebuilt TUI/dashboard assets.
-  ffmpeg is left out with the other on-demand tools; `hermes pm install ffmpeg`
-  fetches it when voice or video needs it.
+  ffmpeg and Windows PortableGit are left out with the other on-demand tools;
+  the desktop open-time prompt (or `hermes pm install`) fetches them when needed.
 - A manifest, tool facts, the installed feature list, and build provenance.
 - Generated CLI launchers from the archived project's script declarations.
 
 `pm/lock.json` owns managed-tool pins. `pyproject.toml` and `uv.lock` own Python
-requirements. Native staging uses `--all-extras`, subject to platform markers,
-minus the extras `[tool.hermes] opt-in-extras` names (installed only when the
-user selects them). This is broader than the source installer's extra named `all`.
+requirements. Native desktop staging installs a curated extras list (declared
+optional-dependencies minus voice/wake/sandbox/document stacks and
+`[tool.hermes] opt-in-extras`), so the installer stays smaller than a full
+`--all-extras` tree. Source installs still use `--all-extras` minus opt-in.
 
 The backend runs from app resources. Launchers execute the store interpreter
 with the source and dependency paths; they do not boot through a relocated
@@ -61,9 +62,8 @@ venv executable. Startup can create user-state records and CLI links.
 Provider calls, model downloads, and optional integration setup can still use
 the network.
 
-Git is a platform exception: Windows stages Git for Windows with Bash.
-POSIX targets use system Git. A Mac without Command Line Tools can therefore
-need them for Git-dependent operations.
+Git: POSIX uses system Git. Windows desktop uses system Git when present;
+otherwise the optional-tools prompt installs PortableGit.
 
 User data remains outside the package. Optional additions use writable PM
 storage and complete Python environment generations, not writes into the app.
