@@ -330,7 +330,7 @@ def pin_portable_git_credential_helper(git_dir: Path, helper: str = "manager") -
     config = long_root(git_dir) / "etc" / "gitconfig"
     if not config.is_file() or config.is_symlink():
         return False
-    text = config.read_text(encoding="utf-8")
+    text = config.read_text(encoding="utf-8-sig")
     pinned = "\thelper = manager"
     lines = text.splitlines(keepends=True)
     changed = False
