@@ -12,9 +12,11 @@ export interface OfferInput {
   localModelsEnabled: boolean
 }
 
-/** Which missing pieces to offer. Empty means the dialog stays closed. */
-export function offersToShow(input: OfferInput): OfferId[] {
-  if (!input.local || input.onboarding || input.snoozed) {
+type MissingInput = Omit<OfferInput, 'snoozed'>
+
+/** Missing optional pieces on a local, finished-onboarding connection. */
+export function missingOffers(input: MissingInput): OfferId[] {
+  if (!input.local || input.onboarding) {
     return []
   }
 
@@ -37,4 +39,13 @@ export function offersToShow(input: OfferInput): OfferId[] {
   }
 
   return offers
+}
+
+/** Which missing pieces to auto-offer. Empty means the dialog stays closed until reopened. */
+export function offersToShow(input: OfferInput): OfferId[] {
+  if (input.snoozed) {
+    return []
+  }
+
+  return missingOffers(input)
 }

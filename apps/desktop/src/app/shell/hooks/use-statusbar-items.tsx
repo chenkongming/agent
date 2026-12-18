@@ -55,6 +55,7 @@ import { shouldOfferLocalReveal } from '@/store/file-actions'
 import { $freeTierSignInOpen, $freeTierStatus, FREE_TIER_MODEL } from '@/store/free-tier'
 import { openFreeTierSignIn } from '@/store/free-tier-sign-in'
 import { $gateway } from '@/store/gateway'
+import { $optionalToolsHasMissing, openOptionalToolsPrompt } from '@/store/optional-tools-prompt'
 import { $activeGatewayProfile } from '@/store/profile'
 import { $profileRailVisible } from '@/store/profile-rail-prefs'
 import {
@@ -482,6 +483,19 @@ export function useStatusbarItems({
 
   const systemResourcesItem = useSystemResourcesStatusbarItem()
   const promptCacheItem = usePromptCacheStatusbarItem(currentUsage.cache_warm_until)
+  const optionalToolsMissing = useStore($optionalToolsHasMissing)
+  const optionalToolsItem = useMemo<StatusbarItem>(
+    () => ({
+      hidden: connection?.mode !== 'local' || !optionalToolsMissing,
+      id: 'optional-tools',
+      label: t.optionalTools.statusbar,
+      onSelect: () => openOptionalToolsPrompt(),
+      title: t.optionalTools.statusbarTitle,
+      toggleLabel: t.optionalTools.statusbar,
+      variant: 'action'
+    }),
+    [connection?.mode, optionalToolsMissing, t.optionalTools.statusbar, t.optionalTools.statusbarTitle]
+  )
 
   const gatewayMenuContent = useMemo(
     () => (close: () => void) => (
@@ -845,6 +859,7 @@ export function useStatusbarItems({
         variant: 'link'
       },
       systemResourcesItem,
+      optionalToolsItem,
       {
         ...approvalModeItem,
         hidden: gatewayState !== 'open',
@@ -881,6 +896,7 @@ export function useStatusbarItems({
       gaugeUsage,
       sessionStartedAt,
       gatewayState,
+      optionalToolsItem,
       planGauge,
       planUsed,
       promptCacheItem,

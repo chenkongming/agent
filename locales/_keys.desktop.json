@@ -2595,6 +2595,8 @@
     "optionalTools.later",
     "optionalTools.runtimeText",
     "optionalTools.runtimeTitle",
+    "optionalTools.statusbar",
+    "optionalTools.statusbarTitle",
     "optionalTools.title",
     "pageDescriptions.agent",
     "pageDescriptions.behavior",

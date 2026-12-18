@@ -5115,6 +5115,8 @@ export const en: Translations = {
     install: 'Install',
     installing: 'Installing…',
     installFailed: 'Install did not finish.',
+    statusbar: 'Optional tools',
+    statusbarTitle: 'Install optional components left out of the installer',
     ffmpegTitle: 'FFmpeg',
     ffmpegText: 'Used for voice, video, and some messaging attachments.',
     chromiumTitle: 'Chromium',

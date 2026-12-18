@@ -16,9 +16,14 @@ import { useI18n } from '@/i18n'
 import { $localModelsEnabled } from '@/store/local-models-flag'
 import { localRuntimeInstallBusy, startLocalRuntimeInstall } from '@/store/local-runtime-jobs'
 import { $onboardingSurfaceClear } from '@/store/onboarding-presence'
+import {
+  $optionalToolsPromptOpen,
+  closeOptionalToolsPrompt,
+  setOptionalToolsHasMissing
+} from '@/store/optional-tools-prompt'
 import { $connection } from '@/store/session'
 
-import { type OfferId, offersToShow } from './optional-tools-offer'
+import { missingOffers, type OfferId, offersToShow } from './optional-tools-offer'
 
 const SNOOZE_KEY = 'cecwagent.optional-tools.snooze'
 
@@ -108,14 +113,15 @@ export function OptionalToolsPrompt() {
   const connection = useStore($connection)
   const localModels = useStore($localModelsEnabled)
   const onboardingClear = useStore($onboardingSurfaceClear)
+  const forcedOpen = useStore($optionalToolsPromptOpen)
   const [snoozed, setSnoozed] = useState(readSnooze)
   const [snapshot, setSnapshot] = useState<OfferSnapshot | null>(null)
   const [busy, setBusy] = useState<OfferId | null>(null)
   const [failed, setFailed] = useState<Partial<Record<OfferId, string>>>({})
 
-  const eligible = connection?.mode === 'local' && onboardingClear && !snoozed
-  const offers = snapshot
-    ? offersToShow({
+  const probing = connection?.mode === 'local' && onboardingClear
+  const offerInput = snapshot
+    ? {
         local: connection?.mode === 'local',
         onboarding: !onboardingClear,
         snoozed,
@@ -124,50 +130,88 @@ export function OptionalToolsPrompt() {
         chromiumInstalled: snapshot.chromiumInstalled,
         gitInstalled: snapshot.gitInstalled,
         runtimeInstalled: snapshot.runtimeInstalled
-      })
-    : []
+      }
+    : null
+  const missing = offerInput ? missingOffers(offerInput) : []
+  const autoOffers = offerInput ? offersToShow(offerInput) : []
+  const offers = forcedOpen ? missing : autoOffers
+  const dialogOpen = offers.length > 0 && (forcedOpen || autoOffers.length > 0)
 
   useEffect(() => {
-    if (!eligible) {
+    if (!probing) {
+      setOptionalToolsHasMissing(false)
       return
     }
 
     let cancelled = false
 
     void loadOfferState(localModels).then(next => {
-      if (!cancelled && next) {
-        setSnapshot(next)
+      if (cancelled || !next) {
+        return
       }
+
+      setSnapshot(next)
+      setOptionalToolsHasMissing(
+        missingOffers({
+          local: true,
+          onboarding: false,
+          localModelsEnabled: localModels,
+          ffmpegInstalled: next.ffmpegInstalled,
+          chromiumInstalled: next.chromiumInstalled,
+          gitInstalled: next.gitInstalled,
+          runtimeInstalled: next.runtimeInstalled
+        }).length > 0
+      )
     })
 
     return () => {
       cancelled = true
     }
-  }, [eligible, localModels])
+  }, [probing, localModels])
 
   useEffect(() => {
-    if (!eligible || offers.length === 0) {
+    if (!probing || missing.length === 0) {
       return
     }
 
     const timer = window.setInterval(() => {
       void loadOfferState(localModels).then(next => {
-        if (next) {
-          setSnapshot(next)
+        if (!next) {
+          return
         }
+
+        setSnapshot(next)
+        setOptionalToolsHasMissing(
+          missingOffers({
+            local: true,
+            onboarding: false,
+            localModelsEnabled: localModels,
+            ffmpegInstalled: next.ffmpegInstalled,
+            chromiumInstalled: next.chromiumInstalled,
+            gitInstalled: next.gitInstalled,
+            runtimeInstalled: next.runtimeInstalled
+          }).length > 0
+        )
       })
     }, 2000)
 
     return () => window.clearInterval(timer)
-  }, [eligible, localModels, offers.length])
+  }, [probing, localModels, missing.length])
 
-  if (offers.length === 0) {
+  useEffect(() => {
+    if (missing.length === 0) {
+      closeOptionalToolsPrompt()
+    }
+  }, [missing.length])
+
+  if (!dialogOpen) {
     return null
   }
 
   const dismiss = () => {
     writeSnooze()
     setSnoozed(true)
+    closeOptionalToolsPrompt()
   }
 
   const install = async (id: OfferId) => {
@@ -193,6 +237,17 @@ export function OptionalToolsPrompt() {
 
       if (next) {
         setSnapshot(next)
+        setOptionalToolsHasMissing(
+          missingOffers({
+            local: true,
+            onboarding: false,
+            localModelsEnabled: localModels,
+            ffmpegInstalled: next.ffmpegInstalled,
+            chromiumInstalled: next.chromiumInstalled,
+            gitInstalled: next.gitInstalled,
+            runtimeInstalled: next.runtimeInstalled
+          }).length > 0
+        )
       }
     } catch (error) {
       const message = error instanceof Error && error.message ? error.message : t.optionalTools.installFailed

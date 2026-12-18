@@ -41,6 +41,8 @@ export const zhOverrides = {
     install: '安装',
     installing: '正在安装…',
     installFailed: '安装没有完成。',
+    statusbar: '可选组件',
+    statusbarTitle: '安装未打包的可选组件',
     ffmpegTitle: 'FFmpeg',
     ffmpegText: '语音、视频和部分消息附件会用到。',
     chromiumTitle: 'Chromium',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { type OfferInput, offersToShow } from './optional-tools-offer'
+import { missingOffers, type OfferInput, offersToShow } from './optional-tools-offer'
 
 const ready: OfferInput = {
   local: true,
@@ -12,6 +12,17 @@ const ready: OfferInput = {
   runtimeInstalled: false,
   localModelsEnabled: true
 }
+
+describe('missingOffers', () => {
+  it('lists every missing piece on a local connection', () => {
+    expect(missingOffers(ready)).toEqual(['ffmpeg', 'chromium', 'git', 'local-runtime'])
+  })
+
+  it('stays empty for a remote connection or during onboarding', () => {
+    expect(missingOffers({ ...ready, local: false })).toEqual([])
+    expect(missingOffers({ ...ready, onboarding: true })).toEqual([])
+  })
+})
 
 describe('offersToShow', () => {
   it('offers ffmpeg, chromium, git, and the local engine on a local connection', () => {
@@ -44,5 +55,12 @@ describe('offersToShow', () => {
         gitInstalled: true
       })
     ).toEqual([])
+  })
+
+  it('keeps missingOffers populated after snooze so the status bar can reopen', () => {
+    const { snoozed: _snoozed, ...withoutSnooze } = ready
+
+    expect(offersToShow({ ...ready, snoozed: true })).toEqual([])
+    expect(missingOffers(withoutSnooze)).toEqual(['ffmpeg', 'chromium', 'git', 'local-runtime'])
   })
 })

@@ -4516,6 +4516,8 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     install: string
     installing: string
     installFailed: string
+    statusbar: string
+    statusbarTitle: string
     ffmpegTitle: string
     ffmpegText: string
     chromiumTitle: string
