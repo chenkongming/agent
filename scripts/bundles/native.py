@@ -113,6 +113,7 @@ __all__ = [
     "UV_CACHE_ARCHIVE_NAME",
     "lock_package_names",
     "pack_uv_cache_archive",
+    "pin_portable_git_credential_helper",
     "prune_uv_cache_to_lock",
     "stage_uv_cache",
     "trim_portable_git",
@@ -313,6 +314,63 @@ def trim_portable_git(git_dir: Path) -> int:
             if not any(current.iterdir()):
                 current.rmdir()
     return removed
+
+
+def pin_portable_git_credential_helper(git_dir: Path, helper: str = "manager") -> bool:
+    """Replace PortableGit's ``helper-selector`` so install never pops CredentialHelperSelector.
+
+    The vendor ``etc/gitconfig`` ships ``credential.helper = helper-selector``, which opens a
+    GUI the first time anything touches credentials while the NSIS installer is still copying
+    files. Pin Git Credential Manager instead; the payload already ships it.
+    """
+    from pm.filesystem import long_root
+
+    if helper != "manager":
+        raise ValueError(f"unsupported PortableGit credential helper: {helper!r}")
+    config = long_root(git_dir) / "etc" / "gitconfig"
+    if not config.is_file() or config.is_symlink():
+        return False
+    text = config.read_text(encoding="utf-8")
+    pinned = "\thelper = manager"
+    lines = text.splitlines(keepends=True)
+    changed = False
+    in_credential = False
+    helper_seen = False
+    out: list[str] = []
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            if in_credential and not helper_seen:
+                out.append(pinned + "\n")
+                helper_seen = True
+                changed = True
+            in_credential = stripped.lower() == "[credential]"
+            out.append(line)
+            continue
+        if in_credential and stripped.lower().startswith("helper"):
+            helper_seen = True
+            if stripped.lower() != "helper = manager":
+                ending = "\n" if line.endswith("\n") else ""
+                out.append(pinned + ending)
+                changed = True
+            else:
+                out.append(line)
+            continue
+        out.append(line)
+    if in_credential and not helper_seen:
+        if out and not out[-1].endswith("\n"):
+            out[-1] += "\n"
+        out.append(pinned + "\n")
+        changed = True
+    if not any(line.strip().lower() == "[credential]" for line in out):
+        if out and not out[-1].endswith("\n"):
+            out[-1] += "\n"
+        out.extend(["[credential]\n", pinned + "\n"])
+        changed = True
+    if not changed:
+        return False
+    config.write_text("".join(out), encoding="utf-8", newline="\n")
+    return True
 
 
 def _discard_payload_uv_cache(out: Path) -> None:
@@ -579,10 +637,13 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
             print(f"✓ msix: dropped {tree.as_posix()} (holds a package-reserved name, never read at runtime)")
         git_fact = facts.get("git")
         if git_fact and git_fact.get("entry"):
+            git_entry = store_dir / git_fact["entry"]
             # record_tools() below hashes the trimmed tree into facts.json.
-            trimmed = trim_portable_git(store_dir / git_fact["entry"])
+            trimmed = trim_portable_git(git_entry)
             if trimmed:
                 print(f"✓ git: trimmed {trimmed} unused Vim/git-doc files from staged PortableGit")
+            if pin_portable_git_credential_helper(git_entry):
+                print("✓ git: credential.helper pinned to manager (no CredentialHelperSelector)")
 
     bad = _arch_guard(store_dir)
     for line in bad:

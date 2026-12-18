@@ -1115,6 +1115,32 @@ def test_trim_portable_git_leaves_a_symlinked_trim_root_and_its_target_alone(tmp
     assert (git_dir / "usr/share/vim").is_symlink()
 
 
+def test_pin_portable_git_credential_helper_replaces_helper_selector(tmp_path):
+    """Vendor PortableGit asks which helper to use; the payload must not pop that dialog."""
+    git_dir = tmp_path / "git"
+    config = git_dir / "etc" / "gitconfig"
+    config.parent.mkdir(parents=True)
+    config.write_text(
+        "[core]\n\tautocrlf = true\n[credential]\n\thelper = helper-selector\n",
+        encoding="utf-8",
+    )
+    assert native.pin_portable_git_credential_helper(git_dir) is True
+    text = config.read_text(encoding="utf-8")
+    assert "helper-selector" not in text
+    assert "helper = manager" in text
+    assert native.pin_portable_git_credential_helper(git_dir) is False
+
+
+def test_pin_portable_git_credential_helper_adds_the_section_when_missing(tmp_path):
+    git_dir = tmp_path / "git"
+    config = git_dir / "etc" / "gitconfig"
+    config.parent.mkdir(parents=True)
+    config.write_text("[core]\n\tautocrlf = true\n", encoding="utf-8")
+    assert native.pin_portable_git_credential_helper(git_dir) is True
+    assert "[credential]" in config.read_text(encoding="utf-8")
+    assert "helper = manager" in config.read_text(encoding="utf-8")
+
+
 def test_pack_uv_cache_archive_aligns_buckets_on_64k_boundaries_for_msix_deltas(tmp_path):
     """Each archive-v0/<bucket> and the non-archive tail start on a 64 KiB MSIX block boundary
     with LFH-only padding so changing an early wheel never cascades block-hash changes across
