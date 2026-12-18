@@ -38,10 +38,20 @@ invalid test data) are counted and skipped, not failed.
 """
 
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 MARKER = ".hermes-baked-pycache"
+
+
+def _extended(path: Path | str) -> str:
+    """Windows extended-length path for stat/read/chmod past MAX_PATH (no-op elsewhere)."""
+    text = str(path)
+    if sys.platform == "win32" and not text.startswith("\\\\?\\") and len(text) >= 240:
+        return "\\\\?\\" + text
+    return text
 
 # Run by the staged interpreter: the magic number, the marshal format and the grammar
 # an archived module must satisfy are those of the interpreter that will import it.
@@ -135,10 +145,10 @@ def _uncovered(root: Path, python: Path) -> tuple[list[Path], int]:
     for path in root.rglob("*.py"):
         if "__pycache__" in path.parts:
             continue
-        if Path(cache_from_source(path)).exists():
+        if os.path.exists(_extended(cache_from_source(path))):
             continue
         try:
-            compile(path.read_bytes(), str(path), "exec")
+            compile(Path(_extended(path)).read_bytes(), str(path), "exec")
         except SyntaxError:
             # Deliberately invalid test fixtures ship in the snapshot; they
             # can never be imported, so no pyc is expected.
@@ -154,24 +164,79 @@ def _uncovered(root: Path, python: Path) -> tuple[list[Path], int]:
     return missing, unparseable
 
 
+def _find_free_drive() -> str | None:
+    """Find an unused Windows drive letter (Z, Y, X first)."""
+    import ctypes
+    GetLogicalDrives = ctypes.windll.kernel32.GetLogicalDrives
+    bits = GetLogicalDrives()
+    for letter in "ZYXWVUTS":
+        idx = ord(letter) - ord("A")
+        if not (bits >> idx) & 1:
+            return f"{letter}:"
+    return None
+
+
 def bake_bytecode(root: Path, python: Path) -> dict:
     """Compile every payload module with the staged interpreter and seal the
     caches owner-writable. ``root`` is the payload root; ``python`` MUST be the
-    payload's own staged interpreter binary."""
+    payload's own staged interpreter binary.
+
+    On Windows, long paths (> MAX_PATH 260) trigger FileNotFoundError in
+    compileall when packages (e.g. elevenlabs) ship Pydantic types whose
+    filenames + ``__pycache__/<name>.cpython-314.pyc`` + compileall's temp
+    suffix exceed the limit. We map the payload root to a short drive letter
+    via ``subst`` so compileall operates on a 3-char prefix instead of the
+    full absolute path. This does not touch the registry (no admin needed).
+    """
+    import platform
     root = Path(root).resolve()
     staged = Path(python).absolute()
     python = staged.resolve()
     if not python.is_file():
         raise FileNotFoundError(f"staged interpreter is missing: {python}")
     roots = _import_roots(root, staged)
+
+    # Windows MAX_PATH workaround: subst a short drive only for the compileall call.
+    _workspace: list[tuple[str, str]] = []  # (drive_letter, real_root_str)
+    if platform.system() == "Windows":
+        drive = _find_free_drive()
+        if drive is not None:
+            # Run subst in the current shell; it's user-session scoped.
+            rc = subprocess.run(
+                ["cmd", "/c", "subst", drive, str(root)],
+                capture_output=True, timeout=10, check=False).returncode
+            if rc == 0:
+                _workspace.append((drive, str(root)))
+
+    def _mapped(p: Path) -> str:
+        """If a subst drive is active, translate *p* to the short-drive path."""
+        if _workspace:
+            drive, real_root = _workspace[0]
+            try:
+                rel = p.relative_to(real_root)
+                return str(Path(drive + "\\") / rel)
+            except ValueError:
+                pass
+        return str(p)
+
+    try:
+        for source_root in roots:
+            # -f: compileall keeps a timestamp pyc whose mtime still matches (uv's, the
+            # build's imports'), and those ship stale once packaging moves sources' mtimes.
+            subprocess.run(
+                [str(python), "-I", "-m", "compileall", "-q", "-f",
+                 "--invalidation-mode", "unchecked-hash", _mapped(source_root)],
+                check=True, timeout=30 * 60, stdin=subprocess.DEVNULL)
+    finally:
+        for drive, _ in reversed(_workspace):
+            subprocess.run(
+                ["cmd", "/c", "subst", drive, "/D"],
+                capture_output=True, timeout=10, check=False)
+        _workspace.clear()
+
+    # Compileall wrote pycs via the subst drive; now verify and seal on real paths.
     total = 0
     for source_root in roots:
-        # -f: compileall keeps a timestamp pyc whose mtime still matches (uv's, the build's
-        # own imports'), and those ship stale once packaging moves the sources' mtimes.
-        subprocess.run(
-            [str(python), "-I", "-m", "compileall", "-q", "-f",
-             "--invalidation-mode", "unchecked-hash", str(source_root)],
-            check=True, timeout=30 * 60, stdin=subprocess.DEVNULL)
         missing, _unparseable = _uncovered(source_root, python)
         if missing:
             sample = ", ".join(str(m.relative_to(root)) for m in missing[:5])
@@ -179,18 +244,16 @@ def bake_bytecode(root: Path, python: Path) -> dict:
                              f"({sample}…): a fresh install would cold-compile them "
                              "every launch")
         total += sum(1 for _ in source_root.rglob("__pycache__/*.pyc"))
-    # Pycs get owner write BEFORE packaging: Squirrel.Mac's ShipIt clears
-    # the quarantine attribute from every file in the .app and aborts the
-    # whole update with EACCES on any file lacking it (#138659) — a
-    # read-only pyc wedges every macOS update at the swap step. Default
-    # imports still leave these pycs alone: unchecked-hash never
-    # revalidates against the source and asserted coverage leaves no cache
-    # miss to write. `--check-hash-based-pycs always` or `-O` can still
-    # write here, as they could when the pycs were read-only.
+    # Pycs get owner write BEFORE packaging: Squirrel.Mac's ShipIt clears the
+    # quarantine attribute from every file in the .app and aborts the whole
+    # update with EACCES on any file lacking it (#138659) — a read-only pyc
+    # wedges every macOS update at the swap step. Default imports still
+    # leave these pycs alone: unchecked-hash never revalidates against the
+    # source and asserted coverage leaves no cache miss to write.
     for source_root in roots:
         for cache in source_root.rglob("__pycache__"):
             for pyc in cache.iterdir():
                 if pyc.is_file():
-                    pyc.chmod(0o644)
+                    os.chmod(_extended(pyc), 0o644)
     (root / MARKER).write_text("unchecked-hash\n", encoding="utf-8")
     return {"modules": total, "marker": str(root / MARKER)}
