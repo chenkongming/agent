@@ -247,17 +247,28 @@ admission, generation selection, and transaction state. Both paths use
 | Termux | TUI and agent | `OUT/hermes-agent_<version>_aarch64.deb`, installed at `$PREFIX/lib/hermes-agent/` |
 
 Native payloads contain `hermes-agent`, `tools`, `venv`, `pm-runtime`, `bin`,
-`uv-cache`, and their manifests/facts. Copied frontend assets live at
+and their manifests/facts. The builder's uv wheel cache is not copied in.
+Copied frontend assets live at
 `hermes-agent/hermes_cli/tui_dist/` and `hermes-agent/hermes_cli/web_dist/`;
 desktop bundles also carry the Webapp at `hermes-agent/apps/desktop/dist-webapp/`,
 which `hermes webapp` serves as shipped and never rebuilds.
 The TUI asset directory contains `entry.js` and module-mode package metadata.
-The `tools` store ships a user install's pinned PM tools, except Chromium:
-desktop bundles on macOS, Windows, and Linux leave Chromium out so the browser
-tool installs it into the writable store on first use. Omitting it trims every
-desktop payload by ~200 MiB per architecture (~420 MiB on the Windows universal
-`.msixbundle`) and keeps the macOS update ZIP below Squirrel.Mac's pre-Electron
-44.7 1 GiB limit (v0.22.0 ships Electron 40).
+The `tools` store ships a user install's pinned PM tools, except the on-demand
+set (`_ON_DEMAND_TOOLS` in `scripts/bundles/native.py`): desktop bundles on
+macOS, Windows, and Linux leave Chromium out so the browser tool installs it
+into the writable store on first use; the llama.cpp engines (`llamacpp-cuda`,
+`llamacpp-hip`, `llamacpp-vulkan`, `llamacpp-cpu`) so the local-model pane
+installs the build matching the machine when local models are first used;
+`cua-driver` so enabling the computer-use toolset installs it; `bws` for the
+Bitwarden secret source; `gh` for the webhook PR-comment delivery; `pnpm`,
+which is build-only (the runtime ships prebuilt UIs); and `ffmpeg`, so voice,
+video and Telegram voice bubbles fetch it with `hermes pm install ffmpeg`.
+Omitting Chromium trims
+every desktop payload by ~200 MiB per architecture (~420 MiB on the Windows
+universal `.msixbundle`) and keeps the macOS update ZIP below Squirrel.Mac's
+pre-Electron 44.7 1 GiB limit (v0.22.0 ships Electron 40); the GPU engines
+alone were ~2.3 GiB on Windows (`llamacpp-hip` ~1.4 GiB), and the remaining
+on-demand tools trim another ~250 MiB.
 
 Docker keeps its existing TUI product at `/opt/hermes/ui-tui` and web output
 at `/opt/hermes/hermes_cli/web_dist`. The assembler also plants its shared TUI
@@ -325,17 +336,12 @@ consumers. They are not interchangeable cleanup targets.
   downloads for retry. Cleanup leaves unrelated partials alone.
 - Native staging prunes obsolete entries only in its build-owned tool store.
   It does not prune the user's machine-wide store.
-- Native staging retains `uv-cache/` for offline mutable-environment rebuilds.
-  It copies extracted wheels, built wheel ZIPs and index/revision metadata, but
-  excludes cached sdist `src/` trees (including Rust `target/` outputs) before
-  copying. On macOS and Linux, uv's wheel entries stay relative symlinks into
-  `archive-v0/`, so each unpacked wheel ships once; on Windows uv writes
-  pointer files instead. Off Windows, each `archive-v0/` file the payload venv
-  holds byte for byte is then replaced by a relative link to the venv copy.
-  That shrinks the macOS update ZIP, which Squirrel.Mac before Electron 44.7
-  cannot download at 1 GiB or more. The first-use seed copies those links'
-  bytes into the machine cache. The provider cache is unchanged; native
-  signing reaches the extracted binaries without scanning build-only artifacts.
+- Native staging uses the builder's uv cache to create the payload venv, then
+  leaves that cache on the build machine. The payload does not contain
+  `uv-cache/` or `uv-cache.hpkg`. A later extra or plugin sync downloads the
+  wheels it needs. `stage_uv_cache` still describes how a cache tree would be
+  copied, and a payload that already has one is still seeded into the machine
+  cache on first use. The provider cache is unchanged.
 - PM-runtime and application builds share the provider's persistent uv cache.
   CI restores/saves that cache, not the temporary build HOME. Failed builds
   retain completed wheels. General PM staging uses its v2 cache namespace;

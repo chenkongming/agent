@@ -4,12 +4,18 @@ import platform
 
 import pm
 from pm.build_operations import verified_tools
-from scripts.bundles.native import _bundle_package_names
+from pm.paths import lockfile_path
 from scripts.ci.setup_toolchain import file_commands
 
 
 def _x64_gpu_tools() -> list[str]:
-    names = [name for name in _bundle_package_names("linux-x64")
+    """Every locked package whose linux-x64 build needs a newer glibc than the x64 builder.
+
+    The GPU engines are staged here rather than by ``_bundle_package_names``: they ship on
+    demand in the desktop payload, but a payload builder on the older x64 userland cannot run
+    them, so this job installs them on Ubuntu 24.04 and hands the verified store to the build.
+    """
+    names = [name for name in pm.Lockfile(lockfile_path()).names()
              if pm.get_package(name).minimum_glibc.get("linux-x64") is not None]
     if not names:
         raise ValueError("no linux-x64 packages declare a glibc floor above the builder")

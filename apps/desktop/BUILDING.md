@@ -41,8 +41,12 @@ Python or a local agent. Light has build/feed support but no release matrix leg.
 The bundled payload contains:
 
 - The release's source snapshot without `.git`.
-- Pinned CPython and uv, plus a ready Python dependency tree.
+- Pinned CPython and uv, plus a ready Python dependency tree. The builder's
+  wheel cache is not copied into the payload; a later extra or plugin sync
+  downloads what it needs.
 - Node.js, npm, supported managed tools, and prebuilt TUI/dashboard assets.
+  ffmpeg is left out with the other on-demand tools; `hermes pm install ffmpeg`
+  fetches it when voice or video needs it.
 - A manifest, tool facts, the installed feature list, and build provenance.
 - Generated CLI launchers from the archived project's script declarations.
 

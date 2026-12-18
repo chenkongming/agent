@@ -25,14 +25,26 @@ from pm.testenv import DEVELOPER_TOOLS
 # Tools left out of every desktop payload and installed on demand into the writable store:
 #   - chromium: the browser tool installs it on first use; omitting it also keeps macOS below
 #     Squirrel.Mac's pre-Electron 44.7 1 GiB cap.
-#   - the GPU llama.cpp engines: each is a hardware choice installed from the local-model pane
-#     when needed. Shipping every vendor's build added ~2.3 GB to the Windows payload
-#     (llamacpp-hip alone 1.4 GB); llamacpp-cpu stays so local models still run offline.
+#   - the llama.cpp engines: each is a hardware choice installed from the local-model pane when
+#     needed. Shipping every vendor's build added ~2.3 GB to the Windows payload (llamacpp-hip
+#     alone 1.4 GB); the CPU engine is the same on-demand install when local models are first used.
+#   - cua-driver: the computer-use toolset installs it when enabled (`hermes computer-use install`).
+#   - bws: the Bitwarden secret source installs it on first use (agent/secret_sources/bitwarden.py).
+#   - gh: only the release scripts and the webhook PR-comment delivery use it; both handle absence.
+#   - pnpm: build-only — the runtime ships prebuilt UIs; source builds ensure it themselves.
+#   - ffmpeg: voice, video and Telegram bubbles. Source installs still fetch it
+#     (it is an optional default); the desktop payload leaves the ~400 MiB build out.
 _ON_DEMAND_TOOLS = frozenset({
     "chromium",
     "llamacpp-cuda",
     "llamacpp-hip",
     "llamacpp-vulkan",
+    "llamacpp-cpu",
+    "cua-driver",
+    "bws",
+    "gh",
+    "pnpm",
+    "ffmpeg",
 })
 # Non-excluded extension (MakeAppx skips DEFLATE on .zip/.tar/.gz/.cab): storing
 # members uncompressed inside .hpkg lets MakeAppx compress 64 KiB blocks natively
@@ -303,6 +315,16 @@ def trim_portable_git(git_dir: Path) -> int:
     return removed
 
 
+def _discard_payload_uv_cache(out: Path) -> None:
+    """Remove a wheel cache left in the payload by an older staging run."""
+    loose = out / "uv-cache"
+    archive = out / UV_CACHE_ARCHIVE_NAME
+    if loose.exists():
+        shutil.rmtree(long_root(loose))
+    if archive.is_file() or archive.is_symlink():
+        archive.unlink()
+
+
 def stage_uv_cache(source: Path, destination: Path) -> None:
     """Ship everything a per-install venv rebuild resolves from offline.
 
@@ -432,7 +454,9 @@ def prune_staged_store(store_dir: Path, names: list[str]) -> None:
     facts.drop_dead_pins(lambda name, row: row["entry"] == facts.get(name)["entry"])
     keep = facts.entries_in_use()
     for entry in store_dir.iterdir():
-        if entry.is_dir() and not entry.name.startswith(".") and entry.name not in keep:
+        # `.reclaim-*` is an interrupted install set aside by pm.install, not a tool.
+        if entry.is_dir() and (entry.name.startswith(".reclaim-") or (
+                not entry.name.startswith(".") and entry.name not in keep)):
             shutil.rmtree(entry)
 
 
@@ -544,29 +568,15 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
     facts.record_state("venv", Venv(repo_dir).expected_stamp(features, plugin_dirs=[]), features)
     print(f"✓ enabled-features.json ({len(features)} extras recorded)")
 
-    # Ship the full uv cache (build-only sdist sources are already excluded by
-    # stage_uv_cache). Any per-install venv rebuild —
-    # plugin extras, feature changes — resolves entirely from the shipped
-    # wheels with zero network access, on every profile of this install.
-    payload_cache = out / "uv-cache"
-    if payload_cache.exists():
-        shutil.rmtree(payload_cache, ignore_errors=True)
-    src_cache = cache
-    if src_cache.is_dir():
-        print(f"  uv-cache: copying {src_cache} → payload...", flush=True)
-        stage_uv_cache(src_cache, payload_cache)
-        pruned = prune_uv_cache_to_lock(payload_cache, repo_dir)
-        print(f"✓ uv-cache (lock-scoped: pruned {pruned} stale entries; offline rebuilds resolve from shipped wheels)", flush=True)
-    else:
-        raise InstallError("uv-cache", "runtime dependency cache is missing")
+    # The builder's uv cache stays on the build machine. Copying it into the
+    # payload duplicated the venv's wheels (~1.3 GiB on Windows). A later
+    # plugin or feature sync downloads what it needs.
+    _discard_payload_uv_cache(out)
+    print("✓ uv-cache: not shipped (venv holds the installed dependencies)", flush=True)
     if current_target().startswith("win32-"):
         from scripts.bundles.msix_names import drop_msix_reserved_names
         for tree in drop_msix_reserved_names(out):
             print(f"✓ msix: dropped {tree.as_posix()} (holds a package-reserved name, never read at runtime)")
-        archive_path = out / UV_CACHE_ARCHIVE_NAME
-        packed = pack_uv_cache_archive(payload_cache, archive_path)
-        shutil.rmtree(long_root(payload_cache))
-        print(f"✓ uv-cache: packed {packed} entries into {UV_CACHE_ARCHIVE_NAME} (ZIP_STORED)", flush=True)
         git_fact = facts.get("git")
         if git_fact and git_fact.get("entry"):
             # record_tools() below hashes the trimmed tree into facts.json.
@@ -588,10 +598,6 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
     site = dependency_site(venv_dir, python_fact["version"], current_target())
     (site / "hermes-agent.pth").write_text(
         Path(os.path.relpath(repo_dir, site)).as_posix() + "\n", encoding="utf-8")
-    # An MSIX holds no links, and uv's Windows cache uses pointer files instead.
-    if not current_target().startswith("win32-"):
-        linked = link_cache_to_venv(payload_cache, site)
-        print(f"✓ uv-cache: {linked} files the venv holds byte for byte ship once, as links into it")
     from scripts.bundles.payload import relativize_links
     relativize_links(out)
     from scripts.bundles.bytecode import bake_bytecode

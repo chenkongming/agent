@@ -499,11 +499,19 @@ def test_desktop_bundles_leave_chromium_to_the_first_use_install(target):
     "linux-x64",
     "linux-arm64",
 ])
-def test_desktop_bundles_leave_gpu_llamacpp_engines_on_demand(target):
-    """GPU llama.cpp engines are installed from the local-model pane; only the CPU engine ships."""
-    bundled = native._bundle_package_names(target)
-    assert {"llamacpp-cuda", "llamacpp-hip", "llamacpp-vulkan"}.isdisjoint(bundled)
-    assert "llamacpp-cpu" in bundled
+def test_desktop_bundles_leave_on_demand_tools_to_their_feature(target):
+    """llama.cpp engines, cua-driver, bws, gh, pnpm and ffmpeg install on demand; the runtime core ships."""
+    from pm.registry import get_package
+
+    bundled = set(native._bundle_package_names(target))
+    assert {
+        "chromium",
+        "llamacpp-cuda", "llamacpp-hip", "llamacpp-vulkan", "llamacpp-cpu",
+        "cua-driver", "bws", "gh", "pnpm", "ffmpeg",
+    }.isdisjoint(bundled)
+    assert {"python", "uv", "node", "npm", "ripgrep"} <= bundled
+    ffmpeg = get_package("ffmpeg")
+    assert ffmpeg.optional and ffmpeg.default
 
 
 @pytest.mark.platforms("posix")
@@ -868,9 +876,8 @@ def test_pack_uv_cache_archive_rejects_symlinks(tmp_path):
     assert not (tmp_path / "bad.hpkg").exists()
 
 
-def test_native_prepared_validates_windows_archive(tmp_path, monkeypatch):
-    """Windows native preparation ships uv-cache.hpkg instead of a loose directory, and
-    native_prepared validates the archive digest on win32 targets while rejecting mixed layouts."""
+def test_native_prepared_rejects_a_shipped_uv_cache(tmp_path, monkeypatch):
+    """Desktop payloads do not ship the wheel cache. A leftover uv-cache.hpkg or uv-cache/ is refused."""
     from scripts.build.inputs import AgentInputs, RESOURCE_ENV
     from scripts.bundles import native_prepared
 
@@ -912,19 +919,19 @@ def test_native_prepared_validates_windows_archive(tmp_path, monkeypatch):
         features=out / "enabled-features.json",
     )
     monkeypatch.setattr(native_prepared, "current_target", lambda: "win32-x64")
+    with pytest.raises(ValueError, match="does not ship uv-cache"):
+        native_prepared.publish_prepared(out, tmp_path, "a" * 40, inputs)
+
+    (out / "uv-cache.hpkg").unlink()
+    (out / "uv-cache").mkdir()
+    with pytest.raises(ValueError, match="does not ship uv-cache"):
+        native_prepared.publish_prepared(out, tmp_path, "a" * 40, inputs)
+
+    (out / "uv-cache").rmdir()
     prepared = native_prepared.publish_prepared(out, tmp_path, "a" * 40, inputs)
     loaded = native_prepared.load_prepared(prepared)
     assert loaded.target == "win32-x64"
-
-    # Tampering with uv-cache.hpkg invalidates the prepared record.
-    (out / "uv-cache.hpkg").write_bytes(b"corrupted")
-    with pytest.raises(ValueError, match="prepared bytes changed"):
-        native_prepared.load_prepared(prepared)
-
-    # A loose cache beside the archive is a mixed layout, refused before anything is recorded.
-    (out / "uv-cache").mkdir()
-    with pytest.raises(ValueError, match="without loose uv-cache/"):
-        native_prepared.publish_prepared(out, tmp_path, "a" * 40, inputs)
+    assert "uv-cache.hpkg" not in json.loads(prepared.read_text(encoding="utf-8"))["digests"]
 
 
 def test_pack_uv_cache_archive_packs_a_member_too_big_for_a_plain_zip_header(tmp_path, monkeypatch):

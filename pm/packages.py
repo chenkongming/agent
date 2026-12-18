@@ -861,9 +861,9 @@ def _seed_payload_cache_dir(payload_cache: Path, seeded: Path, scope: UvCacheSco
 def uv_cache_dir(*, scope: UvCacheScope = "full") -> Path:
     """The hermes-owned uv cache: machine-scoped and shared (keyed by
     content — two profiles reuse one cache), anchored to the DEFAULT
-    hermes root like partials_root(). A bundle ships a seeded copy at
-    the payload root (uv-cache/ on POSIX, uv-cache.hpkg on Windows); the
-    first call under each uv.lock merges it into the writable machine
+    hermes root like partials_root(). A payload that still carries a seed
+    (uv-cache/ on POSIX, uv-cache.hpkg on Windows) is merged by the
+    first call under each uv.lock into the writable machine
     cache (the read-only payload can't serve uv's working cache).
     ``scope="sdists"`` merges only source-built sdist entries and their
     referenced archive buckets (falling back to a full merge if the
@@ -1383,10 +1383,11 @@ class Gh(BinaryPackage):
 @register
 class Ffmpeg(_BionicDebArm, BinaryPackage, DebPackage):
     """FFmpeg builds for supported targets; BtbN Linux archives require glibc.
-    optional=False: ffmpeg is a required runtime tool where supported. Sealed bundles ship
-    it baked into the payload; every `hermes update` and `hermes pm install`
-    re-ensures it from the new lockfile before the venv sync
-    (pm.client.ensure_tools_for_sync), so a pin bump lands. Windows + Linux:
+    optional and a default: source installs and `hermes update` still fetch it,
+    and a failed download warns instead of failing the install. Desktop payloads
+    leave the build out (`scripts/bundles/native.py`); a sealed app does not
+    fetch it on update. Voice, video and Telegram voice bubbles need
+    `hermes pm install ffmpeg` there. Windows + Linux:
     BtbN/FFmpeg-Builds (month-end autobuild tag, kept two years; ships ffprobe too).
     macOS: ffmpeg.martin-riedl.de (uniform ZIP, published sha256;
     single-binary — no ffprobe).
@@ -1397,7 +1398,8 @@ class Ffmpeg(_BionicDebArm, BinaryPackage, DebPackage):
 
     name = "ffmpeg"
     deb_package = "ffmpeg"
-    optional = False
+    optional = True
+    default = True
     gaps = {target: "BtbN Linux builds link glibc dynamically" for target in MUSL_TARGETS}
 
     def main_rel(self, target: str) -> str:

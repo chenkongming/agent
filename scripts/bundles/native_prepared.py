@@ -90,16 +90,10 @@ def _input_paths(inputs: AgentInputs, out: Path) -> list[Path]:
             or inputs.resources != {name: inputs.code / name for name in RESOURCE_ENV}
             or not inputs.site_packages.is_relative_to(inputs.environment)):
         raise ValueError("native prepared input layout changed")
-    if inputs.target.startswith("win32-"):
-        uv_cache = out / "uv-cache.hpkg"
-        if not uv_cache.is_file() or (out / "uv-cache").exists():
-            raise ValueError("Windows native preparation requires uv-cache.hpkg without loose uv-cache/")
-    else:
-        uv_cache = out / "uv-cache"
-        if not uv_cache.is_dir() or (out / "uv-cache.hpkg").exists():
-            raise ValueError("POSIX native preparation requires loose uv-cache/ without uv-cache.hpkg")
+    if (out / "uv-cache").exists() or (out / "uv-cache.hpkg").exists():
+        raise ValueError("native payload does not ship uv-cache; delete uv-cache and uv-cache.hpkg")
     paths = [inputs.code, inputs.tools, inputs.environment, inputs.pm_runtime,
-             inputs.python, inputs.features, uv_cache]
+             inputs.python, inputs.features]
     for path in [inputs.project, inputs.site_packages, *inputs.resources.values(), *paths]:
         _owned(path, out)
     return paths
