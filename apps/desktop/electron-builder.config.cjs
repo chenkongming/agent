@@ -173,7 +173,7 @@ module.exports = {
       to: 'install-stamp.json'
     },
     ...(['bundled', 'store'].includes(process.env.HERMES_DESKTOP_VARIANT || '')
-      ? [{ from: 'build/agent-payload', to: 'agent-payload' }]
+      ? [{ from: process.env.HERMES_AGENT_PAYLOAD_DIR || 'build/agent-payload', to: 'agent-payload' }]
       : []),
     {
       from: 'assets/icon.ico',

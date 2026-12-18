@@ -25,6 +25,10 @@ const DESKTOP_ROOT = resolve(import.meta.dirname, "..")
 const REPO_ROOT = resolve(DESKTOP_ROOT, "..", "..")
 const OUT_DIR = join(DESKTOP_ROOT, "build")
 const OUT_FILE = join(OUT_DIR, "install-stamp.json")
+/** Override the staged payload location (relative to apps/desktop) for builds that cannot reuse build/agent-payload. */
+const PAYLOAD_DIR = process.env.HERMES_AGENT_PAYLOAD_DIR
+  ? resolve(DESKTOP_ROOT, process.env.HERMES_AGENT_PAYLOAD_DIR)
+  : join(OUT_DIR, "agent-payload")
 
 function tryExec(argv, opts) {
   try {
@@ -145,11 +149,11 @@ export function stageDesktopLaunchers(root, identity = productIdentity) {
 }
 
 /** Electron and the embedded CLI must see the same immutable provenance. */
-export function writeDesktopStamp(outDir, built) {
+export function writeDesktopStamp(outDir, built, payloadDir = join(outDir, 'agent-payload')) {
   const json = JSON.stringify(built, null, 2) + "\n"
   mkdirSync(outDir, { recursive: true })
   if (built.payload === 'bundled') {
-    writeFileSync(join(outDir, 'agent-payload', built.runtime.repoDir, 'install-stamp.json'), json, 'utf8')
+    writeFileSync(join(payloadDir, built.runtime.repoDir, 'install-stamp.json'), json, 'utf8')
   }
   writeFileSync(join(outDir, 'install-stamp.json'), json, 'utf8')
 }
@@ -191,10 +195,10 @@ function main() {
 
   const bundled = ['bundled', 'store'].includes(process.env.HERMES_DESKTOP_VARIANT)
   const payload = bundled
-    ? stageDesktopLaunchers(join(OUT_DIR, 'agent-payload'))
+    ? stageDesktopLaunchers(PAYLOAD_DIR)
     : null
   const built = buildStampPayload(stamp, process.env, process.platform, payload)
-  writeDesktopStamp(OUT_DIR, built)
+  writeDesktopStamp(OUT_DIR, built, PAYLOAD_DIR)
   console.log(
     "[write-build-stamp] wrote " +
       relative(REPO_ROOT, OUT_FILE) +
