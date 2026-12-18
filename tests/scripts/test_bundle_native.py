@@ -491,6 +491,21 @@ def test_desktop_bundles_leave_chromium_to_the_first_use_install(target):
     assert {"python", "uv"} <= set(bundled)
 
 
+@pytest.mark.parametrize("target", [
+    "darwin-arm64",
+    "darwin-x64",
+    "win32-x64",
+    "win32-arm64",
+    "linux-x64",
+    "linux-arm64",
+])
+def test_desktop_bundles_leave_gpu_llamacpp_engines_on_demand(target):
+    """GPU llama.cpp engines are installed from the local-model pane; only the CPU engine ships."""
+    bundled = native._bundle_package_names(target)
+    assert {"llamacpp-cuda", "llamacpp-hip", "llamacpp-vulkan"}.isdisjoint(bundled)
+    assert "llamacpp-cpu" in bundled
+
+
 @pytest.mark.platforms("posix")
 def test_staged_cache_keeps_wheel_entries_as_links(tmp_path):
     """uv stores each cached wheel as a relative link into ``archive-v0/``. Following it

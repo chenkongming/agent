@@ -22,8 +22,18 @@ from pm.registry import get_package, walk
 from pm.store import current_target
 from pm.testenv import DEVELOPER_TOOLS
 
-# The browser tool installs Chromium into the writable store on first use; omitting it trims every desktop payload and keeps macOS below Squirrel.Mac's pre-Electron 44.7 1 GiB cap.
-_FIRST_USE_TOOLS = frozenset({"chromium"})
+# Tools left out of every desktop payload and installed on demand into the writable store:
+#   - chromium: the browser tool installs it on first use; omitting it also keeps macOS below
+#     Squirrel.Mac's pre-Electron 44.7 1 GiB cap.
+#   - the GPU llama.cpp engines: each is a hardware choice installed from the local-model pane
+#     when needed. Shipping every vendor's build added ~2.3 GB to the Windows payload
+#     (llamacpp-hip alone 1.4 GB); llamacpp-cpu stays so local models still run offline.
+_ON_DEMAND_TOOLS = frozenset({
+    "chromium",
+    "llamacpp-cuda",
+    "llamacpp-hip",
+    "llamacpp-vulkan",
+})
 # Non-excluded extension (MakeAppx skips DEFLATE on .zip/.tar/.gz/.cab): storing
 # members uncompressed inside .hpkg lets MakeAppx compress 64 KiB blocks natively
 # while collapsing ~33k loose Windows uv-cache entries into one MSIX entry.
@@ -36,7 +46,7 @@ def _bundle_package_names(target: str | None = None) -> list[str]:
         n
         for n in _lockfile().names()
         # Developer tools (just) are never part of a user install.
-        if (not get_package(n).internal or n == "uv") and n not in DEVELOPER_TOOLS and n not in _FIRST_USE_TOOLS
+        if (not get_package(n).internal or n == "uv") and n not in DEVELOPER_TOOLS and n not in _ON_DEMAND_TOOLS
     ]
     if "python" not in names:
         names.append("python")
