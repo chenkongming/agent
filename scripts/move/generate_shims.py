@@ -149,8 +149,11 @@ def strays(expected: dict[str, bytes]) -> list[str]:
 
     Git-ignored files are not listed, so build output inside an old folder is never a stray.
     """
+    # Git writes paths as UTF-8. text=True would decode with the Windows ANSI
+    # code page and drop the listing on a byte that page cannot represent.
     listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
-                            capture_output=True, text=True, check=True, stdin=subprocess.DEVNULL, timeout=120).stdout
+                            capture_output=True, text=True, encoding="utf-8", errors="surrogateescape",
+                            check=True, stdin=subprocess.DEVNULL, timeout=120).stdout
     found = []
     for rel in sorted(set(listed.split("\0")) - set(expected) - {""}):
         path = ROOT / rel
