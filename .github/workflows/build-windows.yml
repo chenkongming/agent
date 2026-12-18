@@ -1,0 +1,99 @@
+name: Build Windows (bundled NSIS)
+
+# Customer Windows installer: bundled payload + NSIS Setup.exe.
+# Unsigned by default (CSC_IDENTITY_AUTO_DISCOVERY=false). Add signing secrets
+# later if Authenticode is required for distribution.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64 (bundled NSIS)
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      # electron-builder falls back to NousResearch/hermes-agent without this.
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      # Skip the local git-hook installer during pnpm install; it is irrelevant
+      # on a fresh CI checkout and can fail on minimal runners.
+      LEFTHOOK: '0'
+      # No code-signing cert on the runner unless secrets are wired later.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      HERMES_DESKTOP_VARIANT: bundled
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # pm/lock.json pins pnpm 12.15.0 exactly; the root preinstall refuses any
+      # other pnpm version. Install that exact pin, not a floating ^12.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.12.1
+          cache: pnpm
+
+      - name: Show tool versions
+        shell: pwsh
+        run: |
+          node --version
+          pnpm --version
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Packaging helpers shell out through scripts/build/python.mjs, which
+      # refuses to run without HERMES_PYTHON. Bootstrap a recent Python for the
+      # stdlib-only PM entrypoint first; then PM pins uv + the build interpreter.
+      - name: Setup bootstrap Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Setup PM toolchain
+        env:
+          HERMES_PM_HOME: ${{ runner.temp }}/pm-home
+        shell: bash
+        run: |
+          python scripts/ci/setup_toolchain.py prepare --toolchain python --home "$HERMES_PM_HOME"
+          python scripts/ci/setup_toolchain.py install --toolchain python --home "$HERMES_PM_HOME"
+
+      - name: Verify prepared interpreter
+        shell: bash
+        run: |
+          echo "HERMES_PYTHON=$HERMES_PYTHON"
+          "$HERMES_PYTHON" -c "import sys; print(sys.version)"
+
+      # dist:bundled = stage agent-payload + HERMES_DESKTOP_VARIANT=bundled dist.
+      # Produces cecwagent-bundled-<version>-win-x64.exe, .blockmap, and latest.yml.
+      - name: Build bundled NSIS installer
+        working-directory: apps/desktop
+        run: pnpm run dist:bundled
+
+      - name: List artifacts
+        shell: pwsh
+        run: Get-ChildItem -Path apps/desktop/release -File | Format-Table Name, Length
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-nsis-bundled
+          path: |
+            apps/desktop/release/cecwagent-bundled-*-win-x64.exe
+            apps/desktop/release/cecwagent-bundled-*-win-x64.exe.blockmap
+            apps/desktop/release/latest.yml
+          if-no-files-found: error
