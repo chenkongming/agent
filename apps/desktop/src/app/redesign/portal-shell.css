@@ -335,7 +335,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 :root[data-shell='portal'] .portal-nav-mark {
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 8px;
+  border-radius: var(--portal-radius-control);
 }
 
 :root[data-shell='portal'] .portal-nav-wing-badge {
@@ -348,7 +348,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   flex-shrink: 0;
   overflow: hidden;
   border-radius: var(--portal-radius-chip);
-  background-color: white;
+  background-color: var(--portal-raw-pure-white);
   color: var(--portal-text-on-brand);
 }
 
@@ -362,11 +362,11 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 }
 
 :root[data-shell='portal'] button.portal-nav-wing-badge:hover {
-  background-color: color-mix(in srgb, white 88%, black);
+  background-color: color-mix(in srgb, var(--portal-raw-pure-white) 88%, var(--portal-raw-black));
 }
 
 :root[data-shell='portal'] button.portal-nav-wing-badge:active {
-  background-color: color-mix(in srgb, white 76%, black);
+  background-color: color-mix(in srgb, var(--portal-raw-pure-white) 76%, var(--portal-raw-black));
 }
 
 :root[data-shell='portal'] button.portal-nav-wing-badge:focus-visible {
