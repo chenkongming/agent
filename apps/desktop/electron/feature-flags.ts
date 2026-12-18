@@ -7,7 +7,7 @@ const featureFlags = {
     process.platform === 'darwin' ||
     (process.platform === 'linux' && (process.arch === 'x64' || process.arch === 'arm64')) ||
     argv.includes('--local'),
-  /** Desktop self-update UI is hidden by default in this rebranded build. */
+  /** Desktop self-update. On unless this launch explicitly turns it off. */
   autoUpdates: input => autoUpdatesEnabled(input)
 } satisfies Record<string, (args: FeatureFlagInput) => boolean>
 
@@ -50,13 +50,18 @@ export interface FeatureFlagInput {
 /**
  * Whether the desktop self-update feature may be shown at all.
  *
- * Hidden by default: these builds are maintained by an external installer and
- * must not offer the upstream client's update feed. Explicitly opt in with
- * `CECWAGENT_DESKTOP_SHOW_UPDATES=1` or `--auto-updates` when a private feed is
- * configured and signed releases are ready.
+ * On by default. A packaged client checks its baked feed (or
+ * `updates.desktop_feed_base_url` / `updates.desktop_update_check_url`) and
+ * can download a newer installer. Turn it off for one launch with
+ * `CECWAGENT_DESKTOP_SHOW_UPDATES=0` or `--no-auto-updates`.
+ * `CECWAGENT_DESKTOP_SHOW_UPDATES=1` and `--auto-updates` force it on.
  */
 export function autoUpdatesEnabled({ argv, env }: Pick<FeatureFlagInput, 'argv' | 'env'>): boolean {
-  return env?.CECWAGENT_DESKTOP_SHOW_UPDATES === '1' || argv.includes('--auto-updates')
+  if (env?.CECWAGENT_DESKTOP_SHOW_UPDATES === '1' || argv.includes('--auto-updates')) {
+    return true
+  }
+
+  return env?.CECWAGENT_DESKTOP_SHOW_UPDATES !== '0' && !argv.includes('--no-auto-updates')
 }
 
 export function resolveFeatureFlags(input: FeatureFlagInput): FeatureFlags {

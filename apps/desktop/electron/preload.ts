@@ -38,7 +38,7 @@ contextBridge.exposeInMainWorld('hermesDesktop', {
   glassSupported: translucencySupport?.glass === true,
   translucencySupported: translucencySupport?.translucency === true,
   // Launch-flag fact: this build may show the desktop self-update surfaces.
-  // Hidden by default; opt in with CECWAGENT_DESKTOP_SHOW_UPDATES=1 or --auto-updates.
+  // On unless this launch passed CECWAGENT_DESKTOP_SHOW_UPDATES=0 or --no-auto-updates.
   autoUpdatesEnabled: launchFlags?.autoUpdates === true,
   // Launch-flag fact: the app was started with --local, so the renderer may
   // show the local-models surfaces. Static for the window's lifetime.

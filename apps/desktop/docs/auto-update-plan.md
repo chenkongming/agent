@@ -2,7 +2,7 @@
 
 本文记录中能拾贝桌面客户端的自动更新实现链路、发布要求，以及当前版本中隐藏该功能的开关。
 
-当前状态：**更新能力保留在代码中，但默认隐藏**。用户侧看不到“有可用更新”、通知、侧边栏入口、命令面板入口、系统菜单入口和设置页更新区；后台检查也不会启动。需要恢复时，通过启动参数或环境变量显式打开。
+当前状态：**自动更新默认开启**。启动后会检查更新源，发现新版本后在后台下载，下载完成再提示“立即更新”。一次启动要关掉时，设置 `CECWAGENT_DESKTOP_SHOW_UPDATES=0` 或加上 `--no-auto-updates`。
 
 ## 1. 实现链路
 
@@ -101,7 +101,7 @@ Windows NSIS 更新策略位于：
 NSIS 链路：
 
 1. `check()` 读取 feed 的 `latest.yml`（stable channel）或 `<channel>.yml`；
-2. `prepare()` 后台下载 Setup.exe，electron-updater 校验签名、sha512 与 blockmap；
+2. `prepare()` 后台下载 Setup.exe。当前安装包没有 Authenticode 签名，`nsis-client.ts` 关闭了 Windows 签名校验；electron-updater 仍会拒绝 sha512 与 feed 描述不符的文件，并核对 blockmap；
 3. `apply()` 先停后端，再 `quitAndInstall()` 静默替换安装目录文件并重启；
 4. 下载或安装失败时发出 `stage: 'error'` 进度，渲染层显示中文“更新未完成”浮层（配置数据不丢失）。
 
@@ -319,20 +319,19 @@ CECWAGENT_WIN_UPDATE_MECHANISM=app-installer
 
 AppImage 走 `electron-updater`；非 AppImage 包走 `external`，应用内不更新。
 
-## 3. 当前隐藏方案
+## 3. 开关
 
-自动更新 UI 由集中开关控制，**默认隐藏**。
+自动更新 UI 由集中开关控制，**默认开启**。
 
 ### 3.1 主进程
 
-`electron/feature-flags.ts` 新增：
+`electron/feature-flags.ts`：
 
 ```ts
-autoUpdates: ({ argv, env }) =>
-  env?.CECWAGENT_DESKTOP_SHOW_UPDATES === '1' || argv.includes('--auto-updates')
+autoUpdates: ({ argv, env }) => autoUpdatesEnabled({ argv, env })
 ```
 
-默认值为 `false`。
+`CECWAGENT_DESKTOP_SHOW_UPDATES=1` 或 `--auto-updates` 强制开启。`CECWAGENT_DESKTOP_SHOW_UPDATES=0` 或 `--no-auto-updates` 关闭这一次启动。
 
 `electron/main.ts` 的原生菜单据此决定是否加入 `Check for Updates…`。
 
@@ -368,27 +367,27 @@ src/store/auto-updates-flag.ts
 
 浏览器环境或单元测试中没有 bridge 时保持默认可用，避免旧 bridge 或测试环境误判。
 
-### 3.4 显式恢复
+### 3.4 这一次启动关掉或强制打开
 
-启动时任选一种方式：
+默认就是开的。关掉这一次启动：
 
 ```bash
-CECWAGENT_DESKTOP_SHOW_UPDATES=1
+CECWAGENT_DESKTOP_SHOW_UPDATES=0
 ```
 
 或：
 
 ```bash
---auto-updates
+--no-auto-updates
 ```
 
-恢复后仍需完成第 2 节的发布配置，否则只能看到入口，无法真正收到更新。
+`CECWAGENT_DESKTOP_SHOW_UPDATES=1` 或 `--auto-updates` 强制打开（即使同时带了关闭开关）。仍需完成第 2 节的发布配置，否则只能看到入口，无法真正收到更新。
 
 ## 4. 验收
 
-### 4.1 隐藏状态
+### 4.1 关闭状态
 
-启动时不带开关：
+用 `CECWAGENT_DESKTOP_SHOW_UPDATES=0` 或 `--no-auto-updates` 启动：
 
 - 无“有可用更新”提示；
 - 侧边栏无更新行；
@@ -400,7 +399,7 @@ CECWAGENT_DESKTOP_SHOW_UPDATES=1
 
 ### 4.2 开启状态
 
-带 `CECWAGENT_DESKTOP_SHOW_UPDATES=1` 或 `--auto-updates` 启动：
+普通启动（或带 `CECWAGENT_DESKTOP_SHOW_UPDATES=1` / `--auto-updates`）：
 
 - feed 有新版本时后台预下载，下载中不弹通知；
 - 下载完成后自动显示“新版本已下载”，按钮为“立即更新”；
@@ -430,7 +429,7 @@ CECWAGENT_DESKTOP_SHOW_UPDATES=1
 
 1. **准备 feed**：在 HTTPS 静态源放 `latest.yml`、旧版与新版 Setup.exe 及 `.exe.blockmap`。
 2. **安装旧版**：用 NSIS 安装包安装旧版本，设置账号、模型、主题等配置，记录 `%APPDATA%\cecwagent\config.yaml` 的 hash。
-3. **配置开关与源**：设置 `updates.desktop_feed_base_url`，并以 `CECWAGENT_DESKTOP_SHOW_UPDATES=1` 启动。
+3. **配置源**：设置 `updates.desktop_feed_base_url`。自动更新默认开启，直接启动即可；只有要关掉时才加 `CECWAGENT_DESKTOP_SHOW_UPDATES=0`。
 4. **版本检测与后台下载**：启动后自动检查到新版本，后台开始下载；此时不弹通知，About 页/浮层可看到新版本号与更新说明。
 5. **提示与安装**：下载完成后自动弹出“新版本已下载”，点“立即更新”，观察后端停止、静默安装与自动重启。
 6. **配置保留**：重启后比对 `config.yaml` hash 不变，账号/会话/模型配置仍在。

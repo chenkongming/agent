@@ -21,19 +21,22 @@ const shipsLocalModels: boolean =
 
 test('without --local, local models follow the platform on every channel', () => {
   for (const canary of [false, true]) {
-    assert.deepEqual(resolveFeatureFlags({ argv: [], canary }), { autoUpdates: false, localModels: shipsLocalModels })
-    assert.deepEqual(resolveFeatureFlags({ argv: ['Hermes.exe'], canary }), { autoUpdates: false, localModels: shipsLocalModels })
+    assert.deepEqual(resolveFeatureFlags({ argv: [], canary }), { autoUpdates: true, localModels: shipsLocalModels })
+    assert.deepEqual(resolveFeatureFlags({ argv: ['Hermes.exe'], canary }), { autoUpdates: true, localModels: shipsLocalModels })
   }
 })
 
 test('--local in argv opts into local models on any channel and platform', () => {
-  assert.deepEqual(resolveFeatureFlags({ argv: ['Hermes.exe', '--local'], canary: false }), { autoUpdates: false, localModels: true })
-  assert.deepEqual(resolveFeatureFlags({ argv: ['--local'], canary: true }), { autoUpdates: false, localModels: true })
+  assert.deepEqual(resolveFeatureFlags({ argv: ['Hermes.exe', '--local'], canary: false }), { autoUpdates: true, localModels: true })
+  assert.deepEqual(resolveFeatureFlags({ argv: ['--local'], canary: true }), { autoUpdates: true, localModels: true })
 })
 
-test('auto updates are hidden unless explicitly enabled', () => {
-  assert.equal(autoUpdatesEnabled({ argv: [], env: {} }), false)
+test('auto updates are on unless this launch turns them off', () => {
+  assert.equal(autoUpdatesEnabled({ argv: [], env: {} }), true)
+  assert.equal(autoUpdatesEnabled({ argv: ['Hermes.exe'], env: {} }), true)
   assert.equal(autoUpdatesEnabled({ argv: ['Hermes.exe'], env: { CECWAGENT_DESKTOP_SHOW_UPDATES: '0' } }), false)
+  assert.equal(autoUpdatesEnabled({ argv: ['--no-auto-updates'], env: {} }), false)
+  assert.equal(autoUpdatesEnabled({ argv: ['--auto-updates'], env: { CECWAGENT_DESKTOP_SHOW_UPDATES: '0' } }), true)
   assert.equal(autoUpdatesEnabled({ argv: [], env: { CECWAGENT_DESKTOP_SHOW_UPDATES: '1' } }), true)
   assert.equal(autoUpdatesEnabled({ argv: ['--auto-updates'], env: {} }), true)
 })

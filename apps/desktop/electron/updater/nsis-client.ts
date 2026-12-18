@@ -191,6 +191,10 @@ export function createNsisStrategy(
   activeUpdater.autoDownload = false
   activeUpdater.autoInstallOnAppQuit = false
   activeUpdater.autoRunAppAfterInstall = true
+  // These sideload installers are not Authenticode-signed. A null result
+  // accepts the file; electron-updater still refuses a download whose sha512
+  // does not match the feed descriptor.
+  activeUpdater.verifyUpdateCodeSignature = async () => null
   // A release feed uses the "latest" channel; a channel build pins its own name.
   activeUpdater.channel = deps.channel === 'stable' ? 'latest' : deps.channel
   // Setting channel enables downgrades in electron-updater. This app never does.
